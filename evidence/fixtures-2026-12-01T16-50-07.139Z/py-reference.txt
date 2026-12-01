@@ -1,0 +1,15 @@
+test_checkout (test_checkout.CheckoutTests.test_checkout) ... ok
+test_discount (test_checkout.CheckoutTests.test_discount) ... ok
+test_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... ok
+test_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... ok
+test_money (test_checkout.CheckoutTests.test_money) ... ok
+test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... ok
+test_quantity (test_checkout.CheckoutTests.test_quantity) ... ok
+test_receipt (test_checkout.CheckoutTests.test_receipt) ... ok
+test_tax (test_checkout.CheckoutTests.test_tax) ... ok
+test_validation (test_checkout.CheckoutTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK

@@ -1,0 +1,18 @@
+✔ discount (1.1889ms)
+✔ free shipping (0.0985ms)
+✔ paid shipping (0.0668ms)
+✔ checkout (0.0817ms)
+✔ large checkout (0.0789ms)
+✔ money (0.0681ms)
+✔ quantity (0.1563ms)
+✔ validation (0.0644ms)
+✔ tax (0.0901ms)
+✔ receipt (0.1264ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.2582

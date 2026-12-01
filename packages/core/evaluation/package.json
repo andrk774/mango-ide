@@ -1,0 +1,1 @@
+{"name":"@mango/cline-evaluation","version":"0.1.0","private":true,"engines":{"node":">=22"},"devDependencies":{"@cline/agents":"0.2.2"},"scripts":{"test":"node --test sdk.test.cjs"}}

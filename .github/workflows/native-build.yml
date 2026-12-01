@@ -1,0 +1,39 @@
+name: Native Mango build (prepared runners)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows-x64
+            labels: [self-hosted, Windows, X64, mango-build]
+          - target: linux-x64
+            labels: [self-hosted, Linux, X64, mango-build]
+          - target: darwin-arm64
+            labels: [self-hosted, macOS, ARM64, mango-build]
+    runs-on: ${{ matrix.labels }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify native environment
+        run: node -e "console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version}));if(process.versions.node!=='24.22.1')process.exit(1)"
+      - name: Source and locked local dependencies
+        run: |
+          git clone https://github.com/microsoft/vscode.git vendor/code-oss
+          git -C vendor/code-oss checkout --detach 661626d0e72f97806550790a98fb87116c9db825
+          node -e "require('fs').mkdirSync('.runtime/build-tools',{recursive:true})"
+          npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
+          npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+      - name: Native build and unsigned packaging
+        run: node scripts/build-native.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mango-${{ matrix.target }}
+          path: artifacts/
+          if-no-files-found: error

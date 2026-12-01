@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-01T16:50:07.957Z",
+  "git_sha": "a22ef3c793ec13863a6809ecbb7903bfb104913a",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "v24.22.1",
+  "results": [
+    {
+      "language": "ts",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "test_checkout.ts"
+      ],
+      "brokenExit": 1,
+      "referenceExit": 0,
+      "expectedBrokenExit": 1,
+      "expectedReferenceExit": 0
+    },
+    {
+      "language": "py",
+      "command": [
+        "C:\\dev\\mango-code\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "-v"
+      ],
+      "brokenExit": 1,
+      "referenceExit": 0,
+      "expectedBrokenExit": 1,
+      "expectedReferenceExit": 0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-12-01T17:08:03.947Z",
+  "host": "win32",
+  "architecture": "x64",
+  "scope": "actual Docker120s timeout with child process; not packaged IDE D13",
+  "result": {
+    "passed": false,
+    "exitCode": 137,
+    "reason": "timeout",
+    "log": "",
+    "truncated": false,
+    "durationMs": 120177,
+    "snapshotSha256": "88f2269d580f67a5de4e1c9d49f60ca516d9da367a3445d2056b1bf1e097bac7",
+    "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "command": [
+      "python",
+      "probe.py"
+    ]
+  }
+}

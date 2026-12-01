@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "name": "workspace_edit_unsaved",
+      "status": "PASS"
+    },
+    {
+      "name": "undo_restores_buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "user_conflict_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel_fences_apply",
+      "status": "PASS"
+    },
+    {
+      "name": "extension_activated",
+      "status": "PASS"
+    }
+  ],
+  "error": "Error: Редактор отклонил изменение. Проверьте журнал восстановления; не повторяйте автоматически\n\tat Assistant.apply (c:\\dev\\mango-ide\\extensions\\mango\\extension.js:61:214)\n\tat async exports.run (c:\\dev\\mango-ide\\extensions\\mango\\test\\native-host.js:16:288)"
+}

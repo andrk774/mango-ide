@@ -1,0 +1,7 @@
+﻿Linux native dependency setup attempted 2026-12-01:
+WSL Ubuntu26.04.1 x64; node22.22.1; gcc/g++/make/python3 present.
+pkg-config unavailable; native X11/XKB/SecretService dev requirements unresolved.
+Command: sudo -n apt-get update -qq
+Exit code: 1
+Result: sudo: interactive authentication is required
+No privileged installation occurred. Supply a prepared build host or install upstream build dependencies interactively; never send sudo password to agent.

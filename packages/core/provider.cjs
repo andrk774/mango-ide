@@ -1,0 +1,26 @@
+'use strict';
+const {redact}=require('./workspace.cjs');
+class OpenAIProvider{
+ constructor({apiKey,model,endpoint='https://api.openai.com/v1',maxOutputTokens=4096,timeoutMs=90000,inputUsdPerMillion,outputUsdPerMillion,fetch:transport=globalThis.fetch}={}){
+  const url=new URL(endpoint);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Provider requires a trusted HTTPS endpoint');
+  if(!Number.isInteger(maxOutputTokens)||maxOutputTokens<1||maxOutputTokens>16384)throw Error('Invalid token cap');
+  this.apiKey=apiKey;this.model=model;this.endpoint=endpoint.replace(/\/$/,'');this.maxOutputTokens=maxOutputTokens;this.timeoutMs=timeoutMs;this.inputRate=inputUsdPerMillion;this.outputRate=outputUsdPerMillion;this.fetch=transport;
+ }
+ ceiling(messages,tools){if(!this.apiKey||!this.model)throw Error('Provider is not configured');if(![this.inputRate,this.outputRate].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0))throw Error('Configure price ceilings first');const encoded=JSON.stringify({messages,tools});if(encoded.includes(this.apiKey))throw Error('Known credential excluded from model context');const bytes=Buffer.byteLength(encoded);if(bytes>300000)throw Error('Model context exceeds limit');return ((bytes+4096)*this.inputRate+this.maxOutputTokens*this.outputRate)/1e6;}
+ async complete(messages,tools,{signal,onText=()=>{}}={}){
+  this.ceiling(messages,tools);signal?.throwIfAborted();
+  const combined=AbortSignal.any([...(signal?[signal]:[]),AbortSignal.timeout(this.timeoutMs)]);
+  let response;try{response=await this.fetch(this.endpoint+'/chat/completions',{method:'POST',redirect:'error',signal:combined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+this.apiKey},body:JSON.stringify({model:this.model,messages,tools,stream:true,stream_options:{include_usage:true},max_completion_tokens:this.maxOutputTokens})});}catch(e){throw Error(combined.aborted?'Model request interrupted; cost may be unknown':'Model transport failed; cost may be unknown');}
+  if(!response.ok)throw Error('Model returned HTTP '+response.status);
+  if(!response.body)throw Error('Model returned no stream');
+  const decoder=new TextDecoder();let buffer='',total=0,text='',streamLine='',usage=null,done=false,finish=null;const calls=new Map();
+  const process=(event)=>{const data=event.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trimStart()).join('\n');if(!data)return;if(data==='[DONE]'){done=true;return;}const value=JSON.parse(data);if(value.error)throw Error('Provider stream failed');if(value.usage)usage=value.usage;const choice=value.choices?.[0];if(!choice)return;if(choice.finish_reason)finish=choice.finish_reason;const delta=choice.delta||{};if(typeof delta.content==='string'){text+=delta.content;streamLine+=delta.content;let newline;while((newline=streamLine.indexOf('\n'))>=0){onText(redact(streamLine.slice(0,newline+1),[this.apiKey]));streamLine=streamLine.slice(newline+1);}}for(const call of delta.tool_calls||[]){if(!Number.isInteger(call.index)||call.index<0||call.index>15)throw Error('Invalid tool call index');const old=calls.get(call.index)||{id:'',type:'function',function:{name:'',arguments:''}};if(call.id)old.id=call.id;if(call.function?.name)old.function.name+=call.function.name;if(call.function?.arguments)old.function.arguments+=call.function.arguments;calls.set(call.index,old);}};
+  for await(const chunk of response.body){combined.throwIfAborted();total+=chunk.byteLength;if(total>2*1024*1024)throw Error('Provider response too large');buffer=(buffer+decoder.decode(chunk,{stream:true})).replace(/\r\n/g,'\n');let boundary;while((boundary=buffer.indexOf('\n\n'))>=0){process(buffer.slice(0,boundary));buffer=buffer.slice(boundary+2);}}
+  combined.throwIfAborted();if(!done||!['stop','tool_calls'].includes(finish))throw Error('Model stream incomplete; cost may be unknown');
+  if(usage&&(!['prompt_tokens','completion_tokens','total_tokens'].every(k=>Number.isInteger(usage[k])&&usage[k]>=0)))throw Error('Invalid provider usage');
+  if(streamLine)onText(redact(streamLine,[this.apiKey]));
+  for(const call of calls.values())if(!call.id||!call.function.name)throw Error('Incomplete tool call');
+  return {requestId:response.headers.get('x-request-id'),text:redact(text,[this.apiKey]),toolCalls:[...calls.values()],usage,costUsd:usage?(usage.prompt_tokens*this.inputRate+usage.completion_tokens*this.outputRate)/1e6:null,model:this.model};
+ }
+}
+module.exports={OpenAIProvider};

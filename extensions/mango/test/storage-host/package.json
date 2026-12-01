@@ -1,0 +1,1 @@
+{"name":"storage-probe","publisher":"mango-test","version":"0.0.1","engines":{"vscode":"^1.100.0"},"main":"extension.js","activationEvents":["*"],"license":"MIT","private":true}

@@ -6,8 +6,10 @@
   "engines": {"node": ">=24 <25"},
   "packageManager": "npm@11.19.1",
   "scripts": {
+    "test": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js",
     "fixtures:verify": "node scripts/verify-fixtures.cjs",
     "acceptance": "node scripts/acceptance.cjs",
-    "test:core": "node --test packages/core/test/*.test.cjs"
+    "test:core": "node --test packages/core/test/*.test.cjs",
+    "build:native": "node scripts/build-native.cjs"
   }
 }

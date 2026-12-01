@@ -1,0 +1,22 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process');
+const root=path.resolve(__dirname,'..'),source=path.join(root,'vendor/code-oss');
+const targets={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'};
+const target=targets[process.platform];
+if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native x64 Windows/Linux or arm64 macOS required');
+const pkg=JSON.parse(fs.readFileSync(path.join(source,'package.json')));
+const requiredNode=fs.readFileSync(path.join(source,'.nvmrc'),'utf8').trim();
+if(process.versions.node!==requiredNode)throw Error('Build requires Node '+requiredNode+'; current '+process.versions.node);
+if(pkg.packageManager!=='pnpm@12.16.0')throw Error('Unexpected package manager pin');
+const pnpm=path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs');
+if(!fs.existsSync(pnpm))throw Error('Install isolated build tools as described in BUILD.md');
+function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:{...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit}});if(result.status!==0)process.exit(result.status||1);}
+const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit'});if(identity.status)process.exit(identity.status);
+run(['install','--frozen-lockfile']);
+const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit'});if(brand.status)process.exit(brand.status);
+const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit'});if(icons.status)process.exit(icons.status);
+run(['run','gulp','vscode-'+target]);
+if(process.platform==='win32')run(['run','gulp','vscode-win32-x64-user-setup']);
+if(process.platform==='linux'){run(['run','gulp','vscode-linux-x64-prepare-deb']);run(['run','gulp','vscode-linux-x64-build-deb']);}
+const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit'});if(pack.status)process.exit(pack.status);
+console.log('Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');

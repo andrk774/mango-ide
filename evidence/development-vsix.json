@@ -1,0 +1,31 @@
+﻿{
+    "install":  "PASS: isolated VS Code profile/extensions directory",
+    "standaloneIDE":  false,
+    "entries":  [
+                    "extension.vsixmanifest",
+                    "[Content_Types].xml",
+                    "extension/extension.js",
+                    "extension/LICENSE.txt",
+                    "extension/package.json",
+                    "extension/policy.js",
+                    "extension/readme.md",
+                    "extension/secret-store.js",
+                    "extension/core/bounded-loop.cjs",
+                    "extension/core/executor.cjs",
+                    "extension/core/index.cjs",
+                    "extension/core/ledger.cjs",
+                    "extension/core/package-lock.json",
+                    "extension/core/package.json",
+                    "extension/core/provider.cjs",
+                    "extension/core/workspace.cjs",
+                    "extension/media/mango.svg",
+                    "extension/media/panel.css",
+                    "extension/media/panel.js"
+                ],
+    "nativeGUIAcceptance":  false,
+    "artifact":  "artifacts/development/mango-assistant-0.1.0.vsix",
+    "sha256":  "755d83a14ffcb35487819c87b913297580af349b993db4090460c442bbd2af2d",
+    "listed":  "mango.mango-assistant@0.1.0",
+    "bytes":  33287,
+    "timestamp":  "2026-12-01T17:11:51.8573147Z"
+}

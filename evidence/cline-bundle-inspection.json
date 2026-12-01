@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-01T17:09:54.621Z",
+  "package": "@cline/agents@0.2.2",
+  "path": "evaluation/node_modules/@cline/agents/dist/index.js",
+  "sha256": "c3a8e6a82aac0d2584efca1aefc4e4f37c01e770fd4f941a941d0a5cce9e0a70",
+  "bundledVersions": [
+    "major:4,minor:6,patch:5"
+  ],
+  "productionIncluded": false
+}

@@ -1,0 +1,123 @@
+✖ discount (1.6287ms)
+✖ free shipping (0.1692ms)
+✖ paid shipping (0.1091ms)
+✖ checkout (0.141ms)
+✖ large checkout (0.1237ms)
+✔ money (0.118ms)
+✔ quantity (0.1997ms)
+✔ validation (0.0717ms)
+✔ tax (0.0787ms)
+✔ receipt (0.14ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 5
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 95.6306
+
+✖ failing tests:
+
+test at test_checkout.ts:7:1
+✖ discount (1.6287ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1975 !== 1500
+  
+      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:7:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1975,
+    expected: 1500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_checkout.ts:8:1
+✖ free shipping (0.1692ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 0
+  
+      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:8:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_checkout.ts:9:1
+✖ paid shipping (0.1091ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 500
+  
+      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:9:33)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_checkout.ts:10:1
+✖ checkout (0.141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3975 !== 3500
+  
+      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:10:28)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3975,
+    expected: 3500,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test_checkout.ts:11:1
+✖ large checkout (0.1237ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8475 !== 6000
+  
+      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:11:34)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8475,
+    expected: 6000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

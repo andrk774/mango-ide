@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/microsoft/vscode.git",
+  "version": "1.148.0",
+  "commit": "661626d0e72f97806550790a98fb87116c9db825",
+  "sourceArchiveSha256": "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+  "license": "MIT",
+  "node": "24.22.1",
+  "packageManager": "pnpm@12.16.0",
+  "electron": "43.8.10",
+  "verifiedAt": "2026-12-01",
+  "releaseSource": "https://code.visualstudio.com/updates/v1_148",
+  "clineAssessment": {"package": "@cline/sdk", "version": "0.2.2", "license": "Apache-2.0", "node": ">=22", "integrated": false}
+}

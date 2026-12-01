@@ -1,0 +1,112 @@
+# Building Mango IDE
+
+Source pin: Code-OSS1.148.0, commit
+`661626d0e72f97806550790a98fb87116c9db825`; see `upstream.lock.json`.
+Use Node24.22.1 and pnpm12.16.0 on the native target architecture. Upstream native
+modules target Electron43.8.10 and are compiled from source. Do not reuse
+node_modules across platforms, ABIs or runtimes.
+
+## Checkout and isolated tools
+
+Checkout the pinned source into `vendor/code-oss` (ignored by Mango Git).
+The first attempted shallow clone stalled without checking out source. The
+exact-commit archive was then downloaded and extracted (21627 files), SHA-256
+`a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c`.
+The resulting source is available in `vendor/code-oss` with Mango branding applied.
+
+```text
+git clone https://github.com/microsoft/vscode.git vendor/code-oss
+git -C vendor/code-oss checkout --detach 661626d0e72f97806550790a98fb87116c9db825
+```
+
+Create `.runtime/build-tools`, then:
+
+```text
+npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
+npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+node scripts/build-native.cjs
+```
+
+The wrapper checks Node/package manager pins, applies Mango product identifiers,
+copies the built-in extension/core, installs the frozen upstream lock and invokes
+the documented upstream `gulp vscode-win32-x64`, `vscode-linux-x64`, or
+`vscode-darwin-arm64` task on its native host. Compilation errors remain failures.
+The wrapper does not claim installers or signed packages exist merely because a
+command was prepared.
+
+## Native prerequisites
+
+Windows needs the C++ toolchain, Windows SDK and Spectre libraries documented by
+upstream, plus Python for node-gyp. The current machine has no detected Visual
+Studio installation or Windows Kits in their standard paths. Installing these
+system components may require elevation; no installation was silently attempted.
+
+Linux needs the compiler and upstream native development libraries (including
+X11/XKB/Secret Service discovery via pkg-config). Available WSL Ubuntu26.04.1
+does not establish Ubuntu24.04 GNOME/Wayland acceptance.
+
+macOS needs Apple Silicon, matching Node and Xcode command-line tools. A native
+Mac was not available. The upstream packaged APP still needs DMG creation,
+native smoke tests, signing and notarization before release acceptance.
+
+## Current limits
+
+The branding script sets distinct profile, bundle, protocol, installer and mutex
+identifiers; removes marketplace/update/telemetry/Copilot service configuration
+by writing an explicit product allowlist; copies Mango as a built-in extension.
+`build-icons.cjs` creates original Mango PNG/ICO/ICNS marks for native resources.
+Network behavior has not been audited in a running Mango binary.
+Packaging uses the inspected upstream `vscode-win32-x64-user-setup` and
+`vscode-linux-x64-prepare-deb`/`vscode-linux-x64-build-deb` targets, PowerShell ZIP,
+tar, and native hdiutil for DMG. `build-package.cjs` requires every target format
+and emits SHA256SUMS plus source/platform manifest. These wrappers are prepared,
+not yet evidence of working packages. No end-user package is claimed as built.
+
+`.github/workflows/native-build.yml` is a manual-only matrix for prepared,
+authorized self-hosted native runners with the `mango-build` label. Windows,
+Linux x64 and macOS ARM64 are separate jobs. It does not register runners or
+publish releases; it has not executed on remote CI. Install native prerequisites
+and the exact Node version on each runner before dispatch. User-facing OS
+acceptance remains separate from a successful build job.
+
+Actual upstream references:
+https://github.com/microsoft/vscode/wiki/How-to-Contribute#packaging
+https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/gulpfile.vscode.ts
+https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/gulpfile.vscode.win32.ts
+https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/gulpfile.vscode.linux.ts
+
+## Actual build attempts and development extension
+
+Windows source build reached upstream preinstall and failed its native compiler
+check: `Invalid C/C++ Compiler Toolchain`. See
+`evidence/native-windows-build-compiler.log`. The first attempt also exposed
+missing node-gyp environment injection; the wrapper now explicitly passes the
+bundled pinned pnpm node-gyp path, and the corrected attempt reached the compiler
+check. Neither failure is a successful native build.
+
+WSL Ubuntu26.04.1 dependency installation failed with
+`sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.
+A user-scoped Node24.22.1 Linux runtime was downloaded and verified against the
+upstream SHA256 manifest, but no system privilege escalation or native library
+installation occurred. A prepared Linux builder is still required.
+
+A separate development VSIX can be built after staging the pinned source:
+
+```text
+npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund @vscode/vsce@4.1.1
+node scripts/build-extension.cjs
+```
+
+Output: `artifacts/development/mango-assistant-0.1.0.vsix` and SHA256SUMS.
+This is a development extension for an existing compatible editor, not a
+standalone Mango IDE installer. Packaging excludes tests, evaluation-only SDK,
+node_modules and environment files. The final extension list must be inspected
+and installation tested in an isolated editor profile. Do not represent this
+artifact as completion of D02 or any three-platform final-package criterion.
+
+Final development VSIX was inspected (19 entries; no evaluation/node_modules,
+tests or environment files) and installed with VS Code CLI into isolated
+`.runtime/package-smoke/profile` and `extensions` directories. CLI listing
+reported `mango.mango-assistant@0.1.0`; the installed core loaded successfully.
+Evidence and exact artifact SHA-256: `evidence/development-vsix.json`.
+This installation check is not native GUI acceptance of standalone Mango IDE.

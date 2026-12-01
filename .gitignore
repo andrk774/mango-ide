@@ -5,6 +5,8 @@ out/
 artifacts/
 *.vsix
 *.log
+!evidence/**/*.log
+!evidence/*.log
 .env
 __pycache__/
 *.pyc
