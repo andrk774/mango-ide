@@ -1,0 +1,19 @@
+{
+  "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+  "timestamp": "2026-12-01T17:14:38.312Z",
+  "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js",
+  "passed": 28,
+  "failed": 0,
+  "skipped": 0,
+  "firstAttempt": "27 passed,1 failure: harness assumed req0 wins scheduling; now settles actual winning request with unchanged exclusivity/double-charge assertions",
+  "evidence": [
+    {
+      "path": "evidence/final-unit-tests.txt",
+      "sha256": "d43ca64e148cb041c50fc9daf895e121c057d1bb359315c58ce72048f8009070"
+    },
+    {
+      "path": "evidence/unit-tests-first-failed.txt",
+      "sha256": "3007d61cdd940dcb2bf9d23bccac341ea8916fec2884aa69545663a780366332"
+    }
+  ]
+}
