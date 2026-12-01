@@ -4,6 +4,7 @@ const root=path.resolve(__dirname,'..'),source=path.join(root,'vendor/code-oss')
 const target={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'}[process.platform];
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native target mismatch');
 const application=path.join(root,'vendor','VSCode-'+target),out=path.join(root,'artifacts',target);
+const sourcePatches=require('./build-patches.cjs').patchManifest();
 fs.mkdirSync(out,{recursive:true});
 if(!fs.existsSync(application))throw Error('Build native application first');
 function run(cmd,args){const r=cp.spawnSync(cmd,args,{stdio:'inherit'});if(r.status!==0)throw Error(cmd+' packaging failed');}
@@ -22,4 +23,4 @@ const entries=files(out).filter(x=>!x.endsWith('SHA256SUMS')&&!x.endsWith('manif
 if(!entries.length)throw Error('No packages produced');
 for(const extension of (process.platform==='win32'?['.exe','.zip']:process.platform==='linux'?['.deb','.tar.gz']:['.dmg']))if(!entries.some(e=>e.file.endsWith(extension)))throw Error('Missing required package '+extension);
 fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(e=>e.sha256+'  '+e.file).join('\n')+'\n');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:'0.1.0',mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),platform:process.platform,arch:process.arch,node:process.version,signed:false,packages:entries},null,2)+'\n');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:'0.1.0',mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,platform:process.platform,arch:process.arch,node:process.version,signed:false,packages:entries},null,2)+'\n');

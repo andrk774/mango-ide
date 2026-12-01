@@ -13,6 +13,7 @@ exports.run=async function(){
    const relative=path.relative(path.join(vscode.env.appRoot,'extensions'),extension.extensionPath);
    assert(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'Mango was loaded outside packaged extensions');
    await extension.activate();assert(extension.isActive);assert.match(vscode.env.appName,/Mango/);
+   assert(!vscode.extensions.all.some(e=>/\.copilot(?:-chat)?$/i.test(e.id)),'Unexpected bundled Copilot extension');
    report.extensionPath=extension.extensionPath;
   });
   const {Assistant}=require(path.join(extension.extensionPath,'extension.js'));

@@ -10,7 +10,30 @@ if(process.versions.node!==requiredNode)throw Error('Build requires Node '+requi
 if(pkg.packageManager!=='pnpm@12.16.0')throw Error('Unexpected package manager pin');
 const pnpm=path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs');
 if(!fs.existsSync(pnpm))throw Error('Install isolated build tools as described in BUILD.md');
-function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:{...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit}});if(result.status!==0)process.exit(result.status||1);}
+const buildEnv={...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit};
+if(process.platform==='win32'){
+  const vswhere=path.join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft Visual Studio/Installer/vswhere.exe');
+  if(fs.existsSync(vswhere)){
+    const found=cp.spawnSync(vswhere,['-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-format','json'],{encoding:'utf8'});
+    if(found.status!==0)throw Error('Visual Studio discovery failed: '+found.stderr);
+    const installation=JSON.parse(found.stdout.replace(/^\uFEFF/,''))[0];
+    if(installation){
+      const major=Number(installation.installationVersion.split('.')[0]);
+      const year={18:'2026',17:'2022',16:'2019'}[major];
+      if(year&&!buildEnv['vs'+year+'_install'])buildEnv['vs'+year+'_install']=installation.installationPath;
+      console.log('Detected Visual Studio '+installation.installationVersion+' at '+installation.installationPath);
+    }
+  }
+  if(!buildEnv.npm_config_python&&!buildEnv.PYTHON){
+    const pythonRoot=path.join(process.env.LOCALAPPDATA||'','Programs/Python');
+    if(fs.existsSync(pythonRoot)){
+      const candidates=fs.readdirSync(pythonRoot).filter(name=>/^Python3\d+$/.test(name)).sort().reverse().map(name=>path.join(pythonRoot,name,'python.exe'));
+      const python=candidates.find(file=>fs.existsSync(file));
+      if(python)buildEnv.npm_config_python=python;
+    }
+  }
+}
+function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit'});if(identity.status)process.exit(identity.status);
 run(['install','--frozen-lockfile']);
 const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit'});if(brand.status)process.exit(brand.status);

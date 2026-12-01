@@ -1,0 +1,29 @@
+﻿{
+    "date":  "2026-12-01",
+    "url":  "https://registry.npmjs.org/@github/copilot-win32-x64/-/copilot-win32-x64-1.0.73.tgz",
+    "ipv6":  "DNS resolution failed",
+    "ipv4Short":  {
+                      "exitCode":  28,
+                      "firstByteSeconds":  29.974468,
+                      "totalSeconds":  30.002039,
+                      "http":  206,
+                      "bytes":  6050
+                  },
+    "defaultShort":  {
+                         "exitCode":  28,
+                         "firstByteSeconds":  29.788431,
+                         "totalSeconds":  30.005668,
+                         "http":  206,
+                         "bytes":  7413
+                     },
+    "ipv4Sustained":  {
+                          "postFirstByteApproxBytesPerSecond":  93520,
+                          "bytes":  4194304,
+                          "http":  206,
+                          "averageBytesPerSecond":  65742,
+                          "exitCode":  0,
+                          "totalSeconds":  63.798759,
+                          "firstByteSeconds":  18.949395
+                      },
+    "note":  "Short samples were dominated by first-byte latency. No proxy/VPN or system-network settings were changed."
+}

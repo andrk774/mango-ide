@@ -1,0 +1,23 @@
+{
+  "upstreamCommit": "661626d0e72f97806550790a98fb87116c9db825",
+  "purpose": "Do not compile or ship the local Copilot extension or CLI shim in Mango. Locked upstream core dependencies remain unchanged.",
+  "files": [
+    {
+      "replacements": [
+        {
+          "before": "cleanExtensionsBuildTask, compileCopilotExtensionBuildTask } from './gulpfile.extensions.ts';",
+          "after": "cleanExtensionsBuildTask } from './gulpfile.extensions.ts';"
+        },
+        {
+          "before": "\t\t\tcompileCopilotExtensionBuildTask,",
+          "after": "\t\t\t// Mango: the bundled AI extension is Mango; do not package Copilot."
+        },
+        {
+          "before": "return result.pipe(vfs.dest(destination));",
+          "after": "return result.pipe(filter(['**', '!**/extensions/copilot', '!**/extensions/copilot/**', '!**/bin/copilot-shim', '!**/bin/copilot-shim/**'], { dot: true })).pipe(vfs.dest(destination));"
+        }
+      ],
+      "path": "build/gulpfile.vscode.ts"
+    }
+  ]
+}

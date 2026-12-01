@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-12-01T18:23:24.232Z",
+  "sourcePatches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "33a5a133f1db55157fd43488aaf20fb293b4d3fe2ffc2359ce116b33c1b8e0fd"
+    }
+  ],
+  "freshApply": true,
+  "idempotent": true,
+  "copilotCompileTaskAbsent": true,
+  "copilotShippingFilter": true,
+  "unexpectedContextRejected": true,
+  "failedPatchDidNotWrite": true
+}

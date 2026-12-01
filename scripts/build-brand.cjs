@@ -6,6 +6,7 @@ if(!source.startsWith(path.join(root,'vendor')+path.sep))throw Error('Source mus
 const upstream=JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json')));
 const manifest=JSON.parse(fs.readFileSync(path.join(source,'package.json')));
 if(manifest.version!==upstream.version)throw Error('Wrong Code-OSS version');
+require('./build-patches.cjs').applyPatches(source);
 const product={nameShort:'Mango IDE',nameLong:'Mango IDE',applicationName:'mango-ide',
  dataFolderName:'.mango-ide',sharedDataFolderName:'.mango-ide-shared',win32MutexName:'mango-ide',
  licenseName:'MIT',licenseFileName:'LICENSE.txt',licenseUrl:'https://github.com/microsoft/vscode/blob/'+upstream.commit+'/LICENSE.txt',
@@ -19,7 +20,9 @@ const product={nameShort:'Mango IDE',nameLong:'Mango IDE',applicationName:'mango
  darwinProfilePayloadUUID:'7750B2B2-1474-41B3-B96F-33F378ACF6AE',
  linuxDesktopName:'dev.mango.ide',linuxIconName:'mango-ide',urlProtocol:'mango-ide',
  nodejsArtifactFeed:'',electronArtifactFeed:'',builtInExtensions:[],builtInExtensionsEnabledWithAutoUpdates:[],
- enableTelemetry:false,enableCrashReporter:false,quality:'stable',mangoVersion:'0.1.0'};
+ // Upstream stable installers include Microsoft's Explorer AppX payloads.
+ // Our unsigned pilot uses dev packaging until Mango-owned shell packages exist.
+ enableTelemetry:false,enableCrashReporter:false,quality:'dev',mangoVersion:'0.1.0'};
 fs.writeFileSync(path.join(source,'product.json'),JSON.stringify(product,null,2)+'\n');
 if(process.argv.includes('--product-only')){console.log('Applied Mango product identity');process.exit(0);}
 const target=path.join(source,'extensions/mango');

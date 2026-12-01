@@ -37,9 +37,23 @@ command was prepared.
 ## Native prerequisites
 
 Windows needs the C++ toolchain, Windows SDK and Spectre libraries documented by
-upstream, plus Python for node-gyp. The current machine has no detected Visual
-Studio installation or Windows Kits in their standard paths. Installing these
-system components may require elevation; no installation was silently attempted.
+upstream, plus Python for node-gyp. Install the Microsoft-signed prerequisites:
+
+```powershell
+& .\scripts\build-prerequisites.ps1
+```
+
+This runs the official Visual Studio Build Tools bootstrapper with the VCTools
+workload, Windows11SDK.26100, VC.Runtimes.x86.x64.Spectre, VC.ATL.Spectre and
+VC.ATLMFC.Spectre components, at `C:\BuildTools\MangoIDE`. Windows may require an
+administrator confirmation; the script does not bypass elevation. It validates
+the bootstrapper Authenticode signer before execution and accepts only success
+or restart-required exit codes. A required restart is reported, never automatic.
+`build-native.cjs` uses `vswhere` to discover complete Visual Studio installations
+with C++ tools, including custom paths, and passes their supported `vs*_install`
+override to upstream. It detects a per-user Python installation when no explicit
+Python configuration was supplied. These changes affect the build subprocess
+environment only.
 
 Linux needs the compiler and upstream native development libraries (including
 X11/XKB/Secret Service discovery via pkg-config). Available WSL Ubuntu26.04.1
@@ -56,6 +70,16 @@ identifiers; removes marketplace/update/telemetry/Copilot service configuration
 by writing an explicit product allowlist; copies Mango as a built-in extension.
 `build-icons.cjs` creates original Mango PNG/ICO/ICNS marks for native resources.
 Network behavior has not been audited in a running Mango binary.
+The unsigned pilot uses upstream `dev` quality so the installer does not bundle
+Microsoft's stable/insider Explorer AppX shell extension. Mango profile and
+application identifiers are still explicit and separate from Code-OSS/VS Code.
+`patches/code-oss-mango-build.json` is the small build-only source patch for the
+pinned commit. It excludes the local Copilot extension compile task and filters
+Copilot extension/CLI-shim files from the package. `build-patches.cjs` verifies
+the expected source context, applies it idempotently, and rejects source drift.
+The package manifest records the patch SHA-256. This does not remove all
+upstream AI implementation or core dependencies; their locked integrity remains
+unchanged. Runtime network auditing is a separate acceptance requirement.
 Packaging uses the inspected upstream `vscode-win32-x64-user-setup` and
 `vscode-linux-x64-prepare-deb`/`vscode-linux-x64-build-deb` targets, PowerShell ZIP,
 tar, and native hdiutil for DMG. `build-package.cjs` requires every target format
