@@ -1,0 +1,10 @@
+vendor/
+node_modules/
+.runtime/
+out/
+artifacts/
+*.vsix
+*.log
+.env
+__pycache__/
+*.pyc

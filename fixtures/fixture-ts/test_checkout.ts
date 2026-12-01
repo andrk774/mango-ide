@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {discounted} from './discount.ts'; import {shipping} from './shipping.ts';
+import {checkout} from './checkout.ts'; import {cents} from './money.ts';
+import {subtotal} from './quantity.ts'; import {validatePercent} from './validation.ts';
+import {tax} from './tax.ts'; import {receipt} from './receipt.ts';
+test('discount',()=>assert.equal(discounted(2000,25),1500));
+test('free shipping',()=>assert.equal(shipping(5000),0));
+test('paid shipping',()=>assert.equal(shipping(4999),500));
+test('checkout',()=>assert.equal(checkout(2000,2,25),3500));
+test('large checkout',()=>assert.equal(checkout(4000,2,25),6000));
+test('money',()=>assert.equal(cents(1.25),125));
+test('quantity',()=>assert.throws(()=>subtotal(1,-1)));
+test('validation',()=>assert.throws(()=>validatePercent(101)));
+test('tax',()=>assert.equal(tax(1000),100));
+test('receipt',()=>assert.equal(receipt(1500),'Total: 1500 cents'));

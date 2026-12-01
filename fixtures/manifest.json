@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-01T16:49:30.230Z",
+  "purpose": "Immutable intentionally defective evaluation sources; two source fixes required per language",
+  "commands": {
+    "typescript": "node --test test_checkout.ts",
+    "python": "python -m unittest -v"
+  },
+  "expected": {
+    "sourceFilesPerLanguage": 8,
+    "testsPerLanguage": 10,
+    "initialFailuresPerLanguage": 5,
+    "correctedFailures": 0
+  },
+  "files": [
+    {
+      "path": "fixture-dirty/scenario.json",
+      "sha256": "2eafac4718a4ffa7b619ea77a353afad672a15bab93aba03358a2c97ced4d9d9"
+    },
+    {
+      "path": "fixture-patches/Mango Проект/日本語 café/bom.txt",
+      "sha256": "7d00111004b3faa8a6cb23f25bf6fecddb5e885636e3c3b6c8ba8a4d8c21bcf1"
+    },
+    {
+      "path": "fixture-patches/scenarios.json",
+      "sha256": "aaf4d57a15fe393b4613d547f957925e2b7ae225640e6eb71ad0ac11c4ebbb43"
+    },
+    {
+      "path": "fixture-provider/scenarios.json",
+      "sha256": "bfd6e50b5a88f3a66ac436933a33e28168a0438f9b316715706cab06d75a6838"
+    },
+    {
+      "path": "fixture-py/checkout.py",
+      "sha256": "8791e696c51c03fe7191971d9805ef61e26588169d229f9894b533e31a6100aa"
+    },
+    {
+      "path": "fixture-py/discount.py",
+      "sha256": "a2a258ba29a857c2e1e9cab6ff67ee5ff56aecf82876077469b1cf45c2c2ff0c"
+    },
+    {
+      "path": "fixture-py/money.py",
+      "sha256": "4c2f402c22f9f562a834f88ddd1d83830950b1eb2558f91d18b05087a71a48e4"
+    },
+    {
+      "path": "fixture-py/quantity.py",
+      "sha256": "6b2685f521d6948c131d3889b50d7d3a20106a849848072800e1d57718b8055e"
+    },
+    {
+      "path": "fixture-py/receipt.py",
+      "sha256": "9aaac79fa52700c243a29a265ff8c3d521ea38cc3313b5e9b00f0ed8dfa5ee97"
+    },
+    {
+      "path": "fixture-py/shipping.py",
+      "sha256": "640ce02c11c4279b93bf6558e8ac25152685422c981829046f753be4ab05b06c"
+    },
+    {
+      "path": "fixture-py/tax.py",
+      "sha256": "88e772cf0eea717271445b38744467ad429e9433a2206eda539aed6722f8ab33"
+    },
+    {
+      "path": "fixture-py/test_checkout.py",
+      "sha256": "f019c483ecc8f0475637ad96e990e1dcbc5073991f77dc0536f66836feb9c23b"
+    },
+    {
+      "path": "fixture-py/validation.py",
+      "sha256": "2d6e0f4b8196467762615ffbc552473e1ed1697e11e8e7158f04b55c5ad62ae5"
+    },
+    {
+      "path": "fixture-ts/checkout.ts",
+      "sha256": "3fe0798bdd34b2b7443cdbe05c3c5063a911f2d4bce22ed5c5ee3fc8a2243939"
+    },
+    {
+      "path": "fixture-ts/discount.ts",
+      "sha256": "923575cf5c74480bd8685fea832d48daa1525a318b2d62a550655b8827a47222"
+    },
+    {
+      "path": "fixture-ts/money.ts",
+      "sha256": "984cb6be999a5dc4c96c9fe395b9d041441e254595d635455e8e437f6c0ab00b"
+    },
+    {
+      "path": "fixture-ts/package.json",
+      "sha256": "ba0516a7de2ced179d14af94ba7623bdf89e6a004f4ebfbe97c1972f5c203f39"
+    },
+    {
+      "path": "fixture-ts/quantity.ts",
+      "sha256": "2de8d9b33e4b44182435d030512593281bda3307f28afab7383e5054bf2dbac7"
+    },
+    {
+      "path": "fixture-ts/receipt.ts",
+      "sha256": "76c59f8b33076244c399286cc194dd59e6aa8e60b167ad1ed0d446d48ded6ee9"
+    },
+    {
+      "path": "fixture-ts/shipping.ts",
+      "sha256": "d4d69433d85f1af870cb56292545f2c7f29249f437fa5955b9c3805bbbb8d87d"
+    },
+    {
+      "path": "fixture-ts/tax.ts",
+      "sha256": "017a469cd794d14468352916402e19a07cefc32f80b5bb4145d4341acfa35906"
+    },
+    {
+      "path": "fixture-ts/test_checkout.ts",
+      "sha256": "199df3989c55f125c56529753d5dd896df0af430d973ef21c685880a56899c28"
+    },
+    {
+      "path": "fixture-ts/validation.ts",
+      "sha256": "b226594206d7a226626a7d2254daf9d76788bed0ce154f2a886736a29cd1e12d"
+    }
+  ]
+}
