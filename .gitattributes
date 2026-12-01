@@ -1,6 +1,5 @@
-fixtures/** -text
-evidence/** -text -whitespace
 *.cjs text eol=lf
 *.md text eol=lf
 *.json text eol=lf
 fixtures/** -text
+evidence/** -text -whitespace
