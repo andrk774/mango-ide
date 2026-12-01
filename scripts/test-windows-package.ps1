@@ -1,0 +1,35 @@
+param([Parameter(Mandatory=$true)][string]$Binary, [ValidateRange(1,3)][int]$Runs=3)
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path $PSScriptRoot -Parent
+$binaryPath = (Resolve-Path -LiteralPath $Binary).Path
+$runId = 'package-smoke-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
+$workRoot = Join-Path $projectRoot ('.runtime\' + $runId)
+$evidenceRoot = Join-Path $projectRoot ('evidence\' + $runId)
+$probe = Join-Path $workRoot 'probe'
+New-Item -ItemType Directory -Path $probe,$evidenceRoot -Force | Out-Null
+@{name='mango-package-probe';publisher='mango-test';version='0.0.1';engines=@{vscode='^1.100.0'};main='extension.js'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $probe 'package.json') -Encoding UTF8
+'exports.activate=()=>{};' | Set-Content -LiteralPath (Join-Path $probe 'extension.js') -Encoding UTF8
+$outcomes = @()
+for ($iteration=1; $iteration -le $Runs; $iteration++) {
+    $workspace = Join-Path $workRoot ('project-' + $iteration)
+    New-Item -ItemType Directory -Path $workspace -Force | Out-Null
+    $arguments = @('--new-window','--skip-welcome','--skip-release-notes','--disable-workspace-trust',
+        ('--user-data-dir="' + (Join-Path $workRoot ('profile-' + $iteration)) + '"'),
+        ('--extensions-dir="' + (Join-Path $workRoot 'extensions') + '"'),
+        ('--extensionDevelopmentPath="' + $probe + '"'),
+        ('--extensionTestsPath="' + (Join-Path $PSScriptRoot 'native-package-smoke.cjs') + '"'),
+        ('"' + $workspace + '"'))
+    $startedAt = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+    $process = Start-Process -FilePath $binaryPath -ArgumentList $arguments -WindowStyle Hidden -PassThru
+    if (-not $process.WaitForExit(60000)) { throw ('Package smoke exceeded 60s; inspect isolated process ' + $process.Id + ' and ' + $workspace) }
+    $process.Refresh()
+    $reportPath = Join-Path $workspace 'package-smoke.json'
+    if (-not (Test-Path -LiteralPath $reportPath)) { throw ('Native report missing: ' + $workspace) }
+    Copy-Item -LiteralPath $reportPath -Destination (Join-Path $evidenceRoot ('run-' + $iteration + '.json'))
+    $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $outcome = @{run=$iteration;exitCode=$process.ExitCode;readyMs=($report.readyAt-$startedAt);passed=($process.ExitCode -eq 0 -and -not $report.error -and $report.results.Count -eq 6)}
+    $outcomes += $outcome
+    @{binary=$binaryPath;binarySha256=(Get-FileHash -LiteralPath $binaryPath -Algorithm SHA256).Hash.ToLower();runs=$outcomes} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidenceRoot 'summary.json') -Encoding UTF8
+    if (-not $outcome.passed) { throw ('Native smoke failed; inspect ' + $evidenceRoot) }
+}
+Write-Output ('PASS: ' + $evidenceRoot)

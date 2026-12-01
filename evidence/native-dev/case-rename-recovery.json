@@ -1,0 +1,40 @@
+{
+  "host": "Microsoft VS Code development host; NOT Mango packaged acceptance",
+  "version": "1.148.0",
+  "platform": "win32",
+  "arch": "x64",
+  "results": [
+    {
+      "name": "workspace_edit_unsaved",
+      "status": "PASS"
+    },
+    {
+      "name": "undo_restores_buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "user_conflict_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel_fences_apply",
+      "status": "PASS"
+    },
+    {
+      "name": "extension_activated",
+      "status": "PASS"
+    },
+    {
+      "name": "case_only_rename_and_undo",
+      "status": "PASS"
+    },
+    {
+      "name": "renamed_document_edit_and_save_preserves_target_spelling",
+      "status": "PASS"
+    },
+    {
+      "name": "interrupted_rename_recovery_preserves_dirty_buffer_and_git_index",
+      "status": "PASS"
+    }
+  ]
+}

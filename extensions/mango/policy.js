@@ -33,7 +33,7 @@ function validateProposal(value){
   return {files,summary:String(value.summary||'Изменения проекта').slice(0,500)};
 }
 const sensitive=name=>/^(?:\.vscode|\.github|\.gitea)\/|(?:^|\/)(?:package\.json|Makefile|Dockerfile|\.mangoignore)$/.test(name);
-async function assertRenameTarget(root,from,to){await safePath(root,to,true);if(from!==to&&from.toLowerCase()===to.toLowerCase())throw new Error('Смена только регистра пока не поддерживается: редактор не подтвердил переименование');try{await fs.stat(path.join(root,to));throw new Error('Целевой файл уже существует');}catch(e){if(e.code!=='ENOENT')throw e;}}
+async function assertRenameTarget(root,from,to){await safePath(root,to,true);if(from!==to&&from.toLowerCase()===to.toLowerCase()){if(path.dirname(from)!==path.dirname(to))throw Error('Parent directory case rename is unsupported');const names=await fs.readdir(path.dirname(path.join(root,from)));if(!names.includes(path.basename(from))||names.includes(path.basename(to)))throw Error('Case rename collision');return;}try{await fs.stat(path.join(root,to));throw new Error('Целевой файл уже существует');}catch(e){if(e.code!=='ENOENT')throw e;}}
 function parseMessage(value){
   if(!value||value.version!==1||typeof value.taskId!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(value.taskId)||typeof value.requestId!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(value.requestId))throw new Error('Некорректный протокол');
   if(!['ready','configure','send','stop','mode','diff','apply','undo','clear'].includes(value.type))throw new Error('Неизвестное действие');

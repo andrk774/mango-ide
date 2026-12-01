@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-01T17:46:22.937Z",
+  "timeout": {
+    "passed": false,
+    "exitCode": 137,
+    "reason": "timeout",
+    "log": "",
+    "truncated": false,
+    "durationMs": 2156,
+    "snapshotSha256": "5ce704b78ad57e335c344205bd1a9c1e7b38872317214bc95e85a3d1e71eb827",
+    "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "command": [
+      "python",
+      "probe.py"
+    ]
+  },
+  "cancelled": {
+    "passed": false,
+    "exitCode": 137,
+    "reason": "cancelled",
+    "log": "",
+    "truncated": false,
+    "durationMs": 949,
+    "snapshotSha256": "5ce704b78ad57e335c344205bd1a9c1e7b38872317214bc95e85a3d1e71eb827",
+    "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+    "command": [
+      "python",
+      "probe.py"
+    ]
+  },
+  "noRemainingContainers": true
+}

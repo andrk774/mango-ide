@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-01T17:44:33.879Z",
+  "platform": "win32",
+  "result": {
+    "removed": [
+      "mango-ide-check-0b001a79-2a70-4373-b237-3f907eccff7a"
+    ],
+    "skipped": [
+      {
+        "file": "mango-ide-check-b10241eb-0114-4318-a4e3-e665118e1599.json",
+        "reason": "owner_alive"
+      }
+    ],
+    "errors": []
+  },
+  "liveSiblingPreserved": true,
+  "scope": "real abrupt controller termination with attached Docker client; generated owned containers only"
+}

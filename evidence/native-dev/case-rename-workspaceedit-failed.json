@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "name": "workspace_edit_unsaved",
+      "status": "PASS"
+    },
+    {
+      "name": "undo_restores_buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "user_conflict_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "cancel_fences_apply",
+      "status": "PASS"
+    },
+    {
+      "name": "extension_activated",
+      "status": "PASS"
+    }
+  ],
+  "error": "Error: Rename source spelling changed\n\tat check (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:6:99)\n\tat async step (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:14:2)\n\tat async stagedRename (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:20:2)\n\tat async Assistant.apply (c:\\dev\\mango-ide\\extensions\\mango\\extension.js:62:512)\n\tat async exports.run (c:\\dev\\mango-ide\\extensions\\mango\\test\\native-host.js:16:288)"
+}

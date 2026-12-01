@@ -1,0 +1,30 @@
+﻿{
+    "installed":  "mango.mango-assistant@0.1.0",
+    "scope":  "Development VSIX installed in isolated profile; not standalone Mango acceptance",
+    "entries":  [
+                    "extension.vsixmanifest",
+                    "[Content_Types].xml",
+                    "extension/extension.js",
+                    "extension/LICENSE.txt",
+                    "extension/package.json",
+                    "extension/policy.js",
+                    "extension/readme.md",
+                    "extension/rename.js",
+                    "extension/secret-store.js",
+                    "extension/core/bounded-loop.cjs",
+                    "extension/core/executor.cjs",
+                    "extension/core/index.cjs",
+                    "extension/core/ledger.cjs",
+                    "extension/core/ownership.cjs",
+                    "extension/core/package-lock.json",
+                    "extension/core/package.json",
+                    "extension/core/provider.cjs",
+                    "extension/core/workspace.cjs",
+                    "extension/media/mango.svg",
+                    "extension/media/panel.css",
+                    "extension/media/panel.js"
+                ],
+    "timestamp":  "2026-12-01T17:58:11.9841476Z",
+    "sha256":  "b716a5a4001bf2789f0b11bda276443936d6cc45cad0fd5974134dff56faeb33",
+    "artifact":  "artifacts/development/mango-assistant-0.1.0.vsix"
+}

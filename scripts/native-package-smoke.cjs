@@ -1,0 +1,54 @@
+'use strict';
+// Runs in the final Mango binary via a separate, empty development probe extension.
+// Mango itself must be loaded from resources/app/extensions, never the checkout.
+const vscode=require('vscode'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
+exports.run=async function(){
+ const root=vscode.workspace.workspaceFolders[0].uri.fsPath,results=[];
+ const report={scope:'Standalone package smoke; not full D03-D19 acceptance',readyAt:Date.now(),version:vscode.version,appRoot:vscode.env.appRoot,appName:vscode.env.appName,platform:process.platform,arch:process.arch,results};
+ const check=async(name,fn)=>{await fn();results.push({name,status:'PASS'});};
+ try{
+  const extension=vscode.extensions.getExtension('mango.mango-assistant');
+  await check('bundled_mango_activation',async()=>{
+   assert(extension,'Built-in Mango missing');
+   const relative=path.relative(path.join(vscode.env.appRoot,'extensions'),extension.extensionPath);
+   assert(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'Mango was loaded outside packaged extensions');
+   await extension.activate();assert(extension.isActive);assert.match(vscode.env.appName,/Mango/);
+   report.extensionPath=extension.extensionPath;
+  });
+  const {Assistant}=require(path.join(extension.extensionPath,'extension.js'));
+  const file=path.join(root,'sample.py'),uri=vscode.Uri.file(file);
+  await fs.writeFile(file,'answer = 1\n');
+  const doc=await vscode.workspace.openTextDocument(uri);await vscode.window.showTextDocument(doc);
+  const assistant=new Assistant({globalStorageUri:vscode.Uri.file(path.join(root,'.smoke-state'))});assistant.mode='auto';
+  await check('review_apply_and_undo',async()=>{
+   assistant.requestBuffers={'sample.py':{text:doc.getText(),version:doc.version}};
+   const p=await assistant.prepare({changes:[{path:'sample.py',operation:'write',content:'answer = 2\n'}]});
+   assert.equal(await fs.readFile(file,'utf8'),'answer = 1\n');
+   await assistant.apply(p.proposalId,false);assert.equal(doc.getText(),'answer = 2\n');
+   assert.equal(await fs.readFile(file,'utf8'),'answer = 1\n');
+   await assistant.undo();assert.equal(doc.getText(),'answer = 1\n');
+  });
+  await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+  await check('case_rename_and_undo',async()=>{
+   const clean=await vscode.workspace.openTextDocument(uri);assistant.requestBuffers={'sample.py':{text:clean.getText(),version:clean.version}};
+   const p=await assistant.prepare({changes:[{path:'sample.py',operation:'rename',to:'Sample.py'}]});
+   await assistant.apply(p.proposalId,false);assert((await fs.readdir(root)).includes('Sample.py'));
+   await assistant.undo();assert((await fs.readdir(root)).includes('sample.py'));
+  });
+  await check('workspace_file_search',async()=>{assert((await vscode.workspace.findFiles('**/sample.py')).some(f=>f.fsPath===file));});
+  await check('git_native_extension',async()=>{
+   cp.execFileSync('git',['init','--quiet'],{cwd:root,windowsHide:true});
+   const git=vscode.extensions.getExtension('vscode.git');assert(git);await git.activate();
+   const api=git.exports.getAPI(1),repository=await api.openRepository(vscode.Uri.file(root));assert(repository);
+   await repository.status();assert([...repository.state.untrackedChanges,...repository.state.workingTreeChanges].some(c=>c.uri.fsPath===file));
+  });
+  await check('native_terminal_exit',async()=>{
+   await new Promise((resolve,reject)=>{
+    let terminal;const timer=setTimeout(()=>{listener.dispose();terminal?.dispose();reject(Error('Terminal did not exit within 15s'));},15000);
+    const listener=vscode.window.onDidCloseTerminal(t=>{if(t!==terminal)return;clearTimeout(timer);listener.dispose();try{assert.equal(t.exitStatus?.code,0);resolve();}catch(e){reject(e);}});
+    terminal=vscode.window.createTerminal({name:'Mango package smoke',shellPath:process.env.ComSpec||'C:\\Windows\\System32\\cmd.exe',shellArgs:['/d','/c','exit','0']});terminal.show();
+   });
+  });
+ }catch(error){report.error=String(error.stack);throw error;}
+ finally{await fs.writeFile(path.join(root,'package-smoke.json'),JSON.stringify(report,null,2)+'\n');}
+};

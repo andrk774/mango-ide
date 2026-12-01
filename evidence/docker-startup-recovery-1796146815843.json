@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-01T17:40:15.843Z",
+  "platform": "win32",
+  "result": {
+    "removed": [
+      "mango-ide-check-82e014ab-ff9a-40a7-aa96-8593d6ae86e7"
+    ],
+    "skipped": [
+      {
+        "file": "mango-ide-check-8613f742-44db-466b-8c73-dee6dc8b4e53.json",
+        "reason": "owner_or_client_alive"
+      }
+    ],
+    "errors": []
+  },
+  "liveSiblingPreserved": true,
+  "scope": "real detached controller exit; generated owned Docker containers only"
+}

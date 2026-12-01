@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-01T18:05:28.226Z",
+  "scope": "Observed local tests and dev-host evidence; not final standalone package acceptance",
+  "gitHead": "116544be943249f4990041d298b05ef1afcc4aa7",
+  "workingTreeModified": true,
+  "observations": [
+    {
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js",
+      "exitCode": 0,
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "node scripts/verify-fixtures.cjs",
+      "exitCode": 0,
+      "files": 23
+    },
+    {
+      "command": "node scripts/test-openai-real.cjs",
+      "result": "BLOCKED before transport: no configured key; user chose continue without API"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/native-dev/case-rename-recovery.json",
+      "sha256": "25e4efe541ff5712fa45f20afd058e5ef079f32aa6557e9b4d8c25883b404667"
+    },
+    {
+      "path": "evidence/docker-startup-recovery-1796147073879.json",
+      "sha256": "06a4adfe28b9010a534e384fdfe6f3ceaedb67a333d6e698cd633097c653389a"
+    },
+    {
+      "path": "evidence/development-vsix-current.json",
+      "sha256": "334a3a2bdee0c4786bdb3b35157bacc51e952d75046fe14c69f9fb479a72692b"
+    }
+  ],
+  "sourceHashes": {
+    "extensions/mango/rename.js": "3b96b96cc1d8fcb6dc4d50032376a48426f7ed09378ce69fcbccf6fc9426de78",
+    "extensions/mango/test/rename.test.js": "ff386e276b6bccf9bb3e2b3ffb06749d66de8e173d09657b0d459d554516512f",
+    "packages/core/ownership.cjs": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+    "packages/core/test/docker-recovery.cjs": "afc161ff41da7d5358068420f1f7ac8a085bd03432611fc77d2307afb79c9014",
+    "packages/core/test/recovery.test.cjs": "0040c31e6eaf9c2858c64b0e0cb25fc14de5b7fb7e8b66ef459d4f4536091808",
+    "extensions/mango/extension.js": "9eccee525454a025f59ca182e2a8750ace13515128341f88225b88b01c1ecdc0",
+    "extensions/mango/media/panel.js": "a2131aa25e38eb4926acd295fb6fc5316d5381b8f784e16f094c5249534f732e",
+    "extensions/mango/package.json": "593e231be0c78f2aacab28f064a58dab8662792509f96ead231a352a922ac57c",
+    "extensions/mango/policy.js": "fee5ed512736210db8a2ff9c2ce6f39bda2705ba9f5f5bf5c9ffcfccef45e036",
+    "extensions/mango/secret-store.js": "fef100ceba11eae14f3441597b3956f616bc1e2053a6c02627bd40dc248c4757",
+    "extensions/mango/test/editor.test.js": "6f9d3f1bd91ff0213151a74b898a80dc589b51be0e3c3adb840c6b26984e8035",
+    "extensions/mango/test/native-host.js": "ed40c92e7ddd197b3ed0d83eea531b4b3056f19d9399d4f08de0474e88467326",
+    "extensions/mango/test/policy.test.js": "1da8566ddb4245128c8c7d3c9b6e103b800d231b573e8c1a0ff45d7796ce55db",
+    "extensions/mango/test/secrets.test.js": "4ce2c42afdc883ead2b0d3ffb0b29fde3af3da9a83738ec95605c31d61d7f181",
+    "extensions/mango/test/storage-host/extension.js": "3ea160b5b0f21c4d138364005544a81a303b121987218306a9714afe2510aa48",
+    "extensions/mango/test/storage-host/installed.js": "399c2f14876358bd00cac613f2d1f2cf847c546d07c2f10c0dccf17f2a96a5b7",
+    "extensions/mango/test/storage-host/package.json": "d6f4f90bc09cb787ffd122f613f9e3f33c251ba317f025d39ed9e7d6bee46a96",
+    "extensions/mango/test/storage-host/runner.js": "57303b53aa7afac9011326a4f565e737d18bfb2f7c0144d3490a48a9d4a7f8c5",
+    "packages/core/bounded-loop.cjs": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188",
+    "packages/core/executor.cjs": "7fd1d5b488db20d6b02113ed21db709e840d61e66f8d80c9cda1ad6ee8583857",
+    "packages/core/index.cjs": "84828e9e0ddb7ec28a6841a84135c2a8cf8cbdcc0f9f45315b637c074b161e7d",
+    "packages/core/ledger.cjs": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+    "packages/core/package-lock.json": "a6bce8756ca1239f3d6b69d1ff90e9259b79041f78e6741928d1f400a300c9b3",
+    "packages/core/package.json": "34b2e23a7494e9f75fe4e8e6cde02b9750a0642c5d2d41293d1523f1593bf655",
+    "packages/core/provider.cjs": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323",
+    "packages/core/test/core.test.cjs": "c0de32bac8ccc7ba2264a5b0074959244a58dea53cf508a9b1edf6fb51d4d14d",
+    "packages/core/test/docker-smoke.cjs": "699d6239d68a3bc66d594f05bf0475ec422630060e8d7e8f2df05a3dd930e23b",
+    "packages/core/test/docker-stop.cjs": "041870c7d1567f10ea06c74dd0f42f882c3953ba6f7d5039d6a3e3c866331369",
+    "packages/core/workspace.cjs": "bfeb33a88c1fb42a92136c8550242a950e24e8c10d293d3e866d15dde501f03b"
+  }
+}

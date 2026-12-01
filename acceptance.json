@@ -202,54 +202,59 @@
       "platform": "windows-x64",
       "status": "BLOCKED",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "No configured user-authorized model key/model/prices; real calls not made",
+      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
       "command": null,
       "evidence": [],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
       "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No configured user-authorized model key/model/prices; real calls not made",
-      "unblock": "Configure key via trusted IDE input with budget and model"
+      "blocker": "No API key; live model scenarios deferred by user",
+      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
     },
     {
       "id": "D06",
       "platform": "linux-x64",
       "status": "BLOCKED",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "No configured user-authorized model key/model/prices; real calls not made",
+      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
       "command": null,
       "evidence": [],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
       "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No configured user-authorized model key/model/prices; real calls not made",
-      "unblock": "Configure key via trusted IDE input with budget and model"
+      "blocker": "No API key; live model scenarios deferred by user",
+      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
     },
     {
       "id": "D06",
       "platform": "darwin-arm64",
       "status": "BLOCKED",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "No configured user-authorized model key/model/prices; real calls not made",
+      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
       "command": null,
       "evidence": [],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
       "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No configured user-authorized model key/model/prices; real calls not made",
-      "unblock": "Configure key via trusted IDE input with budget and model"
+      "blocker": "No API key; live model scenarios deferred by user",
+      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
     },
     {
       "id": "D07",
       "platform": "windows-x64",
       "status": "FAIL",
       "threshold": "Два набора полностью видны в diff: две правки + новый файл; удаление + переименование, включая смену регистра там, где применимо. Review не пишет до подтверждения; Auto выполняет разрешённую операцию без повторного Accept. Git index не меняется.",
-      "observed": "Actual case-only rename failed in native dev host; product refuses safely. D07 not satisfied.",
-      "command": null,
-      "evidence": [],
+      "observed": "Case-only rename and Undo pass in Windows VS Code dev host; full mixed-operation/diff scenario on final Mango package remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
@@ -290,9 +295,14 @@
       "platform": "windows-x64",
       "status": "FAIL",
       "threshold": "Пройдены случаи конкурентной правки, dirty buffer, постороннего untracked-файла, Undo после пользовательской правки и отказа записи во втором из трёх файлов. Удаление/переименование и их Undo восстанавливают точные байты, имена и применимые права; частичный сбой обработан. Ноль молчаливых перезаписей.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
+      "observed": "Native interrupted rename recovery preserves unrelated dirty buffer and Git index; full byte/mode/partial-write matrix remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
@@ -546,9 +556,14 @@
       "platform": "windows-x64",
       "status": "FAIL",
       "threshold": "Проверены достаточный/недостаточный бюджет, повтор, неизвестная стоимость и незавершённый расход после сбоя. Запрещённый запрос вообще не отправлен.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
+      "observed": "Budget reconciliation with confirmed charge and UI is implemented; active owner and duplicate reconciliation are rejected in tests. Final packaged complete scenario remains unverified.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
@@ -632,9 +647,14 @@
       "platform": "windows-x64",
       "status": "FAIL",
       "threshold": "Проверены три аварии: после сообщения, при запросе модели и во время применения. История/бюджет восстановлены, частичная операция обработана, автоматического повтора нет.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
+      "observed": "Abrupt Docker controller termination recovers owned container while preserving live sibling; interrupted native rename is recoverable. Full three-crash packaged acceptance remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
@@ -808,15 +828,15 @@
       "platform": "reference-windows-x64",
       "status": "BLOCKED",
       "threshold": "Качество ИИ: два фиксированных задания, по три запуска на одной заранее выбранной эталонной платформе. Для каждого языка минимум 2/3 успешных исправлений; максимум четыре вызова модели и пять минут на попытку.",
-      "observed": "No configured user-authorized model key/model/prices; real calls not made",
+      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
       "command": null,
       "evidence": [],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
       "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No configured user-authorized model key/model/prices; real calls not made",
-      "unblock": "Configure key via trusted IDE input with budget and model"
+      "blocker": "No API key; live model scenarios deferred by user",
+      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
     },
     {
       "id": "R01",

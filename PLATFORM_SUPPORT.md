@@ -4,7 +4,7 @@ These are required targets, not claims of completed support.
 
 | Target | Required packages | Acceptance environment | Current evidence |
 |---|---|---|---|
-| windows-x64 | user EXE, portable ZIP | Windows 11 x64, ordinary user | Host Windows 11 Pro 10.0.22631 x64. Node24.22.1/npm11.19.1. Native compiler/Windows SDK not found in standard installation paths. |
+| windows-x64 | user EXE, portable ZIP | Windows 11 x64, ordinary user | Host Windows 11 Pro 10.0.22631 x64. Node24.22.1/npm11.19.1. Microsoft Build Tools installation in C:\BuildTools\MangoIDE is in progress; the first interrupted installation was resumed. |
 | linux-x64 | DEB, TAR.GZ | Ubuntu24.04 LTS GNOME/Wayland | Available WSL Ubuntu26.04.1 x64 is an auxiliary build environment, not the specified desktop. GCC/G++/make/Python3 present; pkg-config missing. |
 | darwin-arm64 | APP in DMG | Apple Silicon, supported macOS | No native Mac, VM or remote runner supplied. Exact macOS release/patch and safeStorage backend require native confirmation. |
 
@@ -26,5 +26,6 @@ https://github.com/microsoft/vscode/wiki/How-to-Contribute
 https://raw.githubusercontent.com/microsoft/vscode/1.148.0/package.json
 
 Public distribution R01/R02 is blocked on publisher certificates and native
-signing/notarization access. No protection bypass, privileged installation or
-paid runner registration has been performed.
+signing/notarization access. The verified Microsoft Build Tools installer is
+being used for the requested Windows build. No OS protection bypass or paid
+runner registration has been performed.

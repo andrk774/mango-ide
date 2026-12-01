@@ -1,21 +1,175 @@
 {
-  "name":"mango-assistant","displayName":"Mango","description":"Помощник по коду с просмотром изменений и контролем расходов","publisher":"mango","version":"0.1.0","license":"MIT","engines":{"vscode":"^1.100.0"},"main":"./extension.js","activationEvents":["onView:mango.assistant","onCommand:mango.open"],
-  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":false},
-  "contributes":{
-    "commands":[{"command":"mango.open","title":"Mango: открыть помощника"},{"command":"mango.configure","title":"Mango: настроить модель"},{"command":"mango.stop","title":"Mango: остановить"},{"command":"mango.undo","title":"Mango: отменить изменения агента"},{"command":"mango.clearHistory","title":"Mango: удалить историю"},{"command":"mango.recover","title":"Mango: восстановить checkpoint после сбоя"},{"command":"mango.forgetKey","title":"Mango: удалить ключ провайдера"}],
-    "viewsContainers":{"activitybar":[{"id":"mango","title":"Mango","icon":"media/mango.svg"}]},"views":{"mango":[{"id":"mango.assistant","name":"Помощник","type":"webview"}]},"keybindings":[{"command":"mango.open","key":"ctrl+alt+m","mac":"cmd+alt+m"}],
-    "configuration":{"title":"Mango","properties":{
-      "mango.model":{"type":"string","default":"","scope":"application","description":"Идентификатор модели OpenAI."},
-      "mango.endpoint":{"type":"string","default":"https://api.openai.com/v1","scope":"application","description":"Доверенный HTTPS API endpoint."},
-      "mango.budget":{"type":"number","default":1,"minimum":0.01,"maximum":100,"scope":"application","description":"Суммарный бюджет проекта, USD; сохраняется между запросами и перезапусками."},
-      "mango.inputPrice":{"type":"number","default":0,"minimum":0,"scope":"application","description":"Подтверждённая верхняя цена входа USD/миллион токенов. Ноль блокирует запуск."},
-      "mango.outputPrice":{"type":"number","default":0,"minimum":0,"scope":"application","description":"Подтверждённая верхняя цена выхода USD/миллион токенов. Ноль блокирует запуск."},
-      "mango.pricingSource":{"type":"string","default":"","scope":"application","description":"Источник и дата тарифов USD."},
-      "mango.dockerPath":{"type":"string","default":"docker","scope":"application","description":"Путь к Docker CLI."},
-      "mango.pythonImage":{"type":"string","default":"","scope":"application","description":"Доверенный Python image@sha256 для Linux-контейнера."},
-      "mango.typescriptImage":{"type":"string","default":"","scope":"application","description":"Доверенный Node/TypeScript image@sha256."},
-      "mango.pythonCheck":{"type":"array","items":{"type":"string"},"default":["python","-m","unittest","discover"],"scope":"application","description":"Разрешённая команда Python в контейнере."},
-      "mango.typescriptCheck":{"type":"array","items":{"type":"string"},"default":["npm","test"],"scope":"application","description":"Разрешённая команда TypeScript в контейнере."}
-    }}
-  },"scripts":{"test":"node --test test/*.test.js"}
+  "name": "mango-assistant",
+  "displayName": "Mango",
+  "description": "Помощник по коду с просмотром изменений и контролем расходов",
+  "publisher": "mango",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onView:mango.assistant",
+    "onCommand:mango.open"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "mango.open",
+        "title": "Mango: открыть помощника"
+      },
+      {
+        "command": "mango.configure",
+        "title": "Mango: настроить модель"
+      },
+      {
+        "command": "mango.stop",
+        "title": "Mango: остановить"
+      },
+      {
+        "command": "mango.undo",
+        "title": "Mango: отменить изменения агента"
+      },
+      {
+        "command": "mango.clearHistory",
+        "title": "Mango: удалить историю"
+      },
+      {
+        "command": "mango.recover",
+        "title": "Mango: восстановить checkpoint после сбоя"
+      },
+      {
+        "command": "mango.forgetKey",
+        "title": "Mango: удалить ключ провайдера"
+      },
+      {
+        "command": "mango.reconcileBudget",
+        "title": "Mango: сверить неизвестную стоимость запроса"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mango",
+          "title": "Mango",
+          "icon": "media/mango.svg"
+        }
+      ]
+    },
+    "views": {
+      "mango": [
+        {
+          "id": "mango.assistant",
+          "name": "Помощник",
+          "type": "webview"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "mango.open",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      }
+    ],
+    "configuration": {
+      "title": "Mango",
+      "properties": {
+        "mango.model": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Идентификатор модели OpenAI."
+        },
+        "mango.endpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "scope": "application",
+          "description": "Доверенный HTTPS API endpoint."
+        },
+        "mango.budget": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0.01,
+          "maximum": 100,
+          "scope": "application",
+          "description": "Суммарный бюджет проекта, USD; сохраняется между запросами и перезапусками."
+        },
+        "mango.inputPrice": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "scope": "application",
+          "description": "Подтверждённая верхняя цена входа USD/миллион токенов. Ноль блокирует запуск."
+        },
+        "mango.outputPrice": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "scope": "application",
+          "description": "Подтверждённая верхняя цена выхода USD/миллион токенов. Ноль блокирует запуск."
+        },
+        "mango.pricingSource": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Источник и дата тарифов USD."
+        },
+        "mango.dockerPath": {
+          "type": "string",
+          "default": "docker",
+          "scope": "application",
+          "description": "Путь к Docker CLI."
+        },
+        "mango.pythonImage": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Доверенный Python image@sha256 для Linux-контейнера."
+        },
+        "mango.typescriptImage": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Доверенный Node/TypeScript image@sha256."
+        },
+        "mango.pythonCheck": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "python",
+            "-m",
+            "unittest",
+            "discover"
+          ],
+          "scope": "application",
+          "description": "Разрешённая команда Python в контейнере."
+        },
+        "mango.typescriptCheck": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "npm",
+            "test"
+          ],
+          "scope": "application",
+          "description": "Разрешённая команда TypeScript в контейнере."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }
