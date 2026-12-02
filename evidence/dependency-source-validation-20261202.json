@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-02T09:20:10.201Z",
+  "sourcePatches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "270ce5bbeb3ff7f686cd8a73bdb5e4fea1a3972a2879239dd1c2d8c85aaee504"
+    },
+    {
+      "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
+      "sha256": "0db71e547f27d7dba14a77c6947bd08a19f4affeb6b1eda9601628d87120dd3c"
+    }
+  ],
+  "frozenInstall": {
+    "command": "pnpm install --frozen-lockfile --ignore-scripts --prefer-offline",
+    "exitCode": 0
+  },
+  "semantic": {
+    "command": "pnpm run typecheck-client",
+    "exitCode": 0,
+    "diagnostics": 0,
+    "log": "evidence/dependency-typecheck-client-20261202.log"
+  },
+  "emmet": {
+    "command": "node ../../node_modules/@typescript/native/lib/tsc.js --project ./tsconfig.json --noEmit",
+    "exitCode": 0,
+    "diagnostics": 0,
+    "log": "evidence/dependency-typecheck-emmet-20261202.log"
+  },
+  "targeted": {
+    "command": "node scripts/check-dependency-remediation.cjs",
+    "exitCode": 0,
+    "groups": 11,
+    "report": "evidence/dependency-remediation-checks-20261202.json"
+  },
+  "doublePatchApply": true,
+  "note": "PowerShell may wrap the pnpm stderr command echo as NativeCommandError in redirected logs; actual typecheck exit codes were 0. Full native build and final package checks are separate."
+}

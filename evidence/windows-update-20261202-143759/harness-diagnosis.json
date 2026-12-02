@@ -1,0 +1,15 @@
+{
+  "failedRun": "evidence/windows-update-20261202-143433",
+  "successfulRetry": "evidence/windows-update-20261202-143759",
+  "finding": "The first probe used --extensionDevelopmentPath. Code-OSS intentionally does not register persistent working-copy backups for extension-development windows. Its Backups directory was empty. This was a test-host mismatch, not evidence of failure in a normally launched application.",
+  "owningSource": "vendor/code-oss/src/vs/platform/windows/electron-main/windowsMainService.ts",
+  "sourceLines": "1767-1796",
+  "sourceCondition": "if (!configuration.extensionDevelopmentPath) registers backupPath",
+  "backupServiceSource": "vendor/code-oss/src/vs/workbench/services/workingCopy/electron-browser/workingCopyBackupService.ts",
+  "correction": "Install the probe under the isolated extensions directory and launch the app normally without development or test flags. Keep normal workbench quit and the exact original dirty-buffer equality assertion.",
+  "productSourcesChanged": false,
+  "acceptanceThresholdChanged": false,
+  "manuallyRestoredBuffer": false,
+  "apiRequests": 0,
+  "result": "ZIP 0.1.1 to 0.1.2 PASS, including real unsaved-buffer restoration, unchanged disk, settings, keybindings, history, synthetic budget and synthetic encrypted key. A normal persisted Backups/file entry is present."
+}

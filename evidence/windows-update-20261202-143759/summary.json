@@ -1,0 +1,46 @@
+﻿{
+    "runId":  "windows-update-20261202-143759",
+    "startedAt":  "2026-12-02T09:37:59.1302159Z",
+    "oldVersion":  "0.1.1",
+    "newVersion":  "0.1.2",
+    "oldSourceCommit":  "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+    "newSourceCommit":  "990569280b67c68dc329bbf3e1551c7518b66178",
+    "oldPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "38d6bb39bc5ead7c30e2d1f7718ecaaafcadc0b33d79639adc2bbcabbc50be02"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "347f1834cb101128caa85c95fc14e278ea891a8624cddfa87678ce0dc8970a2b"
+                        }
+                    ],
+    "newPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "bdb80cefd4371689b411d51336ccf1c6f11282796aacb3644d5d2fe557ed9ae5"
+                        }
+                    ],
+    "apiRequests":  0,
+    "signed":  false,
+    "requestedFormats":  [
+                             "ZIP"
+                         ],
+    "formats":  [
+                    {
+                        "portableDataPreserved":  true,
+                        "verifyReport":  "zip-verify.json",
+                        "oldApplicationRetained":  true,
+                        "seedReport":  "zip-seed.json",
+                        "status":  "PASS",
+                        "format":  "ZIP"
+                    }
+                ],
+    "status":  "PASS",
+    "scope":  "Isolated real EXE in-place update and portable ZIP application replacement with preserved data. Normally installed probe extension; no development/test host flags. Synthetic vault/budget metadata only.",
+    "completedAt":  "2026-12-02T09:38:37.2213915Z"
+}

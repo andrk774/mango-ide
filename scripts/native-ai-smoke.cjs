@@ -7,7 +7,7 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 exports.run=async function(){
  const root=vscode.workspace.workspaceFolders[0].uri.fsPath,state=process.env.MANGO_NATIVE_AI_STATE,reportFile=process.env.MANGO_NATIVE_AI_REPORT,phase=process.env.MANGO_NATIVE_AI_PHASE||'live';
  assert(state&&reportFile,'Native AI evidence paths required');
- const report={startedAt:new Date().toISOString(),phase,appName:vscode.env.appName,appRoot:vscode.env.appRoot,executable:process.execPath,version:vscode.version,results:[],requests:[],scope:'Actual packaged Assistant, real documents and webview DOM; live provider for TS/Python Auto and Python Review. Stop and interruption recovery use an explicitly synthetic transport to avoid unknown paid charges.'};
+ const report={startedAt:new Date().toISOString(),phase,appName:vscode.env.appName,appRoot:vscode.env.appRoot,executable:process.execPath,version:vscode.version,results:[],requests:[],scope:'Actual packaged Assistant, real documents and webview DOM; live provider for TS/Python Auto, Python Review, and Stop immediately after a real response with known usage. In-flight Stop and interruption recovery are explicitly synthetic; no unknown-charge paid interruption is induced.'};
  let assistant,panel,key='';
  const check=async(name,fn)=>{await fn();report.results.push({name,status:'PASS'});};
  try{
@@ -38,7 +38,7 @@ exports.run=async function(){
   const view={webview:{get options(){return actual.options;},set options(v){actual.options=v;},get cspSource(){return actual.cspSource;},asWebviewUri:uri=>actual.asWebviewUri(uri),postMessage:m=>actual.postMessage(m),onDidReceiveMessage:callback=>actual.onDidReceiveMessage(m=>{if(!m?.nativeMangoProbe)callback(m);}),set html(value){const nonce=value.match(/<script nonce="([^"]+)"/)[1];const probe=`<script nonce="${nonce}">(()=>{const api=acquireVsCodeApi();window.acquireVsCodeApi=()=>api;setInterval(()=>api.postMessage({nativeMangoProbe:true,state:document.getElementById('state')?.textContent||'',messages:document.getElementById('messages')?.textContent||'',outcome:document.getElementById('outcome')?.textContent||'',context:document.getElementById('context')?.textContent||'',progress:document.getElementById('progress')?.textContent||''}),100);})();</script>`;actual.html=value.replace('<body>','<body>'+probe);}}};
   assistant.resolveWebviewView(view);
   const actualFactory=core.createSession;
-  let currentCase='',dirtyMarker='';
+  let currentCase='',dirtyMarker='',stopAfterRealResponse=false;
   assistant.core=()=>({...core,createSession:options=>{
    const provider=new core.OpenAIProvider({...options,fetch:async(url,init)=>{
     assert(!init.body.includes(excluded),'Excluded marker leaked');assert(!init.body.includes(key),'Credential leaked into context');
@@ -48,7 +48,7 @@ exports.run=async function(){
     const stream=response.body.pipeThrough(new TransformStream({transform(chunk,controller){entry.responseChunks++;entry.responseBytes+=chunk.byteLength;controller.enqueue(chunk);}}));
     return new Response(stream,{status:response.status,statusText:response.statusText,headers:response.headers});
    }});
-   const complete=provider.complete.bind(provider);provider.complete=async(messages,tools,options)=>{let textEvents=0;const response=await complete(messages,tools,{...options,onText:text=>{textEvents++;options.onText?.(text);}});Object.assign(report.requests.at(-1),{requestId:response.requestId,usage:response.usage,estimatedCostUsd:response.costUsd,textEvents});return response;};
+   const complete=provider.complete.bind(provider);provider.complete=async(messages,tools,options)=>{let textEvents=0;const response=await complete(messages,tools,{...options,onText:text=>{textEvents++;options.onText?.(text);}});Object.assign(report.requests.at(-1),{requestId:response.requestId,usage:response.usage,estimatedCostUsd:response.costUsd,textEvents});if(stopAfterRealResponse){stopAfterRealResponse=false;assistant.stop();}return response;};
    return actualFactory({...options,provider,sessionId:'openai-acceptance',historyDirectory:process.env.MANGO_NATIVE_AI_LEDGER});
   }});
   const setDocument=async(file,text)=>{await fs.writeFile(path.join(root,file),text);const doc=await vscode.workspace.openTextDocument(vscode.Uri.file(path.join(root,file)));const edit=new vscode.WorkspaceEdit();edit.replace(doc.uri,new vscode.Range(doc.positionAt(0),doc.positionAt(doc.getText().length)),text);assert(await vscode.workspace.applyEdit(edit));await doc.save();await vscode.window.showTextDocument(doc,{viewColumn:vscode.ViewColumn.One});return doc;};
@@ -73,6 +73,10 @@ exports.run=async function(){
   const review=await assistant.run('Предложи исправление total, чтобы функция удваивала число. Сохрани комментарии пользователя. Только подготовь предложение для просмотра, не применяй и не запускай проверки.');
   await check('live_review_requires_user_confirmation',async()=>{assert.equal(review?.status,'proposed');assert.equal(reviewDoc.getText(),reviewBefore);assert.deepEqual(await fs.readFile(reviewDoc.uri.fsPath),reviewDisk);assert.equal(review.summary.applied.length,0);assert(review.summary.proposed.length>0);});
   await wait(400);await check('review_state_rendered_in_webview',async()=>{assert(ui.outcome.includes('Изменения готовы к просмотру'));});
+  currentCase='python-live-stop';assistant.mode='auto';stopAfterRealResponse=true;
+  const stopBuffer=reviewDoc.getText(),stopDisk=await fs.readFile(reviewDoc.uri.fsPath),appliedBefore=[...assistant.proposals.values()].filter(p=>p.applied).length;
+  const realStop=await assistant.run('Предложи и примени исправление total: удвой входное число и сохрани комментарии.');
+  await check('live_response_stop_prevents_late_edits_with_known_cost',async()=>{const calls=report.requests.filter(r=>r.case===currentCase);assert.equal(calls.length,1);assert(calls[0].requestId&&calls[0].usage);assert.equal(realStop?.status,'stopped');assert.equal(assistant.state,'Остановлено');assert.equal(assistant.session.budget.unknown,false);assert.equal(assistant.session.budget.pending,null);assert.equal(reviewDoc.getText(),stopBuffer);assert.deepEqual(await fs.readFile(reviewDoc.uri.fsPath),stopDisk);assert.equal([...assistant.proposals.values()].filter(p=>p.applied).length,appliedBefore);});
   // This probe intentionally uses a synthetic transport, never an aborted paid request.
   const stopped=new Assistant({globalStorageUri:vscode.Uri.file(path.join(state,'stop'))});await stopped.restorePromise;stopped.key='synthetic-native-stop-key';stopped.mode='auto';let startedResolve;const started=new Promise(r=>{startedResolve=r;});let calls=0;
   stopped.core=()=>({...core,createSession:options=>actualFactory({...options,initialCheck:false,historyDirectory:undefined,provider:{ceiling:()=>0,async complete(_messages,_tools,{signal}){calls++;startedResolve();await new Promise(resolve=>signal.addEventListener('abort',resolve,{once:true}));return {text:'late synthetic response',toolCalls:[],costUsd:0,usage:{prompt_tokens:0,completion_tokens:0,total_tokens:0}};}}})});

@@ -1,7 +1,8 @@
 'use strict';
 // Interactive read-only login verification in an isolated final-package profile.
-const vscode=require('vscode'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
-exports.run=async function(){
+const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+exports.run=async function(vscode){
+ assert(vscode?.authentication,'Pass the activating probe extension API to preserve its authentication identity');
  const reportFile=process.env.MANGO_GITHUB_REPORT;assert(reportFile,'Evidence destination required');
  const report={startedAt:new Date().toISOString(),appName:vscode.env.appName,appRoot:vscode.env.appRoot,executable:process.execPath,status:'AWAITING_USER',scope:'GitHub device authorization and read-only /user request in isolated package profile; no repository writes'};
  const save=async()=>{await fs.mkdir(path.dirname(reportFile),{recursive:true});await fs.writeFile(reportFile,JSON.stringify(report,null,2)+'\n');};

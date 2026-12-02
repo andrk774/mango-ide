@@ -1,0 +1,330 @@
+{
+  "timestamp": "2026-12-02T09:45:52.430Z",
+  "version": "0.1.2",
+  "sourceCommit": "990569280b67c68dc329bbf3e1551c7518b66178",
+  "packages": [
+    {
+      "file": "Mango-IDE-win32-x64.zip",
+      "sha256": "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+      "bytes": 339126834
+    },
+    {
+      "file": "Mango-IDESetup.exe",
+      "sha256": "bdb80cefd4371689b411d51336ccf1c6f11282796aacb3644d5d2fe557ed9ae5",
+      "bytes": 236166499
+    }
+  ],
+  "signed": false,
+  "signingDecision": "User explicitly selected unsigned packages; no Code Signing certificate available",
+  "fullWrapperRun": true,
+  "cleanCheckoutReplay": false,
+  "basicChecks": 42,
+  "nativeChecks": 32,
+  "launches": [
+    {
+      "format": "ZIP",
+      "run": 1,
+      "readyMs": 19935
+    },
+    {
+      "format": "ZIP",
+      "run": 2,
+      "readyMs": 2974
+    },
+    {
+      "format": "ZIP",
+      "run": 3,
+      "readyMs": 2844
+    },
+    {
+      "format": "EXE",
+      "run": 1,
+      "readyMs": 5950
+    },
+    {
+      "format": "EXE",
+      "run": 2,
+      "readyMs": 3476
+    },
+    {
+      "format": "EXE",
+      "run": 3,
+      "readyMs": 3433
+    }
+  ],
+  "native": [
+    {
+      "format": "ZIP",
+      "requests": 7,
+      "cost": 0.00957975
+    },
+    {
+      "format": "EXE",
+      "requests": 7,
+      "cost": 0.009664500000000001
+    }
+  ],
+  "updates": [
+    {
+      "portableDataPreserved": true,
+      "verifyReport": "zip-verify.json",
+      "oldApplicationRetained": true,
+      "seedReport": "zip-seed.json",
+      "status": "PASS",
+      "format": "ZIP"
+    },
+    {
+      "profileAndProjectPreserved": true,
+      "verifyReport": "exe-verify.json",
+      "uninstallReport": "exe-uninstall.json",
+      "seedReport": "exe-seed.json",
+      "status": "PASS",
+      "format": "EXE"
+    }
+  ],
+  "openAI": {
+    "model": "gpt-5.4-mini",
+    "requests": 75,
+    "cumulativeEstimatedUsd": 0.16232175000000004,
+    "budgetUsd": 1,
+    "unknownCost": false,
+    "finalEvaluationPassed": true,
+    "finalEvaluationAttempts": "3/3 TypeScript and 3/3 Python",
+    "scope": "Real requests in core and both final package formats; paid Stop tested after known usage, in-flight Stop and interruption recovery explicitly synthetic"
+  },
+  "dependencies": {
+    "knownAuditMatchesInDeliveredPayloads": 0,
+    "scope": "Recorded workspace audit matched against packaged manifests and shipped extension dependency paths, all severities; not a complete supply-chain audit"
+  },
+  "github": {
+    "integrationPresent": true,
+    "interactiveStatus": "FAIL",
+    "reason": "User did not consent to login."
+  },
+  "evidence": [
+    {
+      "path": "evidence/package-smoke-20261202-143159/summary.json",
+      "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143159/run-1.json",
+      "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143159/run-2.json",
+      "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143159/run-3.json",
+      "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143324/summary.json",
+      "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143324/run-1.json",
+      "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143324/run-2.json",
+      "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-143324/run-3.json",
+      "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143232/summary.json",
+      "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143232/live.json",
+      "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143232/restore.json",
+      "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143343/summary.json",
+      "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143343/live.json",
+      "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
+    },
+    {
+      "path": "evidence/native-ai-20261202-143343/restore.json",
+      "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
+      "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/new-manifest.json",
+      "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/old-manifest.json",
+      "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/summary.json",
+      "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
+      "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/zip-seed.json",
+      "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
+      "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143759/zip-verify.json",
+      "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
+      "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/exe-seed.json",
+      "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
+      "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
+      "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/exe-verify.json",
+      "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/new-manifest.json",
+      "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/old-manifest.json",
+      "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+    },
+    {
+      "path": "evidence/windows-update-20261202-143950/summary.json",
+      "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
+    },
+    {
+      "path": "evidence/dependency-audit-agent-cycle-staging.json",
+      "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
+    },
+    {
+      "path": "evidence/dependency-audit-agent-cycle-portable.json",
+      "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
+    },
+    {
+      "path": "evidence/dependency-audit-agent-cycle-installed.json",
+      "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
+    },
+    {
+      "path": "evidence/package-components-0.1.2-current.json",
+      "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
+    },
+    {
+      "path": "evidence/package-components-agent-cycle-portable-20261202.json",
+      "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
+    },
+    {
+      "path": "evidence/package-components-agent-cycle-installed-20261202.json",
+      "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-archive.json",
+      "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-install.json",
+      "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-uninstall.json",
+      "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-manifest.json",
+      "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+    },
+    {
+      "path": "evidence/native-windows-agent-cycle-build-result.json",
+      "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
+    },
+    {
+      "path": "evidence/agent-cycle-evaluation-20261202.json",
+      "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
+    },
+    {
+      "path": "evidence/agent-cycle-unit-20261202.log",
+      "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
+    },
+    {
+      "path": "evidence/dependency-remediation-checks-20261202.json",
+      "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
+    },
+    {
+      "path": "evidence/dependency-source-validation-20261202.json",
+      "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
+    },
+    {
+      "path": "evidence/windows-signing-availability-20261202.json",
+      "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
+      "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
+      "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
+      "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
+      "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
+      "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
+      "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
+      "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
+      "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
+    },
+    {
+      "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
+      "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
+    },
+    {
+      "path": "evidence/native-github-20261202-143400/report.json",
+      "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+    }
+  ]
+}

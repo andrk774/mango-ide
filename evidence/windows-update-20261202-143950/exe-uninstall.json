@@ -1,0 +1,27 @@
+﻿{
+    "exitCode":  0,
+    "installationRemoved":  true,
+    "preserved":  {
+                      "history":  {
+                                      "sha256":  "a01d24cc9f6aa64c630306a5081c2880dfee61800099e3c1ea39ae47f25f1497",
+                                      "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143950\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\history.json"
+                                  },
+                      "project":  {
+                                      "sha256":  "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+                                      "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143950\\exe\\project\\sample.py"
+                                  },
+                      "ledger":  {
+                                     "sha256":  "096732fd25ac4e8b6e76f23d3dda6f5b5db3535966e9a9326ffd55f99daca640",
+                                     "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143950\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\sessions\\update-synthetic.json"
+                                 },
+                      "keybindings":  {
+                                          "sha256":  "0a669bc2976de69cba7f83391ca00956b3925318277d171829ef87597a1be2aa",
+                                          "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143950\\exe\\profile\\User\\keybindings.json"
+                                      },
+                      "settings":  {
+                                       "sha256":  "df2e165e35f65306927908537e21fb57cc01e1ab4048168c917704c8b5a2a939",
+                                       "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143950\\exe\\profile\\User\\settings.json"
+                                   }
+                  },
+    "registrationRemoved":  true
+}

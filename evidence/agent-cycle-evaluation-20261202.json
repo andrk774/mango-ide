@@ -1,0 +1,216 @@
+{
+  "timestamp": "2026-12-02T09:24:39.855Z",
+  "model": "gpt-5.4-mini",
+  "maxCallsPerAttempt": 4,
+  "budgetUsd": 1,
+  "runs": [
+    {
+      "id": "openai-2026-12-02T08-25-04.858Z",
+      "sourceCommit": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
+      "passed": false,
+      "attempts": [
+        {
+          "language": "typescript",
+          "attempt": 1,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 7755,
+          "outcome": null,
+          "testsUnchanged": null
+        },
+        {
+          "language": "typescript",
+          "attempt": 2,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 7498,
+          "outcome": null,
+          "testsUnchanged": null
+        },
+        {
+          "language": "typescript",
+          "attempt": 3,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 6493,
+          "outcome": null,
+          "testsUnchanged": null
+        },
+        {
+          "language": "python",
+          "attempt": 1,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 6495,
+          "outcome": null,
+          "testsUnchanged": null
+        },
+        {
+          "language": "python",
+          "attempt": 2,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 6019,
+          "outcome": null,
+          "testsUnchanged": null
+        },
+        {
+          "language": "python",
+          "attempt": 3,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 7045,
+          "outcome": null,
+          "testsUnchanged": null
+        }
+      ],
+      "requests": 24,
+      "requestIdsRecorded": true,
+      "estimatedCostUsd": 0.034233000000000006,
+      "report": {
+        "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+        "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+      }
+    },
+    {
+      "id": "openai-2026-12-02T09-16-39.124Z",
+      "sourceCommit": "a3be43b165f29202eab791b7221fb54811e86cc8",
+      "passed": false,
+      "attempts": [
+        {
+          "language": "typescript",
+          "attempt": 1,
+          "status": "PASS",
+          "requests": 4,
+          "durationMs": 10252,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "typescript",
+          "attempt": 2,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 8960,
+          "outcome": "incomplete",
+          "testsUnchanged": true
+        },
+        {
+          "language": "typescript",
+          "attempt": 3,
+          "status": "FAIL",
+          "requests": 4,
+          "durationMs": 7138,
+          "outcome": "proposed",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 1,
+          "status": "PASS",
+          "requests": 4,
+          "durationMs": 8663,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 2,
+          "status": "PASS",
+          "requests": 3,
+          "durationMs": 7171,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 3,
+          "status": "PASS",
+          "requests": 4,
+          "durationMs": 7693,
+          "outcome": "verified",
+          "testsUnchanged": true
+        }
+      ],
+      "requests": 23,
+      "requestIdsRecorded": true,
+      "estimatedCostUsd": 0.06655275000000004,
+      "report": {
+        "path": "evidence/openai-2026-12-02T09-16-39.124Z/report.json",
+        "sha256": "529d66e03ae86835369f6963fb0888c0b7dea2fc15fa75b5233a2c0b3d97f0a3"
+      }
+    },
+    {
+      "id": "openai-2026-12-02T09-18-47.391Z",
+      "sourceCommit": "c29e3283561473ada04a3a3b83b3e859f4c23a72",
+      "passed": true,
+      "attempts": [
+        {
+          "language": "typescript",
+          "attempt": 1,
+          "status": "PASS",
+          "requests": 2,
+          "durationMs": 6736,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "typescript",
+          "attempt": 2,
+          "status": "PASS",
+          "requests": 2,
+          "durationMs": 6024,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "typescript",
+          "attempt": 3,
+          "status": "PASS",
+          "requests": 3,
+          "durationMs": 6537,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 1,
+          "status": "PASS",
+          "requests": 2,
+          "durationMs": 6252,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 2,
+          "status": "PASS",
+          "requests": 2,
+          "durationMs": 5848,
+          "outcome": "verified",
+          "testsUnchanged": true
+        },
+        {
+          "language": "python",
+          "attempt": 3,
+          "status": "PASS",
+          "requests": 3,
+          "durationMs": 7458,
+          "outcome": "verified",
+          "testsUnchanged": true
+        }
+      ],
+      "requests": 14,
+      "requestIdsRecorded": true,
+      "estimatedCostUsd": 0.042291749999999996,
+      "report": {
+        "path": "evidence/openai-2026-12-02T09-18-47.391Z/report.json",
+        "sha256": "e695170a9b10eedc9451a910ce355ca2e81d9b14f165b15683d72de279f8cc35"
+      }
+    }
+  ],
+  "totalRequests": 61,
+  "cumulativeEstimatedUsd": 0.14307750000000002,
+  "finalPassed": true,
+  "scope": "Core/provider/Docker evaluation; packaged native AI acceptance recorded separately"
+}

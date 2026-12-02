@@ -1,0 +1,5 @@
+No default agent contributed: CodeExpectedError: No default agent contributed
+    at ChatService.activateDefaultAgent (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/portable-agent-cycle-20261202/resources/app/out/vs/workbench/workbench.desktop.main.js:683698:13)
+    at async ChatService.initializeSession (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/portable-agent-cycle-20261202/resources/app/out/vs/workbench/workbench.desktop.main.js:683691:7)
+(node:24524) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `Mango IDE --trace-deprecation ...` to show where the warning was created)

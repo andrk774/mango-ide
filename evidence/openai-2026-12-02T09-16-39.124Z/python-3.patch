@@ -1,0 +1,14 @@
+--- a/discount.py
++++ b/discount.py
+@@ -1,2 +1,2 @@
+-def discounted(cents, percent):
+-    return cents - percent  # known defective percentage computation
++def discounted(cents, percent):
++    return cents - cents * percent // 100
+--- a/shipping.py
++++ b/shipping.py
+@@ -1,2 +1,2 @@
+-def shipping(cents):
+-    return 500 if cents >= 5000 else 0  # known inverted threshold
++def shipping(cents):
++    return 0 if cents >= 5000 else 500

@@ -1,0 +1,25 @@
+
+[main 2026-12-02T09:32:16.825Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T09:32:16.884Z] StorageMainService: creating application shared storage
+[main 2026-12-02T09:32:16.971Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T09:32:16.972Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T09:32:16.995Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T09:32:16.997Z] update#setState disabled
+[main 2026-12-02T09:32:16.998Z] update#ctor - updates are disabled as there is no update URL
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Started local extension host with pid 19184.
+Started initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/native-github-20261202-143213/extensions
+Completed initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/native-github-20261202-143213/extensions
+Loading development extension at c:\dev\mango-ide\.runtime\native-github-20261202-143213\probe
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2E4ZjAxOTEtZDZkYi00MzA2LWI4YmMtYmFmYjM0NDViMTMx" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[main 2026-12-02T09:32:20.183Z] Extension host with pid 19184 exited with code: 0, signal: unknown.

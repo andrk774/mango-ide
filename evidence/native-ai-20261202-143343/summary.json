@@ -1,0 +1,24 @@
+﻿{
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "sharedBudgetUsd":  1,
+    "hostNodeRemovedFromPath":  true,
+    "phases":  [
+                   {
+                       "passed":  true,
+                       "exitCode":  0,
+                       "checks":  14,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\native-ai-20261202-143343\\live.json",
+                       "phase":  "live",
+                       "requests":  7
+                   },
+                   {
+                       "passed":  true,
+                       "exitCode":  0,
+                       "checks":  2,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\native-ai-20261202-143343\\restore.json",
+                       "phase":  "restore",
+                       "requests":  0
+                   }
+               ],
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\installed-agent-cycle-20261202\\Mango IDE.exe"
+}

@@ -52,7 +52,7 @@ foreach($phase in @('live','restore')) {
     if (-not $process.WaitForExit(360000)) {throw ('Native AI check exceeded six minutes. Inspect isolated PID '+$process.Id+'; reconcile any outstanding model charge before repeating.')}
     if (-not (Test-Path -LiteralPath $reportPath)) {throw ('Missing native AI report: '+$reportPath)}
     $report=Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $required=if($phase -eq 'live'){13}else{2}
+    $required=if($phase -eq 'live'){14}else{2}
     $passed=$process.ExitCode -eq 0 -and -not $report.error -and $report.results.Count -eq $required -and @($report.results | Where-Object {$_.status -ne 'PASS'}).Count -eq 0
     $outcomes+=@{phase=$phase;exitCode=$process.ExitCode;passed=$passed;checks=$report.results.Count;requests=$report.requests.Count;report=$reportPath}
     @{binary=$binaryPath;binarySha256=(Get-FileHash -LiteralPath $binaryPath -Algorithm SHA256).Hash.ToLower();hostNodeRemovedFromPath=[bool]$WithoutHostNode;sharedBudgetUsd=1;phases=$outcomes} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidenceRoot 'summary.json') -Encoding UTF8

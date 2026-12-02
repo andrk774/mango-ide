@@ -1,0 +1,38 @@
+{
+  "startedAt": "2026-12-02T09:38:15.845Z",
+  "phase": "seed",
+  "expectedMangoVersion": "0.1.1",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143759\\zip\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143759\\zip\\app\\Mango IDE.exe",
+  "profileStorage": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143759\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe",
+  "scope": "Native manual package update with synthetic key and budget in dedicated probe namespace; no provider calls or user-profile access",
+  "results": [
+    {
+      "name": "expected_mango_package_version",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic_key_stored_with_packaged_adapter",
+      "status": "PASS"
+    },
+    {
+      "name": "history_budget_and_settings_seeded",
+      "status": "PASS"
+    },
+    {
+      "name": "unsaved_editor_buffer_seeded_for_hot_exit",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "mangoVersion": "0.1.1",
+  "userDirectory": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143759\\zip\\app\\data\\user-data\\User",
+  "syntheticKeySha256": "6081aee6b161d680a1cccf998256fde8c17d24568b8ff39f7d620788fdd862ad",
+  "historySha256": "ff31397bd8210a89108850eff97a40c7b26241579a19408398f0354d065db848",
+  "ledgerSha256": "904a79dea0952e90adc27a71135c1077c8bf53ee8449a62b29b533cc2a05dc01",
+  "keybindingsSha256": "0a669bc2976de69cba7f83391ca00956b3925318277d171829ef87597a1be2aa",
+  "dirtyBufferSha256": "1a1ed045a59a59608f147b827adff3d5e24c0173244bc873c82a4d5952343615",
+  "diskSha256": "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+  "completedAt": "2026-12-02T09:38:16.536Z"
+}

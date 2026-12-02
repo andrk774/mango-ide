@@ -1,0 +1,34 @@
+{
+  "startedAt": "2026-12-02T09:35:11.249Z",
+  "phase": "verify",
+  "expectedMangoVersion": "0.1.2",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\app\\Mango IDE.exe",
+  "profileStorage": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe",
+  "scope": "Native manual package update with synthetic key and budget in dedicated probe namespace; no provider calls or user-profile access",
+  "results": [
+    {
+      "name": "expected_mango_package_version",
+      "status": "PASS"
+    },
+    {
+      "name": "settings_and_keybindings_survive_update",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic_protected_key_survives_update",
+      "status": "PASS"
+    },
+    {
+      "name": "history_and_budget_survive_without_auto_resume",
+      "status": "PASS"
+    }
+  ],
+  "status": "FAIL",
+  "mangoVersion": "0.1.2",
+  "userDirectory": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\app\\data\\user-data\\User",
+  "syntheticKeySha256": "596e7075ab422e741077730bb3f175069fda108d6b9bb7bbcf85351196a21ee9",
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'value = 1\\n'\n- '# UNSAVED_UPDATE_0540eccca9744f1195c93a0dd8396202\\nvalue = 1\\n'\n\n\tat C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:52:80\n\tat check (C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:12:37)\n\tat exports.run (C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:52:10)\n\tat async exports.activate (c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\probe\\extension.js:1:38)\n\tat async ActivationOperation._activate (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)",
+  "completedAt": "2026-12-02T09:35:16.678Z"
+}

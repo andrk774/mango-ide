@@ -1,0 +1,37 @@
+﻿{
+    "runId":  "windows-update-20261202-143433",
+    "startedAt":  "2026-12-02T09:34:33.6206177Z",
+    "oldVersion":  "0.1.1",
+    "newVersion":  "0.1.2",
+    "oldSourceCommit":  "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+    "newSourceCommit":  "990569280b67c68dc329bbf3e1551c7518b66178",
+    "oldPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "38d6bb39bc5ead7c30e2d1f7718ecaaafcadc0b33d79639adc2bbcabbc50be02"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "347f1834cb101128caa85c95fc14e278ea891a8624cddfa87678ce0dc8970a2b"
+                        }
+                    ],
+    "newPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "bdb80cefd4371689b411d51336ccf1c6f11282796aacb3644d5d2fe557ed9ae5"
+                        }
+                    ],
+    "apiRequests":  0,
+    "signed":  false,
+    "formats":  [
+
+                ],
+    "status":  "FAIL",
+    "scope":  "Isolated real EXE in-place update and portable ZIP application replacement with preserved data. Synthetic vault/budget metadata only.",
+    "error":  "Native update phase failed: zip verify; AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ \u0027value = 1\\n\u0027\n- \u0027# UNSAVED_UPDATE_0540eccca9744f1195c93a0dd8396202\\nvalue = 1\\n\u0027\n\n\tat C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:52:80\n\tat check (C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:12:37)\n\tat exports.run (C:\\dev\\mango-ide\\scripts\\native-update-smoke.cjs:52:10)\n\tat async exports.activate (c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-143433\\zip\\probe\\extension.js:1:38)\n\tat async ActivationOperation._activate (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///c:/dev/mango-ide/.runtime/windows-update-20261202-143433/zip/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)",
+    "completedAt":  "2026-12-02T09:35:17.9760172Z"
+}

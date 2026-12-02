@@ -1,0 +1,9 @@
+﻿{
+    "signed":  false,
+    "scope":  "Mango 0.1.2 full native build with agent cycle and dependency remediation",
+    "exitCode":  0,
+    "sourceCommit":  "990569280b67c68dc329bbf3e1551c7518b66178",
+    "startedAt":  "2026-12-02T09:20:27.8009623Z",
+    "completedAt":  "2026-12-02T09:31:10.1574159Z",
+    "command":  "node scripts/build-native.cjs"
+}

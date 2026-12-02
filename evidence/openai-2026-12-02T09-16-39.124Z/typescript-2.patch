@@ -1,0 +1,18 @@
+--- a/checkout.ts
++++ b/checkout.ts
+@@ -1,5 +1,5 @@
+-import {discounted} from './discount.ts';
+-import {shipping} from './shipping.ts';
+-import {subtotal} from './quantity.ts';
+-import {validatePercent} from './validation.ts';
+-export function checkout(unit:number,count:number,percent:number) { const amount=discounted(subtotal(unit,count),validatePercent(percent)); return amount+shipping(amount); }
++import {discounted} from './discount.ts';
++import {shipping} from './shipping.ts';
++import {subtotal} from './quantity.ts';
++import {validatePercent} from './validation.ts';
++export function checkout(unit:number,count:number,percent:number) { const base=subtotal(unit,count); const amount=discounted(base,validatePercent(percent)); return amount+shipping(base); }
+--- a/discount.ts
++++ b/discount.ts
+@@ -1,1 +1,1 @@
+-export function discounted(cents: number, percent: number) { return cents - percent; }
++export function discounted(cents: number, percent: number) { return cents - Math.round(cents * percent / 100); }

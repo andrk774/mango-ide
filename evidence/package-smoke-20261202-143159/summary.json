@@ -1,0 +1,25 @@
+﻿{
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "hostNodeRemovedFromPath":  true,
+    "runs":  [
+                 {
+                     "run":  1,
+                     "readyMs":  19935,
+                     "exitCode":  0,
+                     "passed":  true
+                 },
+                 {
+                     "run":  2,
+                     "readyMs":  2974,
+                     "exitCode":  0,
+                     "passed":  true
+                 },
+                 {
+                     "run":  3,
+                     "readyMs":  2844,
+                     "exitCode":  0,
+                     "passed":  true
+                 }
+             ],
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202\\Mango IDE.exe"
+}
