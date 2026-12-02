@@ -361,6 +361,28 @@
           "after": "\t\timageSizeFromFile(file).then(size => resolve(sizeForFileName(path.basename(file), size)), reject);"
         }
       ]
+    },
+    {
+      "path": "src/vs/platform/encryption/electron-main/encryptionMainService.ts",
+      "replacements": [
+        {
+          "before": "\t\t\tconst result = JSON.stringify(safeStorage.encryptString(value));",
+          "after": "\t\t\t// Mango never writes secrets using Linux's hardcoded basic_text key.\n\t\t\tif (!isWindows && !isMacintosh) {\n\t\t\t\tconst backend = safeStorage.getSelectedStorageBackend?.();\n\t\t\t\tif (!['gnome_libsecret', 'gnome_keyring', 'gnome_any', 'kwallet', 'kwallet5', 'kwallet6'].includes(backend || '') || !safeStorage.isEncryptionAvailable()) {\n\t\t\t\t\tthrow new Error('Mango requires an available protected Linux keyring');\n\t\t\t\t}\n\t\t\t}\n\t\t\tconst result = JSON.stringify(safeStorage.encryptString(value));"
+        }
+      ]
+    },
+    {
+      "path": "src/vs/workbench/services/secrets/electron-browser/secretStorageService.ts",
+      "replacements": [
+        {
+          "before": "import { createSingleCallFunction } from '../../../../base/common/functional.js';",
+          "after": "import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';\nimport { createSingleCallFunction } from '../../../../base/common/functional.js';"
+        },
+        {
+          "before": "registerSingleton(ISecretStorageService, NativeSecretStorageService, InstantiationType.Delayed);",
+          "after": "registerSingleton(ISecretStorageService, NativeSecretStorageService, InstantiationType.Delayed);\n\n// Read-only metadata bridge: no secret values cross this command.\nCommandsRegistry.registerCommand('_mango.secretStorageStatus', async accessor => {\n\tconst encryption = accessor.get(IEncryptionService);\n\tconst storage = accessor.get(ISecretStorageService);\n\tawait storage.get('mango-status-probe'); // initialize and expose actual storage type\n\treturn { version: 1, platform: isLinux ? 'linux' : 'other',\n\t\tavailable: await encryption.isEncryptionAvailable(),\n\t\tprovider: await encryption.getKeyStorageProvider(), storageType: storage.type };\n});"
+        }
+      ]
     }
   ],
   "overlays": [

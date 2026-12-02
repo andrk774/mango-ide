@@ -1,10 +1,20 @@
 (()=>{'use strict';
 const api=window.mangoBoot.api;let taskId='ui';
 const $=id=>document.getElementById(id);
+// Webview DOM is destroyed when hidden. Keep only the unsent editor state;
+// never put provider keys or the conversation into webview persisted state.
+const restored=api.getState();
+if(restored?.version===1&&typeof restored.draft==='string'){
+ $('prompt').value=restored.draft.slice(0,8000);
+ if(Number.isInteger(restored.start)&&Number.isInteger(restored.end))$('prompt').setSelectionRange(restored.start,restored.end);
+}
+const saveDraft=()=>api.setState({version:1,draft:$('prompt').value.slice(0,8000),start:$('prompt').selectionStart,end:$('prompt').selectionEnd});
+$('prompt').addEventListener('input',saveDraft);
+$('prompt').addEventListener('select',saveDraft);
 const send=(type,extra={})=>api.postMessage({version:1,taskId,requestId:crypto.randomUUID(),type,...extra});
 for(const type of ['configure','stop','undo','clear'])$(type).addEventListener('click',()=>send(type));
 $('mode').addEventListener('change',()=>send('mode',{mode:$('mode').value}));
-$('form').addEventListener('submit',event=>{event.preventDefault();const prompt=$('prompt').value.trim();if(prompt){send('send',{prompt});$('prompt').value='';}});
+$('form').addEventListener('submit',event=>{event.preventDefault();const prompt=$('prompt').value.trim();if(prompt){send('send',{prompt});$('prompt').value='';saveDraft();}});
 const money=n=>Number.isFinite(n)?n.toFixed(4):'—';
 function outcome(value){
  const target=$('outcome');target.replaceChildren();if(!value)return;
