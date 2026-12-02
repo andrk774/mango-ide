@@ -383,6 +383,15 @@
           "after": "registerSingleton(\n\tISecretStorageService, NativeSecretStorageService, InstantiationType.Delayed);\n\n// Read-only metadata bridge: no secret values cross this command.\nCommandsRegistry.registerCommand('_mango.secretStorageStatus', async accessor => {\n\tconst encryption = accessor.get(IEncryptionService);\n\tconst storage = accessor.get(ISecretStorageService);\n\tawait storage.get('mango-status-probe'); // initialize and expose actual storage type\n\treturn { version: 1, platform: isLinux ? 'linux' : 'other',\n\t\tavailable: await encryption.isEncryptionAvailable(),\n\t\tprovider: await encryption.getKeyStorageProvider(), storageType: storage.type };\n});"
         }
       ]
+    },
+    {
+      "path": "build/linux/dependencies-generator.ts",
+      "replacements": [
+        {
+          "before": "\t// Add the tunnel binary.\n\tfiles.push(path.join(buildDir, 'bin', product.tunnelApplicationName));",
+          "after": "\t// Mango does not ship the Microsoft remote tunnel CLI.\n\t// Keep dependency analysis for all shipped native modules and executables."
+        }
+      ]
     }
   ],
   "overlays": [
