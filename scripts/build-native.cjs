@@ -57,7 +57,10 @@ if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(
 const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit',env:buildEnv});if(brand.status)process.exit(brand.status);
 const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status)process.exit(icons.status);
 run(['run','gulp','vscode-'+target]);
-if(process.platform==='win32')run(['run','gulp','vscode-win32-x64-user-setup']);
+if(process.platform==='win32'){
+  run(['run','gulp','vscode-win32-x64-inno-updater']);
+  run(['run','gulp','vscode-win32-x64-user-setup']);
+}
 if(process.platform==='linux'){run(['run','gulp','vscode-linux-x64-prepare-deb']);run(['run','gulp','vscode-linux-x64-build-deb']);}
 const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit',env:buildEnv});if(pack.status)process.exit(pack.status);
 console.log('Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');
