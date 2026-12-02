@@ -392,6 +392,15 @@
           "after": "\t// Mango does not ship the Microsoft remote tunnel CLI.\n\t// Keep dependency analysis for all shipped native modules and executables."
         }
       ]
+    },
+    {
+      "path": "build/linux/debian/dep-lists.ts",
+      "replacements": [
+        {
+          "before": "\t'amd64': [\n\t\t'ca-certificates',\n\t\t'libasound2 (>= 1.0.17)',\n\t\t'libatk-bridge2.0-0 (>= 2.5.3)',\n\t\t'libatk1.0-0 (>= 2.11.90)',\n\t\t'libatspi2.0-0 (>= 2.9.90)',\n\t\t'libc6 (>= 2.15)',\n\t\t'libc6 (>= 2.16)',\n\t\t'libc6 (>= 2.17)',\n\t\t'libc6 (>= 2.2.5)',\n\t\t'libc6 (>= 2.25)',\n\t\t'libc6 (>= 2.28)',\n\t\t'libc6 (>= 2.4)',\n\t\t'libcairo2 (>= 1.6.0)',\n\t\t'libcups2 (>= 1.6.0)',\n\t\t'libcurl3-gnutls | libcurl3-nss | libcurl4 | libcurl3',\n\t\t'libdbus-1-3 (>= 1.9.14)',\n\t\t'libexpat1 (>= 2.1~beta3)',\n\t\t'libgbm1 (>= 17.1.0~rc2)',\n\t\t'libglib2.0-0 (>= 2.12.0)',\n\t\t'libglib2.0-0 (>= 2.39.4)',\n\t\t'libgtk-3-0 (>= 3.9.10)',\n\t\t'libgtk-3-0 (>= 3.9.10) | libgtk-4-1',\n\t\t'libnspr4 (>= 2:4.9-2~)',\n\t\t'libnss3 (>= 2:3.30)',\n\t\t'libnss3 (>= 3.26)',\n\t\t'libpango-1.0-0 (>= 1.14.0)',\n\t\t'libudev1 (>= 183)',\n\t\t'libx11-6',\n\t\t'libx11-6 (>= 2:1.4.99.1)',\n\t\t'libxcb1 (>= 1.9.2)',\n\t\t'libxcomposite1 (>= 1:0.4.4-1)',\n\t\t'libxdamage1 (>= 1:1.1)',\n\t\t'libxext6',\n\t\t'libxfixes3',\n\t\t'libxkbcommon0 (>= 0.5.0)',\n\t\t'libxkbfile1 (>= 1:1.1.0)',\n\t\t'libxrandr2',\n\t\t'xdg-utils (>= 1.0.2)'\n\t],\n",
+          "after": "\t'amd64': [\n\t\t'ca-certificates',\n\t\t'libasound2 (>= 1.0.17)',\n\t\t'libatk-bridge2.0-0 (>= 2.5.3)',\n\t\t'libatk1.0-0 (>= 2.11.90)',\n\t\t'libatspi2.0-0 (>= 2.9.90)',\n\t\t'libc6 (>= 2.14)',\n\t\t'libc6 (>= 2.15)',\n\t\t'libc6 (>= 2.17)',\n\t\t'libc6 (>= 2.25)',\n\t\t'libc6 (>= 2.28)',\n\t\t'libc6 (>= 2.29)',\n\t\t'libc6 (>= 2.4)',\n\t\t'libcairo2 (>= 1.6.0)',\n\t\t'libcups2 (>= 1.6.0)',\n\t\t'libcurl3-gnutls | libcurl3-nss | libcurl4 | libcurl3',\n\t\t'libdbus-1-3 (>= 1.9.14)',\n\t\t'libexpat1 (>= 2.1~beta3)',\n\t\t'libgbm1 (>= 17.1.0~rc2)',\n\t\t'libglib2.0-0 (>= 2.12.0)',\n\t\t'libglib2.0-0 (>= 2.39.4)',\n\t\t'libgtk-3-0 (>= 3.9.10)',\n\t\t'libgtk-3-0 (>= 3.9.10) | libgtk-4-1',\n\t\t'libnspr4 (>= 2:4.9-2~)',\n\t\t'libnss3 (>= 2:3.30)',\n\t\t'libnss3 (>= 3.26)',\n\t\t'libpango-1.0-0 (>= 1.14.0)',\n\t\t'libstdc++6 (>= 5)',\n\t\t'libstdc++6 (>= 6)',\n\t\t'libstdc++6 (>= 9)',\n\t\t'libudev1 (>= 183)',\n\t\t'libx11-6',\n\t\t'libx11-6 (>= 2:1.4.99.1)',\n\t\t'libxcb1 (>= 1.9.2)',\n\t\t'libxcomposite1 (>= 1:0.4.4-1)',\n\t\t'libxdamage1 (>= 1:1.1)',\n\t\t'libxext6',\n\t\t'libxfixes3',\n\t\t'libxkbcommon0 (>= 0.5.0)',\n\t\t'libxkbfile1 (>= 1:1.1.0)',\n\t\t'libxrandr2',\n\t\t'xdg-utils (>= 1.0.2)'\n\t],\n"
+        }
+      ]
     }
   ],
   "overlays": [
