@@ -7,7 +7,7 @@
   "sha256": "bd28761f4918ea8fcb7a95f636b4422a915d55af268d9805be82d8ce0fdfc823",
   "size": 2042875,
   "url": "https://github.com/microsoft/ripgrep-prebuilt/releases/download/v15.0.1/ripgrep-v15.0.1-x86_64-pc-windows-msvc.zip",
-  "verifiedAt": "2026-12-02T06:40:47.507Z",
+  "verifiedAt": "2026-12-02T07:43:11.668Z",
   "authority": "Official microsoft/ripgrep-prebuilt v15.0.1 release metadata digest; direct release download",
   "scope": "Verified dependency artifact; not final editor search acceptance"
 }

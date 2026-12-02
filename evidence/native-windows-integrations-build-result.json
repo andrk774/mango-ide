@@ -1,0 +1,9 @@
+﻿{
+    "startedAt":  "2026-12-02T07:43:10.8311664Z",
+    "completedAt":  "2026-12-02T07:57:51.7884093Z",
+    "exitCode":  0,
+    "sourceCommit":  "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+    "node":  "v24.22.1",
+    "command":  "node scripts/build-native.cjs",
+    "scope":  "Full rebuild with Microsoft authentication, Copilot and Microsoft Dev Tunnels removed; GitHub retained"
+}

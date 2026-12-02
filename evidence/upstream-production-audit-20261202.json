@@ -1,0 +1,1764 @@
+﻿{
+  "advisories": {
+    "1102256": {
+      "findings": [
+        {
+          "version": "3.0.3",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request>@octokit/request-error"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1102256,
+      "title": "@octokit/request-error has a Regular Expression in index that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request-error",
+      "vulnerable_versions": ">=1.0.0 <5.1.1",
+      "patched_versions": ">=5.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-xx4v-prfh-6cgc",
+      "url": "https://github.com/advisories/GHSA-xx4v-prfh-6cgc"
+    },
+    "1112248": {
+      "findings": [
+        {
+          "version": "6.2.8",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112248,
+      "title": "@octokit/request has a Regular Expression in fetchWrapper that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request",
+      "vulnerable_versions": ">=1.0.0 <8.4.1",
+      "patched_versions": ">=8.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-rmvr-2pp2-xj38",
+      "url": "https://github.com/advisories/GHSA-rmvr-2pp2-xj38"
+    },
+    "1112706": {
+      "findings": [
+        {
+          "version": "7.0.0",
+          "paths": [
+            "test__sanity>mocha-junit-reporter>mocha>diff",
+            "test__sanity>mocha>diff"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112706,
+      "title": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch",
+      "module_name": "diff",
+      "vulnerable_versions": ">=6.0.0 <8.0.3",
+      "patched_versions": ">=8.0.3",
+      "severity": "low",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-73rr-hh4g-fpgx",
+      "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx"
+    },
+    "1119428": {
+      "findings": [
+        {
+          "version": "0.82.0",
+          "paths": [
+            ".>@anthropic-ai/sdk",
+            "extensions__copilot>@anthropic-ai/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1119428,
+      "title": "Claude SDK for TypeScript has Insecure Default File Permissions in Local Filesystem Memory Tool",
+      "module_name": "@anthropic-ai/sdk",
+      "vulnerable_versions": ">=0.79.0 <0.91.1",
+      "patched_versions": ">=0.91.1",
+      "severity": "moderate",
+      "cwe": "CWE-732",
+      "github_advisory_id": "GHSA-p7fg-763f-g4gf",
+      "url": "https://github.com/advisories/GHSA-p7fg-763f-g4gf"
+    },
+    "1119441": {
+      "findings": [
+        {
+          "version": "3.4.0",
+          "paths": [
+            ".>@microsoft/dev-tunnels-connections>uuid"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1119441,
+      "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+      "module_name": "uuid",
+      "vulnerable_versions": "<11.1.1",
+      "patched_versions": ">=11.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-787, CWE-1285",
+      "github_advisory_id": "GHSA-w5hq-g745-h8pq",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq"
+    },
+    "1153174": {
+      "findings": [
+        {
+          "version": "1.30.1",
+          "paths": [
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "2.5.1",
+          "paths": [
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/core",
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/resources>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1153174,
+      "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+      "module_name": "@opentelemetry/core",
+      "vulnerable_versions": "<2.8.0",
+      "patched_versions": ">=2.8.0",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-8988-4f7v-96qf",
+      "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf"
+    },
+    "1239766": {
+      "findings": [
+        {
+          "version": "1.0.2",
+          "paths": [
+            "extensions__emmet>image-size"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1239766,
+      "title": "image-size: ICNS parser allows denial of service through an infinite loop",
+      "module_name": "image-size",
+      "vulnerable_versions": ">=0.6.3 <=2.0.2",
+      "patched_versions": ">=2.0.3",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-w3rx-r6r6-pgpr",
+      "url": "https://github.com/advisories/GHSA-w3rx-r6r6-pgpr"
+    },
+    "1241206": {
+      "findings": [
+        {
+          "version": "0.16.21",
+          "paths": [
+            "extensions__markdown-math>@vscode/markdown-it-katex>katex"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "0.16.22",
+          "paths": [
+            ".>katex"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "0.16.47",
+          "paths": [
+            "extensions__markdown-language-features>katex",
+            "extensions__markdown-language-features>@vscode/markdown-editor>katex",
+            "extensions__markdown-language-features>@vscode/markdown-editor>micromark-extension-math>katex"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241206,
+      "title": "KaTeX: Existing prototype pollution can bypass trust restrictions",
+      "module_name": "katex",
+      "vulnerable_versions": ">=0.11.0 <0.18.2",
+      "patched_versions": ">=0.18.2",
+      "severity": "low",
+      "cwe": "CWE-807",
+      "github_advisory_id": "GHSA-238p-pmpm-9mq7",
+      "url": "https://github.com/advisories/GHSA-238p-pmpm-9mq7"
+    },
+    "1241210": {
+      "findings": [
+        {
+          "version": "2.0.7",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>express>proxy-addr",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+            "extensions__copilot>express>proxy-addr"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241210,
+      "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+      "module_name": "proxy-addr",
+      "vulnerable_versions": ">=1.1.0 <2.0.8",
+      "patched_versions": ">=2.0.8",
+      "severity": "critical",
+      "cwe": "CWE-290, CWE-348, CWE-697",
+      "github_advisory_id": "GHSA-jqcg-44mw-7w3h",
+      "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h"
+    },
+    "1242628": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242628,
+      "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.24.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-639, CWE-862",
+      "github_advisory_id": "GHSA-22jm-h49p-29qw",
+      "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw"
+    },
+    "1242646": {
+      "findings": [
+        {
+          "version": "14.3.2",
+          "paths": [
+            "extensions__copilot>markdown-it",
+            "extensions__markdown-language-features>markdown-it"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242646,
+      "title": "markdown-it: Quadratic-time denial of service in inline HTML parsing with html enabled",
+      "module_name": "markdown-it",
+      "vulnerable_versions": "<14.3.3",
+      "patched_versions": ">=14.3.3",
+      "severity": "low",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-vfgh-jcmw-g37q",
+      "url": "https://github.com/advisories/GHSA-vfgh-jcmw-g37q"
+    },
+    "1242649": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242649,
+      "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.3.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-46jr-4wx8-v453",
+      "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+    },
+    "1242667": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242667,
+      "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.6.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-rvq5-wwqv-78pq",
+      "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+    },
+    "1242672": {
+      "findings": [
+        {
+          "version": "14.3.2",
+          "paths": [
+            "extensions__copilot>markdown-it",
+            "extensions__markdown-language-features>markdown-it"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242672,
+      "title": "markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0)",
+      "module_name": "markdown-it",
+      "vulnerable_versions": ">=14.1.0 <14.3.3",
+      "patched_versions": ">=14.3.3",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-gfr2-rv44-r23c",
+      "url": "https://github.com/advisories/GHSA-gfr2-rv44-r23c"
+    },
+    "1242882": {
+      "findings": [
+        {
+          "version": "3.4.16",
+          "paths": [
+            "extensions__markdown-language-features>dompurify"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242882,
+      "title": "DOMPurify: SMIL attributeName=href guard is skipped when PARSER_MEDIA_TYPE is application/xhtml+xml",
+      "module_name": "dompurify",
+      "vulnerable_versions": "<=3.4.16",
+      "patched_versions": ">=3.4.17",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-c6gr-qvv4-5v3f",
+      "url": "https://github.com/advisories/GHSA-c6gr-qvv4-5v3f"
+    },
+    "1242883": {
+      "findings": [
+        {
+          "version": "10.7.2",
+          "paths": [
+            ".>@vscode/proxy-agent>socks-proxy-agent>socks>ip-address",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>ip-address"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242883,
+      "title": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the process",
+      "module_name": "ip-address",
+      "vulnerable_versions": "<=10.7.3",
+      "patched_versions": ">=10.7.4",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-rxp7-6hxx-x8q5",
+      "url": "https://github.com/advisories/GHSA-rxp7-6hxx-x8q5"
+    },
+    "1243066": {
+      "findings": [
+        {
+          "version": "3.25.76",
+          "paths": [
+            ".>@vscode/sandbox-runtime>zod",
+            "extensions__copilot>@modelcontextprotocol/sdk>zod",
+            "extensions__copilot>@modelcontextprotocol/sdk>zod-to-json-schema>zod"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.4.3",
+          "paths": [
+            "extensions__mermaid-markdown-features>@vscode/web-editors>@vscode/hubrpc>zod",
+            "extensions__copilot__chat-lib>openai>zod",
+            ".>zod",
+            ".>@anthropic-ai/sdk>zod",
+            "extensions__markdown-language-features>@vscode/web-editors>@vscode/hubrpc>zod"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243066,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "module_name": "zod",
+      "vulnerable_versions": "<4.6.6",
+      "patched_versions": ">=4.6.6",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-mrhx-c7xc-m3w5",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    "1243074": {
+      "findings": [
+        {
+          "version": "2.3.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+            "extensions__copilot>express>body-parser"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243074,
+      "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "module_name": "body-parser",
+      "vulnerable_versions": ">=2.0.0 <2.4.0",
+      "patched_versions": ">=2.4.0",
+      "severity": "high",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-27r3-jxmh-p828",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828"
+    },
+    "1243078": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243078,
+      "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-4qv8-2p9j-2685",
+      "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685"
+    },
+    "1243081": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243081,
+      "title": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.15.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "moderate",
+      "cwe": "CWE-178",
+      "github_advisory_id": "GHSA-f72v-6w45-q472",
+      "url": "https://github.com/advisories/GHSA-f72v-6w45-q472"
+    },
+    "1243098": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243098,
+      "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-172, CWE-180",
+      "github_advisory_id": "GHSA-w74x-v6f9-j3xg",
+      "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg"
+    },
+    "1243101": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243101,
+      "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41",
+      "github_advisory_id": "GHSA-xhq7-xmqj-769h",
+      "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h"
+    },
+    "1243104": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243104,
+      "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.1.3 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-436",
+      "github_advisory_id": "GHSA-wjr9-j795-jxcr",
+      "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr"
+    },
+    "1243107": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243107,
+      "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41, CWE-116",
+      "github_advisory_id": "GHSA-333x-w4r6-6crp",
+      "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp"
+    },
+    "1243111": {
+      "findings": [
+        {
+          "version": "5.4.0",
+          "paths": [
+            "extensions__microsoft-authentication>@azure/msal-node"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243111,
+      "title": "MSAL Node authorization code flow may disclose parameters to an attacker-controlled endpoint",
+      "module_name": "@azure/msal-node",
+      "vulnerable_versions": ">=5.0.0-beta.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "high",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-xcx6-jx8p-x3h5",
+      "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5"
+    },
+    "1243113": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243113,
+      "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.18.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-459",
+      "github_advisory_id": "GHSA-xjj6-f33q-929c",
+      "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c"
+    },
+    "1243473": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243473,
+      "title": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "high",
+      "cwe": "CWE-346, CWE-524",
+      "github_advisory_id": "GHSA-4w7w-5xrc-9h26",
+      "url": "https://github.com/advisories/GHSA-4w7w-5xrc-9h26"
+    },
+    "1243475": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243475,
+      "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "high",
+      "cwe": "CWE-295",
+      "github_advisory_id": "GHSA-2m5v-pch6-74hx",
+      "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx"
+    },
+    "1243478": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243478,
+      "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-617",
+      "github_advisory_id": "GHSA-qrxm-fqhp-jwvm",
+      "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm"
+    },
+    "1243481": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243481,
+      "title": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.0.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-405, CWE-770",
+      "github_advisory_id": "GHSA-9fm3-97px-rjf6",
+      "url": "https://github.com/advisories/GHSA-9fm3-97px-rjf6"
+    },
+    "1243484": {
+      "findings": [
+        {
+          "version": "7.29.1",
+          "paths": [
+            "extensions__copilot__chat-lib>undici",
+            ".>undici",
+            ".>@vscode/proxy-agent>undici",
+            "extensions__copilot>undici"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243484,
+      "title": "undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor",
+      "module_name": "undici",
+      "vulnerable_versions": ">=7.15.0 <7.30.1",
+      "patched_versions": ">=7.30.1",
+      "severity": "moderate",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-55wc-3pg8-jfw6",
+      "url": "https://github.com/advisories/GHSA-55wc-3pg8-jfw6"
+    },
+    "1243488": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243488,
+      "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.10.0 <1.30.1",
+      "patched_versions": ">=1.30.1",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-f897-62hf-6gxq",
+      "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq"
+    },
+    "1243661": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243661,
+      "title": "@hono/node-server: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": ">=1.19.10 <2.1.3",
+      "patched_versions": ">=2.1.3",
+      "severity": "moderate",
+      "cwe": "CWE-174",
+      "github_advisory_id": "GHSA-rmxm-3fg6-px4f",
+      "url": "https://github.com/advisories/GHSA-rmxm-3fg6-px4f"
+    },
+    "1243687": {
+      "findings": [
+        {
+          "version": "6.16.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            "extensions__copilot>express>qs",
+            "extensions__copilot>express>body-parser>qs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243687,
+      "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "module_name": "qs",
+      "vulnerable_versions": ">=6.7.0 <=6.16.0",
+      "patched_versions": ">=6.16.1",
+      "severity": "moderate",
+      "cwe": "CWE-248, CWE-704",
+      "github_advisory_id": "GHSA-6pq8-jhm2-2vcw",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw"
+    },
+    "1244003": {
+      "findings": [
+        {
+          "version": "1.16.1",
+          "paths": [
+            ".>@microsoft/dev-tunnels-management>axios>follow-redirects",
+            ".>@microsoft/dev-tunnels-connections>@microsoft/dev-tunnels-management>axios>follow-redirects",
+            "test__smoke>@microsoft/dev-tunnels-management>axios>follow-redirects",
+            "test__smoke>axios>follow-redirects"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244003,
+      "title": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+      "module_name": "follow-redirects",
+      "vulnerable_versions": ">=1.16.0 <=1.16.1",
+      "patched_versions": ">=1.16.2",
+      "severity": "high",
+      "cwe": "CWE-201",
+      "github_advisory_id": "GHSA-mrwp-f3q8-3g9p",
+      "url": "https://github.com/advisories/GHSA-mrwp-f3q8-3g9p"
+    },
+    "1244498": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244498,
+      "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": "<1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-200",
+      "github_advisory_id": "GHSA-6prh-2h8m-c8cw",
+      "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+    },
+    "1244623": {
+      "findings": [
+        {
+          "version": "10.2.4",
+          "paths": [
+            "extensions__copilot>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "10.2.6",
+          "paths": [
+            "extensions__json-language-features>vscode-languageclient>minimatch",
+            "extensions__html-language-features>vscode-languageclient>minimatch",
+            "extensions__css-language-features>vscode-languageclient>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "9.0.9",
+          "paths": [
+            "test__sanity>mocha-junit-reporter>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha>glob>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.0.0 <11.0.1",
+      "patched_versions": ">=11.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-405",
+      "github_advisory_id": "GHSA-g3hv-75wg-m249",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    "1246357": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246357,
+      "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": "<1.19.18",
+      "patched_versions": ">=1.19.18",
+      "severity": "moderate",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-jpvv-r467-5p4w",
+      "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w"
+    },
+    "1246368": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246368,
+      "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-288",
+      "github_advisory_id": "GHSA-4m76-xfj5-7975",
+      "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975"
+    },
+    "1246369": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246369,
+      "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.1.4 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-h7mg-cq63-vhpq",
+      "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq"
+    },
+    "1246373": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246373,
+      "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-352",
+      "github_advisory_id": "GHSA-46wx-v44x-9hh2",
+      "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2"
+    },
+    "1246374": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246374,
+      "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.5.1 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-1471",
+      "github_advisory_id": "GHSA-4h7h-rv7c-7m2v",
+      "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v"
+    },
+    "1247849": {
+      "findings": [
+        {
+          "version": "3.4.16",
+          "paths": [
+            "extensions__markdown-language-features>dompurify"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247849,
+      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: split template expressions survive in attached shadow root content on DOM output modes",
+      "module_name": "dompurify",
+      "vulnerable_versions": ">=3.4.4 <=3.4.16",
+      "patched_versions": ">=3.4.17",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-cg2g-xh64-v4q7",
+      "url": "https://github.com/advisories/GHSA-cg2g-xh64-v4q7"
+    },
+    "1247850": {
+      "findings": [
+        {
+          "version": "3.4.16",
+          "paths": [
+            "extensions__markdown-language-features>dompurify"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1247850,
+      "title": "DOMPurify IN_PLACE: hook that removes a parent or sibling leaves the detached subtree's event handlers armed (incomplete fix for GHSA-p98j-92pf-mc4p)",
+      "module_name": "dompurify",
+      "vulnerable_versions": "<=3.4.16",
+      "patched_versions": ">=3.4.17",
+      "severity": "low",
+      "cwe": "CWE-79, CWE-693",
+      "github_advisory_id": "GHSA-mrv2-3pqr-j5jr",
+      "url": "https://github.com/advisories/GHSA-mrv2-3pqr-j5jr"
+    },
+    "1250728": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250728,
+      "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.12.0 <1.31.0",
+      "patched_versions": ">=1.31.0",
+      "severity": "high",
+      "cwe": "CWE-345, CWE-522",
+      "github_advisory_id": "GHSA-6qxp-vccf-f47h",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h"
+    },
+    "1250742": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "test__sanity>mocha-junit-reporter>mocha>glob",
+            "test__sanity>mocha>glob"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250742,
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "module_name": "glob",
+      "vulnerable_versions": ">=9.0.0 <13.0.7",
+      "patched_versions": ">=13.0.7",
+      "severity": "moderate",
+      "cwe": "CWE-400",
+      "github_advisory_id": "GHSA-3g3m-2fjr-6pw4",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    "1250776": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250776,
+      "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+      "module_name": "hono",
+      "vulnerable_versions": ">=3.12.0 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-3gg2-335m-rxc6",
+      "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6"
+    },
+    "1250823": {
+      "findings": [
+        {
+          "version": "7.0.6",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>cross-spawn",
+            "test__sanity>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+            "test__sanity>mocha>glob>foreground-child>cross-spawn"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250823,
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "module_name": "cross-spawn",
+      "vulnerable_versions": ">=7.0.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-ghv9-86vm-4v8m",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    "1251030": {
+      "findings": [
+        {
+          "version": "8.21.0",
+          "paths": [
+            "extensions__copilot__chat-lib>openai>ws",
+            ".>ws",
+            "extensions__copilot>@google/genai>ws",
+            "test__smoke>ws"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "8.21.3",
+          "paths": [
+            "extensions__markdown-language-features__test-workspace__checkbox-count-extension>@vscode/web-editors>@vscode/hubrpc>ws",
+            "extensions__markdown-language-features>@vscode/web-editors>@vscode/hubrpc>ws"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "8.22.0",
+          "paths": [
+            "extensions__mermaid-markdown-features>@vscode/web-editors>@vscode/hubrpc>ws"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251030,
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "module_name": "ws",
+      "vulnerable_versions": ">=8.0.0 <8.23.0",
+      "patched_versions": ">=8.23.0",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-37g9-w4hg-h9qr",
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+    },
+    "1251031": {
+      "findings": [
+        {
+          "version": "7.5.11",
+          "paths": [
+            ".>chrome-remote-interface>ws"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251031,
+      "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+      "module_name": "ws",
+      "vulnerable_versions": ">=7.0.0 <7.5.14",
+      "patched_versions": ">=7.5.14",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-770",
+      "github_advisory_id": "GHSA-37g9-w4hg-h9qr",
+      "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr"
+    },
+    "1251034": {
+      "findings": [
+        {
+          "version": "10.2.4",
+          "paths": [
+            "extensions__copilot>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "10.2.6",
+          "paths": [
+            "extensions__json-language-features>vscode-languageclient>minimatch",
+            "extensions__html-language-features>vscode-languageclient>minimatch",
+            "extensions__css-language-features>vscode-languageclient>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "9.0.9",
+          "paths": [
+            "test__sanity>mocha-junit-reporter>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha>glob>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251034,
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.4.0 <=11.0.7",
+      "patched_versions": ">=11.0.8",
+      "severity": "moderate",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-c859-jr93-m5j4",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    },
+    "1251052": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251052,
+      "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.22 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-667, CWE-696, CWE-911",
+      "github_advisory_id": "GHSA-25mm-r35j-6hgm",
+      "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm"
+    },
+    "1251100": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251100,
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-mhqm-9wj8-w7r4",
+      "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+    },
+    "1251101": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251101,
+      "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.5 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-jmj2-9c5q-vw73",
+      "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73"
+    },
+    "1251102": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251102,
+      "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-hqgx-p3r3-2cfg",
+      "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg"
+    },
+    "1251103": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251103,
+      "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-gvrf-jx37-rjv5",
+      "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5"
+    },
+    "1251104": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251104,
+      "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.22 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-59",
+      "github_advisory_id": "GHSA-6wwr-g865-f46r",
+      "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r"
+    },
+    "1251105": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251105,
+      "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.5 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-4pf9-5fpx-xmr6",
+      "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6"
+    },
+    "1251106": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251106,
+      "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.5 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-59",
+      "github_advisory_id": "GHSA-3wwj-8j6r-q339",
+      "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339"
+    },
+    "1251107": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251107,
+      "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.22 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-667, CWE-833",
+      "github_advisory_id": "GHSA-98v3-7xjr-fg83",
+      "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83"
+    },
+    "1251110": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251110,
+      "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-158",
+      "github_advisory_id": "GHSA-wpwg-r92p-fjjh",
+      "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh"
+    },
+    "1251111": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251111,
+      "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.0 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-20, CWE-436",
+      "github_advisory_id": "GHSA-rgjp-p5j7-w36x",
+      "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x"
+    },
+    "1251112": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251112,
+      "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-qv2w-fc3h-pm27",
+      "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27"
+    },
+    "1251113": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251113,
+      "title": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.0.0 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "moderate",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-p96f-8xj2-g85p",
+      "url": "https://github.com/advisories/GHSA-p96f-8xj2-g85p"
+    },
+    "1251114": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251114,
+      "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-93",
+      "github_advisory_id": "GHSA-mpg7-vg3p-wc3m",
+      "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m"
+    },
+    "1251115": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251115,
+      "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-20, CWE-345",
+      "github_advisory_id": "GHSA-ffhw-4r4q-5cwv",
+      "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv"
+    },
+    "1251116": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251116,
+      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "module_name": "tar",
+      "vulnerable_versions": "<8.0.2",
+      "patched_versions": ">=8.0.2",
+      "severity": "high",
+      "cwe": "CWE-401, CWE-407, CWE-770",
+      "github_advisory_id": "GHSA-7c32-79xj-j3jp",
+      "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+    },
+    "1251117": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251117,
+      "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.5.22 <8.0.0",
+      "patched_versions": ">=8.0.0",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-755",
+      "github_advisory_id": "GHSA-72fp-85cc-g945",
+      "url": "https://github.com/advisories/GHSA-72fp-85cc-g945"
+    },
+    "1251118": {
+      "findings": [
+        {
+          "version": "7.5.22",
+          "paths": [
+            "test__scenario>@vscode/sqlite3>tar",
+            ".>@vscode/sqlite3>tar",
+            ".>tar",
+            "test__smoke>@vscode/sqlite3>tar"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251118,
+      "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+      "module_name": "tar",
+      "vulnerable_versions": ">=7.0.0 <7.5.24",
+      "patched_versions": ">=7.5.24",
+      "severity": "high",
+      "cwe": "CWE-1284",
+      "github_advisory_id": "GHSA-ph3c-p786-j4rp",
+      "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 9,
+      "moderate": 25,
+      "high": 33,
+      "critical": 2
+    },
+    "dependencies": 885,
+    "devDependencies": 0,
+    "optionalDependencies": 77,
+    "totalDependencies": 962
+  }
+}

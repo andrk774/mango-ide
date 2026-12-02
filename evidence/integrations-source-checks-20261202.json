@@ -1,0 +1,18 @@
+{
+  "recordedAt": "2026-12-02T07:52:02.017Z",
+  "command": "pnpm run typecheck-client",
+  "workingDirectory": "vendor/code-oss",
+  "exitCode": 0,
+  "diagnosticCount": 0,
+  "log": "evidence/integrations-typecheck-client-20261202.log",
+  "logSha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299",
+  "note": "Exit code 0 observed from native command. Windows PowerShell wraps the pnpm command echo on stderr as NativeCommandError in the redirected log; no TypeScript diagnostics occurred.",
+  "localTests": {
+    "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js",
+    "exitCode": 0,
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sourcePatchSha256": "c8bb8db95420b76007b745edbda1df1a7fd965ae5c668899fe84f25b9d41ba2e"
+}
