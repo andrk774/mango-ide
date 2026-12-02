@@ -1,0 +1,747 @@
+{
+  "advisories": {
+    "1102256": {
+      "findings": [
+        {
+          "version": "3.0.3",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request>@octokit/request-error"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1102256,
+      "title": "@octokit/request-error has a Regular Expression in index that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request-error",
+      "vulnerable_versions": ">=1.0.0 <5.1.1",
+      "patched_versions": ">=5.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-xx4v-prfh-6cgc",
+      "url": "https://github.com/advisories/GHSA-xx4v-prfh-6cgc"
+    },
+    "1112248": {
+      "findings": [
+        {
+          "version": "6.2.8",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112248,
+      "title": "@octokit/request has a Regular Expression in fetchWrapper that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request",
+      "vulnerable_versions": ">=1.0.0 <8.4.1",
+      "patched_versions": ">=8.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-rmvr-2pp2-xj38",
+      "url": "https://github.com/advisories/GHSA-rmvr-2pp2-xj38"
+    },
+    "1112706": {
+      "findings": [
+        {
+          "version": "7.0.0",
+          "paths": [
+            "test__sanity>mocha>diff",
+            "test__sanity>mocha-junit-reporter>mocha>diff"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112706,
+      "title": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch",
+      "module_name": "diff",
+      "vulnerable_versions": ">=6.0.0 <8.0.3",
+      "patched_versions": ">=8.0.3",
+      "severity": "low",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-73rr-hh4g-fpgx",
+      "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx"
+    },
+    "1119441": {
+      "findings": [
+        {
+          "version": "3.4.0",
+          "paths": [
+            ".>@microsoft/dev-tunnels-connections>uuid"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1119441,
+      "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+      "module_name": "uuid",
+      "vulnerable_versions": "<11.1.1",
+      "patched_versions": ">=11.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-787, CWE-1285",
+      "github_advisory_id": "GHSA-w5hq-g745-h8pq",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq"
+    },
+    "1153174": {
+      "findings": [
+        {
+          "version": "1.30.1",
+          "paths": [
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "2.5.1",
+          "paths": [
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/core",
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/resources>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1153174,
+      "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+      "module_name": "@opentelemetry/core",
+      "vulnerable_versions": "<2.8.0",
+      "patched_versions": ">=2.8.0",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-8988-4f7v-96qf",
+      "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf"
+    },
+    "1241210": {
+      "findings": [
+        {
+          "version": "2.0.7",
+          "paths": [
+            "extensions__copilot>express>proxy-addr",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>proxy-addr",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241210,
+      "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+      "module_name": "proxy-addr",
+      "vulnerable_versions": ">=1.1.0 <2.0.8",
+      "patched_versions": ">=2.0.8",
+      "severity": "critical",
+      "cwe": "CWE-290, CWE-348, CWE-697",
+      "github_advisory_id": "GHSA-jqcg-44mw-7w3h",
+      "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h"
+    },
+    "1242628": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242628,
+      "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.24.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-639, CWE-862",
+      "github_advisory_id": "GHSA-22jm-h49p-29qw",
+      "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw"
+    },
+    "1242649": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242649,
+      "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.3.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-46jr-4wx8-v453",
+      "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+    },
+    "1242667": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242667,
+      "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.6.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-rvq5-wwqv-78pq",
+      "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+    },
+    "1243066": {
+      "findings": [
+        {
+          "version": "3.25.76",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>zod-to-json-schema>zod",
+            "extensions__copilot>@modelcontextprotocol/sdk>zod"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243066,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "module_name": "zod",
+      "vulnerable_versions": "<4.6.6",
+      "patched_versions": ">=4.6.6",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-mrhx-c7xc-m3w5",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    "1243074": {
+      "findings": [
+        {
+          "version": "2.3.0",
+          "paths": [
+            "extensions__copilot>express>body-parser",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243074,
+      "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "module_name": "body-parser",
+      "vulnerable_versions": ">=2.0.0 <2.4.0",
+      "patched_versions": ">=2.4.0",
+      "severity": "high",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-27r3-jxmh-p828",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828"
+    },
+    "1243098": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243098,
+      "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-172, CWE-180",
+      "github_advisory_id": "GHSA-w74x-v6f9-j3xg",
+      "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg"
+    },
+    "1243101": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243101,
+      "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41",
+      "github_advisory_id": "GHSA-xhq7-xmqj-769h",
+      "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h"
+    },
+    "1243104": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243104,
+      "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.1.3 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-436",
+      "github_advisory_id": "GHSA-wjr9-j795-jxcr",
+      "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr"
+    },
+    "1243107": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243107,
+      "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41, CWE-116",
+      "github_advisory_id": "GHSA-333x-w4r6-6crp",
+      "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp"
+    },
+    "1243111": {
+      "findings": [
+        {
+          "version": "5.4.0",
+          "paths": [
+            "extensions__microsoft-authentication>@azure/msal-node"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243111,
+      "title": "MSAL Node authorization code flow may disclose parameters to an attacker-controlled endpoint",
+      "module_name": "@azure/msal-node",
+      "vulnerable_versions": ">=5.0.0-beta.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "high",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-xcx6-jx8p-x3h5",
+      "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5"
+    },
+    "1243488": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243488,
+      "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.10.0 <1.30.1",
+      "patched_versions": ">=1.30.1",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-f897-62hf-6gxq",
+      "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq"
+    },
+    "1243661": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243661,
+      "title": "@hono/node-server: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": ">=1.19.10 <2.1.3",
+      "patched_versions": ">=2.1.3",
+      "severity": "moderate",
+      "cwe": "CWE-174",
+      "github_advisory_id": "GHSA-rmxm-3fg6-px4f",
+      "url": "https://github.com/advisories/GHSA-rmxm-3fg6-px4f"
+    },
+    "1243687": {
+      "findings": [
+        {
+          "version": "6.16.0",
+          "paths": [
+            "extensions__copilot>express>body-parser>qs",
+            "extensions__copilot>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>qs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243687,
+      "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "module_name": "qs",
+      "vulnerable_versions": ">=6.7.0 <=6.16.0",
+      "patched_versions": ">=6.16.1",
+      "severity": "moderate",
+      "cwe": "CWE-248, CWE-704",
+      "github_advisory_id": "GHSA-6pq8-jhm2-2vcw",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw"
+    },
+    "1244498": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244498,
+      "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": "<1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-200",
+      "github_advisory_id": "GHSA-6prh-2h8m-c8cw",
+      "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+    },
+    "1244623": {
+      "findings": [
+        {
+          "version": "9.0.9",
+          "paths": [
+            "test__sanity>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.0.0 <11.0.1",
+      "patched_versions": ">=11.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-405",
+      "github_advisory_id": "GHSA-g3hv-75wg-m249",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    "1246357": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246357,
+      "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": "<1.19.18",
+      "patched_versions": ">=1.19.18",
+      "severity": "moderate",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-jpvv-r467-5p4w",
+      "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w"
+    },
+    "1246368": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246368,
+      "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-288",
+      "github_advisory_id": "GHSA-4m76-xfj5-7975",
+      "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975"
+    },
+    "1246369": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246369,
+      "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.1.4 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-h7mg-cq63-vhpq",
+      "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq"
+    },
+    "1246373": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246373,
+      "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-352",
+      "github_advisory_id": "GHSA-46wx-v44x-9hh2",
+      "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2"
+    },
+    "1246374": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246374,
+      "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.5.1 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-1471",
+      "github_advisory_id": "GHSA-4h7h-rv7c-7m2v",
+      "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v"
+    },
+    "1250728": {
+      "findings": [
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250728,
+      "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.12.0 <1.31.0",
+      "patched_versions": ">=1.31.0",
+      "severity": "high",
+      "cwe": "CWE-345, CWE-522",
+      "github_advisory_id": "GHSA-6qxp-vccf-f47h",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h"
+    },
+    "1250742": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            "test__sanity>mocha>glob",
+            "test__sanity>mocha-junit-reporter>mocha>glob"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250742,
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "module_name": "glob",
+      "vulnerable_versions": ">=9.0.0 <13.0.7",
+      "patched_versions": ">=13.0.7",
+      "severity": "moderate",
+      "cwe": "CWE-400",
+      "github_advisory_id": "GHSA-3g3m-2fjr-6pw4",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    "1250776": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250776,
+      "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+      "module_name": "hono",
+      "vulnerable_versions": ">=3.12.0 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-3gg2-335m-rxc6",
+      "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6"
+    },
+    "1250823": {
+      "findings": [
+        {
+          "version": "7.0.6",
+          "paths": [
+            "test__sanity>mocha>glob>foreground-child>cross-spawn",
+            "test__sanity>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+            "extensions__copilot>@modelcontextprotocol/sdk>cross-spawn"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250823,
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "module_name": "cross-spawn",
+      "vulnerable_versions": ">=7.0.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-ghv9-86vm-4v8m",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    "1251034": {
+      "findings": [
+        {
+          "version": "9.0.9",
+          "paths": [
+            "test__sanity>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251034,
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.4.0 <=11.0.7",
+      "patched_versions": ">=11.0.8",
+      "severity": "moderate",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-c859-jr93-m5j4",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 4,
+      "moderate": 18,
+      "high": 7,
+      "critical": 2
+    },
+    "dependencies": 871,
+    "devDependencies": 0,
+    "optionalDependencies": 77,
+    "totalDependencies": 948
+  }
+}

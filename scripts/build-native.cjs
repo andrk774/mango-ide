@@ -58,7 +58,8 @@ const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.c
 const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status)process.exit(icons.status);
 run(['run','gulp','vscode-'+target]);
 // Reject unwanted integrations in loose files and ASAR before producing any installer.
-const componentCheck=cp.spawnSync(process.execPath,[path.join(root,'scripts/check-package-components.cjs'),'--app',path.join(root,'vendor','VSCode-'+target),'--out',path.join(root,'evidence','package-components-current.json')],{stdio:'inherit',env:buildEnv});
+const componentReport='package-components-'+JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+'-current.json';
+const componentCheck=cp.spawnSync(process.execPath,[path.join(root,'scripts/check-package-components.cjs'),'--app',path.join(root,'vendor','VSCode-'+target),'--out',path.join(root,'evidence',componentReport)],{stdio:'inherit',env:buildEnv});
 if(componentCheck.status!==0)process.exit(componentCheck.status||1);
 if(process.platform==='win32'){
   run(['run','gulp','vscode-win32-x64-inno-updater']);

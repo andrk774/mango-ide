@@ -3,3 +3,4 @@
 *.json text eol=lf
 fixtures/** -text
 evidence/** -text -whitespace
+patches/code-oss-dependencies/*.yaml text eol=lf
