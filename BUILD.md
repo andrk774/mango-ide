@@ -146,6 +146,18 @@ only those exact values were removed afterward. Idempotence and refusal of
 unexpected source without partial writes are checked in
 `evidence/windows-build-patch-git-guard.json`.
 
+Windows product metadata and installer publisher are Mango IDE contributors;
+upstream copyright and notices remain intact. Unconfigured publisher/support/
+update URLs are omitted, and installer wizard bitmaps use the original Mango
+mark. The late Copilot shim preparation task is excluded together with its
+extension. Upstream Chat/AgentHost AI features and the Copilot terminal command
+are disabled by default in the compiled configuration; Mango's own assistant
+does not use those settings. Changing these source defaults requires a full
+desktop rebundle. No package-only shortcut is provided by the wrapper.
+Windows ZIP contains application files at its root and an empty `data/` for
+portable mode. A nonempty staging profile causes packaging to fail, preventing
+test/user history from entering the archive.
+
 WSL Ubuntu26.04.1 dependency installation failed with
 `sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.
 A user-scoped Node24.22.1 Linux runtime was downloaded and verified against the

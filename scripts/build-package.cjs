@@ -12,9 +12,13 @@ function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e
 if(process.platform==='win32'){
  for(const exe of files(path.join(source,'.build/win32-x64/user-setup')).filter(x=>x.endsWith('.exe')))fs.copyFileSync(exe,path.join(out,path.basename(exe)));
  // Portable profile remains isolated inside its data directory, with no VS Code profile reuse.
- fs.mkdirSync(path.join(application,'data'),{recursive:true});
+ const portableData=path.join(application,'data');
+ fs.mkdirSync(portableData,{recursive:true});
+ if(fs.readdirSync(portableData).length)throw Error('Portable staging data must be empty; never package a test or user profile');
  const quote=s=>"'"+s.replaceAll("'","''")+"'";
- run('powershell.exe',['-NoProfile','-Command','Compress-Archive -LiteralPath '+quote(application)+' -DestinationPath '+quote(path.join(out,'Mango-IDE-win32-x64.zip'))+' -Force']);
+ const zip=path.join(out,'Mango-IDE-win32-x64.zip');if(fs.existsSync(zip))fs.unlinkSync(zip);
+ // Files at archive root; .NET includes hidden files and the empty portable data/ directory.
+ run('powershell.exe',['-NoProfile','-Command',"Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory("+quote(application)+','+quote(zip)+",[System.IO.Compression.CompressionLevel]::Optimal,$false)"]);
 }else if(process.platform==='linux'){
  for(const deb of files(path.join(source,'.build/linux/deb')).filter(x=>x.endsWith('.deb')))fs.copyFileSync(deb,path.join(out,path.basename(deb)));
  run('tar',['-czf',path.join(out,'Mango-IDE-linux-x64.tar.gz'),'-C',path.dirname(application),path.basename(application)]);

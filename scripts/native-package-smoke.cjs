@@ -14,6 +14,9 @@ exports.run=async function(){
    assert(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'Mango was loaded outside packaged extensions');
    await extension.activate();assert(extension.isActive);assert.match(vscode.env.appName,/Mango/);
    assert(!vscode.extensions.all.some(e=>/\.copilot(?:-chat)?$/i.test(e.id)),'Unexpected bundled Copilot extension');
+   assert.equal(vscode.workspace.getConfiguration('chat').get('disableAIFeatures'),true,'Upstream AI must be disabled by default');
+   assert.equal(vscode.workspace.getConfiguration('chat').get('copilotCliCommand.enabled'),false,'Upstream Copilot CLI must be disabled by default');
+   await vscode.commands.executeCommand('mango.open');
    report.extensionPath=extension.extensionPath;
   });
   const {Assistant}=require(path.join(extension.extensionPath,'extension.js'));

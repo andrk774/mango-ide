@@ -1,0 +1,9 @@
+﻿{
+    "scope":  "Archive backend probe; final package contents require separate inspection",
+    "entries":  [
+                    "data/",
+                    "Mango-IDE.stub"
+                ],
+    "timestamp":  "2026-12-02T05:45:07.4782468Z",
+    "emptyPortableDirectoryPreserved":  true
+}

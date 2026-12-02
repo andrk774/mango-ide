@@ -1,9 +1,9 @@
 {
-  "time": "2026-12-02T05:41:37.227Z",
+  "time": "2026-12-02T05:52:06.333Z",
   "patches": [
     {
       "file": "patches/code-oss-mango-build.json",
-      "sha256": "640dfc5ed54a5e255d60b4c90e775ef338659b694cf5e78cf0999bcee9747610"
+      "sha256": "75707e9e5acae2f8171a05ae52bea2fe322f370b961ebcf989672f5293aab8f9"
     }
   ],
   "checks": {

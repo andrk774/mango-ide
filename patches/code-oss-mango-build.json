@@ -15,6 +15,14 @@
         {
           "before": "return result.pipe(vfs.dest(destination));",
           "after": "return result.pipe(filter(['**', '!**/extensions/copilot', '!**/extensions/copilot/**', '!**/bin/copilot-shim', '!**/bin/copilot-shim/**'], { dot: true })).pipe(vfs.dest(destination));"
+        },
+        {
+          "before": "\t\t\tpackageTask(platform, arch, sourceFolderName, destinationFolderName, opts),\n\t\t\tprepareCopilotRipgrepShimTask(platform, arch, destinationFolderName)",
+          "after": "\t\t\tpackageTask(platform, arch, sourceFolderName, destinationFolderName, opts)\n\t\t\t// Mango does not ship a built-in Copilot extension or its post-package shim."
+        },
+        {
+          "before": "'CompanyName': 'Microsoft Corporation',",
+          "after": "'CompanyName': 'Mango IDE contributors',"
         }
       ],
       "path": "build/gulpfile.vscode.ts"
@@ -25,6 +33,41 @@
         {
           "before": "\tchild_process.execSync('git config pull.rebase merges');\n\tchild_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');",
           "after": "\t// Mango archive builds must not modify the parent repository configuration.\n\tif (fs.existsSync(path.join(root, '.git'))) {\n\t\tchild_process.execSync('git config pull.rebase merges');\n\t\tchild_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');\n\t}"
+        }
+      ]
+    },
+    {
+      "path": "build/lib/electron.ts",
+      "replacements": [
+        {
+          "before": "companyName: 'Microsoft Corporation',",
+          "after": "companyName: 'Mango IDE contributors',"
+        }
+      ]
+    },
+    {
+      "path": "build/win32/code.iss",
+      "replacements": [
+        {
+          "before": "AppPublisher=Microsoft Corporation\nAppPublisherURL=https://code.visualstudio.com/\nAppSupportURL=https://code.visualstudio.com/\nAppUpdatesURL=https://code.visualstudio.com/",
+          "after": "AppPublisher=Mango IDE contributors\n; Mango: publisher/support/update URLs are not configured."
+        },
+        {
+          "before": "OutputBaseFilename=VSCodeSetup",
+          "after": "OutputBaseFilename=Mango-IDESetup"
+        }
+      ]
+    },
+    {
+      "path": "src/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts",
+      "replacements": [
+        {
+          "before": "description: nls.localize('chat.disableAIFeatures', \"Disable and hide built-in AI features provided by GitHub Copilot, including chat and inline suggestions.\"),\n\t\t\tdefault: false,",
+          "after": "description: nls.localize('chat.disableAIFeatures', \"Disable and hide built-in AI features provided by GitHub Copilot, including chat and inline suggestions.\"),\n\t\t\tdefault: true,"
+        },
+        {
+          "before": "markdownDescription: nls.localize('chat.copilotCliCommand.enabled', \"Controls whether integrated terminals include the `copilot` command that ships with VS Code. The command runs GitHub Copilot CLI and offers to install it when it's missing. A GitHub Copilot CLI that you installed yourself isn't affected.\"),\n\t\t\tdefault: true,",
+          "after": "markdownDescription: nls.localize('chat.copilotCliCommand.enabled', \"Controls whether integrated terminals include the `copilot` command that ships with VS Code. The command runs GitHub Copilot CLI and offers to install it when it's missing. A GitHub Copilot CLI that you installed yourself isn't affected.\"),\n\t\t\tdefault: false,"
         }
       ]
     }
