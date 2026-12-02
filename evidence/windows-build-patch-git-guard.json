@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-02T05:41:37.227Z",
+  "patches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "640dfc5ed54a5e255d60b4c90e775ef338659b694cf5e78cf0999bcee9747610"
+    }
+  ],
+  "checks": {
+    "idempotence": true,
+    "contextMismatchRejected": true,
+    "noPartialWrite": true
+  },
+  "scope": "Build patch checks on isolated synthetic source copy"
+}

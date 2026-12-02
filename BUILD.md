@@ -132,6 +132,19 @@ binary reporting ripgrep15.0.0 (rev3a612f88b8)**. Both identities are recorded i
 No authentication token is passed to the dependency downloader, which prints
 its request options. The same pinned node-gyp is exposed through a local PATH
 shim for dependencies that invoke it by name; system PATH remains unchanged.
+The editor's actual search dependency is `@vscode/ripgrep-universal`1.18.0;
+legacy `@vscode/ripgrep`1.17.1 is a transitive dependency. The Windows executables
+in both packages have the same verified SHA-256. The final install guard checks
+the universal package used by the editor. Its first wrong root-path assumption
+failed explicitly and is preserved in the `20261202-103634` build evidence.
+
+The archive build patch also guards upstream postinstall's two local Git
+configuration writes behind the existence of the source's own `.git`. This
+prevents an archive nested in Mango from changing Mango's repository settings.
+The first already-running postinstall had set two previously absent values;
+only those exact values were removed afterward. Idempotence and refusal of
+unexpected source without partial writes are checked in
+`evidence/windows-build-patch-git-guard.json`.
 
 WSL Ubuntu26.04.1 dependency installation failed with
 `sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.

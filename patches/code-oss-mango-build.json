@@ -1,6 +1,6 @@
 {
   "upstreamCommit": "661626d0e72f97806550790a98fb87116c9db825",
-  "purpose": "Do not compile or ship the local Copilot extension or CLI shim in Mango. Locked upstream core dependencies remain unchanged.",
+  "purpose": "Do not compile or ship the local Copilot extension or CLI shim in Mango. Avoid changing the parent repository Git configuration when building from an archive. Locked upstream core dependencies remain unchanged.",
   "files": [
     {
       "replacements": [
@@ -18,6 +18,15 @@
         }
       ],
       "path": "build/gulpfile.vscode.ts"
+    },
+    {
+      "path": "build/npm/postinstall.ts",
+      "replacements": [
+        {
+          "before": "\tchild_process.execSync('git config pull.rebase merges');\n\tchild_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');",
+          "after": "\t// Mango archive builds must not modify the parent repository configuration.\n\tif (fs.existsSync(path.join(root, '.git'))) {\n\t\tchild_process.execSync('git config pull.rebase merges');\n\t\tchild_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');\n\t}"
+        }
+      ]
     }
   ]
 }

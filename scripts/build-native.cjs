@@ -44,7 +44,8 @@ function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cw
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit'});if(identity.status)process.exit(identity.status);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 run(['install','--frozen-lockfile']);
-if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep/bin/rg.exe'));
+// This upstream uses ripgrep-universal for editor search; legacy ripgrep is transitive.
+if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/win32-x64/rg.exe'));
 const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit'});if(brand.status)process.exit(brand.status);
 const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit'});if(icons.status)process.exit(icons.status);
 run(['run','gulp','vscode-'+target]);
