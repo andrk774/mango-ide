@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-02T06:40:39.871Z",
+  "patches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "a180127c0f973f7f3a191345ecdb482fe27e20cb01bf63862353840bd9cc9fa0"
+    }
+  ],
+  "checks": {
+    "idempotence": true,
+    "contextMismatchRejected": true,
+    "noPartialWrite": true
+  },
+  "scope": "Isolated synthetic source copy; native runtime acceptance remains separate"
+}

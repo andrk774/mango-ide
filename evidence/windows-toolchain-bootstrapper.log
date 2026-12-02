@@ -1,0 +1,39 @@
+[8260:0001][2026-12-01T22:54:14] Assembly version: 4.12.34.54489.
+[8260:0001][2026-12-01T22:54:14] Creating new ExperimentationService
+[8260:0001][2026-12-01T22:54:14] Telemetry property VS.ABExp.Flights : lazytoolboxinit;fwlargebuffer;refactoring;spmoretempsbtn1;asloff;keybindgoldbarext;asynccsproj;vsfricheditor;completionapi
+[8260:0001][2026-12-01T22:54:14] Command line arguments = --quiet,--wait,--norestart,--nocache,--installPath,C:\BuildTools\MangoIDE,--add,Microsoft.VisualStudio.Workload.VCTools,--add,Microsoft.VisualStudio.Component.Windows11SDK.26100,--add,Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre,--add,Microsoft.VisualStudio.Component.VC.ATL.Spectre,--add,Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre,--env,_SFX_CAB_EXE_PACKAGE:C:\dev\mango-ide\.runtime\installers\vs_BuildTools.exe _SFX_CAB_EXE_ORIGINALWORKINGDIR:C:\dev\mango-ide
+[8260:0001][2026-12-01T22:54:14] C2R signature did not exist or could not be read: 
+[8260:0001][2026-12-01T22:54:14] Parent process name = vs_BuildTools
+[8260:0001][2026-12-01T22:54:14] Parent process product version = 18.12.12412.261
+[8260:0001][2026-12-01T22:54:14] CampaignId = 
+[8260:0001][2026-12-01T22:54:14] Warning: ResponseId not available in 'vs_setup_bootstrapper.config'. Trying to parse filename.
+[8260:0001][2026-12-01T22:54:14] Warning: loading config settings: -update --update --layout -offline --offline --locale --layout --originalworkingdir --installLayoutPath --env
+[8260:0001][2026-12-01T22:54:14] DownloadURL = https://aka.ms/vs/18/stable/installer
+[8260:0001][2026-12-01T22:54:14] InstallLocation = C:\Program Files (x86)\Microsoft Visual Studio\Installer
+[8260:0001][2026-12-01T22:54:14] OfflineFilePath = 
+[8260:0001][2026-12-01T22:54:14] LayoutLocation = 
+[8260:0001][2026-12-01T22:54:14] ExecutableArguments = /finalizeInstall install --in "C:\ProgramData\Microsoft\VisualStudio\Packages\_bootstrapper\vs_setup_bootstrapper_202612012254147119.json" --quiet --norestart --nocache --installPath C:\BuildTools\MangoIDE --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --add Microsoft.VisualStudio.Component.VC.ATL.Spectre --add Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre --locale ru-RU --activityId "172bb190-8471-4471-ab10-9e490edf9f83"
+[8260:0001][2026-12-01T22:54:14] OSVersion = Microsoft Windows NT 10.0.22631.0
+[8260:0001][2026-12-01T22:54:14] Starting to detect the existing VS and .NET...
+[8260:0001][2026-12-01T22:54:14] Finished detecting the existing VS and .Net
+[8260:000b][2026-12-01T22:54:14] Authentication Environment variable setting value: null
+[8260:000b][2026-12-01T22:54:14] Authenticate: True
+[8260:0019][2026-12-01T22:54:15] Download requested: https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json
+[8260:001a][2026-12-01T22:54:15] Attempting download 'https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json' using engine 'WebClient'
+[8260:001a][2026-12-01T22:54:15] ManifestVerifier Result: Success
+[8260:001a][2026-12-01T22:54:15] Download of 'https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json' succeeded using engine 'WebClient'
+[8260:000b][2026-12-01T22:54:15] ManifestVerifier Result: Success
+[8260:000b][2026-12-01T22:54:15] Comparing client version '4.12.34.302448642' to autoSelfUpdateMinVersion '4.12.34.302448642'
+[8260:000b][2026-12-01T22:54:15] Current OptIn value is 1
+[8260:0017][2026-12-01T22:54:16] Telemetry property VS.ABExp.Flights : lazytoolboxinit;fwlargebuffer;refactoring;spmoretempsbtn1;asloff;keybindgoldbarext;asynccsproj;vsfricheditor;completionapi;4f604693:30775293
+[8260:001b][2026-12-01T22:54:16] Download requested: https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json
+[8260:001a][2026-12-01T22:54:16] Attempting download 'https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json' using engine 'WebClient'
+[8260:001a][2026-12-01T22:54:16] ManifestVerifier Result: Success
+[8260:001a][2026-12-01T22:54:16] Download of 'https://download.visualstudio.microsoft.com/download/pr/ffd15121-bf24-4e19-b5af-d6dd971f2cae/6b71e99111053b7d920fc8eb1c63b6f8/latestinstaller.json' succeeded using engine 'WebClient'
+[8260:000b][2026-12-01T22:54:16] ManifestVerifier Result: Success
+[8260:000b][2026-12-01T22:54:16] Comparing client version '4.12.34.302448642' to autoSelfUpdateMinVersion '4.12.34.302448642'
+[8260:000b][2026-12-01T22:54:16] Starting VS setup process 'setup.exe' with arguments '/finalizeInstall install --in "C:\ProgramData\Microsoft\VisualStudio\Packages\_bootstrapper\vs_setup_bootstrapper_202612012254147119.json" --quiet --norestart --nocache --installPath C:\BuildTools\MangoIDE --add Microsoft.VisualStudio.Workload.VCTools --add Microsoft.VisualStudio.Component.Windows11SDK.26100 --add Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre --add Microsoft.VisualStudio.Component.VC.ATL.Spectre --add Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre --locale ru-RU --activityId "172bb190-8471-4471-ab10-9e490edf9f83"'.
+[8260:000b][2026-12-01T22:54:16] VS setup process C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe started. All done.
+[8260:000b][2026-12-01T22:54:16] Waiting for setup process to complete...
+[8260:000b][2026-12-01T23:31:14] VS setup process exited with code 0
+[8260:000b][2026-12-01T23:31:14] Bootstrapper Successfully completed.

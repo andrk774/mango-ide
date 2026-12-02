@@ -1,0 +1,2464 @@
+Using Windows SDK package tools at C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64
+Detected Visual Studio 18.12.12412.261 at C:\BuildTools\MangoIDE
+Applied Mango product identity
+ripgrep 15.0.0 (rev 3a612f88b8)
+Scope: all 56 workspace projects
+. preinstall$ node build/npm/preinstall.ts
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8-source-location.h
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8config.h
+. preinstall: Done
+✓ Lockfile passes supply-chain policies (verified 12h ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +1
++
+Progress: resolved 1, reused 0, downloaded 0, added 1, done
+.../@azure/msal-node-runtime install$ node ./copyBinaries.js
+.../node_modules/bufferutil install$ node-gyp-build
+.../node_modules/utf-8-validate install$ node-gyp-build
+.../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+.../node_modules/@vscode/deviceid install$ node-gyp rebuild
+.../@azure/msal-node-runtime install: Done
+.../node_modules/@vscode/fs-copyfile install$ node-gyp rebuild
+.../node_modules/bufferutil install: (node:24164) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/bufferutil install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/utf-8-validate install: (node:32304) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/utf-8-validate install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/deviceid install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/deviceid install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/deviceid install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@parcel/watcher install: (node:28404) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@parcel/watcher install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: gyp info it worked if it ends with ok
+.../node_modules/bufferutil install: gyp info using node-gyp@12.3.0
+.../node_modules/bufferutil install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/fs-copyfile install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/fs-copyfile install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/fs-copyfile install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/utf-8-validate install: gyp info it worked if it ends with ok
+.../node_modules/utf-8-validate install: gyp info using node-gyp@12.3.0
+.../node_modules/utf-8-validate install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@parcel/watcher install: gyp info it worked if it ends with ok
+.../node_modules/@parcel/watcher install: gyp info using node-gyp@12.3.0
+.../node_modules/@parcel/watcher install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/deviceid install: (node:22848) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/deviceid install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: (node:1584) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/bufferutil install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/fs-copyfile install: (node:10008) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/fs-copyfile install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/utf-8-validate install: (node:3156) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/utf-8-validate install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/deviceid install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@parcel/watcher install: (node:7220) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@parcel/watcher install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/fs-copyfile install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/utf-8-validate install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@parcel/watcher install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/deviceid install: 
+.../node_modules/bufferutil install: 
+.../node_modules/@vscode/fs-copyfile install: 
+.../node_modules/utf-8-validate install: 
+.../node_modules/@parcel/watcher install: 
+.../node_modules/@vscode/fs-copyfile install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/fs-copyfile install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/fs-copyfile install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/deviceid install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/deviceid install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/deviceid install: gyp info find VS run with --verbose for detailed information
+.../node_modules/bufferutil install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/bufferutil install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/bufferutil install: gyp info find VS run with --verbose for detailed information
+.../node_modules/utf-8-validate install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/utf-8-validate install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/utf-8-validate install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@parcel/watcher install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@parcel/watcher install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@parcel/watcher install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args [
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-f',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build\\config.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args ]
+.../node_modules/@vscode/deviceid install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/deviceid install: gyp info spawn args [
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-f',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build\\config.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/deviceid install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@parcel/watcher install: gyp info spawn args [
+.../node_modules/utf-8-validate install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/utf-8-validate install: gyp info spawn args [
+.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/utf-8-validate install: gyp info spawn args 'binding.gyp',
+.../node_modules/utf-8-validate install: gyp info spawn args '-f',
+.../node_modules/utf-8-validate install: gyp info spawn args 'msvs',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build\\config.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/utf-8-validate install: gyp info spawn args '--depth=.',
+.../node_modules/utf-8-validate install: gyp info spawn args '--no-parallel',
+.../node_modules/utf-8-validate install: gyp info spawn args '--generator-output',
+.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/utf-8-validate install: gyp info spawn args ]
+.../node_modules/bufferutil install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'binding.gyp',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-f',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'msvs',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build\\config.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--depth=.',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--no-parallel',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--generator-output',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@parcel/watcher install: gyp info spawn args ]
+.../node_modules/bufferutil install: gyp info spawn args [
+.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/bufferutil install: gyp info spawn args 'binding.gyp',
+.../node_modules/bufferutil install: gyp info spawn args '-f',
+.../node_modules/bufferutil install: gyp info spawn args 'msvs',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build\\config.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/bufferutil install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/bufferutil install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/bufferutil install: gyp info spawn args '--depth=.',
+.../node_modules/bufferutil install: gyp info spawn args '--no-parallel',
+.../node_modules/bufferutil install: gyp info spawn args '--generator-output',
+.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build',
+.../node_modules/bufferutil install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/bufferutil install: gyp info spawn args ]
+.../node_modules/@vscode/deviceid install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/deviceid install: gyp info spawn args [
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/deviceid install: gyp info spawn args ]
+.../node_modules/bufferutil install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/bufferutil install: gyp info spawn args [
+.../node_modules/bufferutil install: gyp info spawn args 'build/binding.sln',
+.../node_modules/bufferutil install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/bufferutil install: gyp info spawn args '/nologo',
+.../node_modules/bufferutil install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/bufferutil install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/bufferutil install: gyp info spawn args ]
+.../node_modules/utf-8-validate install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/utf-8-validate install: gyp info spawn args [
+.../node_modules/utf-8-validate install: gyp info spawn args 'build/binding.sln',
+.../node_modules/utf-8-validate install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/utf-8-validate install: gyp info spawn args '/nologo',
+.../node_modules/utf-8-validate install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/utf-8-validate install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/utf-8-validate install: gyp info spawn args ]
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args [
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@parcel/watcher install: gyp info spawn args [
+.../node_modules/@parcel/watcher install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/nologo',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@parcel/watcher install: gyp info spawn args ]
+.../node_modules/bufferutil install: 
+.../node_modules/@vscode/deviceid install: 
+.../node_modules/@vscode/fs-copyfile install: 
+.../node_modules/utf-8-validate install: 
+.../node_modules/@parcel/watcher install: 
+.../node_modules/bufferutil install:   bufferutil.c
+.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
+.../node_modules/@vscode/deviceid install:   windows.cc
+.../node_modules/@vscode/fs-copyfile install: gyp info ok 
+.../node_modules/utf-8-validate install:   validation.c
+.../node_modules/@vscode/fs-copyfile install: Done
+.../node_modules/@vscode/native-watchdog install$ node-gyp rebuild
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   binding.cc
+.../node_modules/@vscode/native-watchdog install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/native-watchdog install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/native-watchdog install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/native-watchdog install: (node:35260) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/native-watchdog install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install:   win_delay_load_hook.cc
+.../node_modules/@vscode/native-watchdog install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/utf-8-validate install:   win_delay_load_hook.cc
+.../node_modules/@vscode/native-watchdog install: 
+.../node_modules/bufferutil install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.exp
+.../node_modules/bufferutil install:   Создание кода
+.../node_modules/bufferutil install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/bufferutil install:   All 6 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/bufferutil install:   Создание кода завершено
+.../node_modules/utf-8-validate install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.exp
+.../node_modules/utf-8-validate install:   Создание кода
+.../node_modules/utf-8-validate install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/utf-8-validate install:   All 5 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/utf-8-validate install:   Создание кода завершено
+.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
+.../node_modules/@vscode/deviceid install:   win_delay_load_hook.cc
+.../node_modules/bufferutil install:   bufferutil.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\\bufferutil.node
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   Watcher.cc
+.../node_modules/utf-8-validate install:   validation.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\\validation.node
+.../node_modules/bufferutil install: gyp info ok 
+.../node_modules/bufferutil install: Done
+.../node_modules/@vscode/policy-watcher install$ node-gyp rebuild
+.../node_modules/utf-8-validate install: gyp info ok 
+.../node_modules/@vscode/policy-watcher install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/policy-watcher install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/policy-watcher install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/utf-8-validate install: Done
+.../@vscode/windows-ca-certs install$ node-gyp rebuild
+.../@vscode/windows-ca-certs install: gyp info it worked if it ends with ok
+.../@vscode/windows-ca-certs install: gyp info using node-gyp@12.3.0
+.../@vscode/windows-ca-certs install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/deviceid install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.exp
+.../node_modules/@vscode/deviceid install:   Создание кода
+.../node_modules/@vscode/deviceid install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/policy-watcher install: (node:13992) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/policy-watcher install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../@vscode/windows-ca-certs install: (node:10280) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../@vscode/windows-ca-certs install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/policy-watcher install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/deviceid install:   All 97 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/deviceid install:   Создание кода завершено
+.../@vscode/windows-ca-certs install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/policy-watcher install: 
+.../node_modules/@vscode/native-watchdog install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/native-watchdog install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/native-watchdog install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/native-watchdog install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args [
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-f',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build\\config.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args ]
+.../@vscode/windows-ca-certs install: 
+.../node_modules/@vscode/deviceid install:   windows.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\\windows.node
+.../node_modules/@vscode/native-watchdog install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args [
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args ]
+.../node_modules/@vscode/deviceid install: gyp info ok 
+.../node_modules/@vscode/deviceid install: Done
+.../node_modules/@vscode/spdlog install$ node-gyp rebuild
+.../node_modules/@vscode/spdlog install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/spdlog install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/spdlog install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   Backend.cc
+.../node_modules/@vscode/spdlog install: (node:12684) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/spdlog install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/spdlog install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/native-watchdog install: 
+.../node_modules/@vscode/spdlog install: 
+.../node_modules/@vscode/policy-watcher install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/policy-watcher install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/policy-watcher install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/policy-watcher install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args [
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-f',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build\\config.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args ]
+.../@vscode/windows-ca-certs install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../@vscode/windows-ca-certs install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../@vscode/windows-ca-certs install: gyp info find VS run with --verbose for detailed information
+.../@vscode/windows-ca-certs install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../@vscode/windows-ca-certs install: gyp info spawn args [
+.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'binding.gyp',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-f',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'msvs',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-I',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build\\config.gypi',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-I',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-I',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dlibrary=shared_library',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dvisibility=default',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_engine=v8',
+.../@vscode/windows-ca-certs install: gyp info spawn args '--depth=.',
+.../@vscode/windows-ca-certs install: gyp info spawn args '--no-parallel',
+.../@vscode/windows-ca-certs install: gyp info spawn args '--generator-output',
+.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Goutput_dir=.'
+.../@vscode/windows-ca-certs install: gyp info spawn args ]
+.../node_modules/@vscode/native-watchdog install:   watchdog.cc
+.../node_modules/@vscode/policy-watcher install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args [
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args ]
+.../@vscode/windows-ca-certs install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../@vscode/windows-ca-certs install: gyp info spawn args [
+.../@vscode/windows-ca-certs install: gyp info spawn args 'build/binding.sln',
+.../@vscode/windows-ca-certs install: gyp info spawn args '/clp:Verbosity=minimal',
+.../@vscode/windows-ca-certs install: gyp info spawn args '/nologo',
+.../@vscode/windows-ca-certs install: gyp info spawn args '/nodeReuse:false',
+.../@vscode/windows-ca-certs install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../@vscode/windows-ca-certs install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   DirTree.cc
+.../node_modules/@vscode/spdlog install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/spdlog install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/spdlog install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/spdlog install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/spdlog install: gyp info spawn args [
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-f',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build\\config.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/spdlog install: gyp info spawn args ]
+.../node_modules/@vscode/policy-watcher install: 
+.../@vscode/windows-ca-certs install: 
+.../node_modules/@vscode/native-watchdog install:   win_delay_load_hook.cc
+.../node_modules/@vscode/spdlog install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/spdlog install: gyp info spawn args [
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/spdlog install: gyp info spawn args ]
+.../node_modules/@vscode/native-watchdog install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.exp
+.../node_modules/@vscode/native-watchdog install:   Создание кода
+.../node_modules/@vscode/native-watchdog install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/native-watchdog install:   All 9 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/native-watchdog install:   Создание кода завершено
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   Glob.cc
+.../node_modules/@vscode/spdlog install: 
+.../node_modules/@vscode/native-watchdog install:   watchdog.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\\watchdog.node
+.../node_modules/@vscode/policy-watcher install:   main.cc
+.../node_modules/@vscode/native-watchdog install: gyp info ok 
+.../node_modules/@vscode/native-watchdog install: Done
+.../node_modules/@vscode/sqlite3 install$ node-gyp rebuild
+.../@vscode/windows-ca-certs install:   crypt32.cc
+.../node_modules/@vscode/sqlite3 install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/sqlite3 install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/sqlite3 install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/sqlite3 install: (node:28344) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/sqlite3 install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/sqlite3 install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@vscode/sqlite3 install: 
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   Debounce.cc
+.../node_modules/@vscode/spdlog install:   main.cc
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   BSER.cc
+.../node_modules/@vscode/sqlite3 install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/sqlite3 install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/sqlite3 install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/sqlite3 install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args [
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-f',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build\\config.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   WatchmanBackend.cc
+.../node_modules/@vscode/sqlite3 install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args [
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args ]
+.../node_modules/@vscode/sqlite3 install: 
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   BruteForceBackend.cc
+.../node_modules/@vscode/sqlite3 install:   nothing.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\nothing.lib
+.../node_modules/@vscode/sqlite3 install:   unpack_sqlite_dep
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   WindowsBackend.cc
+.../node_modules/@vscode/sqlite3 install:   sqlite3.c
+.../node_modules/@vscode/policy-watcher install:   PolicyWatcher.cc
+.../node_modules/@vscode/spdlog install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
+.../@vscode/windows-ca-certs install:   win_delay_load_hook.cc
+.../node_modules/@vscode/sqlite3 install:   win_delay_load_hook.cc
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   win_utils.cc
+.../@vscode/windows-ca-certs install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.exp
+.../node_modules/@vscode/sqlite3 install:   sqlite3.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\sqlite3.lib
+.../@vscode/windows-ca-certs install:   Создание кода
+.../@vscode/windows-ca-certs install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/sqlite3 install:   backup.cc
+.../@vscode/windows-ca-certs install:   All 332 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../@vscode/windows-ca-certs install:   Создание кода завершено
+.../@vscode/windows-ca-certs install:   crypt32.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\\crypt32.node
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install:   win_delay_load_hook.cc
+.../@vscode/windows-ca-certs install: gyp info ok 
+.../@vscode/windows-ca-certs install: Done
+.../node_modules/@vscode/ripgrep postinstall$ node ./lib/postinstall.js
+.../node_modules/@vscode/ripgrep postinstall: bin/ folder already exists, exiting
+.../node_modules/@vscode/ripgrep postinstall: Done
+.../@playwright/browser-chromium install$ node install.js
+.../@playwright/browser-chromium install: Done
+.../kerberos@2.1.1/node_modules/kerberos install$ prebuild-install --runtime napi || node-gyp rebuild
+.../kerberos@2.1.1/node_modules/kerberos install: prebuild-install warn This package does not support N-API version 43.8.10
+.../node_modules/@parcel/watcher install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.exp
+.../node_modules/@parcel/watcher install:   Создание кода
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info it worked if it ends with ok
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info using node-gyp@12.3.0
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@parcel/watcher install:   Previous IPDB not found, fall back to full compilation.
+.../kerberos@2.1.1/node_modules/kerberos install: (node:11564) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../kerberos@2.1.1/node_modules/kerberos install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/@parcel/watcher install:   All 4382 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../kerberos@2.1.1/node_modules/kerberos install: 
+.../node_modules/@parcel/watcher install:   Создание кода завершено
+.../node_modules/@parcel/watcher install:   watcher.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\\watcher.node
+.../node_modules/@parcel/watcher install: gyp info ok 
+.../node_modules/@parcel/watcher install: Done
+.../node_modules/@vscode/windows-mutex install$ node-gyp rebuild
+.../node_modules/@vscode/windows-mutex install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/windows-mutex install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/windows-mutex install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/windows-mutex install: (node:27624) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@vscode/windows-mutex install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/windows-mutex install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info find VS run with --verbose for detailed information
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args [
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'binding.gyp',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-f',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'msvs',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build\\config.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dlibrary=shared_library',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dvisibility=default',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_engine=v8',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--depth=.',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--no-parallel',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--generator-output',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Goutput_dir=.'
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args ]
+.../node_modules/@vscode/windows-mutex install: 
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args [
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'build/binding.sln',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/clp:Verbosity=minimal',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/nologo',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/nodeReuse:false',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args ]
+.../node_modules/@vscode/policy-watcher install:   StringPolicy.cc
+.../kerberos@2.1.1/node_modules/kerberos install: 
+.../node_modules/@vscode/spdlog install:   logger.cc
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../node_modules/@vscode/windows-mutex install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/@vscode/windows-mutex install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/@vscode/windows-mutex install: gyp info find VS run with --verbose for detailed information
+.../node_modules/@vscode/windows-mutex install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args [
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-f',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'msvs',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build\\config.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args ]
+.../kerberos@2.1.1/node_modules/kerberos install:   kerberos.cc
+.../node_modules/@vscode/windows-mutex install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args [
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'build/binding.sln',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/nologo',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args ]
+.../node_modules/@vscode/windows-mutex install: 
+.../node_modules/@vscode/sqlite3 install:   database.cc
+.../kerberos@2.1.1/node_modules/kerberos install:   kerberos_sspi.cc
+.../node_modules/@vscode/windows-mutex install:   main.cc
+.../kerberos@2.1.1/node_modules/kerberos install:   kerberos_win32.cc
+.../node_modules/@vscode/spdlog install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
+.../kerberos@2.1.1/node_modules/kerberos install:   win_delay_load_hook.cc
+.../node_modules/@vscode/policy-watcher install:   NumberPolicy.cc
+.../kerberos@2.1.1/node_modules/kerberos install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.exp
+.../kerberos@2.1.1/node_modules/kerberos install:   Создание кода
+.../kerberos@2.1.1/node_modules/kerberos install:   Previous IPDB not found, fall back to full compilation.
+.../kerberos@2.1.1/node_modules/kerberos install:   All 1092 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../kerberos@2.1.1/node_modules/kerberos install:   Создание кода завершено
+.../kerberos@2.1.1/node_modules/kerberos install:   kerberos.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\\kerberos.node
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info ok 
+.../kerberos@2.1.1/node_modules/kerberos install: Done
+.../@vscode/windows-process-tree install$ node-gyp rebuild
+.../@vscode/windows-process-tree install: gyp info it worked if it ends with ok
+.../@vscode/windows-process-tree install: gyp info using node-gyp@12.3.0
+.../@vscode/windows-process-tree install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/@vscode/windows-mutex install:   mutex.cc
+.../@vscode/windows-process-tree install: (node:3476) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../@vscode/windows-process-tree install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../@vscode/windows-process-tree install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../@vscode/windows-process-tree install: 
+.../node_modules/@vscode/sqlite3 install:   node_sqlite3.cc
+.../@vscode/windows-process-tree install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../@vscode/windows-process-tree install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../@vscode/windows-process-tree install: gyp info find VS run with --verbose for detailed information
+.../@vscode/windows-process-tree install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../@vscode/windows-process-tree install: gyp info spawn args [
+.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-process-tree install: gyp info spawn args 'binding.gyp',
+.../@vscode/windows-process-tree install: gyp info spawn args '-f',
+.../@vscode/windows-process-tree install: gyp info spawn args 'msvs',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build\\config.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dlibrary=shared_library',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dvisibility=default',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_engine=v8',
+.../@vscode/windows-process-tree install: gyp info spawn args '--depth=.',
+.../@vscode/windows-process-tree install: gyp info spawn args '--no-parallel',
+.../@vscode/windows-process-tree install: gyp info spawn args '--generator-output',
+.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Goutput_dir=.'
+.../@vscode/windows-process-tree install: gyp info spawn args ]
+.../@vscode/windows-process-tree install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../@vscode/windows-process-tree install: gyp info spawn args [
+.../@vscode/windows-process-tree install: gyp info spawn args 'build/binding.sln',
+.../@vscode/windows-process-tree install: gyp info spawn args '/clp:Verbosity=minimal',
+.../@vscode/windows-process-tree install: gyp info spawn args '/nologo',
+.../@vscode/windows-process-tree install: gyp info spawn args '/nodeReuse:false',
+.../@vscode/windows-process-tree install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../@vscode/windows-process-tree install: gyp info spawn args ]
+.../@vscode/windows-process-tree install: 
+.../@vscode/windows-process-tree install:   addon.cc
+.../node_modules/@vscode/windows-mutex install:   win_delay_load_hook.cc
+.../node_modules/@vscode/policy-watcher install:   BooleanPolicy.cc
+.../node_modules/@vscode/spdlog install:   win_delay_load_hook.cc
+.../node_modules/@vscode/windows-mutex install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.exp
+.../node_modules/@vscode/windows-mutex install:   Создание кода
+.../node_modules/@vscode/windows-mutex install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/windows-mutex install:   All 329 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/windows-mutex install:   Создание кода завершено
+.../node_modules/@vscode/windows-mutex install:   CreateMutex.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\\CreateMutex.node
+.../node_modules/@vscode/spdlog install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.exp
+.../node_modules/@vscode/spdlog install:   Создание кода
+.../node_modules/@vscode/spdlog install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/windows-mutex install: gyp info ok 
+.../node_modules/@vscode/windows-mutex install: Done
+.../@vscode/windows-registry install$ node-gyp rebuild
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../@vscode/windows-registry install: gyp info it worked if it ends with ok
+.../@vscode/windows-registry install: gyp info using node-gyp@12.3.0
+.../@vscode/windows-registry install: gyp info using node@24.22.1 | win32 | x64
+.../@vscode/windows-registry install: (node:7084) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../@vscode/windows-registry install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../@vscode/windows-registry install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../@vscode/windows-registry install: 
+.../node_modules/@vscode/sqlite3 install:   statement.cc
+.../node_modules/@vscode/spdlog install:   All 5589 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/spdlog install:   Создание кода завершено
+.../node_modules/@vscode/spdlog install:   spdlog.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\\spdlog.node
+.../@vscode/windows-process-tree install:   cpu_worker.cc
+.../node_modules/@vscode/spdlog install: gyp info ok 
+.../node_modules/@vscode/spdlog install: Done
+.../esbuild@0.27.2/node_modules/esbuild postinstall$ node install.js
+.../@vscode/windows-registry install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../@vscode/windows-registry install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../@vscode/windows-registry install: gyp info find VS run with --verbose for detailed information
+.../@vscode/windows-registry install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../@vscode/windows-registry install: gyp info spawn args [
+.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-registry install: gyp info spawn args 'binding.gyp',
+.../@vscode/windows-registry install: gyp info spawn args '-f',
+.../@vscode/windows-registry install: gyp info spawn args 'msvs',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build\\config.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-Dlibrary=shared_library',
+.../@vscode/windows-registry install: gyp info spawn args '-Dvisibility=default',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../@vscode/windows-registry install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_engine=v8',
+.../@vscode/windows-registry install: gyp info spawn args '--depth=.',
+.../@vscode/windows-registry install: gyp info spawn args '--no-parallel',
+.../@vscode/windows-registry install: gyp info spawn args '--generator-output',
+.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build',
+.../@vscode/windows-registry install: gyp info spawn args '-Goutput_dir=.'
+.../@vscode/windows-registry install: gyp info spawn args ]
+.../esbuild@0.27.2/node_modules/esbuild postinstall: Done
+.../esbuild@0.28.1/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.28.1/node_modules/esbuild postinstall: Done
+.../node_modules/foundry-local-sdk install$ node script/install-native.cjs
+.../@vscode/windows-registry install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../@vscode/windows-registry install: gyp info spawn args [
+.../@vscode/windows-registry install: gyp info spawn args 'build/binding.sln',
+.../@vscode/windows-registry install: gyp info spawn args '/clp:Verbosity=minimal',
+.../@vscode/windows-registry install: gyp info spawn args '/nologo',
+.../@vscode/windows-registry install: gyp info spawn args '/nodeReuse:false',
+.../@vscode/windows-registry install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../@vscode/windows-registry install: gyp info spawn args ]
+.../node_modules/foundry-local-sdk install: [foundry-local] Installing native runtime libraries for win-x64 into C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\foundry-local-sdk@2.2.1_pat_a58d3162cc37cccdeaad5e196f0fad2b\node_modules\foundry-local-sdk\prebuilds\win32-x64 (mode: http)...
+.../node_modules/foundry-local-sdk install:   Microsoft.ML.OnnxRuntime: onnxruntime.dll already present, skipping download.
+.../node_modules/foundry-local-sdk install:   Microsoft.ML.OnnxRuntimeGenAI.Foundry: onnxruntime-genai.dll already present, skipping download.
+.../node_modules/foundry-local-sdk install: [foundry-local] Native runtime install complete.
+.../node_modules/foundry-local-sdk install: Done
+.../node_modules/native-is-elevated install$ node-gyp rebuild
+.../node_modules/native-is-elevated install: gyp info it worked if it ends with ok
+.../node_modules/native-is-elevated install: gyp info using node-gyp@12.3.0
+.../node_modules/native-is-elevated install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/native-is-elevated install: (node:34404) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/native-is-elevated install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/native-is-elevated install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../@vscode/windows-registry install: 
+.../node_modules/native-is-elevated install: 
+.../node_modules/@vscode/policy-watcher install:   UnionPolicy.cc
+.../@vscode/windows-registry install:   winregistry.cc
+.../node_modules/native-is-elevated install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/native-is-elevated install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/native-is-elevated install: gyp info find VS run with --verbose for detailed information
+.../node_modules/native-is-elevated install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/native-is-elevated install: gyp info spawn args [
+.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/native-is-elevated install: gyp info spawn args 'binding.gyp',
+.../node_modules/native-is-elevated install: gyp info spawn args '-f',
+.../node_modules/native-is-elevated install: gyp info spawn args 'msvs',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build\\config.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/native-is-elevated install: gyp info spawn args '--depth=.',
+.../node_modules/native-is-elevated install: gyp info spawn args '--no-parallel',
+.../node_modules/native-is-elevated install: gyp info spawn args '--generator-output',
+.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/native-is-elevated install: gyp info spawn args ]
+.../node_modules/native-is-elevated install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/native-is-elevated install: gyp info spawn args [
+.../node_modules/native-is-elevated install: gyp info spawn args 'build/binding.sln',
+.../node_modules/native-is-elevated install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/native-is-elevated install: gyp info spawn args '/nologo',
+.../node_modules/native-is-elevated install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/native-is-elevated install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/native-is-elevated install: gyp info spawn args ]
+.../node_modules/native-is-elevated install: 
+.../@vscode/windows-registry install:   win_delay_load_hook.cc
+.../@vscode/windows-registry install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.exp
+.../@vscode/windows-registry install:   Создание кода
+.../@vscode/windows-registry install:   Previous IPDB not found, fall back to full compilation.
+.../@vscode/windows-registry install:   All 107 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../@vscode/windows-registry install:   Создание кода завершено
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../@vscode/windows-registry install:   winregistry.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\\winregistry.node
+.../@vscode/windows-process-tree install:   process.cc
+.../node_modules/native-is-elevated install:   iselevated.cc
+.../@vscode/windows-registry install: gyp info ok 
+.../@vscode/windows-registry install: Done
+.../node_modules/native-keymap install$ node-gyp rebuild
+.../node_modules/native-keymap install: gyp info it worked if it ends with ok
+.../node_modules/native-keymap install: gyp info using node-gyp@12.3.0
+.../node_modules/native-keymap install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/native-keymap install: (node:25184) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/native-keymap install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/native-keymap install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/native-keymap install: 
+.../node_modules/native-is-elevated install:   win_delay_load_hook.cc
+.../node_modules/@vscode/sqlite3 install:   win_delay_load_hook.cc
+.../node_modules/native-is-elevated install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.exp
+.../node_modules/native-is-elevated install:   Создание кода
+.../node_modules/native-is-elevated install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/native-is-elevated install:   All 5 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/native-is-elevated install:   Создание кода завершено
+.../node_modules/native-is-elevated install:   iselevated.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\\iselevated.node
+.../node_modules/native-keymap install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/native-keymap install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/native-keymap install: gyp info find VS run with --verbose for detailed information
+.../node_modules/native-keymap install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/native-keymap install: gyp info spawn args [
+.../node_modules/native-keymap install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/native-keymap install: gyp info spawn args 'binding.gyp',
+.../node_modules/native-keymap install: gyp info spawn args '-f',
+.../node_modules/native-keymap install: gyp info spawn args 'msvs',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-keymap@3.3.9\\node_modules\\native-keymap\\build\\config.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/native-keymap install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/native-keymap install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-keymap@3.3.9\\node_modules\\native-keymap',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/native-keymap install: gyp info spawn args '--depth=.',
+.../node_modules/native-keymap install: gyp info spawn args '--no-parallel',
+.../node_modules/native-keymap install: gyp info spawn args '--generator-output',
+.../node_modules/native-keymap install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-keymap@3.3.9\\node_modules\\native-keymap\\build',
+.../node_modules/native-keymap install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/native-keymap install: gyp info spawn args ]
+.../node_modules/native-is-elevated install: gyp info ok 
+.../node_modules/native-is-elevated install: Done
+.../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+.../node_modules/node-pty install: > Removing prebuilds and rebuilding because npm_config_build_from_source is set
+.../node_modules/node-pty install: gyp info it worked if it ends with ok
+.../node_modules/node-pty install: gyp info using node-gyp@12.3.0
+.../node_modules/node-pty install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/native-keymap install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/native-keymap install: gyp info spawn args [
+.../node_modules/native-keymap install: gyp info spawn args 'build/binding.sln',
+.../node_modules/native-keymap install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/native-keymap install: gyp info spawn args '/nologo',
+.../node_modules/native-keymap install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/native-keymap install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/native-keymap install: gyp info spawn args ]
+.../node_modules/node-pty install: (node:31460) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/node-pty install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/node-pty install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/node-pty install: 
+.../node_modules/native-keymap install: 
+.../node_modules/@vscode/sqlite3 install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.exp
+.../node_modules/@vscode/sqlite3 install:   Создание кода
+.../node_modules/@vscode/sqlite3 install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/policy-watcher install:   win_delay_load_hook.cc
+.../node_modules/native-keymap install:   string_conversion.cc
+.../@vscode/windows-process-tree install:   process_worker.cc
+.../node_modules/native-keymap install:   keymapping.cc
+.../node_modules/@vscode/policy-watcher install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.exp
+.../node_modules/@vscode/policy-watcher install:   Создание кода
+.../node_modules/node-pty install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/node-pty install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/node-pty install: gyp info find VS run with --verbose for detailed information
+.../node_modules/node-pty install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/node-pty install: gyp info spawn args [
+.../node_modules/node-pty install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/node-pty install: gyp info spawn args 'binding.gyp',
+.../node_modules/node-pty install: gyp info spawn args '-f',
+.../node_modules/node-pty install: gyp info spawn args 'msvs',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\node-pty@1.2.0-beta.18\\node_modules\\node-pty\\build\\config.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/node-pty install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/node-pty install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\node-pty@1.2.0-beta.18\\node_modules\\node-pty',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/node-pty install: gyp info spawn args '--depth=.',
+.../node_modules/node-pty install: gyp info spawn args '--no-parallel',
+.../node_modules/node-pty install: gyp info spawn args '--generator-output',
+.../node_modules/node-pty install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\node-pty@1.2.0-beta.18\\node_modules\\node-pty\\build',
+.../node_modules/node-pty install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/node-pty install: gyp info spawn args ]
+.../node_modules/@vscode/policy-watcher install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/node-pty install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/node-pty install: gyp info spawn args [
+.../node_modules/node-pty install: gyp info spawn args 'build/binding.sln',
+.../node_modules/node-pty install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/node-pty install: gyp info spawn args '/nologo',
+.../node_modules/node-pty install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/node-pty install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/node-pty install: gyp info spawn args ]
+.../node_modules/node-pty install: 
+.../node_modules/@vscode/policy-watcher install:   All 1054 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/policy-watcher install:   Создание кода завершено
+.../node_modules/native-keymap install:   keyboard_win.cc
+.../node_modules/@vscode/policy-watcher install:   vscode-policy-watcher.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\\vscode-policy-watcher.node
+.../node_modules/@vscode/sqlite3 install:   All 5071 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/@vscode/sqlite3 install:   Создание кода завершено
+.../node_modules/@vscode/policy-watcher install: gyp info ok 
+.../node_modules/@vscode/policy-watcher install: Done
+.../node_modules/windows-foreground-love install$ node-gyp rebuild
+.../node_modules/windows-foreground-love install: gyp info it worked if it ends with ok
+.../node_modules/windows-foreground-love install: gyp info using node-gyp@12.3.0
+.../node_modules/windows-foreground-love install: gyp info using node@24.22.1 | win32 | x64
+.../node_modules/windows-foreground-love install: (node:27704) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/windows-foreground-love install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/native-keymap install:   win_delay_load_hook.cc
+.../node_modules/node-pty install:   conpty.cc
+.../node_modules/windows-foreground-love install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
+.../node_modules/windows-foreground-love install: 
+.../node_modules/@vscode/sqlite3 install:   vscode-sqlite3.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\vscode-sqlite3.node
+.../node_modules/native-keymap install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-keymap@3.3.9\node_modules\native-keymap\build\Release\keymapping.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-keymap@3.3.9\node_modules\native-keymap\build\Release\keymapping.exp
+.../node_modules/native-keymap install:   Создание кода
+.../node_modules/native-keymap install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/@vscode/sqlite3 install: gyp info ok 
+.../node_modules/@vscode/sqlite3 install: Done
+.../@azure/msal-node-extensions install$ exit 0
+.../@azure/msal-node-extensions install: Done
+.../node_modules/native-keymap install:   All 162 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/native-keymap install:   Создание кода завершено
+.../@vscode/windows-process-tree install:   process_commandline.cc
+.../node_modules/native-keymap install:   keymapping.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-keymap@3.3.9\node_modules\native-keymap\build\Release\\keymapping.node
+.../node_modules/windows-foreground-love install: gyp info find VS using VS2026 (18.12.12412.261) found at:
+.../node_modules/windows-foreground-love install: gyp info find VS "C:\BuildTools\MangoIDE"
+.../node_modules/windows-foreground-love install: gyp info find VS run with --verbose for detailed information
+.../node_modules/windows-foreground-love install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
+.../node_modules/windows-foreground-love install: gyp info spawn args [
+.../node_modules/windows-foreground-love install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'binding.gyp',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-f',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'msvs',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-I',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\windows-foreground-love@0.6.1\\node_modules\\windows-foreground-love\\build\\config.gypi',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-I',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-I',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\windows-foreground-love@0.6.1\\node_modules\\windows-foreground-love',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/windows-foreground-love install: gyp info spawn args '--depth=.',
+.../node_modules/windows-foreground-love install: gyp info spawn args '--no-parallel',
+.../node_modules/windows-foreground-love install: gyp info spawn args '--generator-output',
+.../node_modules/windows-foreground-love install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\windows-foreground-love@0.6.1\\node_modules\\windows-foreground-love\\build',
+.../node_modules/windows-foreground-love install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/windows-foreground-love install: gyp info spawn args ]
+.../node_modules/native-keymap install: gyp info ok 
+.../node_modules/native-keymap install: Done
+.../node_modules/windows-foreground-love install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
+.../node_modules/windows-foreground-love install: gyp info spawn args [
+.../node_modules/windows-foreground-love install: gyp info spawn args 'build/binding.sln',
+.../node_modules/windows-foreground-love install: gyp info spawn args '/clp:Verbosity=minimal',
+.../node_modules/windows-foreground-love install: gyp info spawn args '/nologo',
+.../node_modules/windows-foreground-love install: gyp info spawn args '/nodeReuse:false',
+.../node_modules/windows-foreground-love install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
+.../node_modules/windows-foreground-love install: gyp info spawn args ]
+.../node_modules/windows-foreground-love install: 
+.../node_modules/windows-foreground-love install:   foreground-love.cc
+.../node_modules/node-pty install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\src\win\conpty.cc(418): warning C6387: "siEx.lpAttributeList" может быть равен "0":  это не соответствует спецификации функции "UpdateProcThreadAttribute". : Lines: 330, 331, 337, 338, 345, 350, 351, 352, 353, 354, 355, 357, 359, 360, 361, 359, 364, 367, 368, 371, 372, 375, 376, 385, 386, 388, 389, 397, 392, 400, 401, 402, 403, 404, 405, 407, 408, 409, 410, 412, 413, 418 [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\conpty.vcxproj]
+.../node_modules/node-pty install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\src\win\conpty.cc(452): warning C6387: "siEx.lpAttributeList" может быть равен "0":  это не соответствует спецификации функции "DeleteProcThreadAttributeList". Самое раннее расположение, где это могло произойти, см. в строке 418: Lines: 330, 331, 337, 338, 345, 350, 351, 352, 353, 354, 355, 357, 359, 360, 361, 359, 364, 367, 368, 371, 372, 375, 376, 385, 386, 388, 389, 397, 392, 400, 401, 402, 403, 404, 405, 407, 408, 409, 410, 412, 413, 418, 425, 432, 433, 445, 452 [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\conpty.vcxproj]
+.../node_modules/windows-foreground-love install:   win_delay_load_hook.cc
+.../node_modules/windows-foreground-love install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\windows-foreground-love@0.6.1\node_modules\windows-foreground-love\build\Release\foreground_love.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\windows-foreground-love@0.6.1\node_modules\windows-foreground-love\build\Release\foreground_love.exp
+.../node_modules/node-pty install:   path_util.cc
+.../node_modules/windows-foreground-love install:   Создание кода
+.../node_modules/windows-foreground-love install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/windows-foreground-love install:   All 5 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/windows-foreground-love install:   Создание кода завершено
+.../node_modules/windows-foreground-love install:   foreground_love.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\windows-foreground-love@0.6.1\node_modules\windows-foreground-love\build\Release\\foreground_love.node
+.../node_modules/windows-foreground-love install: gyp info ok 
+.../node_modules/windows-foreground-love install: Done
+.../@vscode/windows-process-tree install:   win_delay_load_hook.cc
+.../@vscode/windows-process-tree install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.exp
+.../@vscode/windows-process-tree install:   Создание кода
+.../@vscode/windows-process-tree install:   Previous IPDB not found, fall back to full compilation.
+.../@vscode/windows-process-tree install:   All 472 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../@vscode/windows-process-tree install:   Создание кода завершено
+.../@vscode/windows-process-tree install:   windows_process_tree.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\\windows_process_tree.node
+.../@vscode/windows-process-tree install: gyp info ok 
+.../@vscode/windows-process-tree install: Done
+.../node_modules/node-pty install:   win_delay_load_hook.cc
+.../node_modules/node-pty install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty.exp
+.../node_modules/node-pty install:   Создание кода
+.../node_modules/node-pty install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/node-pty install:   All 1100 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/node-pty install:   Создание кода завершено
+.../node_modules/node-pty install:   conpty.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\\conpty.node
+.../node_modules/node-pty install:   conpty_console_list.cc
+.../node_modules/node-pty install:   win_delay_load_hook.cc
+.../node_modules/node-pty install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty_console_list.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty_console_list.exp
+.../node_modules/node-pty install:   Создание кода
+.../node_modules/node-pty install:   Previous IPDB not found, fall back to full compilation.
+.../node_modules/node-pty install:   All 251 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+.../node_modules/node-pty install:   Создание кода завершено
+.../node_modules/node-pty install:   conpty_console_list.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\\conpty_console_list.node
+.../node_modules/node-pty install: gyp info ok 
+.../node_modules/node-pty install: Done
+.../node_modules/node-pty postinstall$ node scripts/post-install.js
+.../node_modules/node-pty postinstall: > Cleaning release folder...
+.../node_modules/node-pty postinstall: > Moving conpty.dll...
+.../node_modules/node-pty postinstall:   Using os.arch(): x64
+.../node_modules/node-pty postinstall:   Found version 1.25.260303002
+.../node_modules/node-pty postinstall:   Copying C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\third_party\conpty\1.25.260303002\win10-x64\conpty.dll -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty\conpty.dll
+.../node_modules/node-pty postinstall:   Copying C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\third_party\conpty\1.25.260303002\win10-x64\OpenConsole.exe -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\node-pty@1.2.0-beta.18\node_modules\node-pty\build\Release\conpty\OpenConsole.exe
+.../node_modules/node-pty postinstall: Done
+extensions/copilot postinstall$ tsx ./script/postinstall.ts
+. postinstall$ node build/npm/postinstall.ts
+. postinstall: [.] Running 2 native pnpm installs in parallel...
+. postinstall: [build] Installing dependencies...
+. postinstall: [remote] Installing dependencies...
+. postinstall: [build] Scope: all 3 workspace projects
+. postinstall: [build] Already up to date
+. postinstall: [build] Done in 98ms using pnpm v12.16.0
+. postinstall: [remote] Scope: all 2 workspace projects
+. postinstall: [remote] Already up to date
+. postinstall: [remote] Done in 102ms using pnpm v12.16.0
+. postinstall: [.] Running 0 pnpm installs with concurrency 8...
+. postinstall: Done
+extensions/copilot postinstall: Done
+Done in 1m 0.6s using pnpm v12.16.0
+ripgrep 15.0.0 (rev 3a612f88b8)
+Applied Mango product identity and copied built-in extension. Binary icons are a separate required branding step.
+Generated original Mango ICO/PNG/ICNS and installer wizard resources
+[11:41:51] Using gulpfile C:\dev\mango-ide\vendor\code-oss\gulpfile.mjs
+[11:41:51] Starting 'vscode-win32-x64'...
+[11:41:51] Starting [36mcopy-codicons[39m ...
+[11:41:51] Finished [36mcopy-codicons[39m after [35m2 ms[39m
+[11:41:51] Starting [36mclean-extensions-build[39m ...
+[11:41:51] Finished [36mclean-extensions-build[39m after [35m94 ms[39m
+[11:41:51] Starting [36mbundle-marketplace-extensions-build[39m ...
+[11:41:51] Finished [36mbundle-marketplace-extensions-build[39m after [35m5 ms[39m
+[11:41:51] Starting [36mbundle-non-native-extensions-build[39m ...
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\configuration-editing\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\debug-auto-launch\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\css-language-features\server\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\debug-server-ready\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\github\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\grunt\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\html-language-features\client\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\github-authentication\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\extension-editing\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\css-language-features\client\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\tunnel-forwarding\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\git-base\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\gulp\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\json-language-features\client\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\emmet\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\simple-browser\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\merge-conflict\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\npm\tsconfig.json with 0 errors.
+[11:41:53] Bundled extension: [33mtunnel-forwarding\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mhtml-language-features\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mgithub-authentication\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mgithub\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mreferences-view\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mmarkdown-math\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mipynb\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mmermaid-markdown-features\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mgrunt\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33memmet\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mcss-language-features\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mextension-editing\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mgit-base\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mdebug-auto-launch\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mconfiguration-editing\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mdebug-server-ready\esbuild.mts[39m with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\json-language-features\server\tsconfig.json with 0 errors.
+[11:41:53] Bundled extension: [33msearch-result\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mgulp\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33mjake\esbuild.mts[39m with 0 errors.
+[11:41:53] Bundled extension: [33msimple-browser\esbuild.mts[39m with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\typescript-language-features\tsconfig.json with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-math\tsconfig.json with 0 errors.
+[11:41:53] Bundled extension: [33mphp-language-features\esbuild.mts[39m with 0 errors.
+[11:41:53] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\html-language-features\server\tsconfig.json with 0 errors.
+[11:41:54] Bundled extension: [33mterminal-suggest\esbuild.mts[39m with 0 errors.
+[11:41:54] Bundled extension: [33mnpm\esbuild.mts[39m with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\references-view\tsconfig.json with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\mermaid-markdown-features\tsconfig.json with 0 errors.
+[11:41:54] Bundled extension: [33mtypescript-language-features\esbuild.mts[39m with 0 errors.
+[11:41:54] Bundled extension: [33mjson-language-features\esbuild.mts[39m with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\terminal-suggest\tsconfig.json with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\php-language-features\tsconfig.json with 0 errors.
+[11:41:54] Bundled extension: [33mmerge-conflict\esbuild.mts[39m with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\jake\tsconfig.json with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\ipynb\tsconfig.json with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\search-result\tsconfig.json with 0 errors.
+[11:41:54] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\tsconfig.json with 0 errors.
+[11:41:55] Bundled extension: [33mmarkdown-language-features\esbuild.mts[39m with 0 errors.
+[11:42:04] Finished [36mbundle-non-native-extensions-build[39m after [35m13506 ms[39m
+[11:42:04] Starting [36mcompile-non-native-extensions-build[39m ...
+[11:42:04] Finished [36mcompile-non-native-extensions-build[39m after [35m0 ms[39m
+[11:42:04] Starting [36mcompile-extension-media-build[39m ...
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\simple-browser\esbuild.webview.mts with 0 errors.
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\esbuild.webview.mts with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\ipynb\notebook-src\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\notebook-renderers\esbuild.notebook.mts with 0 errors.
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\ipynb\esbuild.notebook.mts with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\simple-browser\preview-src\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\markdown-editor-src\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-math\esbuild.notebook.mts with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\notebook\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-math\notebook\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\preview-src\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\esbuild.notebook.mts with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\notebook-renderers\tsconfig.json with 0 errors.
+[11:42:05] Finished [32mtypechecking extension media (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\mermaid-markdown-features\preview-src\tsconfig.json with 0 errors.
+[11:42:06] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\mermaid-markdown-features\esbuild.webview.mts with 0 errors.
+[11:42:09] Finished [32mesbuilding extension media[39m C:\dev\mango-ide\vendor\code-oss\extensions\markdown-language-features\esbuild.markdownEditor.mts with 0 errors.
+[11:42:09] Finished [36mcompile-extension-media-build[39m after [35m4652 ms[39m
+[11:42:09] Starting [36mbuild-date-file[39m ...
+[11:42:09] Finished [36mbuild-date-file[39m after [35m47 ms[39m
+[11:42:09] Starting [36mesbuild-bundle-win32-x64[39m ...
+[clean] out-vscode
+[bundle] src → out-vscode (target: desktop) (nls)
+[nls] Extracted 33898 messages from 2566 modules
+[bundle] Syntax check passed for 17 post-processed JS files
+[resources] Copying to C:\dev\mango-ide\vendor\code-oss\out-vscode for target 'desktop'...
+[resources] Copied 250 files
+[standalone] Compiling 3 standalone files...
+[standalone] Done
+[bundle] Done in 140095ms (26 bundles)
+
+✓ Total: 140170ms
+[11:44:32] Finished [36mesbuild-bundle-win32-x64[39m after [35m142448 ms[39m
+[11:44:32] Starting [36mcompile-native-extensions-build[39m ...
+[11:44:32] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\git\tsconfig.json with 0 errors.
+[11:44:32] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\microsoft-authentication\tsconfig.json with 0 errors.
+[11:44:32] Bundled extension: [33mgit\esbuild.mts[39m with 0 errors.
+[11:44:32] Bundled extension: [33mmicrosoft-authentication\esbuild.mts[39m with 0 errors.
+[11:44:34] Finished [36mcompile-native-extensions-build[39m after [35m2367 ms[39m
+[11:44:34] Starting [36mclean-vscode-win32-x64[39m ...
+[11:44:35] Finished [36mclean-vscode-win32-x64[39m after [35m626 ms[39m
+[11:44:35] Starting [36mpackage-win32-x64[39m ...
+[11:45:49] Finished [36mpackage-win32-x64[39m after [35m74074 ms[39m
+[11:45:49] Starting [36m<anonymous>[39m ...
+[11:45:52] Finished [36m<anonymous>[39m after [35m3393 ms[39m
+[11:45:52] Starting [36mvscode-win32-x64-ci[39m ...
+Generated 74 main Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2.
+Generated 163 extension-host Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\extension-host\v24.22.1-x64-f7f3bcf2.
+Generated 2 shared-process Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\shared-process\v24.22.1-x64-f7f3bcf2.
+Generated 21 pty-host Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\pty-host\v24.22.1-x64-f7f3bcf2.
+Generated 304 agent-host Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\agent-host\v24.22.1-x64-f7f3bcf2.
+Generated 564 total Node.js compile cache entries in C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache.
+[11:46:06] Finished [36mvscode-win32-x64-ci[39m after [35m14158 ms[39m
+[11:46:06] Starting [36mvscode-win32-x64[39m ...
+[11:46:06] Finished [36mvscode-win32-x64[39m after [35m0 ms[39m
+[11:46:06] Finished 'vscode-win32-x64' after 4.25 min
+[11:46:09] Using gulpfile C:\dev\mango-ide\vendor\code-oss\gulpfile.mjs
+[11:46:09] Starting 'vscode-win32-x64-user-setup'...
+[11:46:09] Starting [36mclean-user-setup[39m ...
+[11:46:09] Finished [36mclean-user-setup[39m after [35m2 ms[39m
+[11:46:09] Starting [36mvscode-win32-x64-user-setup[39m ...
+Inno Setup 6 Command-Line Compiler
+Copyright (C) 1997-2025 Jordan Russell. All rights reserved.
+Portions Copyright (C) 2000-2025 Martijn Laan. All rights reserved.
+Portions Copyright (C) 2001-2004 Alex Yackimoff. All rights reserved.
+https://www.innosetup.com
+
+Compiler engine version: Inno Setup 6.4.1
+
+Preprocessing
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\ISPPBuiltins.iss
+Parsing [Setup] section, line 8
+Parsing [Setup] section, line 9
+Parsing [Setup] section, line 10
+Parsing [Setup] section, line 11
+Parsing [Setup] section, line 13
+Parsing [Setup] section, line 14
+Parsing [Setup] section, line 15
+Parsing [Setup] section, line 16
+Parsing [Setup] section, line 17
+Parsing [Setup] section, line 18
+Parsing [Setup] section, line 19
+Parsing [Setup] section, line 20
+Parsing [Setup] section, line 21
+Parsing [Setup] section, line 22
+Parsing [Setup] section, line 23
+Parsing [Setup] section, line 24
+Parsing [Setup] section, line 25
+Parsing [Setup] section, line 26
+Parsing [Setup] section, line 27
+Parsing [Setup] section, line 28
+Parsing [Setup] section, line 29
+Parsing [Setup] section, line 30
+Parsing [Setup] section, line 31
+Parsing [Setup] section, line 32
+Parsing [Setup] section, line 33
+Parsing [Setup] section, line 34
+Parsing [Setup] section, line 39
+Parsing [Setup] section, line 46
+Parsing [Setup] section, line 47
+Reading file (WizardImageFile)
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-100.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-125.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-150.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-175.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-200.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-225.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-big-250.bmp
+Reading file (WizardSmallImageFile)
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-100.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-125.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-150.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-175.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-200.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-225.bmp
+   Reading file: c:\dev\mango-ide\vendor\code-oss\resources\win32\inno-small-250.bmp
+Preparing Setup program executable
+   Updating icons (SETUP.E32)
+   Updating version info (SETUP.E32)
+Determining language code pages
+Parsing [Languages] section, line 53
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Default.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.en.isl
+Parsing [Languages] section, line 54
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\German.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.de.isl
+Parsing [Languages] section, line 55
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Spanish.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.es.isl
+Parsing [Languages] section, line 56
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\French.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.fr.isl
+Parsing [Languages] section, line 57
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Italian.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.it.isl
+Parsing [Languages] section, line 58
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Japanese.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ja.isl
+Parsing [Languages] section, line 59
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Russian.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ru.isl
+Parsing [Languages] section, line 60
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.ko.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ko.isl
+Parsing [Languages] section, line 61
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.zh-cn.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.zh-cn.isl
+Parsing [Languages] section, line 62
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.zh-tw.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.zh-tw.isl
+Parsing [Languages] section, line 63
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\BrazilianPortuguese.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.pt-br.isl
+Parsing [Languages] section, line 64
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.hu.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.hu.isl
+Parsing [Languages] section, line 65
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Turkish.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.tr.isl
+   Messages in script file
+Reading default messages from Default.isl
+Parsing [Languages] section, line 53
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Default.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.en.isl
+Parsing [Languages] section, line 54
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1252
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\German.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.de.isl
+Parsing [Languages] section, line 55
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1252
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Spanish.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.es.isl
+Parsing [Languages] section, line 56
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1252
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\French.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.fr.isl
+Parsing [Languages] section, line 57
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1252
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Italian.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.it.isl
+Parsing [Languages] section, line 58
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 932
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Japanese.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ja.isl
+Parsing [Languages] section, line 59
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1251
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Russian.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ru.isl
+Parsing [Languages] section, line 60
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.ko.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.ko.isl
+Parsing [Languages] section, line 61
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.zh-cn.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.zh-cn.isl
+Parsing [Languages] section, line 62
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.zh-tw.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.zh-tw.isl
+Parsing [Languages] section, line 63
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1252
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\BrazilianPortuguese.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.pt-br.isl
+Parsing [Languages] section, line 64
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\Default.hu.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.hu.isl
+Parsing [Languages] section, line 65
+   Reading file: C:\dev\mango-ide\vendor\code-oss\LICENSE.txt
+   Conversion code page: 1254
+   Reading file: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\innosetup@6.4.1\node_modules\innosetup\bin\Languages\Turkish.isl
+   Reading file: C:\dev\mango-ide\vendor\code-oss\build\win32\i18n\messages.tr.isl
+Parsing [LangOptions], [Messages], and [CustomMessages] sections
+   Messages in script file
+Reading [Code] section
+Parsing [Tasks] section, line 84
+Parsing [Tasks] section, line 85
+Parsing [Tasks] section, line 86
+Parsing [Tasks] section, line 87
+Parsing [Tasks] section, line 88
+Parsing [Tasks] section, line 89
+Parsing [Tasks] section, line 90
+Parsing [Dirs] section, line 93
+Parsing [Icons] section, line 119
+Parsing [Icons] section, line 120
+Parsing [Icons] section, line 121
+Parsing [Registry] section, line 134
+Parsing [Registry] section, line 135
+Parsing [Registry] section, line 136
+Parsing [Registry] section, line 137
+Parsing [Registry] section, line 138
+Parsing [Registry] section, line 139
+Parsing [Registry] section, line 140
+Parsing [Registry] section, line 142
+Parsing [Registry] section, line 143
+Parsing [Registry] section, line 144
+Parsing [Registry] section, line 145
+Parsing [Registry] section, line 146
+Parsing [Registry] section, line 147
+Parsing [Registry] section, line 148
+Parsing [Registry] section, line 150
+Parsing [Registry] section, line 151
+Parsing [Registry] section, line 152
+Parsing [Registry] section, line 153
+Parsing [Registry] section, line 154
+Parsing [Registry] section, line 155
+Parsing [Registry] section, line 156
+Parsing [Registry] section, line 158
+Parsing [Registry] section, line 159
+Parsing [Registry] section, line 160
+Parsing [Registry] section, line 161
+Parsing [Registry] section, line 162
+Parsing [Registry] section, line 163
+Parsing [Registry] section, line 164
+Parsing [Registry] section, line 166
+Parsing [Registry] section, line 167
+Parsing [Registry] section, line 168
+Parsing [Registry] section, line 169
+Parsing [Registry] section, line 170
+Parsing [Registry] section, line 171
+Parsing [Registry] section, line 172
+Parsing [Registry] section, line 174
+Parsing [Registry] section, line 175
+Parsing [Registry] section, line 176
+Parsing [Registry] section, line 177
+Parsing [Registry] section, line 178
+Parsing [Registry] section, line 179
+Parsing [Registry] section, line 180
+Parsing [Registry] section, line 182
+Parsing [Registry] section, line 183
+Parsing [Registry] section, line 184
+Parsing [Registry] section, line 185
+Parsing [Registry] section, line 186
+Parsing [Registry] section, line 187
+Parsing [Registry] section, line 188
+Parsing [Registry] section, line 190
+Parsing [Registry] section, line 191
+Parsing [Registry] section, line 192
+Parsing [Registry] section, line 193
+Parsing [Registry] section, line 194
+Parsing [Registry] section, line 195
+Parsing [Registry] section, line 196
+Parsing [Registry] section, line 198
+Parsing [Registry] section, line 199
+Parsing [Registry] section, line 200
+Parsing [Registry] section, line 201
+Parsing [Registry] section, line 202
+Parsing [Registry] section, line 203
+Parsing [Registry] section, line 204
+Parsing [Registry] section, line 206
+Parsing [Registry] section, line 207
+Parsing [Registry] section, line 208
+Parsing [Registry] section, line 209
+Parsing [Registry] section, line 210
+Parsing [Registry] section, line 211
+Parsing [Registry] section, line 212
+Parsing [Registry] section, line 214
+Parsing [Registry] section, line 215
+Parsing [Registry] section, line 216
+Parsing [Registry] section, line 217
+Parsing [Registry] section, line 218
+Parsing [Registry] section, line 219
+Parsing [Registry] section, line 221
+Parsing [Registry] section, line 222
+Parsing [Registry] section, line 223
+Parsing [Registry] section, line 224
+Parsing [Registry] section, line 225
+Parsing [Registry] section, line 226
+Parsing [Registry] section, line 227
+Parsing [Registry] section, line 229
+Parsing [Registry] section, line 230
+Parsing [Registry] section, line 231
+Parsing [Registry] section, line 232
+Parsing [Registry] section, line 233
+Parsing [Registry] section, line 234
+Parsing [Registry] section, line 235
+Parsing [Registry] section, line 237
+Parsing [Registry] section, line 238
+Parsing [Registry] section, line 239
+Parsing [Registry] section, line 240
+Parsing [Registry] section, line 241
+Parsing [Registry] section, line 242
+Parsing [Registry] section, line 243
+Parsing [Registry] section, line 245
+Parsing [Registry] section, line 246
+Parsing [Registry] section, line 247
+Parsing [Registry] section, line 248
+Parsing [Registry] section, line 249
+Parsing [Registry] section, line 250
+Parsing [Registry] section, line 251
+Parsing [Registry] section, line 253
+Parsing [Registry] section, line 254
+Parsing [Registry] section, line 255
+Parsing [Registry] section, line 256
+Parsing [Registry] section, line 257
+Parsing [Registry] section, line 258
+Parsing [Registry] section, line 259
+Parsing [Registry] section, line 261
+Parsing [Registry] section, line 262
+Parsing [Registry] section, line 263
+Parsing [Registry] section, line 264
+Parsing [Registry] section, line 265
+Parsing [Registry] section, line 266
+Parsing [Registry] section, line 267
+Parsing [Registry] section, line 269
+Parsing [Registry] section, line 270
+Parsing [Registry] section, line 271
+Parsing [Registry] section, line 272
+Parsing [Registry] section, line 273
+Parsing [Registry] section, line 274
+Parsing [Registry] section, line 275
+Parsing [Registry] section, line 277
+Parsing [Registry] section, line 278
+Parsing [Registry] section, line 279
+Parsing [Registry] section, line 280
+Parsing [Registry] section, line 281
+Parsing [Registry] section, line 282
+Parsing [Registry] section, line 283
+Parsing [Registry] section, line 285
+Parsing [Registry] section, line 286
+Parsing [Registry] section, line 287
+Parsing [Registry] section, line 288
+Parsing [Registry] section, line 289
+Parsing [Registry] section, line 290
+Parsing [Registry] section, line 291
+Parsing [Registry] section, line 293
+Parsing [Registry] section, line 294
+Parsing [Registry] section, line 295
+Parsing [Registry] section, line 296
+Parsing [Registry] section, line 297
+Parsing [Registry] section, line 298
+Parsing [Registry] section, line 299
+Parsing [Registry] section, line 301
+Parsing [Registry] section, line 302
+Parsing [Registry] section, line 303
+Parsing [Registry] section, line 304
+Parsing [Registry] section, line 305
+Parsing [Registry] section, line 306
+Parsing [Registry] section, line 307
+Parsing [Registry] section, line 309
+Parsing [Registry] section, line 310
+Parsing [Registry] section, line 311
+Parsing [Registry] section, line 312
+Parsing [Registry] section, line 313
+Parsing [Registry] section, line 314
+Parsing [Registry] section, line 315
+Parsing [Registry] section, line 317
+Parsing [Registry] section, line 318
+Parsing [Registry] section, line 319
+Parsing [Registry] section, line 320
+Parsing [Registry] section, line 321
+Parsing [Registry] section, line 322
+Parsing [Registry] section, line 323
+Parsing [Registry] section, line 325
+Parsing [Registry] section, line 326
+Parsing [Registry] section, line 327
+Parsing [Registry] section, line 328
+Parsing [Registry] section, line 329
+Parsing [Registry] section, line 330
+Parsing [Registry] section, line 332
+Parsing [Registry] section, line 333
+Parsing [Registry] section, line 334
+Parsing [Registry] section, line 335
+Parsing [Registry] section, line 336
+Parsing [Registry] section, line 337
+Parsing [Registry] section, line 338
+Parsing [Registry] section, line 340
+Parsing [Registry] section, line 341
+Parsing [Registry] section, line 342
+Parsing [Registry] section, line 343
+Parsing [Registry] section, line 344
+Parsing [Registry] section, line 345
+Parsing [Registry] section, line 346
+Parsing [Registry] section, line 348
+Parsing [Registry] section, line 349
+Parsing [Registry] section, line 350
+Parsing [Registry] section, line 351
+Parsing [Registry] section, line 352
+Parsing [Registry] section, line 353
+Parsing [Registry] section, line 354
+Parsing [Registry] section, line 356
+Parsing [Registry] section, line 357
+Parsing [Registry] section, line 358
+Parsing [Registry] section, line 359
+Parsing [Registry] section, line 360
+Parsing [Registry] section, line 361
+Parsing [Registry] section, line 362
+Parsing [Registry] section, line 364
+Parsing [Registry] section, line 365
+Parsing [Registry] section, line 366
+Parsing [Registry] section, line 367
+Parsing [Registry] section, line 368
+Parsing [Registry] section, line 369
+Parsing [Registry] section, line 370
+Parsing [Registry] section, line 372
+Parsing [Registry] section, line 373
+Parsing [Registry] section, line 374
+Parsing [Registry] section, line 375
+Parsing [Registry] section, line 376
+Parsing [Registry] section, line 377
+Parsing [Registry] section, line 378
+Parsing [Registry] section, line 380
+Parsing [Registry] section, line 381
+Parsing [Registry] section, line 382
+Parsing [Registry] section, line 383
+Parsing [Registry] section, line 384
+Parsing [Registry] section, line 385
+Parsing [Registry] section, line 386
+Parsing [Registry] section, line 388
+Parsing [Registry] section, line 389
+Parsing [Registry] section, line 390
+Parsing [Registry] section, line 391
+Parsing [Registry] section, line 392
+Parsing [Registry] section, line 393
+Parsing [Registry] section, line 394
+Parsing [Registry] section, line 396
+Parsing [Registry] section, line 397
+Parsing [Registry] section, line 398
+Parsing [Registry] section, line 399
+Parsing [Registry] section, line 400
+Parsing [Registry] section, line 401
+Parsing [Registry] section, line 402
+Parsing [Registry] section, line 404
+Parsing [Registry] section, line 405
+Parsing [Registry] section, line 406
+Parsing [Registry] section, line 407
+Parsing [Registry] section, line 408
+Parsing [Registry] section, line 409
+Parsing [Registry] section, line 410
+Parsing [Registry] section, line 412
+Parsing [Registry] section, line 413
+Parsing [Registry] section, line 414
+Parsing [Registry] section, line 415
+Parsing [Registry] section, line 416
+Parsing [Registry] section, line 417
+Parsing [Registry] section, line 418
+Parsing [Registry] section, line 420
+Parsing [Registry] section, line 421
+Parsing [Registry] section, line 422
+Parsing [Registry] section, line 423
+Parsing [Registry] section, line 424
+Parsing [Registry] section, line 425
+Parsing [Registry] section, line 426
+Parsing [Registry] section, line 428
+Parsing [Registry] section, line 429
+Parsing [Registry] section, line 430
+Parsing [Registry] section, line 431
+Parsing [Registry] section, line 432
+Parsing [Registry] section, line 433
+Parsing [Registry] section, line 434
+Parsing [Registry] section, line 436
+Parsing [Registry] section, line 437
+Parsing [Registry] section, line 438
+Parsing [Registry] section, line 439
+Parsing [Registry] section, line 440
+Parsing [Registry] section, line 441
+Parsing [Registry] section, line 442
+Parsing [Registry] section, line 444
+Parsing [Registry] section, line 445
+Parsing [Registry] section, line 446
+Parsing [Registry] section, line 447
+Parsing [Registry] section, line 448
+Parsing [Registry] section, line 449
+Parsing [Registry] section, line 450
+Parsing [Registry] section, line 452
+Parsing [Registry] section, line 453
+Parsing [Registry] section, line 454
+Parsing [Registry] section, line 455
+Parsing [Registry] section, line 456
+Parsing [Registry] section, line 457
+Parsing [Registry] section, line 458
+Parsing [Registry] section, line 460
+Parsing [Registry] section, line 461
+Parsing [Registry] section, line 462
+Parsing [Registry] section, line 463
+Parsing [Registry] section, line 464
+Parsing [Registry] section, line 465
+Parsing [Registry] section, line 466
+Parsing [Registry] section, line 468
+Parsing [Registry] section, line 469
+Parsing [Registry] section, line 470
+Parsing [Registry] section, line 471
+Parsing [Registry] section, line 472
+Parsing [Registry] section, line 473
+Parsing [Registry] section, line 474
+Parsing [Registry] section, line 476
+Parsing [Registry] section, line 477
+Parsing [Registry] section, line 478
+Parsing [Registry] section, line 479
+Parsing [Registry] section, line 480
+Parsing [Registry] section, line 481
+Parsing [Registry] section, line 482
+Parsing [Registry] section, line 484
+Parsing [Registry] section, line 485
+Parsing [Registry] section, line 486
+Parsing [Registry] section, line 487
+Parsing [Registry] section, line 488
+Parsing [Registry] section, line 489
+Parsing [Registry] section, line 490
+Parsing [Registry] section, line 492
+Parsing [Registry] section, line 493
+Parsing [Registry] section, line 494
+Parsing [Registry] section, line 495
+Parsing [Registry] section, line 496
+Parsing [Registry] section, line 497
+Parsing [Registry] section, line 498
+Parsing [Registry] section, line 500
+Parsing [Registry] section, line 501
+Parsing [Registry] section, line 502
+Parsing [Registry] section, line 503
+Parsing [Registry] section, line 504
+Parsing [Registry] section, line 505
+Parsing [Registry] section, line 506
+Parsing [Registry] section, line 508
+Parsing [Registry] section, line 509
+Parsing [Registry] section, line 510
+Parsing [Registry] section, line 511
+Parsing [Registry] section, line 512
+Parsing [Registry] section, line 513
+Parsing [Registry] section, line 514
+Parsing [Registry] section, line 516
+Parsing [Registry] section, line 517
+Parsing [Registry] section, line 518
+Parsing [Registry] section, line 519
+Parsing [Registry] section, line 520
+Parsing [Registry] section, line 521
+Parsing [Registry] section, line 522
+Parsing [Registry] section, line 524
+Parsing [Registry] section, line 525
+Parsing [Registry] section, line 526
+Parsing [Registry] section, line 527
+Parsing [Registry] section, line 528
+Parsing [Registry] section, line 529
+Parsing [Registry] section, line 530
+Parsing [Registry] section, line 531
+Parsing [Registry] section, line 533
+Parsing [Registry] section, line 534
+Parsing [Registry] section, line 535
+Parsing [Registry] section, line 536
+Parsing [Registry] section, line 537
+Parsing [Registry] section, line 538
+Parsing [Registry] section, line 539
+Parsing [Registry] section, line 540
+Parsing [Registry] section, line 542
+Parsing [Registry] section, line 543
+Parsing [Registry] section, line 544
+Parsing [Registry] section, line 545
+Parsing [Registry] section, line 546
+Parsing [Registry] section, line 547
+Parsing [Registry] section, line 548
+Parsing [Registry] section, line 549
+Parsing [Registry] section, line 551
+Parsing [Registry] section, line 552
+Parsing [Registry] section, line 553
+Parsing [Registry] section, line 554
+Parsing [Registry] section, line 555
+Parsing [Registry] section, line 556
+Parsing [Registry] section, line 557
+Parsing [Registry] section, line 559
+Parsing [Registry] section, line 560
+Parsing [Registry] section, line 561
+Parsing [Registry] section, line 562
+Parsing [Registry] section, line 563
+Parsing [Registry] section, line 564
+Parsing [Registry] section, line 565
+Parsing [Registry] section, line 567
+Parsing [Registry] section, line 568
+Parsing [Registry] section, line 569
+Parsing [Registry] section, line 570
+Parsing [Registry] section, line 571
+Parsing [Registry] section, line 572
+Parsing [Registry] section, line 573
+Parsing [Registry] section, line 575
+Parsing [Registry] section, line 576
+Parsing [Registry] section, line 577
+Parsing [Registry] section, line 578
+Parsing [Registry] section, line 579
+Parsing [Registry] section, line 580
+Parsing [Registry] section, line 581
+Parsing [Registry] section, line 583
+Parsing [Registry] section, line 584
+Parsing [Registry] section, line 585
+Parsing [Registry] section, line 586
+Parsing [Registry] section, line 587
+Parsing [Registry] section, line 588
+Parsing [Registry] section, line 589
+Parsing [Registry] section, line 591
+Parsing [Registry] section, line 592
+Parsing [Registry] section, line 593
+Parsing [Registry] section, line 594
+Parsing [Registry] section, line 595
+Parsing [Registry] section, line 596
+Parsing [Registry] section, line 597
+Parsing [Registry] section, line 599
+Parsing [Registry] section, line 600
+Parsing [Registry] section, line 601
+Parsing [Registry] section, line 602
+Parsing [Registry] section, line 603
+Parsing [Registry] section, line 604
+Parsing [Registry] section, line 606
+Parsing [Registry] section, line 607
+Parsing [Registry] section, line 608
+Parsing [Registry] section, line 609
+Parsing [Registry] section, line 610
+Parsing [Registry] section, line 611
+Parsing [Registry] section, line 612
+Parsing [Registry] section, line 614
+Parsing [Registry] section, line 615
+Parsing [Registry] section, line 616
+Parsing [Registry] section, line 617
+Parsing [Registry] section, line 618
+Parsing [Registry] section, line 619
+Parsing [Registry] section, line 620
+Parsing [Registry] section, line 622
+Parsing [Registry] section, line 623
+Parsing [Registry] section, line 624
+Parsing [Registry] section, line 625
+Parsing [Registry] section, line 626
+Parsing [Registry] section, line 627
+Parsing [Registry] section, line 628
+Parsing [Registry] section, line 630
+Parsing [Registry] section, line 631
+Parsing [Registry] section, line 632
+Parsing [Registry] section, line 633
+Parsing [Registry] section, line 634
+Parsing [Registry] section, line 635
+Parsing [Registry] section, line 636
+Parsing [Registry] section, line 638
+Parsing [Registry] section, line 639
+Parsing [Registry] section, line 640
+Parsing [Registry] section, line 641
+Parsing [Registry] section, line 642
+Parsing [Registry] section, line 643
+Parsing [Registry] section, line 644
+Parsing [Registry] section, line 646
+Parsing [Registry] section, line 647
+Parsing [Registry] section, line 648
+Parsing [Registry] section, line 649
+Parsing [Registry] section, line 650
+Parsing [Registry] section, line 651
+Parsing [Registry] section, line 652
+Parsing [Registry] section, line 654
+Parsing [Registry] section, line 655
+Parsing [Registry] section, line 656
+Parsing [Registry] section, line 657
+Parsing [Registry] section, line 658
+Parsing [Registry] section, line 659
+Parsing [Registry] section, line 660
+Parsing [Registry] section, line 662
+Parsing [Registry] section, line 663
+Parsing [Registry] section, line 664
+Parsing [Registry] section, line 665
+Parsing [Registry] section, line 666
+Parsing [Registry] section, line 667
+Parsing [Registry] section, line 668
+Parsing [Registry] section, line 670
+Parsing [Registry] section, line 671
+Parsing [Registry] section, line 672
+Parsing [Registry] section, line 673
+Parsing [Registry] section, line 674
+Parsing [Registry] section, line 675
+Parsing [Registry] section, line 676
+Parsing [Registry] section, line 678
+Parsing [Registry] section, line 679
+Parsing [Registry] section, line 680
+Parsing [Registry] section, line 681
+Parsing [Registry] section, line 682
+Parsing [Registry] section, line 683
+Parsing [Registry] section, line 684
+Parsing [Registry] section, line 686
+Parsing [Registry] section, line 687
+Parsing [Registry] section, line 688
+Parsing [Registry] section, line 689
+Parsing [Registry] section, line 690
+Parsing [Registry] section, line 691
+Parsing [Registry] section, line 692
+Parsing [Registry] section, line 694
+Parsing [Registry] section, line 695
+Parsing [Registry] section, line 696
+Parsing [Registry] section, line 697
+Parsing [Registry] section, line 698
+Parsing [Registry] section, line 699
+Parsing [Registry] section, line 700
+Parsing [Registry] section, line 702
+Parsing [Registry] section, line 703
+Parsing [Registry] section, line 704
+Parsing [Registry] section, line 705
+Parsing [Registry] section, line 706
+Parsing [Registry] section, line 707
+Parsing [Registry] section, line 708
+Parsing [Registry] section, line 710
+Parsing [Registry] section, line 711
+Parsing [Registry] section, line 712
+Parsing [Registry] section, line 713
+Parsing [Registry] section, line 714
+Parsing [Registry] section, line 715
+Parsing [Registry] section, line 716
+Parsing [Registry] section, line 718
+Parsing [Registry] section, line 719
+Parsing [Registry] section, line 720
+Parsing [Registry] section, line 721
+Parsing [Registry] section, line 722
+Parsing [Registry] section, line 723
+Parsing [Registry] section, line 724
+Parsing [Registry] section, line 726
+Parsing [Registry] section, line 727
+Parsing [Registry] section, line 728
+Parsing [Registry] section, line 729
+Parsing [Registry] section, line 730
+Parsing [Registry] section, line 731
+Parsing [Registry] section, line 732
+Parsing [Registry] section, line 734
+Parsing [Registry] section, line 735
+Parsing [Registry] section, line 736
+Parsing [Registry] section, line 737
+Parsing [Registry] section, line 738
+Parsing [Registry] section, line 739
+Parsing [Registry] section, line 740
+Parsing [Registry] section, line 742
+Parsing [Registry] section, line 743
+Parsing [Registry] section, line 744
+Parsing [Registry] section, line 745
+Parsing [Registry] section, line 746
+Parsing [Registry] section, line 747
+Parsing [Registry] section, line 748
+Parsing [Registry] section, line 750
+Parsing [Registry] section, line 751
+Parsing [Registry] section, line 752
+Parsing [Registry] section, line 753
+Parsing [Registry] section, line 754
+Parsing [Registry] section, line 755
+Parsing [Registry] section, line 756
+Parsing [Registry] section, line 758
+Parsing [Registry] section, line 759
+Parsing [Registry] section, line 760
+Parsing [Registry] section, line 761
+Parsing [Registry] section, line 762
+Parsing [Registry] section, line 763
+Parsing [Registry] section, line 764
+Parsing [Registry] section, line 766
+Parsing [Registry] section, line 767
+Parsing [Registry] section, line 768
+Parsing [Registry] section, line 769
+Parsing [Registry] section, line 770
+Parsing [Registry] section, line 771
+Parsing [Registry] section, line 772
+Parsing [Registry] section, line 774
+Parsing [Registry] section, line 775
+Parsing [Registry] section, line 776
+Parsing [Registry] section, line 777
+Parsing [Registry] section, line 778
+Parsing [Registry] section, line 779
+Parsing [Registry] section, line 780
+Parsing [Registry] section, line 782
+Parsing [Registry] section, line 783
+Parsing [Registry] section, line 784
+Parsing [Registry] section, line 785
+Parsing [Registry] section, line 786
+Parsing [Registry] section, line 787
+Parsing [Registry] section, line 788
+Parsing [Registry] section, line 790
+Parsing [Registry] section, line 791
+Parsing [Registry] section, line 792
+Parsing [Registry] section, line 793
+Parsing [Registry] section, line 794
+Parsing [Registry] section, line 795
+Parsing [Registry] section, line 796
+Parsing [Registry] section, line 798
+Parsing [Registry] section, line 799
+Parsing [Registry] section, line 800
+Parsing [Registry] section, line 801
+Parsing [Registry] section, line 802
+Parsing [Registry] section, line 803
+Parsing [Registry] section, line 804
+Parsing [Registry] section, line 806
+Parsing [Registry] section, line 807
+Parsing [Registry] section, line 808
+Parsing [Registry] section, line 809
+Parsing [Registry] section, line 810
+Parsing [Registry] section, line 811
+Parsing [Registry] section, line 812
+Parsing [Registry] section, line 814
+Parsing [Registry] section, line 815
+Parsing [Registry] section, line 816
+Parsing [Registry] section, line 817
+Parsing [Registry] section, line 818
+Parsing [Registry] section, line 819
+Parsing [Registry] section, line 820
+Parsing [Registry] section, line 822
+Parsing [Registry] section, line 823
+Parsing [Registry] section, line 824
+Parsing [Registry] section, line 825
+Parsing [Registry] section, line 826
+Parsing [Registry] section, line 827
+Parsing [Registry] section, line 828
+Parsing [Registry] section, line 830
+Parsing [Registry] section, line 831
+Parsing [Registry] section, line 832
+Parsing [Registry] section, line 833
+Parsing [Registry] section, line 834
+Parsing [Registry] section, line 835
+Parsing [Registry] section, line 836
+Parsing [Registry] section, line 838
+Parsing [Registry] section, line 839
+Parsing [Registry] section, line 840
+Parsing [Registry] section, line 841
+Parsing [Registry] section, line 842
+Parsing [Registry] section, line 843
+Parsing [Registry] section, line 844
+Parsing [Registry] section, line 846
+Parsing [Registry] section, line 847
+Parsing [Registry] section, line 848
+Parsing [Registry] section, line 849
+Parsing [Registry] section, line 850
+Parsing [Registry] section, line 851
+Parsing [Registry] section, line 852
+Parsing [Registry] section, line 854
+Parsing [Registry] section, line 855
+Parsing [Registry] section, line 856
+Parsing [Registry] section, line 857
+Parsing [Registry] section, line 858
+Parsing [Registry] section, line 859
+Parsing [Registry] section, line 860
+Parsing [Registry] section, line 862
+Parsing [Registry] section, line 863
+Parsing [Registry] section, line 864
+Parsing [Registry] section, line 865
+Parsing [Registry] section, line 866
+Parsing [Registry] section, line 867
+Parsing [Registry] section, line 868
+Parsing [Registry] section, line 870
+Parsing [Registry] section, line 871
+Parsing [Registry] section, line 872
+Parsing [Registry] section, line 873
+Parsing [Registry] section, line 874
+Parsing [Registry] section, line 875
+Parsing [Registry] section, line 876
+Parsing [Registry] section, line 878
+Parsing [Registry] section, line 879
+Parsing [Registry] section, line 880
+Parsing [Registry] section, line 881
+Parsing [Registry] section, line 882
+Parsing [Registry] section, line 883
+Parsing [Registry] section, line 884
+Parsing [Registry] section, line 886
+Parsing [Registry] section, line 887
+Parsing [Registry] section, line 888
+Parsing [Registry] section, line 889
+Parsing [Registry] section, line 890
+Parsing [Registry] section, line 891
+Parsing [Registry] section, line 892
+Parsing [Registry] section, line 893
+Parsing [Registry] section, line 895
+Parsing [Registry] section, line 896
+Parsing [Registry] section, line 897
+Parsing [Registry] section, line 898
+Parsing [Registry] section, line 899
+Parsing [Registry] section, line 900
+Parsing [Registry] section, line 901
+Parsing [Registry] section, line 903
+Parsing [Registry] section, line 904
+Parsing [Registry] section, line 905
+Parsing [Registry] section, line 906
+Parsing [Registry] section, line 907
+Parsing [Registry] section, line 908
+Parsing [Registry] section, line 909
+Parsing [Registry] section, line 911
+Parsing [Registry] section, line 912
+Parsing [Registry] section, line 913
+Parsing [Registry] section, line 914
+Parsing [Registry] section, line 915
+Parsing [Registry] section, line 916
+Parsing [Registry] section, line 917
+Parsing [Registry] section, line 919
+Parsing [Registry] section, line 920
+Parsing [Registry] section, line 921
+Parsing [Registry] section, line 922
+Parsing [Registry] section, line 923
+Parsing [Registry] section, line 924
+Parsing [Registry] section, line 925
+Parsing [Registry] section, line 927
+Parsing [Registry] section, line 928
+Parsing [Registry] section, line 929
+Parsing [Registry] section, line 930
+Parsing [Registry] section, line 931
+Parsing [Registry] section, line 932
+Parsing [Registry] section, line 933
+Parsing [Registry] section, line 935
+Parsing [Registry] section, line 936
+Parsing [Registry] section, line 937
+Parsing [Registry] section, line 938
+Parsing [Registry] section, line 939
+Parsing [Registry] section, line 940
+Parsing [Registry] section, line 941
+Parsing [Registry] section, line 943
+Parsing [Registry] section, line 944
+Parsing [Registry] section, line 945
+Parsing [Registry] section, line 946
+Parsing [Registry] section, line 947
+Parsing [Registry] section, line 948
+Parsing [Registry] section, line 949
+Parsing [Registry] section, line 951
+Parsing [Registry] section, line 952
+Parsing [Registry] section, line 953
+Parsing [Registry] section, line 954
+Parsing [Registry] section, line 955
+Parsing [Registry] section, line 956
+Parsing [Registry] section, line 957
+Parsing [Registry] section, line 959
+Parsing [Registry] section, line 960
+Parsing [Registry] section, line 961
+Parsing [Registry] section, line 962
+Parsing [Registry] section, line 963
+Parsing [Registry] section, line 964
+Parsing [Registry] section, line 965
+Parsing [Registry] section, line 967
+Parsing [Registry] section, line 968
+Parsing [Registry] section, line 969
+Parsing [Registry] section, line 970
+Parsing [Registry] section, line 971
+Parsing [Registry] section, line 972
+Parsing [Registry] section, line 973
+Parsing [Registry] section, line 975
+Parsing [Registry] section, line 976
+Parsing [Registry] section, line 977
+Parsing [Registry] section, line 978
+Parsing [Registry] section, line 979
+Parsing [Registry] section, line 980
+Parsing [Registry] section, line 981
+Parsing [Registry] section, line 983
+Parsing [Registry] section, line 984
+Parsing [Registry] section, line 985
+Parsing [Registry] section, line 986
+Parsing [Registry] section, line 987
+Parsing [Registry] section, line 988
+Parsing [Registry] section, line 989
+Parsing [Registry] section, line 991
+Parsing [Registry] section, line 992
+Parsing [Registry] section, line 993
+Parsing [Registry] section, line 994
+Parsing [Registry] section, line 995
+Parsing [Registry] section, line 996
+Parsing [Registry] section, line 997
+Parsing [Registry] section, line 999
+Parsing [Registry] section, line 1000
+Parsing [Registry] section, line 1001
+Parsing [Registry] section, line 1002
+Parsing [Registry] section, line 1003
+Parsing [Registry] section, line 1004
+Parsing [Registry] section, line 1005
+Parsing [Registry] section, line 1007
+Parsing [Registry] section, line 1008
+Parsing [Registry] section, line 1009
+Parsing [Registry] section, line 1010
+Parsing [Registry] section, line 1011
+Parsing [Registry] section, line 1012
+Parsing [Registry] section, line 1013
+Parsing [Registry] section, line 1015
+Parsing [Registry] section, line 1016
+Parsing [Registry] section, line 1017
+Parsing [Registry] section, line 1018
+Parsing [Registry] section, line 1019
+Parsing [Registry] section, line 1020
+Parsing [Registry] section, line 1021
+Parsing [Registry] section, line 1023
+Parsing [Registry] section, line 1024
+Parsing [Registry] section, line 1025
+Parsing [Registry] section, line 1026
+Parsing [Registry] section, line 1027
+Parsing [Registry] section, line 1028
+Parsing [Registry] section, line 1029
+Parsing [Registry] section, line 1031
+Parsing [Registry] section, line 1032
+Parsing [Registry] section, line 1033
+Parsing [Registry] section, line 1034
+Parsing [Registry] section, line 1035
+Parsing [Registry] section, line 1036
+Parsing [Registry] section, line 1037
+Parsing [Registry] section, line 1039
+Parsing [Registry] section, line 1040
+Parsing [Registry] section, line 1041
+Parsing [Registry] section, line 1042
+Parsing [Registry] section, line 1043
+Parsing [Registry] section, line 1044
+Parsing [Registry] section, line 1045
+Parsing [Registry] section, line 1047
+Parsing [Registry] section, line 1048
+Parsing [Registry] section, line 1049
+Parsing [Registry] section, line 1050
+Parsing [Registry] section, line 1051
+Parsing [Registry] section, line 1052
+Parsing [Registry] section, line 1053
+Parsing [Registry] section, line 1055
+Parsing [Registry] section, line 1056
+Parsing [Registry] section, line 1057
+Parsing [Registry] section, line 1058
+Parsing [Registry] section, line 1059
+Parsing [Registry] section, line 1060
+Parsing [Registry] section, line 1061
+Parsing [Registry] section, line 1063
+Parsing [Registry] section, line 1064
+Parsing [Registry] section, line 1065
+Parsing [Registry] section, line 1066
+Parsing [Registry] section, line 1067
+Parsing [Registry] section, line 1068
+Parsing [Registry] section, line 1069
+Parsing [Registry] section, line 1071
+Parsing [Registry] section, line 1072
+Parsing [Registry] section, line 1073
+Parsing [Registry] section, line 1074
+Parsing [Registry] section, line 1075
+Parsing [Registry] section, line 1076
+Parsing [Registry] section, line 1077
+Parsing [Registry] section, line 1079
+Parsing [Registry] section, line 1080
+Parsing [Registry] section, line 1081
+Parsing [Registry] section, line 1082
+Parsing [Registry] section, line 1083
+Parsing [Registry] section, line 1084
+Parsing [Registry] section, line 1085
+Parsing [Registry] section, line 1087
+Parsing [Registry] section, line 1088
+Parsing [Registry] section, line 1089
+Parsing [Registry] section, line 1090
+Parsing [Registry] section, line 1091
+Parsing [Registry] section, line 1092
+Parsing [Registry] section, line 1093
+Parsing [Registry] section, line 1095
+Parsing [Registry] section, line 1096
+Parsing [Registry] section, line 1097
+Parsing [Registry] section, line 1098
+Parsing [Registry] section, line 1099
+Parsing [Registry] section, line 1100
+Parsing [Registry] section, line 1101
+Parsing [Registry] section, line 1103
+Parsing [Registry] section, line 1104
+Parsing [Registry] section, line 1105
+Parsing [Registry] section, line 1106
+Parsing [Registry] section, line 1107
+Parsing [Registry] section, line 1108
+Parsing [Registry] section, line 1109
+Parsing [Registry] section, line 1111
+Parsing [Registry] section, line 1112
+Parsing [Registry] section, line 1113
+Parsing [Registry] section, line 1114
+Parsing [Registry] section, line 1115
+Parsing [Registry] section, line 1116
+Parsing [Registry] section, line 1117
+Parsing [Registry] section, line 1119
+Parsing [Registry] section, line 1120
+Parsing [Registry] section, line 1121
+Parsing [Registry] section, line 1122
+Parsing [Registry] section, line 1123
+Parsing [Registry] section, line 1124
+Parsing [Registry] section, line 1125
+Parsing [Registry] section, line 1127
+Parsing [Registry] section, line 1128
+Parsing [Registry] section, line 1129
+Parsing [Registry] section, line 1130
+Parsing [Registry] section, line 1131
+Parsing [Registry] section, line 1132
+Parsing [Registry] section, line 1133
+Parsing [Registry] section, line 1135
+Parsing [Registry] section, line 1136
+Parsing [Registry] section, line 1137
+Parsing [Registry] section, line 1138
+Parsing [Registry] section, line 1139
+Parsing [Registry] section, line 1140
+Parsing [Registry] section, line 1141
+Parsing [Registry] section, line 1143
+Parsing [Registry] section, line 1144
+Parsing [Registry] section, line 1145
+Parsing [Registry] section, line 1146
+Parsing [Registry] section, line 1147
+Parsing [Registry] section, line 1148
+Parsing [Registry] section, line 1149
+Parsing [Registry] section, line 1151
+Parsing [Registry] section, line 1152
+Parsing [Registry] section, line 1153
+Parsing [Registry] section, line 1154
+Parsing [Registry] section, line 1155
+Parsing [Registry] section, line 1156
+Parsing [Registry] section, line 1157
+Parsing [Registry] section, line 1159
+Parsing [Registry] section, line 1160
+Parsing [Registry] section, line 1161
+Parsing [Registry] section, line 1162
+Parsing [Registry] section, line 1163
+Parsing [Registry] section, line 1164
+Parsing [Registry] section, line 1165
+Parsing [Registry] section, line 1167
+Parsing [Registry] section, line 1168
+Parsing [Registry] section, line 1169
+Parsing [Registry] section, line 1170
+Parsing [Registry] section, line 1171
+Parsing [Registry] section, line 1172
+Parsing [Registry] section, line 1173
+Parsing [Registry] section, line 1175
+Parsing [Registry] section, line 1176
+Parsing [Registry] section, line 1177
+Parsing [Registry] section, line 1178
+Parsing [Registry] section, line 1179
+Parsing [Registry] section, line 1180
+Parsing [Registry] section, line 1181
+Parsing [Registry] section, line 1183
+Parsing [Registry] section, line 1184
+Parsing [Registry] section, line 1185
+Parsing [Registry] section, line 1186
+Parsing [Registry] section, line 1187
+Parsing [Registry] section, line 1188
+Parsing [Registry] section, line 1189
+Parsing [Registry] section, line 1191
+Parsing [Registry] section, line 1192
+Parsing [Registry] section, line 1193
+Parsing [Registry] section, line 1194
+Parsing [Registry] section, line 1195
+Parsing [Registry] section, line 1196
+Parsing [Registry] section, line 1197
+Parsing [Registry] section, line 1199
+Parsing [Registry] section, line 1200
+Parsing [Registry] section, line 1201
+Parsing [Registry] section, line 1202
+Parsing [Registry] section, line 1203
+Parsing [Registry] section, line 1204
+Parsing [Registry] section, line 1205
+Parsing [Registry] section, line 1207
+Parsing [Registry] section, line 1208
+Parsing [Registry] section, line 1209
+Parsing [Registry] section, line 1210
+Parsing [Registry] section, line 1211
+Parsing [Registry] section, line 1212
+Parsing [Registry] section, line 1213
+Parsing [Registry] section, line 1215
+Parsing [Registry] section, line 1216
+Parsing [Registry] section, line 1217
+Parsing [Registry] section, line 1218
+Parsing [Registry] section, line 1219
+Parsing [Registry] section, line 1220
+Parsing [Registry] section, line 1221
+Parsing [Registry] section, line 1223
+Parsing [Registry] section, line 1224
+Parsing [Registry] section, line 1225
+Parsing [Registry] section, line 1226
+Parsing [Registry] section, line 1227
+Parsing [Registry] section, line 1228
+Parsing [Registry] section, line 1229
+Parsing [Registry] section, line 1231
+Parsing [Registry] section, line 1232
+Parsing [Registry] section, line 1233
+Parsing [Registry] section, line 1234
+Parsing [Registry] section, line 1235
+Parsing [Registry] section, line 1236
+Parsing [Registry] section, line 1237
+Parsing [Registry] section, line 1239
+Parsing [Registry] section, line 1240
+Parsing [Registry] section, line 1241
+Parsing [Registry] section, line 1242
+Parsing [Registry] section, line 1243
+Parsing [Registry] section, line 1244
+Parsing [Registry] section, line 1245
+Parsing [Registry] section, line 1247
+Parsing [Registry] section, line 1248
+Parsing [Registry] section, line 1249
+Parsing [Registry] section, line 1250
+Parsing [Registry] section, line 1251
+Parsing [Registry] section, line 1252
+Parsing [Registry] section, line 1253
+Parsing [Registry] section, line 1255
+Parsing [Registry] section, line 1256
+Parsing [Registry] section, line 1257
+Parsing [Registry] section, line 1258
+Parsing [Registry] section, line 1259
+Parsing [Registry] section, line 1260
+Parsing [Registry] section, line 1261
+Parsing [Registry] section, line 1263
+Parsing [Registry] section, line 1264
+Parsing [Registry] section, line 1265
+Parsing [Registry] section, line 1266
+Parsing [Registry] section, line 1267
+Parsing [Registry] section, line 1268
+Parsing [Registry] section, line 1269
+Parsing [Registry] section, line 1271
+Parsing [Registry] section, line 1272
+Parsing [Registry] section, line 1273
+Parsing [Registry] section, line 1274
+Parsing [Registry] section, line 1276
+Parsing [Registry] section, line 1277
+Parsing [Registry] section, line 1278
+Parsing [Registry] section, line 1279
+Parsing [Registry] section, line 1281
+Parsing [Registry] section, line 1282
+Parsing [Registry] section, line 1283
+Parsing [Registry] section, line 1284
+Parsing [Registry] section, line 1285
+Parsing [Registry] section, line 1286
+Parsing [Registry] section, line 1287
+Parsing [Registry] section, line 1288
+Parsing [Registry] section, line 1289
+Parsing [Registry] section, line 1290
+Parsing [Registry] section, line 1291
+Parsing [Registry] section, line 1292
+Parsing [Registry] section, line 1293
+Parsing [Registry] section, line 1308
+Parsing [Registry] section, line 1311
+Parsing [Registry] section, line 1313
+Parsing [InstallDelete] section, line 68
+Parsing [InstallDelete] section, line 69
+Parsing [InstallDelete] section, line 70
+Parsing [InstallDelete] section, line 71
+Parsing [InstallDelete] section, line 72
+Parsing [InstallDelete] section, line 73
+Parsing [InstallDelete] section, line 74
+Parsing [UninstallDelete] section, line 77
+Parsing [UninstallDelete] section, line 78
+Parsing [UninstallDelete] section, line 79
+Parsing [UninstallDelete] section, line 80
+Parsing [UninstallDelete] section, line 81
+Parsing [Run] section, line 124
+Parsing [Run] section, line 125
+Parsing [Files] section, line 104
+Parsing [Files] section, line 105
+Parsing [Files] section, line 106
+Parsing [Files] section, line 107

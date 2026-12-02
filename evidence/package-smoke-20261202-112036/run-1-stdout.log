@@ -1,0 +1,8 @@
+
+[main 2026-12-02T06:20:38.180Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:20:38.253Z] StorageMainService: creating application shared storage
+[main 2026-12-02T06:20:38.298Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T06:20:38.299Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T06:20:38.312Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T06:20:38.313Z] update#setState disabled
+[main 2026-12-02T06:20:38.313Z] update#ctor - updates are disabled as there is no update URL

@@ -1,0 +1,6 @@
+Error: ERR_PNPM_EXECUTOR_LIFECYCLE_SCRIPT_FAILED
+
+  × installing dependencies
+  ╰─▶ @vscode/deviceid@0.1.5 install: `node-gyp rebuild` exited with exit
+      code: 1
+

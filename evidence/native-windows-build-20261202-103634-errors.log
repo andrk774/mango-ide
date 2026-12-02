@@ -1,0 +1,16 @@
+C:\dev\mango-ide\scripts\build-ripgrep.cjs:28
+function validate(binary){if(!fs.existsSync(binary))throw Error('Required ripgrep binary missing; an empty bin directory is not success');if(hash(binary)!==artifact.binarySha256)throw Error('Required ripgrep binary checksum mismatch');const r=cp.spawnSync(binary,['--version'],{encoding:'utf8',windowsHide:true});if(r.status!==0||r.stdout.split(/\r?\n/)[0]!==artifact.reportedVersion)throw Error('Unexpected or unusable ripgrep binary: '+r.stdout);console.log(r.stdout.split(/\r?\n/)[0]);}
+                                                    ^
+
+Error: Required ripgrep binary missing; an empty bin directory is not success
+    at Object.validate (C:\dev\mango-ide\scripts\build-ripgrep.cjs:28:59)
+    at Object.<anonymous> (C:\dev\mango-ide\scripts\build-native.cjs:47:62)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.1

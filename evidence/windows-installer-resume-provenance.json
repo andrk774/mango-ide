@@ -1,0 +1,121 @@
+{
+  "timestamp": "2026-12-02T06:47:44.050Z",
+  "bundleSourceCommit": "22ccdd1",
+  "packageSourceCommit": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
+  "successfulBundleLog": {
+    "path": "evidence/native-windows-build-20261202-114046.log",
+    "sha256": "24a747e3f3173c98118b88746c32d00517a11e7e317259761d09e06863d9abcc"
+  },
+  "unchangedApplicationSourceSinceBundle": true,
+  "upstream": {
+    "repository": "https://github.com/microsoft/vscode.git",
+    "version": "1.148.0",
+    "commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "sourceArchiveSha256": "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+    "license": "MIT",
+    "node": "24.22.1",
+    "packageManager": "pnpm@12.16.0",
+    "electron": "43.8.10",
+    "verifiedAt": "2026-12-01",
+    "releaseSource": "https://code.visualstudio.com/updates/v1_148",
+    "clineAssessment": {
+      "package": "@cline/sdk",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "node": ">=22",
+      "integrated": false
+    }
+  },
+  "currentVendorSrc": {
+    "files": 14388,
+    "links": [
+      {
+        "path": "vs/sessions/test/e2e/node_modules/@playwright/cli",
+        "target": "node_modules/.pnpm/@playwright+cli@0.1.22/node_modules/@playwright/cli"
+      }
+    ],
+    "sha256": "ac87385fca73955b039910374548f4ebade8edf1b76f0328cb5c23f94501d968"
+  },
+  "compiledBundle": {
+    "files": 339,
+    "links": [],
+    "sha256": "9bb36b43deeca1c9a7dc8dc8a2533763295a928a69eeb98bcb55b330b68f59fb"
+  },
+  "stagedMangoRuntimeFiles": [
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/extension.js",
+      "sha256": "9eccee525454a025f59ca182e2a8750ace13515128341f88225b88b01c1ecdc0"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/policy.js",
+      "sha256": "fee5ed512736210db8a2ff9c2ce6f39bda2705ba9f5f5bf5c9ffcfccef45e036"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/rename.js",
+      "sha256": "3b96b96cc1d8fcb6dc4d50032376a48426f7ed09378ce69fcbccf6fc9426de78"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/secret-store.js",
+      "sha256": "fef100ceba11eae14f3441597b3956f616bc1e2053a6c02627bd40dc248c4757"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/bounded-loop.cjs",
+      "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/executor.cjs",
+      "sha256": "7fd1d5b488db20d6b02113ed21db709e840d61e66f8d80c9cda1ad6ee8583857"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/index.cjs",
+      "sha256": "84828e9e0ddb7ec28a6841a84135c2a8cf8cbdcc0f9f45315b637c074b161e7d"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/ledger.cjs",
+      "sha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/ownership.cjs",
+      "sha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/provider.cjs",
+      "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/core/workspace.cjs",
+      "sha256": "bfeb33a88c1fb42a92136c8550242a950e24e8c10d293d3e866d15dde501f03b"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/media/mango.svg",
+      "sha256": "57e9cbbab215924a118806af64c287304790007b9a9c0204af88c01f361810aa"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/media/panel.css",
+      "sha256": "86b1666ad6f377651dca1fd095b6749a71cf42aacf15ec6cb1abcc1dfc193a28"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/media/panel.js",
+      "sha256": "a2131aa25e38eb4926acd295fb6fc5316d5381b8f784e16f094c5249534f732e"
+    },
+    {
+      "path": "vendor/code-oss/.build/extensions/mango/LICENSE.txt",
+      "sha256": "1f476c1dbc6dabaf06198aaffe7aff153f7792118b00a518aa5da6fa56d2dd53"
+    }
+  ],
+  "scope": "Resume omitted upstream Inno updater task, installer and ZIP after successful fresh source bundle and all five process compile caches. Full wrapper stopped at missing tools installer input; no runtime source changes since bundle. Not a clean full-wrapper replay.",
+  "applicationExecutable": {
+    "path": "vendor/VSCode-win32-x64/Mango IDE.exe",
+    "sha256": "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec"
+  },
+  "helperSources": [
+    {
+      "path": "vendor/code-oss/build/win32/inno_updater.exe",
+      "sha256": "535a3e2e573f36801507e9bb5ed58ca61439b74f7dd4153c3aee06a10d6414fa"
+    },
+    {
+      "path": "vendor/code-oss/build/win32/vcruntime140.dll",
+      "sha256": "c3eb5b01a3b490b983d76d27d02c5ac440a8fcce931559bdaed5a6964beb1cd7"
+    }
+  ]
+}

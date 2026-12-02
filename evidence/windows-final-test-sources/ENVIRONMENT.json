@@ -1,0 +1,14 @@
+﻿{
+    "architecture":  "64-разрядная",
+    "version":  "10.0.22631",
+    "ramBytes":  34049220608,
+    "linuxGraphical":  "not provided",
+    "os":  "Майкрософт Windows 11 Pro",
+    "macOS":  "not provided",
+    "node":  "v24.22.1",
+    "nativeAcceptanceAvailable":  [
+                                      "windows-x64"
+                                  ],
+    "logicalProcessors":  20,
+    "npm":  "11.19.1"
+}

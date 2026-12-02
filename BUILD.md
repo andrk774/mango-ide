@@ -73,18 +73,59 @@ Network behavior has not been audited in a running Mango binary.
 The unsigned pilot uses upstream `dev` quality so the installer does not bundle
 Microsoft's stable/insider Explorer AppX shell extension. Mango profile and
 application identifiers are still explicit and separate from Code-OSS/VS Code.
-`patches/code-oss-mango-build.json` is the small build-only source patch for the
+`patches/code-oss-mango-build.json` is the upstream integration source patch for the
 pinned commit. It excludes the local Copilot extension compile task and filters
 Copilot extension/CLI-shim files from the package. `build-patches.cjs` verifies
 the expected source context, applies it idempotently, and rejects source drift.
 The package manifest records the patch SHA-256. This does not remove all
 upstream AI implementation or core dependencies; their locked integrity remains
 unchanged. Runtime network auditing is a separate acceptance requirement.
-Packaging uses the inspected upstream `vscode-win32-x64-user-setup` and
+Packaging uses the inspected upstream `vscode-win32-x64-inno-updater`, `vscode-win32-x64-user-setup` and
 `vscode-linux-x64-prepare-deb`/`vscode-linux-x64-build-deb` targets, PowerShell ZIP,
 tar, and native hdiutil for DMG. `build-package.cjs` requires every target format
-and emits SHA256SUMS plus source/platform manifest. These wrappers are prepared,
-not yet evidence of working packages. No end-user package is claimed as built.
+and emits SHA256SUMS plus source/platform manifest. Windows EXE and ZIP were
+produced and tested on 2026-12-02; Linux/macOS packages remain unbuilt.
+
+## Verified Windows packages (2026-12-02)
+
+Final files are in `artifacts/win32-x64/`: `Mango-IDESetup.exe` (291766234 bytes),
+`Mango-IDE-win32-x64.zip` (422840759 bytes), `SHA256SUMS`, and `manifest.json`.
+They are unsigned. Product branding, license files, bundled Mango and absence
+of the Copilot extension were inspected. Core upstream AI dependencies remain.
+
+The full native build at source `22ccdd1` successfully compiled the application,
+extensions and 564 Node compile-cache entries across all five process types.
+It then failed at installer creation because the wrapper omitted the upstream
+Inno helper task. Commit `65af22b` adds that task. With the same verified app
+output, these remaining stages completed successfully:
+
+```text
+# In vendor/code-oss, using the isolated pinned pnpm and clean build environment:
+pnpm run gulp vscode-win32-x64-inno-updater
+pnpm run gulp vscode-win32-x64-user-setup
+# From the Mango root:
+node scripts/build-package.cjs
+```
+
+Logs: `evidence/native-windows-build-20261202-114046*` and
+`evidence/native-windows-installer-resume-20261202-114743*`.
+`evidence/windows-installer-resume-provenance.json` records unchanged app source,
+bundle hashes, upstream/helper provenance and the resumed packaging boundary.
+The manifest truthfully records a dirty worktree (evidence files); a complete
+single-command replay from a clean checkout has **not** been performed.
+
+Both final formats passed three launches without host Node in child PATH:
+bundled Mango activation, editor apply/Undo, case rename/Undo, file search,
+Git status and native terminal exit. All 36 checks passed; observed readiness
+was 2763–6583 ms. `evidence/windows-package-validation.json` links exact hashes
+and results. Test installation was removed using its own uninstaller; isolated
+project/profile survived. This does not validate update N to N+1.
+
+Two real startup defects were fixed in source: Copilot-only onboarding and an
+unconditional default-account provider. The absent-provider path now starts
+normally; diagnostic manually patched copies were never packaged. Windows
+smoke scripts also clear toolhost environment variables and preserve native
+exit codes. No OpenAI requests were made; full acceptance/signing remain open.
 
 `.github/workflows/native-build.yml` is a manual-only matrix for prepared,
 authorized self-hosted native runners with the `mango-build` label. Windows,

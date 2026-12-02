@@ -1,0 +1,1930 @@
+Importing packages to virtual store
+? Verifying lockfile against supply-chain policies (2357 entries)...
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\andrk\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 2172, reused 505, downloaded 1, added 506
+Progress: resolved 2172, reused 505, downloaded 6, added 511
+Progress: resolved 2172, reused 505, downloaded 10, added 515
+Progress: resolved 2172, reused 505, downloaded 20, added 525
+[WARN] Tarball download average speed 9 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/extension-telemetry/-/extension-telemetry-0.9.9.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/extension-telemetry/-/extension-telemetry-1.0.0.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/dotenv/-/dotenv-17.2.0.tgz (GET)
+[WARN] Tarball download average speed 4 KiB/s (size 6 KiB) is below 50 KiB/s: https://registry.npmjs.org/streamfilter/-/streamfilter-1.0.5.tgz (GET)
+[WARN] Tarball download average speed 6 KiB/s (size 7 KiB) is below 50 KiB/s: https://registry.npmjs.org/@jridgewell/source-map/-/source-map-0.3.11.tgz (GET)
+[WARN] Tarball download average speed 4 KiB/s (size 4 KiB) is below 50 KiB/s: https://registry.npmjs.org/interpret/-/interpret-3.1.1.tgz (GET)
+[WARN] Tarball download average speed 9 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/sync-api-common/-/sync-api-common-0.7.2.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 32 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/keyboard-keys/-/keyboard-keys-9.0.8.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 38 KiB) is below 50 KiB/s: https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz (GET)
+[WARN] Tarball download average speed 16 KiB/s (size 55 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/api/-/api-1.0.3.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageserver/-/vscode-languageserver-10.1.1.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 74 KiB) is below 50 KiB/s: https://registry.npmjs.org/@hpke/common/-/common-1.10.1.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 0.00 B/15.21 MB
+[WARN] Tarball download average speed 7 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/expect/-/expect-4.1.11.tgz (GET)
+[WARN] Tarball download average speed 8 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/serialize-javascript/-/serialize-javascript-7.1.4.tgz (GET)
+[WARN] Tarball download average speed 23 KiB/s (size 146 KiB) is below 50 KiB/s: https://registry.npmjs.org/lodash-es/-/lodash-es-4.18.1.tgz (GET)
+[WARN] Tarball download average speed 12 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/template/-/template-7.29.7.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 46 KiB) is below 50 KiB/s: https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.19.0.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz (GET)
+[WARN] Tarball download average speed 6 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/@enonic/fnv-plus/-/fnv-plus-1.3.0.tgz (GET)
+[WARN] Tarball download average speed 6 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/micromark-util-subtokenize/-/micromark-util-subtokenize-2.1.0.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/yargs-parser/-/yargs-parser-18.1.3.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/snapshot/-/snapshot-4.1.11.tgz (GET)
+[WARN] Tarball download average speed 9 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@csstools/css-color-parser/-/css-color-parser-4.0.2.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 58 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/otlp-exporter-base/-/otlp-exporter-base-0.219.0.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 66 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-json-languageservice/-/vscode-json-languageservice-6.0.0-next.4.tgz (GET)
+[WARN] Tarball download average speed 16 KiB/s (size 80 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/dev-tunnels-connections/-/dev-tunnels-connections-1.3.61.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 445 KiB) is below 50 KiB/s: https://registry.npmjs.org/@github/blackbird-external-ingest-utils/-/blackbird-external-ingest-utils-0.3.0.tgz (GET)
+[WARN] Tarball download average speed 8 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/tar-stream/-/tar-stream-3.2.0.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 0.00 B/7.60 MB
+[WARN] Tarball download average speed 19 KiB/s (size 141 KiB) is below 50 KiB/s: https://registry.npmjs.org/@exodus/bytes/-/bytes-1.15.0.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/jose/-/jose-6.1.3.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/@hono/node-server/-/node-server-1.19.17.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 126 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/storage-common/-/storage-common-12.3.0.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 256 KiB) is below 50 KiB/s: https://registry.npmjs.org/@typespec/ts-http-runtime/-/ts-http-runtime-0.3.9.tgz (GET)
+[WARN] Tarball download average speed 22 KiB/s (size 159 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/core-client/-/core-client-1.10.1.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-2.3.1.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 15 KiB) is below 50 KiB/s: https://registry.npmjs.org/micromark-extension-gfm-footnote/-/micromark-extension-gfm-footnote-2.1.0.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 44 KiB) is below 50 KiB/s: https://registry.npmjs.org/npm-run-all2/-/npm-run-all2-8.0.4.tgz (GET)
+[WARN] Tarball download average speed 6 KiB/s (size 11 KiB) is below 50 KiB/s: https://registry.npmjs.org/is-regex/-/is-regex-1.2.1.tgz (GET)
+[WARN] Tarball download average speed 14 KiB/s (size 64 KiB) is below 50 KiB/s: https://registry.npmjs.org/@upsetjs/venn.js/-/venn.js-2.0.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 143, added 649
+[WARN] Tarball download average speed 10 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/chokidar/-/chokidar-3.5.3.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 112 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageclient/-/vscode-languageclient-10.1.1.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 237.00 kB/15.21 MB
+[WARN] Tarball download average speed 11 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/file-type/-/file-type-21.3.2.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 23 KiB) is below 50 KiB/s: https://registry.npmjs.org/webpack-cli/-/webpack-cli-5.1.4.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/@napi-rs/canvas/-/canvas-0.1.100.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 35 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-radio/-/react-radio-9.4.6.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 20 KiB) is below 50 KiB/s: https://registry.npmjs.org/@csstools/css-syntax-patches-for-csstree/-/css-syntax-patches-for-csstree-1.0.29.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-link/-/react-link-9.5.3.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 63 KiB) is below 50 KiB/s: https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.21.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 169, added 675
+[WARN] Tarball download average speed 13 KiB/s (size 68 KiB) is below 50 KiB/s: https://registry.npmjs.org/entities/-/entities-4.4.0.tgz (GET)
+[WARN] Tarball download average speed 8 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@isaacs/fs-minipass/-/fs-minipass-4.0.1.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 175, added 681
+[WARN] Tarball download average speed 17 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/@internationalized/number/-/number-3.6.6.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 42 KiB) is below 50 KiB/s: https://registry.npmjs.org/@floating-ui/core/-/core-1.7.2.tgz (GET)
+[WARN] Request took 16695ms: https://registry.npmjs.org/@fluentui%2Freact-virtualizer
+[WARN] Tarball download average speed 13 KiB/s (size 100 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-avatar/-/react-avatar-9.8.6.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 226 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/component-explorer-cli/-/component-explorer-cli-0.2.1-163.tgz (GET)
+[WARN] Tarball download average speed 9 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/gulp-cli/-/gulp-cli-2.3.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 183, added 689
+Progress: resolved 2172, reused 505, downloaded 187, added 693
+[WARN] Tarball download average speed 20 KiB/s (size 541 KiB) is below 50 KiB/s: https://registry.npmjs.org/axios/-/axios-1.20.0.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 150 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-html-languageservice/-/vscode-html-languageservice-6.0.0-next.2.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 318.92 kB/7.60 MB
+[WARN] Request took 17702ms: https://registry.npmjs.org/@fluentui%2Freact-teaching-popover
+[WARN] Tarball download average speed 18 KiB/s (size 281 KiB) is below 50 KiB/s: https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.8.0.tgz (GET)
+Downloading innosetup@6.4.1: 0.00 B/6.89 MB
+[WARN] Tarball download average speed 8 KiB/s (size 8 KiB) is below 50 KiB/s: https://registry.npmjs.org/@csstools/css-parser-algorithms/-/css-parser-algorithms-4.0.0.tgz (GET)
+[WARN] Tarball download average speed 18 KiB/s (size 421 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/msal-common/-/msal-common-15.6.0.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 155 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-oniguruma/-/vscode-oniguruma-1.7.0.tgz (GET)
+[WARN] Tarball download average speed 16 KiB/s (size 217 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/dev-tunnels-ssh/-/dev-tunnels-ssh-3.12.22.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 212 KiB) is below 50 KiB/s: https://registry.npmjs.org/ajv/-/ajv-8.18.0.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 557.03 kB/15.21 MB
+[WARN] Tarball download average speed 9 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/priority-overflow/-/priority-overflow-9.1.15.tgz (GET)
+[WARN] Request took 24070ms: https://registry.npmjs.org/@fluentui%2Freact-tree
+[WARN] Tarball download average speed 20 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/css-loader/-/css-loader-6.11.0.tgz (GET)
+[WARN] Request took 29469ms: https://registry.npmjs.org/@fluentui%2Freact-utilities
+[WARN] Tarball download average speed 18 KiB/s (size 63 KiB) is below 50 KiB/s: https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz (GET)
+[WARN] Request took 28938ms: https://registry.npmjs.org/@fluentui%2Freact-select
+[WARN] Tarball download average speed 19 KiB/s (size 711 KiB) is below 50 KiB/s: https://registry.npmjs.org/highlight.js/-/highlight.js-11.8.0.tgz (GET)
+[WARN] Request took 22297ms: https://registry.npmjs.org/@fluentui%2Freact-toast
+Progress: resolved 2172, reused 505, downloaded 216, added 723
+[WARN] Request took 28823ms: https://registry.npmjs.org/@fluentui%2Freact-table
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 688.11 kB/15.21 MB
+[WARN] Request took 29500ms: https://registry.npmjs.org/@fluentui%2Freact-textarea
+[WARN] Tarball download average speed 15 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-delaunay/-/d3-delaunay-6.0.4.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/editorconfig/-/editorconfig-0.15.2.tgz (GET)
+[WARN] Tarball download average speed 18 KiB/s (size 784 KiB) is below 50 KiB/s: https://registry.npmjs.org/@iconify-json/mdi/-/mdi-1.2.3.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 102 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/otlp-transformer/-/otlp-transformer-0.219.0.tgz (GET)
+[WARN] Request took 34426ms: https://registry.npmjs.org/@fluentui%2Freact-radio
+[WARN] Request took 29711ms: https://registry.npmjs.org/@fluentui%2Freact-toolbar
+[WARN] Tarball download average speed 19 KiB/s (size 761 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/vscode-languagedetection/-/vscode-languagedetection-1.0.23.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 437 KiB) is below 50 KiB/s: https://registry.npmjs.org/libsodium/-/libsodium-0.8.4.tgz (GET)
+[WARN] Request took 35412ms: https://registry.npmjs.org/@fluentui%2Freact-positioning
+[WARN] Request took 30441ms: https://registry.npmjs.org/@fluentui%2Freact-spinbutton
+[WARN] Request took 33135ms: https://registry.npmjs.org/@fluentui%2Freact-shared-contexts
+[WARN] Tarball download average speed 23 KiB/s (size 32 KiB) is below 50 KiB/s: https://registry.npmjs.org/khroma/-/khroma-2.1.0.tgz (GET)
+[WARN] Request took 37131ms: https://registry.npmjs.org/@fluentui%2Freact-card
+[WARN] Tarball download average speed 19 KiB/s (size 510 KiB) is below 50 KiB/s: https://registry.npmjs.org/@anthropic-ai/sdk/-/sdk-0.82.0.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 662.99 kB/7.60 MB
+[WARN] Request took 38976ms: https://registry.npmjs.org/@fluentui%2Freact-popover
+[WARN] Request took 31737ms: https://registry.npmjs.org/@fluentui%2Freact-theme
+[WARN] Request took 37593ms: https://registry.npmjs.org/@fluentui%2Freact-divider
+[WARN] Request took 40057ms: https://registry.npmjs.org/@fluentui%2Freact-image
+[WARN] Tarball download average speed 24 KiB/s (size 97 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/observables/-/observables-0.1.1-0.tgz (GET)
+[WARN] Request took 39054ms: https://registry.npmjs.org/@fluentui%2Freact-portal
+[WARN] Request took 39389ms: https://registry.npmjs.org/@fluentui%2Freact-accordion
+[WARN] Request took 36630ms: https://registry.npmjs.org/@fluentui%2Freact-tabster
+[WARN] Request took 39951ms: https://registry.npmjs.org/@fluentui%2Freact-badge
+[WARN] Request took 41352ms: https://registry.npmjs.org/@fluentui%2Freact-tabs
+[WARN] Tarball download average speed 25 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/cjs-module-lexer/-/cjs-module-lexer-2.2.0.tgz (GET)
+[WARN] Request took 40255ms: https://registry.npmjs.org/@fluentui%2Freact-checkbox
+[WARN] Tarball download average speed 21 KiB/s (size 174 KiB) is below 50 KiB/s: https://registry.npmjs.org/diff/-/diff-7.0.0.tgz (GET)
+[WARN] Request took 42318ms: https://registry.npmjs.org/@fluentui%2Freact-menu
+[WARN] Tarball download average speed 19 KiB/s (size 610 KiB) is below 50 KiB/s: https://registry.npmjs.org/bare-url/-/bare-url-2.4.5.tgz (GET)
+[WARN] Request took 40612ms: https://registry.npmjs.org/@fluentui%2Freact-link
+[WARN] Request took 39071ms: https://registry.npmjs.org/@fluentui%2Freact-provider
+[WARN] Tarball download average speed 19 KiB/s (size 1003 KiB) is below 50 KiB/s: https://registry.npmjs.org/mobx/-/mobx-6.13.7.tgz (GET)
+[WARN] Request took 42987ms: https://registry.npmjs.org/@fluentui%2Freact-avatar
+[WARN] Request took 35071ms: https://registry.npmjs.org/@fluentui%2Freact-switch
+[WARN] Request took 27308ms: https://registry.npmjs.org/@fluentui%2Freact-spinner
+[WARN] Tarball download average speed 25 KiB/s (size 133 KiB) is below 50 KiB/s: https://registry.npmjs.org/@octokit/plugin-rest-endpoint-methods/-/plugin-rest-endpoint-methods-16.0.0.tgz (GET)
+[WARN] Request took 40138ms: https://registry.npmjs.org/@fluentui%2Freact-slider
+[WARN] Request took 43676ms: https://registry.npmjs.org/@fluentui%2Freact-button
+[WARN] Tarball download average speed 21 KiB/s (size 590 KiB) is below 50 KiB/s: https://registry.npmjs.org/rollup/-/rollup-4.68.2.tgz (GET)
+[WARN] Request took 10920ms: https://registry.npmjs.org/@jupyterlab%2Fnbformat
+[WARN] Tarball download average speed 20 KiB/s (size 818 KiB) is below 50 KiB/s: https://registry.npmjs.org/highlight.js/-/highlight.js-11.11.1.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 913 KiB) is below 50 KiB/s: https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.68.2.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 1.11 MB/15.21 MB
+[WARN] Tarball download average speed 31 KiB/s (size 390 KiB) is below 50 KiB/s: https://registry.npmjs.org/undici/-/undici-7.29.1.tgz (GET)
+[WARN] Request took 49176ms: https://registry.npmjs.org/@fluentui%2Freact-components
+[WARN] Request took 14999ms: https://registry.npmjs.org/@fluentui%2Ftokens
+Downloading cytoscape-fcose@2.2.0: 1.10 MB/7.60 MB
+[WARN] Tarball download average speed 37 KiB/s (size 96 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/tokens/-/tokens-1.0.0-alpha.21.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 1.17 MB/7.60 MB
+[WARN] Request took 25530ms: https://registry.npmjs.org/@fluentui%2Freact-text
+[WARN] Tarball download average speed 42 KiB/s (size 101 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-nav/-/react-nav-9.2.2.tgz (GET)
+[WARN] Tarball download average speed 23 KiB/s (size 1047 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/msal-browser/-/msal-browser-4.12.0.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 425 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-forge/-/node-forge-1.4.0.tgz (GET)
+[WARN] Tarball download average speed 24 KiB/s (size 989 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/markdown-editor/-/markdown-editor-0.0.2-184.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 64 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/lodash/-/lodash-4.14.104.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/react/-/react-17.0.44.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 296, added 804
+[WARN] Tarball download average speed 25 KiB/s (size 1006 KiB) is below 50 KiB/s: https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.2.tgz (GET)
+[WARN] Tarball download average speed 35 KiB/s (size 464 KiB) is below 50 KiB/s: https://registry.npmjs.org/vitest/-/vitest-4.1.11.tgz (GET)
+[WARN] Tarball download average speed 25 KiB/s (size 1535 KiB) is below 50 KiB/s: https://registry.npmjs.org/shiki/-/shiki-1.15.2.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 303, added 813
+[WARN] Tarball download average speed 44 KiB/s (size 267 KiB) is below 50 KiB/s: https://registry.npmjs.org/csv-parse/-/csv-parse-6.2.1.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 307, added 816
+Downloading innosetup@6.4.1: 1.13 MB/6.89 MB
+[WARN] Request took 23270ms: https://registry.npmjs.org/@fluentui%2Freact-tooltip
+Downloading cytoscape-fcose@2.2.0: 1.54 MB/7.60 MB
+[WARN] Tarball download average speed 9 KiB/s (size 32 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-2.1.0.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 103 KiB) is below 50 KiB/s: https://registry.npmjs.org/marked/-/marked-4.3.0.tgz (GET)
+[WARN] Tarball download average speed 12 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz (GET)
+[WARN] Request took 16586ms: https://registry.npmjs.org/@fluentui%2Freact-virtualizer
+[WARN] Request took 11244ms: https://registry.npmjs.org/@octokit%2Fopenapi-types
+[WARN] Request took 16774ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-channel-js
+[WARN] Request took 16713ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-common
+[WARN] Request took 14027ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-core-js
+[WARN] Tarball download average speed 19 KiB/s (size 99 KiB) is below 50 KiB/s: https://registry.npmjs.org/path-scurry/-/path-scurry-1.11.1.tgz (GET)
+[WARN] Request took 14467ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-web-basic
+[WARN] Request took 11845ms: https://registry.npmjs.org/@octokit%2Frequest-error
+[WARN] Request took 18491ms: https://registry.npmjs.org/@fluentui%2Freact-utilities
+Progress: resolved 2172, reused 505, downloaded 341, added 850
+[WARN] Request took 14027ms: https://registry.npmjs.org/@jupyterlab%2Fnbformat
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 2.10 MB/15.21 MB
+[WARN] Request took 10732ms: https://registry.npmjs.org/@opentelemetry%2Fcore
+Progress: resolved 2172, reused 505, downloaded 349, added 858
+Downloading cytoscape-fcose@2.2.0: 2.12 MB/7.60 MB
+Progress: resolved 2172, reused 505, downloaded 356, added 866
+Downloading innosetup@6.4.1: 1.85 MB/6.89 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 2.46 MB/15.21 MB
+Downloading innosetup@6.4.1: 1.96 MB/6.89 MB
+Progress: resolved 2172, reused 505, downloaded 369, added 878
+[WARN] Tarball download average speed 31 KiB/s (size 2463 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-post-js/-/1ds-post-js-4.3.10.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 378, added 888
+Progress: resolved 2172, reused 505, downloaded 383, added 893
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 0.00 B/7.98 MB
+Progress: resolved 2172, reused 505, downloaded 385, added 894
+Downloading cytoscape-fcose@2.2.0: 2.71 MB/7.60 MB
+[WARN] Tarball download average speed 47 KiB/s (size 2005 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/tree-sitter-wasm/-/tree-sitter-wasm-0.3.1.tgz (GET)
+[WARN] Tarball download average speed 25 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-infolabel/-/react-infolabel-9.3.6.tgz (GET)
+[WARN] Tarball download average speed 40 KiB/s (size 158 KiB) is below 50 KiB/s: https://registry.npmjs.org/@bramus/specificity/-/specificity-2.4.2.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 402, added 911
+Downloading cytoscape-fcose@2.2.0: 2.84 MB/7.60 MB
+[WARN] Tarball download average speed 26 KiB/s (size 86 KiB) is below 50 KiB/s: https://registry.npmjs.org/parse5/-/parse5-7.1.2.tgz (GET)
+[WARN] Request took 10911ms: https://registry.npmjs.org/@rolldown%2Fbinding-linux-arm64-gnu
+[WARN] Request took 10670ms: https://registry.npmjs.org/@rolldown%2Fbinding-linux-arm64-musl
+Progress: resolved 2172, reused 505, downloaded 412, added 921
+[WARN] Tarball download average speed 24 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/express-rate-limit/-/express-rate-limit-8.5.1.tgz (GET)
+[WARN] Tarball download average speed 26 KiB/s (size 88 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-button/-/react-button-9.5.3.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 0.00 B/35.87 MB
+[WARN] Request took 10887ms: https://registry.npmjs.org/@rollup%2Frollup-freebsd-arm64
+[WARN] Tarball download average speed 31 KiB/s (size 185 KiB) is below 50 KiB/s: https://registry.npmjs.org/source-map/-/source-map-0.5.7.tgz (GET)
+[WARN] Tarball download average speed 48 KiB/s (size 1052 KiB) is below 50 KiB/s: https://registry.npmjs.org/@nevware21/ts-async/-/ts-async-0.5.4.tgz (GET)
+[WARN] Tarball download average speed 31 KiB/s (size 55 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-accordion/-/react-accordion-9.7.3.tgz (GET)
+[WARN] Request took 16806ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-channel-js
+[WARN] Request took 12397ms: https://registry.npmjs.org/@rollup%2Frollup-android-arm64
+[WARN] Request took 12856ms: https://registry.npmjs.org/@rollup%2Frollup-android-arm-eabi
+[WARN] Request took 13497ms: https://registry.npmjs.org/@rolldown%2Fbinding-linux-x64-gnu
+[WARN] Request took 11204ms: https://registry.npmjs.org/@rollup%2Frollup-freebsd-x64
+[WARN] Request took 11706ms: https://registry.npmjs.org/@rollup%2Frollup-darwin-arm64
+[WARN] Request took 13637ms: https://registry.npmjs.org/@rolldown%2Fbinding-linux-x64-musl
+[WARN] Tarball download average speed 25 KiB/s (size 135 KiB) is below 50 KiB/s: https://registry.npmjs.org/chai/-/chai-4.2.0.tgz (GET)
+[WARN] Request took 17531ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-core-js
+[WARN] Request took 10149ms: https://registry.npmjs.org/@rollup%2Frollup-linux-arm-gnueabihf
+[WARN] Request took 14025ms: https://registry.npmjs.org/@rolldown%2Fbinding-wasm32-wasi
+[WARN] Request took 17702ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-common
+[WARN] Request took 17824ms: https://registry.npmjs.org/@microsoft%2Fapplicationinsights-web-basic
+[WARN] Request took 14213ms: https://registry.npmjs.org/@rolldown%2Fbinding-win32-arm64-msvc
+[WARN] Request took 12955ms: https://registry.npmjs.org/@rollup%2Frollup-darwin-x64
+Progress: resolved 2172, reused 505, downloaded 431, added 941
+[WARN] Request took 19026ms: https://registry.npmjs.org/@react-types%2Fshared
+[WARN] Request took 19123ms: https://registry.npmjs.org/@react-aria%2Finteractions
+[WARN] Tarball download average speed 34 KiB/s (size 195 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-components/-/react-components-9.66.6.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 440, added 949
+Downloading cytoscape-fcose@2.2.0: 3.23 MB/7.60 MB
+Progress: resolved 2172, reused 505, downloaded 443, added 952
+[WARN] Tarball download average speed 31 KiB/s (size 142 KiB) is below 50 KiB/s: https://registry.npmjs.org/plist/-/plist-3.1.0.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 318.93 kB/35.87 MB
+Progress: resolved 2172, reused 505, downloaded 451, added 960
+[WARN] Tarball download average speed 43 KiB/s (size 112 KiB) is below 50 KiB/s: https://registry.npmjs.org/web-tree-sitter/-/web-tree-sitter-0.23.2.tgz (GET)
+[WARN] Tarball download average speed 43 KiB/s (size 448 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/codicons/-/codicons-0.0.36.tgz (GET)
+[WARN] Request took 10038ms: https://registry.npmjs.org/@sinclair%2Ftypebox
+Downloading cytoscape-fcose@2.2.0: 3.54 MB/7.60 MB
+[WARN] Tarball download average speed 37 KiB/s (size 66 KiB) is below 50 KiB/s: https://registry.npmjs.org/lazy.js/-/lazy.js-0.4.3.tgz (GET)
+[WARN] Tarball download average speed 34 KiB/s (size 63 KiB) is below 50 KiB/s: https://registry.npmjs.org/browserify-zlib/-/browserify-zlib-0.1.4.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 941.51 kB/7.98 MB
+[WARN] Tarball download average speed 37 KiB/s (size 39 KiB) is below 50 KiB/s: https://registry.npmjs.org/rimraf/-/rimraf-6.0.1.tgz (GET)
+[WARN] Tarball download average speed 45 KiB/s (size 209 KiB) is below 50 KiB/s: https://registry.npmjs.org/@floating-ui/react/-/react-0.27.19.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.03 MB/7.98 MB
+[WARN] Tarball download average speed 35 KiB/s (size 3804 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/windows-process-tree/-/windows-process-tree-0.8.0.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 3.96 MB/15.21 MB
+Progress: resolved 2172, reused 505, downloaded 478, added 988
+Downloading innosetup@6.4.1: 3.53 MB/6.89 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.31 MB/7.98 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.38 MB/7.98 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.44 MB/7.98 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.51 MB/7.98 MB
+[WARN] Tarball download average speed 45 KiB/s (size 1092 KiB) is below 50 KiB/s: https://registry.npmjs.org/@xterm/xterm/-/xterm-6.1.0-beta.337.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 507, added 1017
+[WARN] Tarball download average speed 34 KiB/s (size 40 KiB) is below 50 KiB/s: https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.11.22.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 111 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-utilities/-/react-utilities-9.22.0.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 1.35 MB/35.87 MB
+Progress: resolved 2172, reused 505, downloaded 515, added 1025
+Downloading innosetup@6.4.1: 4.11 MB/6.89 MB
+[WARN] Tarball download average speed 48 KiB/s (size 97 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-teaching-popover/-/react-teaching-popover-9.5.6.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 524, added 1034
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 1.95 MB/7.98 MB
+Downloading foundry-local-sdk@2.2.1: 1.61 MB/35.87 MB
+Downloading innosetup@6.4.1: 4.31 MB/6.89 MB
+[WARN] Tarball download average speed 36 KiB/s (size 197 KiB) is below 50 KiB/s: https://registry.npmjs.org/ajv/-/ajv-6.14.0.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 184 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/helpers/-/helpers-7.29.7.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.11 MB/7.98 MB
+[WARN] Tarball download average speed 40 KiB/s (size 569 KiB) is below 50 KiB/s: https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.30.0.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.15 MB/7.98 MB
+Progress: resolved 2172, reused 505, downloaded 538, added 1048
+[WARN] Tarball download average speed 32 KiB/s (size 446 KiB) is below 50 KiB/s: https://registry.npmjs.org/markdown-it/-/markdown-it-14.3.2.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.16 MB/7.98 MB
+[WARN] Tarball download average speed 14 KiB/s (size 87 KiB) is below 50 KiB/s: https://registry.npmjs.org/cssstyle/-/cssstyle-6.2.0.tgz (GET)
+[WARN] Request took 10418ms: https://registry.npmjs.org/@webassemblyjs%2Fwasm-gen
+[WARN] Tarball download average speed 9 KiB/s (size 10 KiB) is below 50 KiB/s: https://registry.npmjs.org/foreground-child/-/foreground-child-3.1.1.tgz (GET)
+[WARN] Request took 10578ms: https://registry.npmjs.org/acorn-import-attributes
+Downloading cytoscape-fcose@2.2.0: 4.92 MB/7.60 MB
+[WARN] Tarball download average speed 41 KiB/s (size 2637 KiB) is below 50 KiB/s: https://registry.npmjs.org/@iconify-json/logos/-/logos-1.2.11.tgz (GET)
+[WARN] Request took 13139ms: https://registry.npmjs.org/@webgpu%2Ftypes
+[WARN] Tarball download average speed 11 KiB/s (size 71 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-tags/-/react-tags-9.6.6.tgz (GET)
+[WARN] Request took 12372ms: https://registry.npmjs.org/acorn
+Downloading cytoscape-fcose@2.2.0: 4.97 MB/7.60 MB
+[WARN] Request took 12205ms: https://registry.npmjs.org/agent-base
+Downloading cytoscape-fcose@2.2.0: 5.00 MB/7.60 MB
+[WARN] Request took 12926ms: https://registry.npmjs.org/@vitest%2Fmocker
+[WARN] Request took 19567ms: https://registry.npmjs.org/@types%2Freact
+[WARN] Request took 12960ms: https://registry.npmjs.org/@vitest%2Fpretty-format
+Downloading foundry-local-sdk@2.2.1: 1.97 MB/35.87 MB
+[WARN] Request took 14079ms: https://registry.npmjs.org/ajv-keywords
+[WARN] Tarball download average speed 24 KiB/s (size 550 KiB) is below 50 KiB/s: https://registry.npmjs.org/axe-core/-/axe-core-4.10.3.tgz (GET)
+[WARN] Tarball download average speed 30 KiB/s (size 907 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conventions-1.28.0.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 2150 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-core-js/-/applicationinsights-core-js-3.3.10.tgz (GET)
+[WARN] Request took 13564ms: https://registry.npmjs.org/ansi-colors
+[WARN] Request took 15949ms: https://registry.npmjs.org/@vitest%2Fexpect
+[WARN] Tarball download average speed 25 KiB/s (size 603 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/fast-foundation/-/fast-foundation-2.50.0.tgz (GET)
+[WARN] Request took 15529ms: https://registry.npmjs.org/@vitest%2Futils
+[WARN] Request took 10564ms: https://registry.npmjs.org/ansi-regex
+[WARN] Request took 15772ms: https://registry.npmjs.org/@vitest%2Fspy
+[WARN] Request took 11544ms: https://registry.npmjs.org/ansi-cyan
+Downloading foundry-local-sdk@2.2.1: 2.07 MB/35.87 MB
+[WARN] Tarball download average speed 21 KiB/s (size 428 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/parser/-/parser-7.29.7.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.52 MB/7.98 MB
+[WARN] Tarball download average speed 21 KiB/s (size 459 KiB) is below 50 KiB/s: https://registry.npmjs.org/@octokit/openapi-types/-/openapi-types-25.1.0.tgz (GET)
+[WARN] Request took 11708ms: https://registry.npmjs.org/applicationinsights
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.60 MB/7.98 MB
+[WARN] Tarball download average speed 28 KiB/s (size 1001 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/codicons/-/codicons-0.0.46-36.tgz (GET)
+[WARN] Tarball download average speed 38 KiB/s (size 2735 KiB) is below 50 KiB/s: https://registry.npmjs.org/prettier/-/prettier-3.9.9.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 575, added 1083
+[WARN] Tarball download average speed 35 KiB/s (size 215 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/l10n-dev/-/l10n-dev-0.0.35.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 2.38 MB/35.87 MB
+[WARN] Tarball download average speed 39 KiB/s (size 69 KiB) is below 50 KiB/s: https://registry.npmjs.org/parse5/-/parse5-3.0.2.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 49 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/resources/-/resources-2.8.0.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 427 KiB) is below 50 KiB/s: https://registry.npmjs.org/@unicode/unicode-15.0.0/-/unicode-15.0.0-2.1.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 586, added 1096
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 2.82 MB/7.98 MB
+[WARN] Request took 43753ms: https://registry.npmjs.org/@types%2Fnode
+Downloading innosetup@6.4.1: 5.11 MB/6.89 MB
+[WARN] Request took 15387ms: https://registry.npmjs.org/@types%2Flodash
+[WARN] Tarball download average speed 17 KiB/s (size 17 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-zoom/-/d3-zoom-3.0.0.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 96 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageclient/-/vscode-languageclient-9.0.1.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 5.61 MB/7.60 MB
+[WARN] Tarball download average speed 21 KiB/s (size 185 KiB) is below 50 KiB/s: https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz (GET)
+[WARN] Request took 11120ms: https://registry.npmjs.org/bare-events
+[WARN] Request took 10020ms: https://registry.npmjs.org/bare-path
+[WARN] Request took 10343ms: https://registry.npmjs.org/base
+[WARN] Tarball download average speed 33 KiB/s (size 1940 KiB) is below 50 KiB/s: https://registry.npmjs.org/playwright-core/-/playwright-core-1.57.0.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 3.00 MB/7.98 MB
+[WARN] Tarball download average speed 21 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-checkbox/-/react-checkbox-9.4.6.tgz (GET)
+[WARN] Tarball download average speed 23 KiB/s (size 250 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/iconv-lite-umd/-/iconv-lite-umd-0.7.1.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 5.88 MB/15.21 MB
+[WARN] Request took 12988ms: https://registry.npmjs.org/big.js
+[WARN] Request took 12774ms: https://registry.npmjs.org/binary-extensions
+[WARN] Tarball download average speed 32 KiB/s (size 188 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/core/-/core-7.29.7.tgz (GET)
+[WARN] Tarball download average speed 31 KiB/s (size 168 KiB) is below 50 KiB/s: https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.6.0.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 92 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/core-rest-pipeline/-/core-rest-pipeline-1.22.2.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 481 KiB) is below 50 KiB/s: https://registry.npmjs.org/mocha/-/mocha-10.8.2.tgz (GET)
+[WARN] Tarball download average speed 30 KiB/s (size 525 KiB) is below 50 KiB/s: https://registry.npmjs.org/@xterm/addon-webgl/-/addon-webgl-0.20.0-beta.330.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 616, added 1126
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 6.14 MB/15.21 MB
+Downloading innosetup@6.4.1: 5.67 MB/6.89 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 3.47 MB/7.98 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 6.31 MB/15.21 MB
+[WARN] Tarball download average speed 46 KiB/s (size 470 KiB) is below 50 KiB/s: https://registry.npmjs.org/tabster/-/tabster-8.5.6.tgz (GET)
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 3.55 MB/7.98 MB
+[WARN] Request took 17065ms: https://registry.npmjs.org/@types%2Freact
+[WARN] Tarball download average speed 37 KiB/s (size 3027 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/sqlite3/-/sqlite3-5.1.12-vscode.tgz (GET)
+[WARN] Tarball download average speed 40 KiB/s (size 186 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/web-editors/-/web-editors-0.0.2-41.tgz (GET)
+[WARN] Tarball download average speed 39 KiB/s (size 189 KiB) is below 50 KiB/s: https://registry.npmjs.org/electron/-/electron-42.10.0.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 6.31 MB/7.60 MB
+[WARN] Tarball download average speed 36 KiB/s (size 75 KiB) is below 50 KiB/s: https://registry.npmjs.org/entities/-/entities-4.5.0.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 0.00 B/149.42 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 3.73 MB/7.98 MB
+[WARN] Tarball download average speed 39 KiB/s (size 374 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/node/-/node-18.19.130.tgz (GET)
+Downloading cytoscape-fcose@2.2.0: 6.49 MB/7.60 MB
+[WARN] Tarball download average speed 28 KiB/s (size 40 KiB) is below 50 KiB/s: https://registry.npmjs.org/native-keymap/-/native-keymap-3.3.9.tgz (GET)
+[WARN] Tarball download average speed 43 KiB/s (size 708 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/os-proxy-resolver-win32-x64-msvc/-/os-proxy-resolver-win32-x64-msvc-0.4.0.tgz (GET)
+[WARN] Request took 34134ms: https://registry.npmjs.org/axe-core
+Progress: resolved 2172, reused 505, downloaded 659, added 1169
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 0.00 B/8.83 MB
+Downloading @github/copilot-win32-x64@1.0.73: 294.90 kB/149.42 MB
+Progress: resolved 2172, reused 505, downloaded 665, added 1176
+Downloading cytoscape-fcose@2.2.0: 6.77 MB/7.60 MB
+Downloading innosetup@6.4.1: 6.39 MB/6.89 MB
+Downloading foundry-local-sdk@2.2.1: 3.77 MB/35.87 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 7.04 MB/15.21 MB
+[WARN] Tarball download average speed 23 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz (GET)
+[WARN] Tarball download average speed 35 KiB/s (size 308 KiB) is below 50 KiB/s: https://registry.npmjs.org/lodash/-/lodash-4.18.1.tgz (GET)
+[WARN] Tarball download average speed 35 KiB/s (size 109 KiB) is below 50 KiB/s: https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz (GET)
+Downloading innosetup@6.4.1: 6.60 MB/6.89 MB
+[WARN] Request took 10884ms: https://registry.npmjs.org/cross-spawn-windows-exe
+[WARN] Tarball download average speed 39 KiB/s (size 848 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-core-js/-/applicationinsights-core-js-2.8.15.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 54 KiB) is below 50 KiB/s: https://registry.npmjs.org/parse5/-/parse5-8.0.0.tgz (GET)
+[WARN] Tarball download average speed 30 KiB/s (size 116 KiB) is below 50 KiB/s: https://registry.npmjs.org/diff/-/diff-8.0.3.tgz (GET)
+[WARN] Request took 10929ms: https://registry.npmjs.org/crypt
+[WARN] Request took 11921ms: https://registry.npmjs.org/cson-parser
+Downloading cytoscape-fcose@2.2.0: 7.17 MB/7.60 MB
+[WARN] Tarball download average speed 27 KiB/s (size 60 KiB) is below 50 KiB/s: https://registry.npmjs.org/jackspeak/-/jackspeak-4.1.1.tgz (GET)
+[WARN] Tarball download average speed 32 KiB/s (size 294 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/types/-/types-7.29.7.tgz (GET)
+[WARN] Request took 23179ms: https://registry.npmjs.org/caniuse-lite
+Progress: resolved 2172, reused 505, downloaded 701, added 1212
+[WARN] Tarball download average speed 38 KiB/s (size 6728 KiB) is below 50 KiB/s: https://registry.npmjs.org/innosetup/-/innosetup-6.4.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 4.28 MB/35.87 MB
+Downloading cytoscape-fcose@2.2.0: 7.40 MB/7.60 MB
+[WARN] Tarball download average speed 39 KiB/s (size 449 KiB) is below 50 KiB/s: https://registry.npmjs.org/markdown-it/-/markdown-it-14.3.3.tgz (GET)
+[WARN] Tarball download average speed 42 KiB/s (size 569 KiB) is below 50 KiB/s: https://registry.npmjs.org/zod/-/zod-3.25.76.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 719, added 1230
+[WARN] Tarball download average speed 35 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/tweetnacl/-/tweetnacl-0.14.5.tgz (GET)
+[WARN] Tarball download average speed 36 KiB/s (size 7426 KiB) is below 50 KiB/s: https://registry.npmjs.org/cytoscape-fcose/-/cytoscape-fcose-2.2.0.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 1.24 MB/149.42 MB
+[WARN] Tarball download average speed 45 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/envinfo/-/envinfo-7.21.0.tgz (GET)
+[WARN] Tarball download average speed 43 KiB/s (size 1460 KiB) is below 50 KiB/s: https://registry.npmjs.org/katex/-/katex-0.16.47.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 734, added 1244
+Progress: resolved 2172, reused 505, downloaded 737, added 1248
+Downloading @zenuml/core@3.50.1: 0.00 B/5.48 MB
+[WARN] Request took 37684ms: https://registry.npmjs.org/@types%2Fnode
+[WARN] Tarball download average speed 39 KiB/s (size 4289 KiB) is below 50 KiB/s: https://registry.npmjs.org/typescript/-/typescript-6.0.0-dev.20260113.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 5.04 MB/35.87 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 8.39 MB/15.21 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 8.42 MB/15.21 MB
+[WARN] Tarball download average speed 13 KiB/s (size 16 KiB) is below 50 KiB/s: https://registry.npmjs.org/ignore/-/ignore-7.0.5.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 0.00 B/5.88 MB
+Downloading foundry-local-sdk@2.2.1: 5.40 MB/35.87 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 171.47 kB/5.88 MB
+Progress: resolved 2172, reused 505, downloaded 782, added 1292
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 9.01 MB/15.21 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 531.90 kB/5.88 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 6.39 MB/7.98 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 0.00 B/11.06 MB
+Progress: resolved 2172, reused 505, downloaded 802, added 1312
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 744.89 kB/5.88 MB
+Downloading foundry-local-sdk@2.2.1: 6.17 MB/35.87 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 843.19 kB/5.88 MB
+Progress: resolved 2172, reused 505, downloaded 815, added 1325
+[WARN] Tarball download average speed 44 KiB/s (size 182 KiB) is below 50 KiB/s: https://registry.npmjs.org/js-beautify/-/js-beautify-1.8.9.tgz (GET)
+[WARN] Request took 13534ms: https://registry.npmjs.org/esbuild
+[WARN] Tarball download average speed 31 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/micromark/-/micromark-4.0.2.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 344.06 kB/11.06 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 9.60 MB/15.21 MB
+[WARN] Tarball download average speed 32 KiB/s (size 128 KiB) is below 50 KiB/s: https://registry.npmjs.org/acorn/-/acorn-8.16.0.tgz (GET)
+[WARN] Tarball download average speed 44 KiB/s (size 630 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/ts-package-manager/-/ts-package-manager-0.0.2.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 828, added 1337
+[WARN] Tarball download average speed 15 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-trace-web/-/sdk-trace-web-2.8.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 830, added 1339
+Downloading @github/copilot-win32-x64@1.0.73: 3.21 MB/149.42 MB
+[WARN] Tarball download average speed 34 KiB/s (size 435 KiB) is below 50 KiB/s: https://registry.npmjs.org/jschardet/-/jschardet-3.1.4.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 9.81 MB/15.21 MB
+[WARN] Tarball download average speed 16 KiB/s (size 84 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-trace-base/-/sdk-trace-base-1.30.1.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 300 KiB) is below 50 KiB/s: https://registry.npmjs.org/css-tree/-/css-tree-3.1.0.tgz (GET)
+[WARN] Request took 28274ms: https://registry.npmjs.org/electron-to-chromium
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 1.33 MB/5.88 MB
+[WARN] Request took 25699ms: https://registry.npmjs.org/devtools-protocol
+Downloading foundry-local-sdk@2.2.1: 6.76 MB/35.87 MB
+[WARN] Request took 12251ms: https://registry.npmjs.org/format
+[WARN] Request took 12251ms: https://registry.npmjs.org/forwarded
+[WARN] Request took 12251ms: https://registry.npmjs.org/fragment-cache
+[WARN] Request took 11727ms: https://registry.npmjs.org/fs-constants
+[WARN] Request took 12375ms: https://registry.npmjs.org/foreground-child
+Downloading @zenuml/core@3.50.1: 1.95 MB/5.48 MB
+Downloading @openai/codex@0.163.0-win32-x64: 0.00 B/167.61 MB
+[WARN] Tarball download average speed 18 KiB/s (size 164 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/traverse/-/traverse-7.29.7.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 10.05 MB/15.21 MB
+[WARN] Request took 11443ms: https://registry.npmjs.org/functions-have-names
+[WARN] Request took 13618ms: https://registry.npmjs.org/function-bind
+[WARN] Request took 11438ms: https://registry.npmjs.org/gensync
+[WARN] Request took 14083ms: https://registry.npmjs.org/fsevents
+[WARN] Request took 11305ms: https://registry.npmjs.org/get-func-name
+[WARN] Tarball download average speed 49 KiB/s (size 110 KiB) is below 50 KiB/s: https://registry.npmjs.org/@asamuzakjp/dom-selector/-/dom-selector-6.8.1.tgz (GET)
+[WARN] Tarball download average speed 33 KiB/s (size 343 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.46.1.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 1.67 MB/5.88 MB
+Progress: resolved 2172, reused 505, downloaded 859, added 1369
+[WARN] Tarball download average speed 35 KiB/s (size 239 KiB) is below 50 KiB/s: https://registry.npmjs.org/hono/-/hono-4.13.13.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 863, added 1374
+[WARN] Request took 10119ms: https://registry.npmjs.org/glob
+Downloading @github/copilot-win32-x64@1.0.73: 3.88 MB/149.42 MB
+Downloading foundry-local-sdk@2.2.1: 7.26 MB/35.87 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 1.21 MB/11.06 MB
+[WARN] Tarball download average speed 28 KiB/s (size 62 KiB) is below 50 KiB/s: https://registry.npmjs.org/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 99 KiB) is below 50 KiB/s: https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.0.tgz (GET)
+[WARN] Request took 12148ms: https://registry.npmjs.org/got
+[WARN] Tarball download average speed 35 KiB/s (size 1388 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-post-js/-/1ds-post-js-3.2.13.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 7.37 MB/35.87 MB
+[WARN] Tarball download average speed 31 KiB/s (size 189 KiB) is below 50 KiB/s: https://registry.npmjs.org/axe-html-reporter/-/axe-html-reporter-2.2.11.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 4.07 MB/149.42 MB
+Downloading @oxlint-tsgolint/win32-x64@7.0.2005: 7.89 MB/7.98 MB
+Downloading @zenuml/core@3.50.1: 2.67 MB/5.48 MB
+[WARN] Request took 12031ms: https://registry.npmjs.org/enhanced-resolve
+[WARN] Tarball download average speed 43 KiB/s (size 100 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/lodash/-/lodash-4.17.25.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 4.22 MB/149.42 MB
+[WARN] Tarball download average speed 20 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/resolve/-/resolve-1.22.11.tgz (GET)
+[WARN] Tarball download average speed 41 KiB/s (size 7796 KiB) is below 50 KiB/s: https://registry.npmjs.org/@oxlint-tsgolint/win32-x64/-/win32-x64-7.0.2005.tgz (GET)
+[WARN] Tarball download average speed 30 KiB/s (size 354 KiB) is below 50 KiB/s: https://registry.npmjs.org/js-yaml/-/js-yaml-5.4.2.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 178 KiB) is below 50 KiB/s: https://registry.npmjs.org/tsx/-/tsx-4.22.4.tgz (GET)
+Downloading @zenuml/core@3.50.1: 2.80 MB/5.48 MB
+Downloading foundry-local-sdk@2.2.1: 7.70 MB/35.87 MB
+Downloading @openai/codex@0.163.0-win32-x64: 954.03 kB/167.61 MB
+Downloading @zenuml/core@3.50.1: 2.93 MB/5.48 MB
+[WARN] Request took 11240ms: https://registry.npmjs.org/immediate
+[WARN] Request took 10382ms: https://registry.npmjs.org/ini
+[WARN] Tarball download average speed 35 KiB/s (size 1968 KiB) is below 50 KiB/s: https://registry.npmjs.org/@ts-morph/common/-/common-0.26.1.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 4.48 MB/149.42 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 2.48 MB/5.88 MB
+[WARN] Tarball download average speed 24 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-rating/-/react-rating-9.2.3.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 7.91 MB/35.87 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 11.16 MB/15.21 MB
+[WARN] Tarball download average speed 26 KiB/s (size 113 KiB) is below 50 KiB/s: https://registry.npmjs.org/embla-carousel/-/embla-carousel-8.6.0.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 8.01 MB/35.87 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 11.22 MB/15.21 MB
+[WARN] Request took 12314ms: https://registry.npmjs.org/glob
+Downloading @openai/codex@0.163.0-win32-x64: 1.28 MB/167.61 MB
+[WARN] Tarball download average speed 24 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/@playwright/cli/-/cli-0.1.22.tgz (GET)
+[WARN] Request took 16483ms: https://registry.npmjs.org/hono
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 4.61 MB/8.83 MB
+[WARN] Tarball download average speed 20 KiB/s (size 71 KiB) is below 50 KiB/s: https://registry.npmjs.org/confbox/-/confbox-0.1.8.tgz (GET)
+[WARN] Tarball download average speed 26 KiB/s (size 593 KiB) is below 50 KiB/s: https://registry.npmjs.org/@devcontainers/cli/-/cli-0.88.0.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 2.11 MB/11.06 MB
+Downloading foundry-local-sdk@2.2.1: 8.22 MB/35.87 MB
+[WARN] Tarball download average speed 25 KiB/s (size 375 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/hubrpc/-/hubrpc-0.0.2-54.tgz (GET)
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 11.48 MB/15.21 MB
+[WARN] Tarball download average speed 21 KiB/s (size 166 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-table/-/react-table-9.17.6.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 2.93 MB/5.88 MB
+[WARN] Tarball download average speed 29 KiB/s (size 1360 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-core-js/-/1ds-core-js-3.2.13.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 3.01 MB/5.88 MB
+[WARN] Tarball download average speed 32 KiB/s (size 59 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-geo/-/d3-geo-3.1.1.tgz (GET)
+[WARN] Request took 40833ms: https://registry.npmjs.org/devtools-protocol
+[WARN] Tarball download average speed 18 KiB/s (size 61 KiB) is below 50 KiB/s: https://registry.npmjs.org/yargs/-/yargs-16.2.0.tgz (GET)
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 4.92 MB/8.83 MB
+Downloading @github/copilot-win32-x64@1.0.73: 5.14 MB/149.42 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 3.16 MB/5.88 MB
+[WARN] Tarball download average speed 26 KiB/s (size 768 KiB) is below 50 KiB/s: https://registry.npmjs.org/opentype.js/-/opentype.js-2.0.0.tgz (GET)
+[WARN] Request took 11309ms: https://registry.npmjs.org/json-schema-traverse
+[WARN] Request took 12428ms: https://registry.npmjs.org/jsdom
+Progress: resolved 2172, reused 505, downloaded 946, added 1456
+Downloading @fluentui/react-icons@2.0.305: 0.00 B/20.60 MB
+[WARN] Request took 14419ms: https://registry.npmjs.org/json-schema-to-typescript
+Downloading @github/copilot-win32-x64@1.0.73: 5.30 MB/149.42 MB
+[WARN] Request took 10987ms: https://registry.npmjs.org/kind-of
+Downloading foundry-local-sdk@2.2.1: 8.71 MB/35.87 MB
+[WARN] Request took 12980ms: https://registry.npmjs.org/keyv
+[WARN] Tarball download average speed 24 KiB/s (size 438 KiB) is below 50 KiB/s: https://registry.npmjs.org/sinon/-/sinon-21.0.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 8.75 MB/35.87 MB
+[WARN] Tarball download average speed 10 KiB/s (size 27 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/eslint/-/eslint-9.6.1.tgz (GET)
+[WARN] Tarball download average speed 16 KiB/s (size 60 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-card/-/react-card-9.3.3.tgz (GET)
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 5.23 MB/8.83 MB
+[WARN] Request took 10674ms: https://registry.npmjs.org/koa-send
+Downloading foundry-local-sdk@2.2.1: 8.76 MB/35.87 MB
+[WARN] Request took 14429ms: https://registry.npmjs.org/lcid
+[WARN] Request took 14153ms: https://registry.npmjs.org/lie
+[WARN] Request took 14454ms: https://registry.npmjs.org/js-tokens
+[WARN] Request took 23390ms: https://registry.npmjs.org/jose
+[WARN] Request took 21076ms: https://registry.npmjs.org/js-base64
+Downloading foundry-local-sdk@2.2.1: 8.78 MB/35.87 MB
+[WARN] Tarball download average speed 11 KiB/s (size 190 KiB) is below 50 KiB/s: https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz (GET)
+[WARN] Request took 15496ms: https://registry.npmjs.org/lightningcss-android-arm64
+[WARN] Request took 15496ms: https://registry.npmjs.org/lightningcss-freebsd-x64
+Downloading @openai/codex@0.163.0-win32-x64: 2.01 MB/167.61 MB
+[WARN] Request took 25093ms: https://registry.npmjs.org/jotai
+[WARN] Request took 16999ms: https://registry.npmjs.org/lightningcss-darwin-x64
+[WARN] Request took 18277ms: https://registry.npmjs.org/image-size
+[WARN] Request took 15772ms: https://registry.npmjs.org/lightningcss-darwin-arm64
+[WARN] Request took 18292ms: https://registry.npmjs.org/ignore
+[WARN] Request took 16034ms: https://registry.npmjs.org/lightningcss-linux-arm64-gnu
+Downloading @openai/codex@0.163.0-win32-x64: 2.03 MB/167.61 MB
+[WARN] Tarball download average speed 9 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/kerberos/-/kerberos-2.1.1.tgz (GET)
+[WARN] Tarball download average speed 3 KiB/s (size 11 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-dsv/-/d3-dsv-3.0.1.tgz (GET)
+[WARN] Request took 17906ms: https://registry.npmjs.org/lightningcss-linux-arm64-musl
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 2.85 MB/11.06 MB
+[WARN] Tarball download average speed 20 KiB/s (size 1115 KiB) is below 50 KiB/s: https://registry.npmjs.org/zod/-/zod-4.6.7.tgz (GET)
+[WARN] Request took 24048ms: https://registry.npmjs.org/koffi
+[WARN] Request took 19287ms: https://registry.npmjs.org/lightningcss-linux-arm-gnueabihf
+[WARN] Tarball download average speed 20 KiB/s (size 49 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/dev-tunnels-management/-/dev-tunnels-management-1.3.61.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 117 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/diff/-/diff-0.0.2-0.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 294.27 kB/20.60 MB
+[WARN] Request took 19398ms: https://registry.npmjs.org/lightningcss-win32-arm64-msvc
+[WARN] Request took 11889ms: https://registry.npmjs.org/lodash.isinteger
+[WARN] Request took 19398ms: https://registry.npmjs.org/lightningcss-linux-x64-musl
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 5.42 MB/8.83 MB
+[WARN] Tarball download average speed 8 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/istanbul-lib-coverage/-/istanbul-lib-coverage-3.2.2.tgz (GET)
+[WARN] Request took 21521ms: https://registry.npmjs.org/lightningcss-linux-x64-gnu
+[WARN] Tarball download average speed 4 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/is-arguments/-/is-arguments-1.1.1.tgz (GET)
+[WARN] Request took 12727ms: https://registry.npmjs.org/lodash.throttle
+[WARN] Request took 13106ms: https://registry.npmjs.org/lodash.isplainobject
+[WARN] Request took 12317ms: https://registry.npmjs.org/loose-envify
+[WARN] Tarball download average speed 24 KiB/s (size 2102 KiB) is below 50 KiB/s: https://registry.npmjs.org/prettier/-/prettier-3.6.2.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 9.04 MB/35.87 MB
+Downloading @zenuml/core@3.50.1: 4.24 MB/5.48 MB
+[WARN] Tarball download average speed 20 KiB/s (size 1447 KiB) is below 50 KiB/s: https://registry.npmjs.org/katex/-/katex-0.16.21.tgz (GET)
+[WARN] Request took 12923ms: https://registry.npmjs.org/magic-string
+[WARN] Request took 11107ms: https://registry.npmjs.org/map-cache
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 3.75 MB/5.88 MB
+[WARN] Request took 13008ms: https://registry.npmjs.org/map-stream
+Downloading @fluentui/react-icons@2.0.305: 490.85 kB/20.60 MB
+[WARN] Tarball download average speed 12 KiB/s (size 18 KiB) is below 50 KiB/s: https://registry.npmjs.org/npm-run-all/-/npm-run-all-4.1.5.tgz (GET)
+[WARN] Request took 18209ms: https://registry.npmjs.org/lru-cache
+[WARN] Tarball download average speed 18 KiB/s (size 1246 KiB) is below 50 KiB/s: https://registry.npmjs.org/react-dom/-/react-dom-19.2.6.tgz (GET)
+Downloading @zenuml/core@3.50.1: 4.32 MB/5.48 MB
+Downloading @openai/codex@0.163.0-win32-x64: 2.37 MB/167.61 MB
+[WARN] Request took 17594ms: https://registry.npmjs.org/mdurl
+[WARN] Request took 16096ms: https://registry.npmjs.org/media-typer
+[WARN] Request took 16512ms: https://registry.npmjs.org/memoizee
+[WARN] Request took 16634ms: https://registry.npmjs.org/merge-stream
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 3.86 MB/5.88 MB
+[WARN] Tarball download average speed 24 KiB/s (size 35 KiB) is below 50 KiB/s: https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 2.47 MB/167.61 MB
+Downloading @zenuml/core@3.50.1: 4.47 MB/5.48 MB
+Progress: resolved 2172, reused 505, downloaded 987, added 1497
+[WARN] Request took 11387ms: https://registry.npmjs.org/micromark-util-chunked
+[WARN] Request took 14021ms: https://registry.npmjs.org/micromark-extension-gfm
+[WARN] Request took 14060ms: https://registry.npmjs.org/micromark-factory-title
+[WARN] Request took 19085ms: https://registry.npmjs.org/micromark-extension-frontmatter
+[WARN] Tarball download average speed 23 KiB/s (size 97 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-carousel/-/react-carousel-9.7.6.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 993, added 1503
+[WARN] Request took 15694ms: https://registry.npmjs.org/lodash
+[WARN] Tarball download average speed 25 KiB/s (size 56 KiB) is below 50 KiB/s: https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.14.0.tgz (GET)
+[WARN] Tarball download average speed 24 KiB/s (size 92 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/prompt-tsx/-/prompt-tsx-0.4.0-alpha.8.tgz (GET)
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 5.95 MB/8.83 MB
+[WARN] Tarball download average speed 19 KiB/s (size 35 KiB) is below 50 KiB/s: https://registry.npmjs.org/path-expression-matcher/-/path-expression-matcher-1.5.0.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 4.14 MB/5.88 MB
+Downloading @zenuml/core@3.50.1: 4.70 MB/5.48 MB
+Downloading @zenuml/core@3.50.1: 4.71 MB/5.48 MB
+[WARN] Request took 12063ms: https://registry.npmjs.org/js-base64
+Downloading @zenuml/core@3.50.1: 4.75 MB/5.48 MB
+Downloading foundry-local-sdk@2.2.1: 9.62 MB/35.87 MB
+[WARN] Request took 14242ms: https://registry.npmjs.org/marked
+Downloading @openai/codex@0.163.0-win32-x64: 2.83 MB/167.61 MB
+Downloading @zenuml/core@3.50.1: 4.82 MB/5.48 MB
+[WARN] Tarball download average speed 16 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-19.2.6.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/@webassemblyjs/wasm-parser/-/wasm-parser-1.14.1.tgz (GET)
+[WARN] Request took 11435ms: https://registry.npmjs.org/mlly
+Downloading @github/copilot-win32-x64@1.0.73: 6.34 MB/149.42 MB
+[WARN] Tarball download average speed 11 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/mustache/-/mustache-4.2.0.tgz (GET)
+[WARN] Tarball download average speed 26 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/dev-tunnels-ssh-tcp/-/dev-tunnels-ssh-tcp-3.12.22.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 3.67 MB/11.06 MB
+[WARN] Request took 16956ms: https://registry.npmjs.org/mermaid
+Downloading @github/copilot-win32-x64@1.0.73: 6.38 MB/149.42 MB
+[WARN] Request took 13183ms: https://registry.npmjs.org/ms
+[WARN] Request took 16154ms: https://registry.npmjs.org/mocha
+[WARN] Tarball download average speed 11 KiB/s (size 128 KiB) is below 50 KiB/s: https://registry.npmjs.org/google-auth-library/-/google-auth-library-10.9.1.tgz (GET)
+[WARN] Request took 10859ms: https://registry.npmjs.org/nanomatch
+[WARN] Request took 20155ms: https://registry.npmjs.org/koffi
+Downloading @zenuml/core@3.50.1: 4.96 MB/5.48 MB
+[WARN] Tarball download average speed 18 KiB/s (size 1585 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/tree-sitter-wasm/-/tree-sitter-wasm-0.0.5-php.2.tgz (GET)
+[WARN] Request took 11096ms: https://registry.npmjs.org/node-addon-api
+Downloading @zenuml/core@3.50.1: 5.01 MB/5.48 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 4.50 MB/5.88 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 3.83 MB/11.06 MB
+[WARN] Request took 15790ms: https://registry.npmjs.org/lru-cache
+Downloading @openai/codex@0.163.0-win32-x64: 3.12 MB/167.61 MB
+[WARN] Tarball download average speed 20 KiB/s (size 57 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/telemetry-extractor/-/telemetry-extractor-1.20.5.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 3.16 MB/167.61 MB
+[WARN] Request took 11929ms: https://registry.npmjs.org/nth-check
+[WARN] Request took 10140ms: https://registry.npmjs.org/object-visit
+[WARN] Request took 12573ms: https://registry.npmjs.org/now-and-later
+[WARN] Request took 13595ms: https://registry.npmjs.org/normalize-url
+[WARN] Request took 12858ms: https://registry.npmjs.org/native-keymap
+[WARN] Tarball download average speed 20 KiB/s (size 23 KiB) is below 50 KiB/s: https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz (GET)
+Downloading @zenuml/core@3.50.1: 5.18 MB/5.48 MB
+[WARN] Request took 15043ms: https://registry.npmjs.org/lodash
+[WARN] Tarball download average speed 16 KiB/s (size 1338 KiB) is below 50 KiB/s: https://registry.npmjs.org/@anthropic-ai/claude-agent-sdk/-/claude-agent-sdk-0.3.304.tgz (GET)
+[WARN] Request took 16045ms: https://registry.npmjs.org/minimatch
+[WARN] Request took 11750ms: https://registry.npmjs.org/object.reduce
+[WARN] Request took 14313ms: https://registry.npmjs.org/object.assign
+Downloading foundry-local-sdk@2.2.1: 10.06 MB/35.87 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 4.03 MB/11.06 MB
+[WARN] Request took 20265ms: https://registry.npmjs.org/mobx
+[WARN] Tarball download average speed 15 KiB/s (size 69 KiB) is below 50 KiB/s: https://registry.npmjs.org/html-to-image/-/html-to-image-1.11.13.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 1542 KiB) is below 50 KiB/s: https://registry.npmjs.org/web-streams-polyfill/-/web-streams-polyfill-3.3.3.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 6.78 MB/149.42 MB
+[WARN] Request took 11981ms: https://registry.npmjs.org/os-homedir
+[WARN] Request took 12015ms: https://registry.npmjs.org/os-tmpdir
+[WARN] Request took 11971ms: https://registry.npmjs.org/osenv
+[WARN] Tarball download average speed 16 KiB/s (size 45 KiB) is below 50 KiB/s: https://registry.npmjs.org/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz (GET)
+[WARN] Request took 13625ms: https://registry.npmjs.org/os-locale
+[WARN] Request took 14499ms: https://registry.npmjs.org/ora
+[WARN] Tarball download average speed 13 KiB/s (size 62 KiB) is below 50 KiB/s: https://registry.npmjs.org/cockatiel/-/cockatiel-3.1.3.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 26 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-spinner/-/react-spinner-9.6.2.tgz (GET)
+[WARN] Request took 11618ms: https://registry.npmjs.org/package-json-from-dist
+[WARN] Request took 11858ms: https://registry.npmjs.org/package-manager-detector
+[WARN] Request took 11512ms: https://registry.npmjs.org/pako
+[WARN] Tarball download average speed 15 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/adm-zip/-/adm-zip-0.6.1.tgz (GET)
+[WARN] Request took 17458ms: https://registry.npmjs.org/node-releases
+[WARN] Request took 11378ms: https://registry.npmjs.org/parse-passwd
+[WARN] Request took 11378ms: https://registry.npmjs.org/parse-node-version
+[WARN] Request took 11776ms: https://registry.npmjs.org/parse-json
+[WARN] Request took 12679ms: https://registry.npmjs.org/npm-run-all
+[WARN] Tarball download average speed 27 KiB/s (size 5355 KiB) is below 50 KiB/s: https://registry.npmjs.org/@zenuml/core/-/core-3.50.1.tgz (GET)
+[WARN] Tarball download average speed 14 KiB/s (size 28 KiB) is below 50 KiB/s: https://registry.npmjs.org/async-listener/-/async-listener-0.6.10.tgz (GET)
+[WARN] Request took 10994ms: https://registry.npmjs.org/path-dirname
+[WARN] Request took 11401ms: https://registry.npmjs.org/path-exists
+[WARN] Tarball download average speed 6 KiB/s (size 13 KiB) is below 50 KiB/s: https://registry.npmjs.org/http-cache-semantics/-/http-cache-semantics-4.2.0.tgz (GET)
+[WARN] Request took 18968ms: https://registry.npmjs.org/marked
+Downloading @openai/codex@0.163.0-win32-x64: 3.60 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 7.07 MB/149.42 MB
+[WARN] Tarball download average speed 16 KiB/s (size 113 KiB) is below 50 KiB/s: https://registry.npmjs.org/minimatch/-/minimatch-10.2.4.tgz (GET)
+[WARN] Request took 15115ms: https://registry.npmjs.org/path-root-regex
+[WARN] Request took 38973ms: https://registry.npmjs.org/monaco-editor
+[WARN] Request took 14456ms: https://registry.npmjs.org/path-root
+[WARN] Request took 16150ms: https://registry.npmjs.org/path-key
+Downloading @github/copilot-win32-x64@1.0.73: 7.12 MB/149.42 MB
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 13.64 MB/15.21 MB
+[WARN] Request took 15629ms: https://registry.npmjs.org/pathval
+[WARN] Request took 15238ms: https://registry.npmjs.org/oxlint-tsgolint
+[WARN] Tarball download average speed 18 KiB/s (size 2568 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-core-js/-/1ds-core-js-4.3.10.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 1.90 MB/20.60 MB
+[WARN] Request took 16398ms: https://registry.npmjs.org/oxlint
+[WARN] Request took 15703ms: https://registry.npmjs.org/pify
+[WARN] Tarball download average speed 16 KiB/s (size 174 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-metrics/-/sdk-metrics-2.8.0.tgz (GET)
+[WARN] Request took 20916ms: https://registry.npmjs.org/openai
+[WARN] Request took 17500ms: https://registry.npmjs.org/picomatch
+[WARN] Request took 14025ms: https://registry.npmjs.org/pkg-types
+[WARN] Request took 10434ms: https://registry.npmjs.org/postcss-modules-extract-imports
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.11 MB/8.83 MB
+[WARN] Request took 10611ms: https://registry.npmjs.org/postcss-value-parser
+[WARN] Request took 11829ms: https://registry.npmjs.org/postcss-modules-values
+[WARN] Request took 13230ms: https://registry.npmjs.org/native-keymap
+[WARN] Tarball download average speed 5 KiB/s (size 20 KiB) is below 50 KiB/s: https://registry.npmjs.org/@octokit/plugin-paginate-rest/-/plugin-paginate-rest-13.1.1.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 5.33 MB/5.88 MB
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.20 MB/8.83 MB
+[WARN] Request took 14064ms: https://registry.npmjs.org/postcss-selector-parser
+[WARN] Tarball download average speed 16 KiB/s (size 559 KiB) is below 50 KiB/s: https://registry.npmjs.org/@modelcontextprotocol/sdk/-/sdk-1.29.0.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 7.40 MB/149.42 MB
+[WARN] Tarball download average speed 19 KiB/s (size 3325 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-channel-js/-/applicationinsights-channel-js-3.3.4.tgz (GET)
+[WARN] Request took 11236ms: https://registry.npmjs.org/proxy-agent-negotiate
+[WARN] Request took 12379ms: https://registry.npmjs.org/path-scurry
+[WARN] Request took 12164ms: https://registry.npmjs.org/progress
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 0.00 B/82.20 MB
+[WARN] Request took 11806ms: https://registry.npmjs.org/proxy-from-env
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.28 MB/8.83 MB
+[WARN] Request took 11734ms: https://registry.npmjs.org/pseudo-localization
+Downloading @fluentui/react-icons@2.0.305: 2.17 MB/20.60 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 5.46 MB/5.88 MB
+[WARN] Request took 19669ms: https://registry.npmjs.org/minimatch
+[WARN] Request took 13419ms: https://registry.npmjs.org/punycode.js
+Downloading foundry-local-sdk@2.2.1: 10.86 MB/35.87 MB
+[WARN] Request took 17400ms: https://registry.npmjs.org/protobufjs
+[WARN] Request took 15217ms: https://registry.npmjs.org/pako
+[WARN] Request took 22965ms: https://registry.npmjs.org/postcss
+[WARN] Request took 15342ms: https://registry.npmjs.org/queue
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 14.07 MB/15.21 MB
+[WARN] Request took 12669ms: https://registry.npmjs.org/range-parser
+Downloading @github/copilot-win32-x64@1.0.73: 7.58 MB/149.42 MB
+[WARN] Request took 14630ms: https://registry.npmjs.org/quick-lru
+[WARN] Request took 22309ms: https://registry.npmjs.org/mobx
+[WARN] Tarball download average speed 9 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/d3-transition/-/d3-transition-3.0.1.tgz (GET)
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 5.59 MB/5.88 MB
+[WARN] Tarball download average speed 12 KiB/s (size 186 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/web-editors/-/web-editors-0.0.2-104.tgz (GET)
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.47 MB/8.83 MB
+[WARN] Request took 14421ms: https://registry.npmjs.org/npm-run-all
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 4.96 MB/11.06 MB
+[WARN] Request took 15190ms: https://registry.npmjs.org/readable-stream
+Downloading @openai/codex@0.163.0-win32-x64: 4.24 MB/167.61 MB
+[WARN] Request took 13796ms: https://registry.npmjs.org/rechoir
+[WARN] Request took 14425ms: https://registry.npmjs.org/readdirp
+[WARN] Tarball download average speed 14 KiB/s (size 272 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/msal-node-extensions/-/msal-node-extensions-5.3.2.tgz (GET)
+[WARN] Tarball download average speed 12 KiB/s (size 20 KiB) is below 50 KiB/s: https://registry.npmjs.org/watchpack/-/watchpack-2.5.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 11.10 MB/35.87 MB
+[WARN] Tarball download average speed 13 KiB/s (size 99 KiB) is below 50 KiB/s: https://registry.npmjs.org/minimatch/-/minimatch-9.0.9.tgz (GET)
+[WARN] Tarball download average speed 14 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-input/-/react-input-9.6.6.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 5.06 MB/11.06 MB
+[WARN] Request took 11184ms: https://registry.npmjs.org/replacestream
+[WARN] Request took 11271ms: https://registry.npmjs.org/request-light
+Downloading @github/copilot-win32-x64@1.0.73: 7.79 MB/149.42 MB
+Downloading @oxlint/binding-win32-x64-msvc@1.90.0: 5.79 MB/5.88 MB
+[WARN] Request took 12556ms: https://registry.npmjs.org/resolve-cwd
+[WARN] Request took 12992ms: https://registry.npmjs.org/resolve-options
+[WARN] Request took 14589ms: https://registry.npmjs.org/require-in-the-middle
+[WARN] Tarball download average speed 12 KiB/s (size 78 KiB) is below 50 KiB/s: https://registry.npmjs.org/nan/-/nan-2.26.2.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 7.88 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 7.89 MB/149.42 MB
+[WARN] Tarball download average speed 23 KiB/s (size 5742 KiB) is below 50 KiB/s: https://registry.npmjs.org/@oxlint/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.90.0.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 7.91 MB/149.42 MB
+[WARN] Tarball download average speed 11 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz (GET)
+[WARN] Request took 13447ms: https://registry.npmjs.org/reusify
+[WARN] Request took 14623ms: https://registry.npmjs.org/ret
+[WARN] Request took 13568ms: https://registry.npmjs.org/robust-predicates
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.76 MB/8.83 MB
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.78 MB/8.83 MB
+[WARN] Tarball download average speed 17 KiB/s (size 1972 KiB) is below 50 KiB/s: https://registry.npmjs.org/@mermaid-js/parser/-/parser-2.0.1.tgz (GET)
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.80 MB/8.83 MB
+[WARN] Tarball download average speed 13 KiB/s (size 55 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/mocker/-/mocker-4.1.11.tgz (GET)
+[WARN] Request took 15366ms: https://registry.npmjs.org/rtl-css-js
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 14.51 MB/15.21 MB
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 7.83 MB/8.83 MB
+[WARN] Request took 16883ms: https://registry.npmjs.org/path-scurry
+[WARN] Request took 21342ms: https://registry.npmjs.org/rimraf
+[WARN] Request took 14327ms: https://registry.npmjs.org/safe-push-apply
+[WARN] Tarball download average speed 7 KiB/s (size 37 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-breadcrumb/-/react-breadcrumb-9.2.6.tgz (GET)
+[WARN] Request took 15534ms: https://registry.npmjs.org/run-script-os
+[WARN] Tarball download average speed 7 KiB/s (size 58 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.0.tgz (GET)
+[WARN] Request took 16609ms: https://registry.npmjs.org/sax
+Downloading foundry-local-sdk@2.2.1: 11.41 MB/35.87 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 5.37 MB/11.06 MB
+[WARN] Request took 15218ms: https://registry.npmjs.org/semver-greatest-satisfied-range
+Downloading foundry-local-sdk@2.2.1: 11.45 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 11.46 MB/35.87 MB
+[WARN] Request took 30534ms: https://registry.npmjs.org/openai
+Downloading @fluentui/react-icons@2.0.305: 2.83 MB/20.60 MB
+Downloading @github/copilot-win32-x64@1.0.73: 8.15 MB/149.42 MB
+[WARN] Request took 19478ms: https://registry.npmjs.org/semver
+Downloading @github/copilot-win32-x64@1.0.73: 8.17 MB/149.42 MB
+[WARN] Tarball download average speed 4 KiB/s (size 6 KiB) is below 50 KiB/s: https://registry.npmjs.org/rc/-/rc-1.2.8.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-fetch/-/node-fetch-3.3.2.tgz (GET)
+[WARN] Tarball download average speed 11 KiB/s (size 194 KiB) is below 50 KiB/s: https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz (GET)
+[WARN] Tarball download average speed 12 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/@emmetio/abbreviation/-/abbreviation-2.3.3.tgz (GET)
+[WARN] Request took 15032ms: https://registry.npmjs.org/setprototypeof
+[WARN] Request took 15124ms: https://registry.npmjs.org/setimmediate
+[WARN] Request took 15080ms: https://registry.npmjs.org/shebang-command
+[WARN] Request took 52807ms: https://registry.npmjs.org/monaco-editor
+[WARN] Request took 14856ms: https://registry.npmjs.org/shebang-regex
+Downloading @fluentui/react-icons@2.0.305: 2.91 MB/20.60 MB
+Downloading @fluentui/react-icons@2.0.305: 2.93 MB/20.60 MB
+Progress: resolved 2172, reused 505, downloaded 1127, added 1638
+[WARN] Tarball download average speed 10 KiB/s (size 324 KiB) is below 50 KiB/s: https://registry.npmjs.org/dompurify/-/dompurify-3.4.16.tgz (GET)
+[WARN] Request took 14630ms: https://registry.npmjs.org/side-channel-list
+[WARN] Request took 27302ms: https://registry.npmjs.org/postcss
+Downloading @openai/codex@0.163.0-win32-x64: 4.83 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 8.29 MB/149.42 MB
+[WARN] Request took 17270ms: https://registry.npmjs.org/side-channel-weakmap
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 14.82 MB/15.21 MB
+[WARN] Tarball download average speed 11 KiB/s (size 207 KiB) is below 50 KiB/s: https://registry.npmjs.org/@sinonjs/text-encoding/-/text-encoding-0.7.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 11.68 MB/35.87 MB
+[WARN] Tarball download average speed 16 KiB/s (size 2405 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-core-js/-/1ds-core-js-4.3.4.tgz (GET)
+[WARN] Request took 12366ms: https://registry.npmjs.org/source-map-resolve
+[WARN] Tarball download average speed 6 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/express/-/express-5.2.1.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 2004 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-core-js/-/applicationinsights-core-js-3.3.4.tgz (GET)
+[WARN] Tarball download average speed 7 KiB/s (size 20 KiB) is below 50 KiB/s: https://registry.npmjs.org/@sinonjs/samsam/-/samsam-8.0.3.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/uuid/-/uuid-11.1.1.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 8.40 MB/149.42 MB
+[WARN] Request took 10818ms: https://registry.npmjs.org/spdx-correct
+[WARN] Request took 31119ms: https://registry.npmjs.org/rolldown
+[WARN] Request took 12721ms: https://registry.npmjs.org/source-map
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 917.50 kB/82.20 MB
+Downloading @fluentui/react-icons@2.0.305: 3.16 MB/20.60 MB
+[WARN] Request took 10486ms: https://registry.npmjs.org/spdx-expression-parse
+[WARN] Tarball download average speed 14 KiB/s (size 1351 KiB) is below 50 KiB/s: https://registry.npmjs.org/cytoscape/-/cytoscape-3.34.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 11.84 MB/35.87 MB
+[WARN] Tarball download average speed 12 KiB/s (size 319 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/hubrpc/-/hubrpc-0.0.2-15.tgz (GET)
+[WARN] Request took 12549ms: https://registry.npmjs.org/ret
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 8.35 MB/8.83 MB
+[WARN] Request took 11226ms: https://registry.npmjs.org/stream-combiner
+[WARN] Request took 11616ms: https://registry.npmjs.org/stream-composer
+Downloading @fluentui/react-icons@2.0.305: 3.26 MB/20.60 MB
+[WARN] Request took 13033ms: https://registry.npmjs.org/std-env
+[WARN] Tarball download average speed 12 KiB/s (size 19 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/api-logs/-/api-logs-0.219.0.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 248 KiB) is below 50 KiB/s: https://registry.npmjs.org/nise/-/nise-5.1.0.tgz (GET)
+[WARN] Tarball download average speed 16 KiB/s (size 3613 KiB) is below 50 KiB/s: https://registry.npmjs.org/lightningcss-win32-x64-msvc/-/lightningcss-win32-x64-msvc-1.32.0.tgz (GET)
+[WARN] Request took 11666ms: https://registry.npmjs.org/string-width
+Downloading @napi-rs/canvas-win32-x64-msvc@0.1.100: 15.15 MB/15.21 MB
+Downloading @mermaid-js/mermaid-zenuml@1.0.1: 8.49 MB/8.83 MB
+[WARN] Request took 11707ms: https://registry.npmjs.org/string_decoder
+[WARN] Request took 12126ms: https://registry.npmjs.org/string.prototype.padend
+[WARN] Tarball download average speed 6 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-textmate/-/vscode-textmate-9.3.2.tgz (GET)
+[WARN] Request took 12584ms: https://registry.npmjs.org/source-map-js
+[WARN] Request took 12535ms: https://registry.npmjs.org/strip-bom
+[WARN] Tarball download average speed 28 KiB/s (size 14860 KiB) is below 50 KiB/s: https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-0.1.100.tgz (GET)
+[WARN] Request took 46868ms: https://registry.npmjs.org/rollup
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 6.03 MB/11.06 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 6.04 MB/11.06 MB
+[WARN] Request took 11549ms: https://registry.npmjs.org/supports-preserve-symlinks-flag
+Progress: resolved 2172, reused 505, downloaded 1168, added 1679
+[WARN] Request took 12888ms: https://registry.npmjs.org/supports-color
+[WARN] Request took 12965ms: https://registry.npmjs.org/sumchecker
+[WARN] Tarball download average speed 12 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/ws/-/ws-8.21.0.tgz (GET)
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 1.27 MB/82.20 MB
+[WARN] Request took 14876ms: https://registry.npmjs.org/stylis
+[WARN] Request took 11875ms: https://registry.npmjs.org/statuses
+[WARN] Tarball download average speed 12 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/commander/-/commander-15.0.0.tgz (GET)
+[WARN] Tarball download average speed 14 KiB/s (size 741 KiB) is below 50 KiB/s: https://registry.npmjs.org/zod/-/zod-4.4.3.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 4630 KiB) is below 50 KiB/s: https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.27.2.tgz (GET)
+[WARN] Request took 15685ms: https://registry.npmjs.org/tabbable
+[WARN] Request took 10240ms: https://registry.npmjs.org/teex
+[WARN] Request took 96740ms: https://registry.npmjs.org/react-dom
+[WARN] Request took 10835ms: https://registry.npmjs.org/tas-client
+Progress: resolved 2172, reused 505, downloaded 1179, added 1690
+[WARN] Tarball download average speed 23 KiB/s (size 41 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-slider/-/react-slider-9.4.6.tgz (GET)
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 1.44 MB/82.20 MB
+[WARN] Tarball download average speed 24 KiB/s (size 8626 KiB) is below 50 KiB/s: https://registry.npmjs.org/@mermaid-js/mermaid-zenuml/-/mermaid-zenuml-1.0.1.tgz (GET)
+[WARN] Tarball download average speed 24 KiB/s (size 100 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/core-rest-pipeline/-/core-rest-pipeline-1.23.0.tgz (GET)
+[WARN] Request took 10007ms: https://registry.npmjs.org/timers-ext
+[WARN] Tarball download average speed 11 KiB/s (size 62 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-logs/-/sdk-logs-0.219.0.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 3.76 MB/20.60 MB
+[WARN] Request took 85547ms: https://registry.npmjs.org/react-is
+[WARN] Request took 85760ms: https://registry.npmjs.org/react
+Downloading @github/copilot-win32-x64@1.0.73: 9.15 MB/149.42 MB
+[WARN] Tarball download average speed 24 KiB/s (size 170 KiB) is below 50 KiB/s: https://registry.npmjs.org/rolldown/-/rolldown-1.0.3.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 3.88 MB/20.60 MB
+[WARN] Tarball download average speed 19 KiB/s (size 61 KiB) is below 50 KiB/s: https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.8.15.tgz (GET)
+[WARN] Tarball download average speed 18 KiB/s (size 386 KiB) is below 50 KiB/s: https://registry.npmjs.org/devtools-protocol/-/devtools-protocol-0.0.1173815.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 99 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-positioning/-/react-positioning-9.18.5.tgz (GET)
+[WARN] Request took 10455ms: https://registry.npmjs.org/tree-kill
+[WARN] Tarball download average speed 11 KiB/s (size 62 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageserver-protocol/-/vscode-languageserver-protocol-3.18.3.tgz (GET)
+[WARN] Tarball download average speed 22 KiB/s (size 441 KiB) is below 50 KiB/s: https://registry.npmjs.org/terser/-/terser-5.46.0.tgz (GET)
+[WARN] Request took 79685ms: https://registry.npmjs.org/scheduler
+Downloading @openai/codex@0.163.0-win32-x64: 5.81 MB/167.61 MB
+[WARN] Request took 13380ms: https://registry.npmjs.org/tar
+[WARN] Request took 10213ms: https://registry.npmjs.org/typanion
+Progress: resolved 2172, reused 505, downloaded 1209, added 1720
+[WARN] Request took 10226ms: https://registry.npmjs.org/string_decoder
+[WARN] Request took 10593ms: https://registry.npmjs.org/source-map-js
+Downloading @fluentui/react-icons@2.0.305: 4.07 MB/20.60 MB
+[WARN] Request took 18105ms: https://registry.npmjs.org/tailwind-merge
+[WARN] Tarball download average speed 19 KiB/s (size 298 KiB) is below 50 KiB/s: https://registry.npmjs.org/bare-os/-/bare-os-3.9.3.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 9.42 MB/149.42 MB
+[WARN] Request took 13882ms: https://registry.npmjs.org/type-fest
+[WARN] Request took 12709ms: https://registry.npmjs.org/typed-array-length
+[WARN] Tarball download average speed 9 KiB/s (size 68 KiB) is below 50 KiB/s: https://registry.npmjs.org/yargs/-/yargs-7.1.2.tgz (GET)
+[WARN] Request took 11220ms: https://registry.npmjs.org/typedarray
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 6.80 MB/11.06 MB
+Downloading @openai/codex@0.163.0-win32-x64: 6.09 MB/167.61 MB
+[WARN] Tarball download average speed 39 KiB/s (size 41 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-swatch-picker/-/react-swatch-picker-9.3.6.tgz (GET)
+[WARN] Request took 10946ms: https://registry.npmjs.org/statuses
+[WARN] Request took 28380ms: https://registry.npmjs.org/tldts-core
+[WARN] Request took 29059ms: https://registry.npmjs.org/tldts
+[WARN] Request took 11438ms: https://registry.npmjs.org/universalify
+[WARN] Request took 10905ms: https://registry.npmjs.org/unset-value
+Downloading foundry-local-sdk@2.2.1: 13.06 MB/35.87 MB
+[WARN] Tarball download average speed 27 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/ws/-/ws-8.21.3.tgz (GET)
+[WARN] Request took 10058ms: https://registry.npmjs.org/urix
+[WARN] Tarball download average speed 28 KiB/s (size 139 KiB) is below 50 KiB/s: https://registry.npmjs.org/workerpool/-/workerpool-9.3.2.tgz (GET)
+[WARN] Tarball download average speed 24 KiB/s (size 68 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-drawer/-/react-drawer-9.8.6.tgz (GET)
+[WARN] Request took 10958ms: https://registry.npmjs.org/update-browserslist-db
+[WARN] Tarball download average speed 18 KiB/s (size 3630 KiB) is below 50 KiB/s: https://registry.npmjs.org/@electron-internal/extract-zip/-/extract-zip-1.0.4.tgz (GET)
+[WARN] Tarball download average speed 23 KiB/s (size 76 KiB) is below 50 KiB/s: https://registry.npmjs.org/coffeescript/-/coffeescript-1.12.7.tgz (GET)
+[WARN] Request took 11768ms: https://registry.npmjs.org/through2
+[WARN] Tarball download average speed 13 KiB/s (size 16 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/ssh2/-/ssh2-1.15.5.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 54 KiB) is below 50 KiB/s: https://registry.npmjs.org/@iconify/utils/-/utils-3.1.0.tgz (GET)
+[WARN] Request took 10962ms: https://registry.npmjs.org/uuid
+[WARN] Request took 11386ms: https://registry.npmjs.org/v8-to-istanbul
+Downloading @openai/codex@0.163.0-win32-x64: 6.42 MB/167.61 MB
+[WARN] Request took 10073ms: https://registry.npmjs.org/vinyl-contents
+Downloading foundry-local-sdk@2.2.1: 13.26 MB/35.87 MB
+[WARN] Tarball download average speed 29 KiB/s (size 460 KiB) is below 50 KiB/s: https://registry.npmjs.org/tar/-/tar-7.5.22.tgz (GET)
+[WARN] Tarball download average speed 15 KiB/s (size 155 KiB) is below 50 KiB/s: https://registry.npmjs.org/utf-8-validate/-/utf-8-validate-5.0.10.tgz (GET)
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 2.42 MB/82.20 MB
+Downloading @fluentui/react-icons@2.0.305: 4.66 MB/20.60 MB
+[WARN] Tarball download average speed 24 KiB/s (size 229 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-abstract/-/es-abstract-1.24.0.tgz (GET)
+[WARN] Tarball download average speed 24 KiB/s (size 30 KiB) is below 50 KiB/s: https://registry.npmjs.org/esbuild/-/esbuild-0.27.2.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 804 KiB) is below 50 KiB/s: https://registry.npmjs.org/react-stately/-/react-stately-3.46.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1255, added 1767
+[WARN] Tarball download average speed 15 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/jose/-/jose-6.2.2.tgz (GET)
+[WARN] Request took 12987ms: https://registry.npmjs.org/vscode-jsonrpc
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 7.34 MB/11.06 MB
+[WARN] Tarball download average speed 18 KiB/s (size 170 KiB) is below 50 KiB/s: https://registry.npmjs.org/@floating-ui/react/-/react-0.26.28.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 22 KiB) is below 50 KiB/s: https://registry.npmjs.org/picomatch/-/picomatch-2.3.2.tgz (GET)
+[WARN] Request took 10185ms: https://registry.npmjs.org/vscode-tas-client
+[WARN] Tarball download average speed 16 KiB/s (size 98 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/keyvault-secrets/-/keyvault-secrets-4.10.0.tgz (GET)
+[WARN] Request took 15277ms: https://registry.npmjs.org/tar
+[WARN] Request took 10013ms: https://registry.npmjs.org/vary
+[WARN] Request took 15598ms: https://registry.npmjs.org/vscode-languageserver-protocol
+[WARN] Tarball download average speed 25 KiB/s (size 862 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/copilot-sdk/-/copilot-sdk-2.0.2-unstable.45286541461.g05667ac.tgz (GET)
+[WARN] Request took 11310ms: https://registry.npmjs.org/vscode-uri
+[WARN] Request took 18963ms: https://registry.npmjs.org/undici
+Progress: resolved 2172, reused 505, downloaded 1266, added 1778
+Downloading @fluentui/react-icons@2.0.305: 4.86 MB/20.60 MB
+[WARN] Tarball download average speed 20 KiB/s (size 90 KiB) is below 50 KiB/s: https://registry.npmjs.org/@acemir/cssom/-/cssom-0.9.31.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 10.22 MB/149.42 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 7.53 MB/11.06 MB
+Progress: resolved 2172, reused 505, downloaded 1274, added 1786
+[WARN] Request took 12493ms: https://registry.npmjs.org/webpack-sources
+Downloading @fluentui/react-icons@2.0.305: 4.98 MB/20.60 MB
+[WARN] Tarball download average speed 23 KiB/s (size 51 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-logs/-/sdk-logs-0.212.0.tgz (GET)
+[WARN] Request took 11872ms: https://registry.npmjs.org/which-builtin-type
+[WARN] Request took 12087ms: https://registry.npmjs.org/which-boxed-primitive
+[WARN] Request took 12690ms: https://registry.npmjs.org/whatwg-url
+Downloading @azure/msal-node-runtime@0.20.1: 0.00 B/8.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 2.81 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 10.37 MB/149.42 MB
+[WARN] Tarball download average speed 12 KiB/s (size 47 KiB) is below 50 KiB/s: https://registry.npmjs.org/react-transition-group/-/react-transition-group-4.4.5.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 15 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/d3-scale/-/d3-scale-4.0.9.tgz (GET)
+[WARN] Request took 18418ms: https://registry.npmjs.org/vscode-languageclient
+[WARN] Tarball download average speed 10 KiB/s (size 44 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-spinbutton/-/react-spinbutton-9.4.6.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 13.73 MB/35.87 MB
+[WARN] Request took 15978ms: https://registry.npmjs.org/vscode-textmate
+Downloading @fluentui/react-icons@2.0.305: 5.07 MB/20.60 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 7.70 MB/11.06 MB
+[WARN] Tarball download average speed 10 KiB/s (size 138 KiB) is below 50 KiB/s: https://registry.npmjs.org/junit-report-builder/-/junit-report-builder-5.1.1.tgz (GET)
+[WARN] Tarball download average speed 8 KiB/s (size 156 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/fast-element/-/fast-element-1.14.0.tgz (GET)
+[WARN] Request took 19492ms: https://registry.npmjs.org/windows-foreground-love
+[WARN] Request took 19707ms: https://registry.npmjs.org/wildcard
+[WARN] Tarball download average speed 11 KiB/s (size 77 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageserver-types/-/vscode-languageserver-types-3.18.3.tgz (GET)
+[WARN] Tarball download average speed 5 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-html-parser/-/node-html-parser-6.1.13.tgz (GET)
+[WARN] Request took 21644ms: https://registry.npmjs.org/vscode-languageserver
+[WARN] Request took 19063ms: https://registry.npmjs.org/wrappy
+Downloading @openai/codex@0.163.0-win32-x64: 7.02 MB/167.61 MB
+[WARN] Tarball download average speed 21 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/node/-/node-6.0.78.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 5.19 MB/20.60 MB
+[WARN] Request took 14127ms: https://registry.npmjs.org/xmlbuilder
+[WARN] Request took 13965ms: https://registry.npmjs.org/y18n
+Downloading @github/copilot-win32-x64@1.0.73: 10.55 MB/149.42 MB
+[WARN] Tarball download average speed 6 KiB/s (size 9 KiB) is below 50 KiB/s: https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz (GET)
+[WARN] Tarball download average speed 5 KiB/s (size 26 KiB) is below 50 KiB/s: https://registry.npmjs.org/tas-client/-/tas-client-0.4.6.tgz (GET)
+[WARN] Request took 19886ms: https://registry.npmjs.org/undici-types
+[WARN] Request took 14501ms: https://registry.npmjs.org/yallist
+[WARN] Request took 31953ms: https://registry.npmjs.org/vitest
+Downloading @fluentui/react-icons@2.0.305: 5.27 MB/20.60 MB
+[WARN] Request took 18365ms: https://registry.npmjs.org/vscode-jsonrpc
+[WARN] Request took 53558ms: https://registry.npmjs.org/use-sync-external-store
+[WARN] Tarball download average speed 8 KiB/s (size 85 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-tabster/-/react-tabster-9.25.3.tgz (GET)
+[WARN] Tarball download average speed 13 KiB/s (size 256 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/spdlog/-/spdlog-0.15.8.tgz (GET)
+[WARN] Request took 10783ms: https://registry.npmjs.org/vary
+Downloading @fluentui/react-icons@2.0.305: 5.32 MB/20.60 MB
+[WARN] Request took 11085ms: https://registry.npmjs.org/yauzl
+[WARN] Tarball download average speed 5 KiB/s (size 11 KiB) is below 50 KiB/s: https://registry.npmjs.org/loader-utils/-/loader-utils-2.0.4.tgz (GET)
+[WARN] Request took 37862ms: https://registry.npmjs.org/vite
+[WARN] Tarball download average speed 11 KiB/s (size 57 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.2.0.tgz (GET)
+[WARN] Request took 12601ms: https://registry.npmjs.org/xml-naming
+[WARN] Request took 12236ms: https://registry.npmjs.org/yazl
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 3.17 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 10.73 MB/149.42 MB
+[WARN] Request took 17648ms: https://registry.npmjs.org/vscode-languageserver-protocol
+[WARN] Tarball download average speed 11 KiB/s (size 81 KiB) is below 50 KiB/s: https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz (GET)
+[WARN] Request took 15121ms: https://registry.npmjs.org/zod-to-json-schema
+[WARN] Tarball download average speed 6 KiB/s (size 36 KiB) is below 50 KiB/s: https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.15.0.tgz (GET)
+[WARN] Request took 17724ms: https://registry.npmjs.org/yargs
+Downloading @github/copilot-win32-x64@1.0.73: 10.76 MB/149.42 MB
+[WARN] Request took 19331ms: https://registry.npmjs.org/ws
+Downloading @fluentui/react-icons@2.0.305: 5.47 MB/20.60 MB
+Downloading foundry-local-sdk@2.2.1: 14.14 MB/35.87 MB
+[WARN] Tarball download average speed 17 KiB/s (size 3588 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-channel-js/-/applicationinsights-channel-js-3.3.10.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 91 KiB) is below 50 KiB/s: https://registry.npmjs.org/mdn-data/-/mdn-data-2.12.2.tgz (GET)
+[WARN] Request took 12571ms: https://registry.npmjs.org/yargs-unparser
+[WARN] Tarball download average speed 11 KiB/s (size 376 KiB) is below 50 KiB/s: https://registry.npmjs.org/@xterm/headless/-/headless-6.1.0-beta.335.tgz (GET)
+[WARN] Tarball download average speed 18 KiB/s (size 1338 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-common/-/applicationinsights-common-3.3.4.tgz (GET)
+[WARN] Request took 15558ms: https://registry.npmjs.org/vscode-textmate
+[WARN] Tarball download average speed 11 KiB/s (size 144 KiB) is below 50 KiB/s: https://registry.npmjs.org/dayjs/-/dayjs-1.11.23.tgz (GET)
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 3.32 MB/82.20 MB
+[WARN] Request took 21249ms: https://registry.npmjs.org/vscode-languageclient
+[WARN] Tarball download average speed 15 KiB/s (size 450 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/node/-/node-24.12.4.tgz (GET)
+[WARN] Tarball download average speed 10 KiB/s (size 40 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-fetch/-/node-fetch-2.6.7.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 5.61 MB/20.60 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 3.42 MB/82.20 MB
+[WARN] Request took 21545ms: https://registry.npmjs.org/vscode-languageserver
+[WARN] Tarball download average speed 18 KiB/s (size 26 KiB) is below 50 KiB/s: https://registry.npmjs.org/@grpc/proto-loader/-/proto-loader-0.8.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1330, added 1842
+Downloading foundry-local-sdk@2.2.1: 14.37 MB/35.87 MB
+[WARN] Tarball download average speed 17 KiB/s (size 37 KiB) is below 50 KiB/s: https://registry.npmjs.org/neo-async/-/neo-async-2.6.2.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 2333 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/1ds-post-js/-/1ds-post-js-4.3.4.tgz (GET)
+Downloading @azure/msal-node-runtime@0.20.1: 744.91 kB/8.73 MB
+[WARN] Request took 87036ms: https://registry.npmjs.org/react-dom
+Downloading @fluentui/react-icons@2.0.305: 5.81 MB/20.60 MB
+[WARN] Tarball download average speed 12 KiB/s (size 43 KiB) is below 50 KiB/s: https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.8.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 5.84 MB/20.60 MB
+Downloading @fluentui/react-icons@2.0.305: 5.88 MB/20.60 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 0.00 B/23.90 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 8.54 MB/11.06 MB
+[WARN] Tarball download average speed 23 KiB/s (size 222 KiB) is below 50 KiB/s: https://registry.npmjs.org/js-yaml/-/js-yaml-4.3.2.tgz (GET)
+[WARN] Request took 15242ms: https://registry.npmjs.org/yargs
+Downloading @vscode/ripgrep-universal@1.18.0: 73.72 kB/23.90 MB
+[WARN] Request took 82977ms: https://registry.npmjs.org/scheduler
+[WARN] Request took 13541ms: https://registry.npmjs.org/ws
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 0.00 B/8.87 MB
+[WARN] Tarball download average speed 22 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz (GET)
+[WARN] Request took 86813ms: https://registry.npmjs.org/react
+[WARN] Request took 89125ms: https://registry.npmjs.org/react-is
+[WARN] Tarball download average speed 17 KiB/s (size 741 KiB) is below 50 KiB/s: https://registry.npmjs.org/rcedit/-/rcedit-4.0.1.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 64 KiB) is below 50 KiB/s: https://registry.npmjs.org/tsec/-/tsec-0.2.7.tgz (GET)
+Downloading @azure/msal-node-runtime@0.20.1: 1.03 MB/8.73 MB
+[WARN] Tarball download average speed 16 KiB/s (size 192 KiB) is below 50 KiB/s: https://registry.npmjs.org/ts-morph/-/ts-morph-25.0.1.tgz (GET)
+Downloading monaco-editor@0.44.0: 0.00 B/16.73 MB
+[WARN] Tarball download average speed 27 KiB/s (size 109 KiB) is below 50 KiB/s: https://registry.npmjs.org/yaml/-/yaml-2.8.3.tgz (GET)
+Downloading monaco-editor@0.44.0: 57.34 kB/16.73 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 8.80 MB/11.06 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 4.04 MB/82.20 MB
+[WARN] Tarball download average speed 31 KiB/s (size 315 KiB) is below 50 KiB/s: https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001810.tgz (GET)
+Downloading @azure/msal-node-runtime@0.20.1: 1.26 MB/8.73 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 8.95 MB/11.06 MB
+[WARN] Tarball download average speed 23 KiB/s (size 39 KiB) is below 50 KiB/s: https://registry.npmjs.org/websocket/-/websocket-1.0.35.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 24 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/test-electron/-/test-electron-2.4.0.tgz (GET)
+[WARN] Tarball download average speed 27 KiB/s (size 77 KiB) is below 50 KiB/s: https://registry.npmjs.org/bignumber.js/-/bignumber.js-9.3.1.tgz (GET)
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 310.45 kB/8.87 MB
+Downloading @github/copilot-win32-x64@1.0.73: 11.79 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 4.29 MB/82.20 MB
+[WARN] Tarball download average speed 25 KiB/s (size 69 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-languageserver-types/-/vscode-languageserver-types-3.17.5.tgz (GET)
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 425.14 kB/8.87 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 663.53 kB/23.90 MB
+[WARN] Tarball download average speed 33 KiB/s (size 43 KiB) is below 50 KiB/s: https://registry.npmjs.org/bidi-js/-/bidi-js-1.0.3.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 93 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/core/-/core-1.30.1.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 9.24 MB/11.06 MB
+[WARN] Request took 44290ms: https://registry.npmjs.org/use-sync-external-store
+✓ Lockfile passes supply-chain policies (2357 entries in 11m 7.9s)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 9.32 MB/11.06 MB
+[WARN] Tarball download average speed 24 KiB/s (size 165 KiB) is below 50 KiB/s: https://registry.npmjs.org/@internationalized/date/-/date-3.12.1.tgz (GET)
+[WARN] Tarball download average speed 20 KiB/s (size 3948 KiB) is below 50 KiB/s: https://registry.npmjs.org/typescript/-/typescript-5.5.4.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 8.65 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 4.60 MB/82.20 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 950.27 kB/23.90 MB
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 9.52 MB/11.06 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 834.74 kB/8.87 MB
+Downloading monaco-editor@0.44.0: 901.12 kB/16.73 MB
+[WARN] Tarball download average speed 41 KiB/s (size 79 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-18.3.1.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 727 KiB) is below 50 KiB/s: https://registry.npmjs.org/react-dom/-/react-dom-17.0.2.tgz (GET)
+[WARN] Tarball download average speed 36 KiB/s (size 82 KiB) is below 50 KiB/s: https://registry.npmjs.org/lossless-json/-/lossless-json-4.3.3.tgz (GET)
+[WARN] Tarball download average speed 14 KiB/s (size 68 KiB) is below 50 KiB/s: https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz (GET)
+[WARN] Tarball download average speed 22 KiB/s (size 4050 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-web-basic/-/applicationinsights-web-basic-3.3.4.tgz (GET)
+[WARN] Tarball download average speed 29 KiB/s (size 1207 KiB) is below 50 KiB/s: https://registry.npmjs.org/@google/genai/-/genai-1.30.0.tgz (GET)
+Downloading @typescript/typescript-win32-x64@7.1.0-dev.20261105.1: 9.78 MB/11.06 MB
+[WARN] Tarball download average speed 28 KiB/s (size 1650 KiB) is below 50 KiB/s: https://registry.npmjs.org/elkjs/-/elkjs-0.9.3.tgz (GET)
+[WARN] Tarball download average speed 37 KiB/s (size 57 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-color-picker/-/react-color-picker-9.1.3.tgz (GET)
+Downloading monaco-editor@0.44.0: 1.17 MB/16.73 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 1.19 MB/8.87 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 5.12 MB/82.20 MB
+Downloading foundry-local-sdk@2.2.1: 16.09 MB/35.87 MB
+[WARN] Tarball download average speed 36 KiB/s (size 96 KiB) is below 50 KiB/s: https://registry.npmjs.org/workerpool/-/workerpool-6.5.1.tgz (GET)
+[WARN] Tarball download average speed 30 KiB/s (size 65 KiB) is below 50 KiB/s: https://registry.npmjs.org/@apidevtools/json-schema-ref-parser/-/json-schema-ref-parser-11.9.3.tgz (GET)
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 5.29 MB/82.20 MB
+[WARN] Tarball download average speed 30 KiB/s (size 72 KiB) is below 50 KiB/s: https://registry.npmjs.org/glob/-/glob-10.5.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1442, added 1954
+Downloading @vscode/ripgrep-universal@1.18.0: 1.72 MB/23.90 MB
+Progress: resolved 2172, reused 505, downloaded 1447, added 1959
+[WARN] Tarball download average speed 35 KiB/s (size 1460 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-common/-/applicationinsights-common-3.3.10.tgz (GET)
+[WARN] Tarball download average speed 42 KiB/s (size 53 KiB) is below 50 KiB/s: https://registry.npmjs.org/@babel/runtime/-/runtime-7.27.1.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1452, added 1964
+[WARN] Tarball download average speed 14 KiB/s (size 29 KiB) is below 50 KiB/s: https://registry.npmjs.org/@hediet/node-reload/-/node-reload-0.8.0.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 34 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-infobutton/-/react-infobutton-9.0.0-beta.102.tgz (GET)
+[WARN] Tarball download average speed 36 KiB/s (size 1107 KiB) is below 50 KiB/s: https://registry.npmjs.org/webpack/-/webpack-5.105.4.tgz (GET)
+[WARN] Tarball download average speed 46 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.20.0.tgz (GET)
+[WARN] Tarball download average speed 25 KiB/s (size 2790 KiB) is below 50 KiB/s: https://registry.npmjs.org/playwright-core/-/playwright-core-1.61.0-alpha-2026-06-04.tgz (GET)
+Downloading @azure/msal-node-runtime@0.20.1: 2.80 MB/8.73 MB
+[WARN] Tarball download average speed 15 KiB/s (size 33 KiB) is below 50 KiB/s: https://registry.npmjs.org/css-select/-/css-select-5.1.0.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 16.57 MB/35.87 MB
+Downloading @fluentui/react-icons@2.0.305: 7.94 MB/20.60 MB
+[WARN] Tarball download average speed 34 KiB/s (size 175 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/core-rest-pipeline/-/core-rest-pipeline-1.16.3.tgz (GET)
+[WARN] Tarball download average speed 33 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/resources/-/resources-2.5.1.tgz (GET)
+[WARN] Tarball download average speed 34 KiB/s (size 239 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-css-languageservice/-/vscode-css-languageservice-7.0.0-next.2.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 16.75 MB/35.87 MB
+[WARN] Tarball download average speed 29 KiB/s (size 46 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-badge/-/react-badge-9.3.2.tgz (GET)
+Downloading typescript@4.9.5: 0.00 B/11.62 MB
+Downloading @azure/msal-node-runtime@0.20.1: 3.16 MB/8.73 MB
+Progress: resolved 2172, reused 505, downloaded 1478, added 1990
+[WARN] Tarball download average speed 25 KiB/s (size 123 KiB) is below 50 KiB/s: https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-5.0.1.tgz (GET)
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 2.19 MB/8.87 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 2.44 MB/23.90 MB
+Downloading foundry-local-sdk@2.2.1: 17.06 MB/35.87 MB
+[WARN] Tarball download average speed 32 KiB/s (size 81 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/sdk-trace-base/-/sdk-trace-base-2.8.0.tgz (GET)
+[WARN] Tarball download average speed 22 KiB/s (size 10807 KiB) is below 50 KiB/s: https://registry.npmjs.org/@typescript/typescript-win32-x64/-/typescript-win32-x64-7.1.0-dev.20261105.1.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 13.82 MB/149.42 MB
+[WARN] Tarball download average speed 34 KiB/s (size 336 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/dynamicproto-js/-/dynamicproto-js-2.0.3.tgz (GET)
+[WARN] Tarball download average speed 17 KiB/s (size 74 KiB) is below 50 KiB/s: https://registry.npmjs.org/qs/-/qs-6.16.0.tgz (GET)
+[WARN] Tarball download average speed 36 KiB/s (size 178 KiB) is below 50 KiB/s: https://registry.npmjs.org/lru-cache/-/lru-cache-11.1.0.tgz (GET)
+[WARN] Tarball download average speed 19 KiB/s (size 85 KiB) is below 50 KiB/s: https://registry.npmjs.org/@types/node/-/node-10.17.60.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 2.70 MB/23.90 MB
+[WARN] Tarball download average speed 36 KiB/s (size 90 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-toast/-/react-toast-9.5.4.tgz (GET)
+[WARN] Tarball download average speed 42 KiB/s (size 50 KiB) is below 50 KiB/s: https://registry.npmjs.org/postcss/-/postcss-8.5.26.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1511, added 2023
+Downloading @fluentui/react-icons@2.0.305: 8.78 MB/20.60 MB
+[WARN] Tarball download average speed 29 KiB/s (size 31 KiB) is below 50 KiB/s: https://registry.npmjs.org/es-module-lexer/-/es-module-lexer-2.0.0.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 2.93 MB/23.90 MB
+[WARN] Tarball download average speed 31 KiB/s (size 307 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/identity/-/identity-4.9.1.tgz (GET)
+[WARN] Tarball download average speed 38 KiB/s (size 525 KiB) is below 50 KiB/s: https://registry.npmjs.org/vite/-/vite-8.0.16.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 17.62 MB/35.87 MB
+[WARN] Tarball download average speed 44 KiB/s (size 186 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/web-editors/-/web-editors-0.0.2-76.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 9.04 MB/20.60 MB
+Downloading @fluentui/react-icons@2.0.305: 9.10 MB/20.60 MB
+[WARN] Tarball download average speed 48 KiB/s (size 246 KiB) is below 50 KiB/s: https://registry.npmjs.org/@headlessui/react/-/react-2.2.10.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 3.22 MB/23.90 MB
+[WARN] Tarball download average speed 28 KiB/s (size 48 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-uri/-/vscode-uri-3.0.3.tgz (GET)
+[WARN] Tarball download average speed 32 KiB/s (size 72 KiB) is below 50 KiB/s: https://registry.npmjs.org/react/-/react-17.0.2.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 84 KiB) is below 50 KiB/s: https://registry.npmjs.org/lightningcss/-/lightningcss-1.32.0.tgz (GET)
+[WARN] Tarball download average speed 45 KiB/s (size 296 KiB) is below 50 KiB/s: https://registry.npmjs.org/chrome-remote-interface/-/chrome-remote-interface-0.33.0.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1544, added 2058
+Downloading @github/copilot-win32-x64@1.0.73: 14.71 MB/149.42 MB
+[WARN] Tarball download average speed 43 KiB/s (size 459 KiB) is below 50 KiB/s: https://registry.npmjs.org/tar/-/tar-7.5.21.tgz (GET)
+[WARN] Tarball download average speed 39 KiB/s (size 3082 KiB) is below 50 KiB/s: https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.0-alpha-1790635538000.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 11.41 MB/167.61 MB
+Downloading monaco-editor@0.44.0: 3.53 MB/16.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 7.48 MB/82.20 MB
+[WARN] Tarball download average speed 30 KiB/s (size 4705 KiB) is below 50 KiB/s: https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.1.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 11.69 MB/167.61 MB
+[WARN] Tarball download average speed 19 KiB/s (size 37 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/proxy-agent/-/proxy-agent-0.46.0.tgz (GET)
+[WARN] Tarball download average speed 45 KiB/s (size 49 KiB) is below 50 KiB/s: https://registry.npmjs.org/vscode-regexpp/-/vscode-regexpp-3.1.0.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 15.25 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 0.00 B/133.94 MB
+Downloading node-pty@1.2.0-beta.18: 0.00 B/7.15 MB
+[WARN] Tarball download average speed 37 KiB/s (size 4274 KiB) is below 50 KiB/s: https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz (GET)
+Progress: resolved 2172, reused 505, downloaded 1583, added 2097
+Downloading monaco-editor@0.44.0: 3.98 MB/16.73 MB
+[WARN] Tarball download average speed 34 KiB/s (size 176 KiB) is below 50 KiB/s: https://registry.npmjs.org/lru-cache/-/lru-cache-10.3.0.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 10.12 MB/20.60 MB
+[WARN] Tarball download average speed 37 KiB/s (size 370 KiB) is below 50 KiB/s: https://registry.npmjs.org/oxlint/-/oxlint-1.90.0.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 10.15 MB/20.60 MB
+[WARN] Tarball download average speed 26 KiB/s (size 195 KiB) is below 50 KiB/s: https://registry.npmjs.org/emmet/-/emmet-2.4.11.tgz (GET)
+[WARN] Tarball download average speed 21 KiB/s (size 72 KiB) is below 50 KiB/s: https://registry.npmjs.org/glob/-/glob-11.1.0.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 18.93 MB/35.87 MB
+Downloading @openai/codex@0.163.0-win32-x64: 12.15 MB/167.61 MB
+Progress: resolved 2172, reused 505, downloaded 1601, added 2115
+Downloading @fluentui/react-icons@2.0.305: 10.35 MB/20.60 MB
+Downloading monaco-editor@0.44.0: 4.30 MB/16.73 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 4.52 MB/23.90 MB
+Downloading mermaid@12.2.0: 0.00 B/25.95 MB
+[WARN] Tarball download average speed 29 KiB/s (size 154 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/webview-ui-toolkit/-/webview-ui-toolkit-1.4.0.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 12.33 MB/167.61 MB
+[WARN] Tarball download average speed 8 KiB/s (size 12 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vitest/pretty-format/-/pretty-format-4.1.11.tgz (GET)
+[WARN] Tarball download average speed 9 KiB/s (size 14 KiB) is below 50 KiB/s: https://registry.npmjs.org/streamx/-/streamx-2.28.0.tgz (GET)
+[WARN] Tarball download average speed 5 KiB/s (size 8 KiB) is below 50 KiB/s: https://registry.npmjs.org/gulp-gzip/-/gulp-gzip-1.4.2.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 4.60 MB/23.90 MB
+[WARN] Tarball download average speed 9 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-portal/-/react-portal-9.6.4.tgz (GET)
+[WARN] Tarball download average speed 7 KiB/s (size 25 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/core-http-compat/-/core-http-compat-2.3.0.tgz (GET)
+[WARN] Tarball download average speed 18 KiB/s (size 93 KiB) is below 50 KiB/s: https://registry.npmjs.org/es5-ext/-/es5-ext-0.10.64.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 19.22 MB/35.87 MB
+[WARN] Tarball download average speed 17 KiB/s (size 105 KiB) is below 50 KiB/s: https://registry.npmjs.org/marked/-/marked-16.4.2.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 19.25 MB/35.87 MB
+Downloading @openai/codex@0.163.0-win32-x64: 12.47 MB/167.61 MB
+Downloading typescript@4.9.5: 2.48 MB/11.62 MB
+[WARN] Tarball download average speed 18 KiB/s (size 156 KiB) is below 50 KiB/s: https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.0.0.tgz (GET)
+[WARN] Tarball download average speed 23 KiB/s (size 281 KiB) is below 50 KiB/s: https://registry.npmjs.org/@sinclair/typebox/-/typebox-0.34.41.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 12.54 MB/167.61 MB
+Downloading monaco-editor@0.44.0: 4.60 MB/16.73 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 745.46 kB/133.94 MB
+[WARN] Tarball download average speed 20 KiB/s (size 386 KiB) is below 50 KiB/s: https://registry.npmjs.org/@koromix/koffi-win32-x64/-/koffi-win32-x64-3.2.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 19.42 MB/35.87 MB
+Downloading mermaid@12.2.0: 311.29 kB/25.95 MB
+Downloading mermaid@12.2.0: 344.06 kB/25.95 MB
+Downloading typescript@4.9.5: 2.69 MB/11.62 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 4.98 MB/23.90 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 4.81 MB/8.87 MB
+Downloading @openai/codex@0.163.0-win32-x64: 12.83 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 12.85 MB/167.61 MB
+Downloading mermaid@12.2.0: 540.67 kB/25.95 MB
+Downloading @fluentui/react-icons@2.0.305: 11.04 MB/20.60 MB
+Downloading monaco-editor@0.44.0: 4.96 MB/16.73 MB
+[WARN] Tarball download average speed 30 KiB/s (size 1447 KiB) is below 50 KiB/s: https://registry.npmjs.org/katex/-/katex-0.16.22.tgz (GET)
+Downloading node-pty@1.2.0-beta.18: 1.12 MB/7.15 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 1.17 MB/133.94 MB
+Downloading @azure/msal-node-runtime@0.20.1: 6.15 MB/8.73 MB
+Downloading @azure/msal-node-runtime@0.20.1: 6.19 MB/8.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 9.06 MB/82.20 MB
+Downloading @azure/msal-node-runtime@0.20.1: 6.25 MB/8.73 MB
+Downloading monaco-editor@0.44.0: 5.21 MB/16.73 MB
+Downloading @fluentui/react-icons@2.0.305: 11.33 MB/20.60 MB
+Downloading typescript@4.9.5: 3.20 MB/11.62 MB
+Downloading typescript@4.9.5: 3.23 MB/11.62 MB
+Downloading node-pty@1.2.0-beta.18: 1.43 MB/7.15 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 1.48 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 9.28 MB/82.20 MB
+Downloading @azure/msal-node-runtime@0.20.1: 6.47 MB/8.73 MB
+[WARN] Tarball download average speed 25 KiB/s (size 1024 KiB) is below 50 KiB/s: https://registry.npmjs.org/@vscode/codicons/-/codicons-0.0.46-51.tgz (GET)
+[WARN] Tarball download average speed 25 KiB/s (size 1058 KiB) is below 50 KiB/s: https://registry.npmjs.org/openai/-/openai-6.7.0.tgz (GET)
+Downloading @azure/msal-node-runtime@0.20.1: 6.53 MB/8.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 9.40 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 9.42 MB/82.20 MB
+Downloading @fluentui/react-icons@2.0.305: 11.64 MB/20.60 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 5.57 MB/8.87 MB
+[WARN] Tarball download average speed 26 KiB/s (size 1464 KiB) is below 50 KiB/s: https://registry.npmjs.org/katex/-/katex-0.18.10.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 13.60 MB/167.61 MB
+[WARN] Tarball download average speed 26 KiB/s (size 1326 KiB) is below 50 KiB/s: https://registry.npmjs.org/sinon/-/sinon-12.0.1.tgz (GET)
+Downloading @fluentui/react-icons@2.0.305: 11.86 MB/20.60 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 5.78 MB/8.87 MB
+[WARN] Tarball download average speed 27 KiB/s (size 1417 KiB) is below 50 KiB/s: https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conventions-1.39.0.tgz (GET)
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 5.84 MB/8.87 MB
+Downloading node-pty@1.2.0-beta.18: 2.01 MB/7.15 MB
+Downloading monaco-editor@0.44.0: 5.94 MB/16.73 MB
+Downloading @azure/msal-node-runtime@0.20.1: 7.03 MB/8.73 MB
+Downloading node-pty@1.2.0-beta.18: 2.12 MB/7.15 MB
+Downloading mermaid@12.2.0: 1.70 MB/25.95 MB
+Downloading foundry-local-sdk@2.2.1: 20.88 MB/35.87 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 2.31 MB/133.94 MB
+[WARN] Tarball download average speed 29 KiB/s (size 2140 KiB) is below 50 KiB/s: https://registry.npmjs.org/@nevware21/ts-utils/-/ts-utils-0.14.0.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 14.29 MB/167.61 MB
+Downloading typescript@4.9.5: 4.31 MB/11.62 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 6.66 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 6.76 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 6.79 MB/23.90 MB
+[WARN] Tarball download average speed 31 KiB/s (size 2792 KiB) is below 50 KiB/s: https://registry.npmjs.org/playwright-core/-/playwright-core-1.61.1.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 6.93 MB/23.90 MB
+Downloading @github/copilot-win32-x64@1.0.73: 18.21 MB/149.42 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 7.04 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 7.11 MB/23.90 MB
+Downloading typescript@4.9.5: 4.90 MB/11.62 MB
+Downloading mermaid@12.2.0: 2.63 MB/25.95 MB
+Downloading monaco-editor@0.44.0: 7.07 MB/16.73 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 7.10 MB/8.87 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 7.35 MB/23.90 MB
+Downloading monaco-editor@0.44.0: 7.19 MB/16.73 MB
+Downloading @openai/codex@0.163.0-win32-x64: 15.19 MB/167.61 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 7.29 MB/8.87 MB
+Downloading foundry-local-sdk@2.2.1: 22.12 MB/35.87 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 7.39 MB/8.87 MB
+Downloading foundry-local-sdk@2.2.1: 22.22 MB/35.87 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 11.41 MB/82.20 MB
+Downloading @fluentui/react-icons@2.0.305: 13.66 MB/20.60 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 7.81 MB/23.90 MB
+Downloading @azure/msal-node-runtime@0.20.1: 8.70 MB/8.73 MB
+[WARN] Tarball download average speed 32 KiB/s (size 8535 KiB) is below 50 KiB/s: https://registry.npmjs.org/@azure/msal-node-runtime/-/msal-node-runtime-0.20.1.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 22.48 MB/35.87 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 7.75 MB/8.87 MB
+Downloading foundry-local-sdk@2.2.1: 22.58 MB/35.87 MB
+[WARN] Tarball download average speed 36 KiB/s (size 4410 KiB) is below 50 KiB/s: https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz (GET)
+Downloading foundry-local-sdk@2.2.1: 22.65 MB/35.87 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 8.14 MB/23.90 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 7.98 MB/8.87 MB
+Downloading @github/copilot-win32-x64@1.0.73: 19.51 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 19.57 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 16.14 MB/167.61 MB
+[WARN] Tarball download average speed 35 KiB/s (size 4343 KiB) is below 50 KiB/s: https://registry.npmjs.org/@microsoft/applicationinsights-web-basic/-/applicationinsights-web-basic-3.3.10.tgz (GET)
+Downloading @github/copilot-win32-x64@1.0.73: 19.70 MB/149.42 MB
+Downloading foundry-local-sdk@2.2.1: 23.11 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 23.17 MB/35.87 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 8.44 MB/8.87 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 4.63 MB/133.94 MB
+Downloading @rolldown/binding-win32-x64-msvc@1.0.3: 8.54 MB/8.87 MB
+Downloading typescript@4.9.5: 6.55 MB/11.62 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 8.86 MB/23.90 MB
+Downloading typescript@4.9.5: 6.65 MB/11.62 MB
+Downloading mermaid@12.2.0: 4.39 MB/25.95 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 9.02 MB/23.90 MB
+[WARN] Tarball download average speed 37 KiB/s (size 8665 KiB) is below 50 KiB/s: https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.0.3.tgz (GET)
+Downloading mermaid@12.2.0: 4.57 MB/25.95 MB
+Downloading node-pty@1.2.0-beta.18: 5.13 MB/7.15 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 9.28 MB/23.90 MB
+Downloading monaco-editor@0.44.0: 9.17 MB/16.73 MB
+Downloading monaco-editor@0.44.0: 9.24 MB/16.73 MB
+Downloading mermaid@12.2.0: 4.88 MB/25.95 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 9.48 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 9.55 MB/23.90 MB
+Downloading monaco-editor@0.44.0: 9.42 MB/16.73 MB
+Downloading monaco-editor@0.44.0: 9.48 MB/16.73 MB
+Downloading foundry-local-sdk@2.2.1: 24.31 MB/35.87 MB
+Downloading typescript@4.9.5: 7.55 MB/11.62 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 5.76 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 5.83 MB/133.94 MB
+Downloading monaco-editor@0.44.0: 9.78 MB/16.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 13.73 MB/82.20 MB
+Downloading node-pty@1.2.0-beta.18: 6.00 MB/7.15 MB
+Downloading foundry-local-sdk@2.2.1: 24.73 MB/35.87 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 13.93 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 13.99 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 14.06 MB/82.20 MB
+Downloading @fluentui/react-icons@2.0.305: 16.31 MB/20.60 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 14.17 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 14.23 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 21.79 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 21.85 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 21.93 MB/149.42 MB
+Downloading monaco-editor@0.44.0: 10.56 MB/16.73 MB
+Downloading node-pty@1.2.0-beta.18: 6.73 MB/7.15 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 14.59 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 18.75 MB/167.61 MB
+Downloading @fluentui/react-icons@2.0.305: 16.95 MB/20.60 MB
+Downloading mermaid@12.2.0: 6.54 MB/25.95 MB
+Downloading foundry-local-sdk@2.2.1: 25.72 MB/35.87 MB
+Downloading typescript@4.9.5: 8.98 MB/11.62 MB
+[WARN] Tarball download average speed 39 KiB/s (size 6985 KiB) is below 50 KiB/s: https://registry.npmjs.org/node-pty/-/node-pty-1.2.0-beta.18.tgz (GET)
+Downloading typescript@4.9.5: 9.04 MB/11.62 MB
+Downloading typescript@4.9.5: 9.11 MB/11.62 MB
+Downloading @github/copilot-win32-x64@1.0.73: 22.65 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 15.18 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 22.79 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 7.53 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 15.36 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 19.46 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 22.97 MB/149.42 MB
+Downloading typescript@4.9.5: 9.52 MB/11.62 MB
+Downloading @fluentui/react-icons@2.0.305: 17.74 MB/20.60 MB
+Downloading foundry-local-sdk@2.2.1: 26.45 MB/35.87 MB
+Downloading mermaid@12.2.0: 7.37 MB/25.95 MB
+Downloading foundry-local-sdk@2.2.1: 26.57 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 26.64 MB/35.87 MB
+Downloading monaco-editor@0.44.0: 11.96 MB/16.73 MB
+Downloading @fluentui/react-icons@2.0.305: 18.12 MB/20.60 MB
+Downloading foundry-local-sdk@2.2.1: 26.86 MB/35.87 MB
+Downloading monaco-editor@0.44.0: 12.23 MB/16.73 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 8.48 MB/133.94 MB
+Downloading monaco-editor@0.44.0: 12.50 MB/16.73 MB
+Downloading mermaid@12.2.0: 8.26 MB/25.95 MB
+Downloading @openai/codex@0.163.0-win32-x64: 20.73 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 24.28 MB/149.42 MB
+Downloading @fluentui/react-icons@2.0.305: 19.03 MB/20.60 MB
+Downloading @fluentui/react-icons@2.0.305: 19.13 MB/20.60 MB
+Downloading @fluentui/react-icons@2.0.305: 19.16 MB/20.60 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 9.30 MB/133.94 MB
+Downloading typescript@4.9.5: 11.21 MB/11.62 MB
+Downloading typescript@4.9.5: 11.30 MB/11.62 MB
+Downloading @fluentui/react-icons@2.0.305: 19.56 MB/20.60 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 17.48 MB/82.20 MB
+[WARN] Tarball download average speed 45 KiB/s (size 11348 KiB) is below 50 KiB/s: https://registry.npmjs.org/typescript/-/typescript-4.9.5.tgz (GET)
+Downloading mermaid@12.2.0: 9.45 MB/25.95 MB
+Downloading mermaid@12.2.0: 9.58 MB/25.95 MB
+Downloading @fluentui/react-icons@2.0.305: 20.16 MB/20.60 MB
+Downloading @openai/codex@0.163.0-win32-x64: 22.15 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 22.26 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 22.40 MB/167.61 MB
+[WARN] Tarball download average speed 31 KiB/s (size 20120 KiB) is below 50 KiB/s: https://registry.npmjs.org/@fluentui/react-icons/-/react-icons-2.0.305.tgz (GET)
+Downloading monaco-editor@0.44.0: 14.66 MB/16.73 MB
+Downloading foundry-local-sdk@2.2.1: 29.52 MB/35.87 MB
+Downloading mermaid@12.2.0: 10.50 MB/25.95 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 11.12 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 19.05 MB/82.20 MB
+Downloading monaco-editor@0.44.0: 15.25 MB/16.73 MB
+Downloading mermaid@12.2.0: 10.97 MB/25.95 MB
+Downloading mermaid@12.2.0: 11.10 MB/25.95 MB
+Downloading monaco-editor@0.44.0: 15.62 MB/16.73 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 15.93 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 16.06 MB/23.90 MB
+Downloading foundry-local-sdk@2.2.1: 30.75 MB/35.87 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 12.23 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 12.35 MB/133.94 MB
+Downloading mermaid@12.2.0: 11.99 MB/25.95 MB
+Downloading monaco-editor@0.44.0: 16.46 MB/16.73 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 20.47 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 24.68 MB/167.61 MB
+[WARN] Tarball download average speed 49 KiB/s (size 16347 KiB) is below 50 KiB/s: https://registry.npmjs.org/monaco-editor/-/monaco-editor-0.44.0.tgz (GET)
+Downloading @openai/codex@0.163.0-win32-x64: 24.84 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 13.10 MB/133.94 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 17.25 MB/23.90 MB
+Downloading mermaid@12.2.0: 12.73 MB/25.95 MB
+Downloading foundry-local-sdk@2.2.1: 32.05 MB/35.87 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 13.48 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 13.59 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 13.71 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 25.66 MB/167.61 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 18.03 MB/23.90 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 21.85 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 21.95 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 26.09 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 29.65 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 26.25 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 22.31 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 22.41 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 14.71 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 26.67 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 22.74 MB/82.20 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 19.13 MB/23.90 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 22.96 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 30.54 MB/149.42 MB
+Downloading foundry-local-sdk@2.2.1: 34.00 MB/35.87 MB
+Downloading @github/copilot-win32-x64@1.0.73: 30.72 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 30.85 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 30.98 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 15.76 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 23.82 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 31.37 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 31.57 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 31.70 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 31.85 MB/149.42 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 20.79 MB/23.90 MB
+Downloading foundry-local-sdk@2.2.1: 35.42 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 35.55 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 35.68 MB/35.87 MB
+Downloading foundry-local-sdk@2.2.1: 35.83 MB/35.87 MB
+[WARN] Tarball download average speed 37 KiB/s (size 35031 KiB) is below 50 KiB/s: https://registry.npmjs.org/foundry-local-sdk/-/foundry-local-sdk-2.2.1.tgz (GET)
+Downloading @vscode/ripgrep-universal@1.18.0: 21.43 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 21.57 MB/23.90 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 21.70 MB/23.90 MB
+Downloading @openai/codex@0.163.0-win32-x64: 29.57 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.14 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 25.72 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.29 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.37 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.52 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.72 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.80 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 33.88 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 18.64 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 26.65 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 19.05 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 19.22 MB/133.94 MB
+Downloading @vscode/ripgrep-universal@1.18.0: 23.45 MB/23.90 MB
+Downloading mermaid@12.2.0: 18.91 MB/25.95 MB
+Downloading @github/copilot-win32-x64@1.0.73: 34.90 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 27.50 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 27.67 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 35.34 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 35.55 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 35.75 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 28.41 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 28.60 MB/82.20 MB
+Downloading mermaid@12.2.0: 20.33 MB/25.95 MB
+Downloading mermaid@12.2.0: 20.51 MB/25.95 MB
+Downloading mermaid@12.2.0: 20.71 MB/25.95 MB
+Downloading mermaid@12.2.0: 21.00 MB/25.95 MB
+Downloading mermaid@12.2.0: 21.26 MB/25.95 MB
+Downloading mermaid@12.2.0: 21.54 MB/25.95 MB
+Downloading mermaid@12.2.0: 21.90 MB/25.95 MB
+Downloading mermaid@12.2.0: 22.23 MB/25.95 MB
+Downloading @openai/codex@0.163.0-win32-x64: 34.95 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 35.18 MB/167.61 MB
+Downloading mermaid@12.2.0: 23.03 MB/25.95 MB
+Downloading mermaid@12.2.0: 23.26 MB/25.95 MB
+Downloading mermaid@12.2.0: 23.52 MB/25.95 MB
+Downloading mermaid@12.2.0: 23.72 MB/25.95 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 24.64 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 36.66 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 36.90 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 37.14 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 33.42 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 40.91 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 33.78 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 33.96 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 38.03 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 38.10 MB/167.61 MB
+Progress: resolved 2172, reused 505, downloaded 1652, added 2168
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 34.86 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 42.45 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 42.95 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 43.44 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 43.90 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 44.44 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 44.85 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 29.96 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 30.13 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 41.92 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 42.07 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 42.25 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 38.63 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 31.14 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 46.72 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 31.83 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 32.18 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 44.15 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 48.31 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 44.87 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 49.15 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 42.03 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 46.08 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 46.39 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 50.78 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 43.98 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 44.67 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 45.32 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 53.18 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 53.46 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 53.76 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 54.02 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 54.33 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 47.01 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 39.09 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 51.26 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 51.54 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 48.16 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 40.23 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 48.68 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 40.75 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 41.00 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 41.26 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 41.63 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 57.38 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 50.17 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 57.87 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 58.16 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 58.33 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 58.57 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 58.80 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 59.05 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 59.31 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 59.51 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 52.05 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 44.15 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 59.89 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 56.12 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 60.11 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 60.20 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 52.67 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 56.48 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 56.58 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 44.96 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 60.74 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 45.19 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 53.37 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 57.11 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 53.45 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 57.21 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 45.50 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 45.53 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 61.20 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 61.25 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 53.75 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 61.36 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 45.78 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 61.41 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 54.01 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 54.16 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 54.27 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 58.09 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 46.45 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 58.30 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 54.76 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 62.47 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 58.70 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 47.12 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 59.01 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 47.63 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 56.01 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 56.14 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 48.10 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 56.27 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 60.01 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 56.62 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 64.15 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 48.74 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 60.63 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 60.86 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 61.09 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 49.66 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 49.94 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 50.25 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 62.23 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 50.82 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 51.08 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 66.88 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 67.14 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 63.25 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 59.92 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 63.82 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 68.20 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 68.47 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 68.78 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 69.07 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 53.77 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 69.66 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 65.83 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 66.06 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 66.32 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 66.63 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 63.41 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 63.67 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 63.95 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 67.60 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 67.89 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 72.32 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 72.58 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 72.89 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 68.86 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 69.11 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 73.79 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 74.07 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 74.35 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 74.68 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 74.94 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 75.25 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 71.10 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 75.64 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 75.97 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 76.25 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 76.56 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 76.82 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 77.15 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 77.48 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 61.73 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 77.99 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 78.20 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 78.40 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 74.28 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 74.46 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 74.67 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 63.19 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 71.70 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 63.81 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 63.91 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 75.68 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 75.98 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 80.64 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 80.77 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 81.00 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 65.17 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 65.39 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 65.71 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 66.03 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 74.47 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 66.68 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 78.55 MB/167.61 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 74.93 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 78.91 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 83.46 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 83.59 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 75.68 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 75.90 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 79.75 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 84.34 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 84.62 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 84.80 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 85.06 MB/149.42 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 77.29 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 69.48 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 69.63 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 77.93 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 78.14 MB/82.20 MB
+Downloading @github/copilot-win32-x64@1.0.73: 86.34 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 81.96 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 70.38 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 70.55 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 86.90 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 87.10 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 87.36 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 87.70 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 87.88 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 71.88 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 72.07 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 72.28 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 80.50 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 80.66 MB/82.20 MB
+Downloading @openai/codex@0.163.0-win32-x64: 84.45 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 72.94 MB/133.94 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 81.37 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 81.60 MB/82.20 MB
+Downloading @microsoft/copilot-sdk-win32-x64@2.0.2-unstable.45286541461.g05667ac: 81.79 MB/82.20 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 74.00 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 90.45 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 74.41 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 74.79 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 75.10 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 75.36 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 75.69 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 87.79 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 88.05 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 88.33 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 76.64 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 76.74 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 76.84 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 88.74 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 93.22 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.00 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.05 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.07 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.13 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 88.95 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.07 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.33 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 93.63 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 93.68 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.28 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 77.66 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.41 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 93.96 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.59 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.66 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 94.17 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.80 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 89.82 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 94.30 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 78.17 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 78.23 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 78.26 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.12 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 78.41 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 78.43 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 94.70 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.33 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 94.81 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.51 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.71 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 94.93 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.84 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 95.01 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 90.92 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 79.22 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 95.34 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 79.40 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 95.50 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 79.61 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 79.74 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 91.68 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 91.76 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 95.99 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 91.91 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 92.07 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 80.41 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 96.61 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 80.63 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 80.77 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 96.91 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 81.02 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 92.90 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 81.28 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 93.16 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 93.33 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 97.71 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 97.88 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 93.73 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 98.19 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 98.40 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 94.26 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 98.83 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 82.87 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 94.72 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 99.43 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 95.06 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 99.71 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 95.28 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 95.34 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 99.84 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 99.88 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 95.51 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.02 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.04 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 95.64 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.04 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.08 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.17 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.30 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.31 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.43 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.57 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.68 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 96.31 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 100.83 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 84.85 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 101.14 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 101.27 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 97.03 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 97.13 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 97.14 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 85.57 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 85.70 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 101.83 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 85.90 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 102.14 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 86.24 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 97.95 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 98.12 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 86.57 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 86.69 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 102.91 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 103.07 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 103.27 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 99.02 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 87.53 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 87.66 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 87.82 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 87.90 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 104.20 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 99.87 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 100.08 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 100.25 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 100.45 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 100.67 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 100.87 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 101.05 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 101.25 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 101.71 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 90.01 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 90.14 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 102.25 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 106.83 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 102.49 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 102.69 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 102.88 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 103.08 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 103.31 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 91.60 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 91.65 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 91.67 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 103.74 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 103.99 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 104.25 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 108.96 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 109.23 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 105.10 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 105.38 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 110.09 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 110.36 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 106.26 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 106.49 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 94.81 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 106.85 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 107.06 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 111.63 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 111.83 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 95.65 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 95.84 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 95.98 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 96.16 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 96.34 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 112.80 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 96.81 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 113.45 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 113.63 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 97.52 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 97.66 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 97.97 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 114.63 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 98.61 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 110.98 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 99.37 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 99.89 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 100.42 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 100.76 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 113.11 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 113.70 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 114.19 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 114.48 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 114.73 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 115.02 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 119.54 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 115.50 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 115.99 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 116.47 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 105.13 MB/133.94 MB
+Downloading @github/copilot-win32-x64@1.0.73: 122.07 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 122.71 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 123.33 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 124.26 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 125.11 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 126.01 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 126.60 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 127.31 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 127.78 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 128.70 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 129.68 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 130.42 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 130.96 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 114.07 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 127.67 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 128.04 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 128.53 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 128.99 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 116.83 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 129.98 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 130.50 MB/167.61 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 118.19 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 131.87 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 132.33 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 132.84 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 138.09 MB/149.42 MB
+Downloading @openai/codex@0.163.0-win32-x64: 134.58 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 140.22 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 141.79 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 142.58 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 143.13 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 125.19 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 125.86 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 126.25 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 126.53 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 127.04 MB/133.94 MB
+Downloading @openai/codex@0.163.0-win32-x64: 140.98 MB/167.61 MB
+Downloading @github/copilot-win32-x64@1.0.73: 145.89 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 146.35 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 147.02 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 147.40 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 148.01 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 148.64 MB/149.42 MB
+Downloading @github/copilot-win32-x64@1.0.73: 149.10 MB/149.42 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 130.84 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 131.36 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 132.23 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 132.74 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 133.31 MB/133.94 MB
+Downloading @anthropic-ai/claude-agent-sdk-win32-x64@0.3.304: 133.94 MB/133.94 MB, done
+Downloading @openai/codex@0.163.0-win32-x64: 150.33 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 151.86 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 153.80 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 155.99 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 158.26 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 160.78 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 163.08 MB/167.61 MB
+Downloading @openai/codex@0.163.0-win32-x64: 165.58 MB/167.61 MB
+Progress: resolved 2172, reused 505, downloaded 1656, added 2172, done
+Packages: +2172
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Done in 27m 40.8s using pnpm v12.16.0

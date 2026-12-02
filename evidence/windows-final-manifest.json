@@ -1,0 +1,44 @@
+{
+  "mangoVersion": "0.1.0",
+  "mangoCommit": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
+  "dirty": true,
+  "upstream": {
+    "repository": "https://github.com/microsoft/vscode.git",
+    "version": "1.148.0",
+    "commit": "661626d0e72f97806550790a98fb87116c9db825",
+    "sourceArchiveSha256": "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+    "license": "MIT",
+    "node": "24.22.1",
+    "packageManager": "pnpm@12.16.0",
+    "electron": "43.8.10",
+    "verifiedAt": "2026-12-01",
+    "releaseSource": "https://code.visualstudio.com/updates/v1_148",
+    "clineAssessment": {
+      "package": "@cline/sdk",
+      "version": "0.2.2",
+      "license": "Apache-2.0",
+      "node": ">=22",
+      "integrated": false
+    }
+  },
+  "sourcePatches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "a180127c0f973f7f3a191345ecdb482fe27e20cb01bf63862353840bd9cc9fa0"
+    }
+  ],
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.22.1",
+  "signed": false,
+  "packages": [
+    {
+      "file": "Mango-IDE-win32-x64.zip",
+      "sha256": "8b6062309908371449f2e50582640cf527d8114302d8256b13f9f30bf7260201"
+    },
+    {
+      "file": "Mango-IDESetup.exe",
+      "sha256": "011dd79d2dacd3003b74d5471e7cde00a255c1b992eb834621b5ec7a7ea5ddf8"
+    }
+  ]
+}

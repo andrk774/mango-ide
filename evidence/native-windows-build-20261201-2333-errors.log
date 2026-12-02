@@ -1,0 +1,6 @@
+Error: ERR_PNPM_EXECUTOR_LIFECYCLE_SCRIPT_FAILED
+
+  × installing dependencies
+  ╰─▶ @vscode/ripgrep@1.17.1 postinstall: `node ./lib/postinstall.js` exited
+      with exit code: 1
+

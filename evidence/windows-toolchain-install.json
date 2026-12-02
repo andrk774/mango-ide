@@ -1,0 +1,27 @@
+﻿{
+    "completedAt":  "2026-12-01T18:31:16.2938382Z",
+    "exitCode":  0,
+    "installPath":  "C:\\BuildTools\\MangoIDE",
+    "bootstrapperVersion":  "18.12.12412.261",
+    "bootstrapperSha256":  "ba06706688731f7b883a95d47098f2f1a0f1991a98fd9d9403569e7479305d0c",
+    "signatureStatus":  "Valid",
+    "signer":  "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "arguments":  [
+                      "--quiet",
+                      "--wait",
+                      "--norestart",
+                      "--nocache",
+                      "--installPath",
+                      "\"C:\\BuildTools\\MangoIDE\"",
+                      "--add",
+                      "Microsoft.VisualStudio.Workload.VCTools",
+                      "--add",
+                      "Microsoft.VisualStudio.Component.Windows11SDK.26100",
+                      "--add",
+                      "Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre",
+                      "--add",
+                      "Microsoft.VisualStudio.Component.VC.ATL.Spectre",
+                      "--add",
+                      "Microsoft.VisualStudio.Component.VC.ATLMFC.Spectre"
+                  ]
+}

@@ -1,0 +1,55 @@
+Detected Visual Studio 18.12.12412.261 at C:\BuildTools\MangoIDE
+Applied Mango product identity
+Scope: all 56 workspace projects
+. preinstall$ node build/npm/preinstall.ts
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp http GET https://electronjs.org/headers/v43.8.10/node-v43.8.10-headers.tar.gz
+Update available! 12.16.0 → 12.25.1.
+Changelog: https://pnpm.io/v/12.25.1
+To update, run: Invoke-WebRequest https://get.pnpm.io/install.ps1 -UseBasicParsing | Invoke-Expression
+. preinstall: gyp http 200 https://artifacts.electronjs.org/headers/dist/v43.8.10/node-v43.8.10-headers.tar.gz
+. preinstall: gyp http GET https://electronjs.org/headers/v43.8.10/SHASUMS256.txt
+. preinstall: gyp http GET https://electronjs.org/headers/v43.8.10/win-x64/node.lib
+. preinstall: gyp http 200 https://artifacts.electronjs.org/headers/dist/v43.8.10/SHASUMS256.txt
+. preinstall: gyp http 200 https://artifacts.electronjs.org/headers/dist/v43.8.10/win-x64/node.lib
+. preinstall: gyp info ok 
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8-source-location.h
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8config.h
+. preinstall: Done
+✓ Lockfile passes supply-chain policies (verified 25m ago)
+Lockfile is up to date, resolution step is skipped
+Packages: +1
++
+Progress: resolved 1, reused 0, downloaded 0, added 1, done
+.../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+.../@azure/msal-node-runtime install$ node ./copyBinaries.js
+.../node_modules/@vscode/deviceid install$ node-gyp rebuild
+.../node_modules/bufferutil install$ node-gyp-build
+.../node_modules/utf-8-validate install$ node-gyp-build
+.../node_modules/@vscode/deviceid install: "node-gyp" �� ���� ����७��� ��� ���譥�
+.../node_modules/@vscode/deviceid install: ��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.
+.../node_modules/@vscode/deviceid install: Failed
+.../node_modules/@parcel/watcher install: (node:19632) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@parcel/watcher install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@parcel/watcher install: "node-gyp" �� ���� ����७��� ��� ���譥�
+.../node_modules/@parcel/watcher install: ��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.
+.../node_modules/@parcel/watcher install: Failed
+.../@azure/msal-node-runtime install: Done
+.../node_modules/bufferutil install: (node:10724) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/bufferutil install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: "node-gyp.cmd" �� ���� ����७��� ��� ���譥�
+.../node_modules/bufferutil install: ��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.
+.../node_modules/utf-8-validate install: (node:11800) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/utf-8-validate install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/bufferutil install: Failed
+.../node_modules/utf-8-validate install: "node-gyp.cmd" �� ���� ����७��� ��� ���譥�
+.../node_modules/utf-8-validate install: ��������, �ᯮ��塞�� �ணࠬ��� ��� ������ 䠩���.
+.../node_modules/utf-8-validate install: Failed

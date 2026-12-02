@@ -1,0 +1,22 @@
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-win32-x64
+(node:14092) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[11:37:40] 'vscode-win32-x64' errored after 8.63 min
+[11:37:40] Error: Node.js compile cache generation timed out. Missing readiness markers: main, extension-host, shared-process.
+
+[main 2026-12-02T06:35:41.224Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:35:41.264Z] StorageMainService: creating application shared storage
+[main 2026-12-02T06:35:41.313Z] AgentHostProcessManager: agent host started
+[main 2026-12-02T06:35:41.326Z] [shared storage] Creating shared storage database at 'c:\Users\andrk\AppData\Local\Temp\vscode-cache-rZ9PhD\shared-data\sharedStorage\state.vscdb' (wasCreated: true)
+[main 2026-12-02T06:35:41.327Z] [shared storage] Initializing fallback application storage (path: c:\Users\andrk\AppData\Local\Temp\vscode-cache-rZ9PhD\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T06:35:41.336Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T06:35:41.337Z] update#setState disabled
+[main 2026-12-02T06:35:41.337Z] update#ctor - updates are disabled as there is no update URL
+
+    at ChildProcess.<anonymous> (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/nodeCompileCache.ts:158:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess.emit (node:domain:552:15)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+    at Process.callbackTrampoline (node:internal/async_hooks:131:17)
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,8 @@
+
+[main 2026-12-02T06:17:25.434Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\Users\andrk\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\node-compile-cache\main, active: C:\Users\andrk\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:17:25.562Z] StorageMainService: creating application shared storage
+[main 2026-12-02T06:17:25.639Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T06:17:25.640Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T06:17:25.680Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T06:17:25.681Z] update#setState disabled
+[main 2026-12-02T06:17:25.682Z] update#ctor - updates are disabled as there is no update URL

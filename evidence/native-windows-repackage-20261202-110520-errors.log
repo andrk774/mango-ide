@@ -1,0 +1,26 @@
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-win32-x64-ci
+(node:26284) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[11:08:04] 'vscode-win32-x64-ci' errored after 2.58 min
+[11:08:04] Error: Node.js compile cache generation timed out. Missing readiness markers: main, extension-host, shared-process.
+
+[main 2026-12-02T06:06:04.560Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:06:04.603Z] StorageMainService: creating application shared storage
+[main 2026-12-02T06:06:04.679Z] AgentHostProcessManager: agent host started
+[main 2026-12-02T06:06:04.695Z] [shared storage] Creating shared storage database at 'c:\Users\andrk\AppData\Local\Temp\vscode-cache-zxY0nM\shared-data\sharedStorage\state.vscdb' (wasCreated: true)
+[main 2026-12-02T06:06:04.696Z] [shared storage] Initializing fallback application storage (path: c:\Users\andrk\AppData\Local\Temp\vscode-cache-zxY0nM\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T06:06:04.704Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T06:06:04.705Z] update#setState disabled
+[main 2026-12-02T06:06:04.705Z] update#ctor - updates are disabled as there is no update URL
+
+    at ChildProcess.<anonymous> (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/nodeCompileCache.ts:158:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess.emit (node:domain:552:15)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+    at Process.callbackTrampoline (node:internal/async_hooks:131:17)
+[ELIFECYCLE] Command failed with exit code 1.
+C:\dev\mango-ide\.runtime\repackage-native-run.ps1 : Build command exited 1
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,repackage-native-run.ps1
+ 

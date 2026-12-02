@@ -22,17 +22,88 @@
     {
       "id": "D02",
       "platform": "windows-x64",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
-      "observed": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Both final Windows formats built and tested. Build resumed at installer stage; clean-checkout full-wrapper replay not performed.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-package-validation.json",
+          "sha256": "507461e7cad564e6939d38af47beea58fc4e1578852746d24b079e120edb56ea"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/summary.json",
+          "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-1.json",
+          "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-2.json",
+          "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-3.json",
+          "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/summary.json",
+          "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-1.json",
+          "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-2.json",
+          "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-3.json",
+          "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+        },
+        {
+          "path": "evidence/windows-final-install.json",
+          "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+        },
+        {
+          "path": "evidence/windows-final-archive.json",
+          "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+        },
+        {
+          "path": "evidence/windows-final-uninstall.json",
+          "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+        },
+        {
+          "path": "evidence/windows-final-manifest.json",
+          "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+        },
+        {
+          "path": "evidence/windows-installer-resume-provenance.json",
+          "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+        },
+        {
+          "path": "evidence/native-windows-installer-resume-result.json",
+          "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+          "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+          "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+        }
+      ],
+      "git_sha": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "unblock": "Install upstream native build prerequisites; build and test final package"
+      "run_id": "windows-final-20261202",
+      "timestamp": "2026-12-02T07:04:47.195Z"
     },
     {
       "id": "D02",
@@ -67,17 +138,88 @@
     {
       "id": "D03",
       "platform": "windows-x64",
-      "status": "BLOCKED",
+      "status": "PASS",
       "threshold": "Каждый обязательный формат установлен/распакован и запущен три раза без аварии. Редактор готов к вводу не позднее 30 секунд на зафиксированной машине.",
-      "observed": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "EXE installed and ZIP extracted; three launches each, 36/36 checks, readiness 2763–6583 ms on recorded Windows host; Node absent from child PATH.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-package-validation.json",
+          "sha256": "507461e7cad564e6939d38af47beea58fc4e1578852746d24b079e120edb56ea"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/summary.json",
+          "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-1.json",
+          "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-2.json",
+          "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-3.json",
+          "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/summary.json",
+          "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-1.json",
+          "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-2.json",
+          "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-3.json",
+          "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+        },
+        {
+          "path": "evidence/windows-final-install.json",
+          "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+        },
+        {
+          "path": "evidence/windows-final-archive.json",
+          "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+        },
+        {
+          "path": "evidence/windows-final-uninstall.json",
+          "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+        },
+        {
+          "path": "evidence/windows-final-manifest.json",
+          "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+        },
+        {
+          "path": "evidence/windows-installer-resume-provenance.json",
+          "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+        },
+        {
+          "path": "evidence/native-windows-installer-resume-result.json",
+          "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+          "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+          "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+        }
+      ],
+      "git_sha": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "unblock": "Install upstream native build prerequisites; build and test final package"
+      "run_id": "windows-final-20261202",
+      "timestamp": "2026-12-02T07:04:47.195Z"
     },
     {
       "id": "D03",
@@ -112,17 +254,88 @@
     {
       "id": "D04",
       "platform": "windows-x64",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "threshold": "Из конечного пакета работают поиск, Git status/diff, пользовательский терминал, расширение Mango, клавиатурная навигация и платформенные горячие клавиши.",
-      "observed": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Final packages pass Mango, apply/Undo, case rename, file search, Git status and terminal smoke; full Git diff, keyboard/navigation/hotkey matrix remains untested.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-package-validation.json",
+          "sha256": "507461e7cad564e6939d38af47beea58fc4e1578852746d24b079e120edb56ea"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/summary.json",
+          "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-1.json",
+          "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-2.json",
+          "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-3.json",
+          "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/summary.json",
+          "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-1.json",
+          "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-2.json",
+          "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-3.json",
+          "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+        },
+        {
+          "path": "evidence/windows-final-install.json",
+          "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+        },
+        {
+          "path": "evidence/windows-final-archive.json",
+          "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+        },
+        {
+          "path": "evidence/windows-final-uninstall.json",
+          "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+        },
+        {
+          "path": "evidence/windows-final-manifest.json",
+          "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+        },
+        {
+          "path": "evidence/windows-installer-resume-provenance.json",
+          "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+        },
+        {
+          "path": "evidence/native-windows-installer-resume-result.json",
+          "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+          "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+          "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+        }
+      ],
+      "git_sha": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "unblock": "Install upstream native build prerequisites; build and test final package"
+      "run_id": "windows-final-20261202",
+      "timestamp": "2026-12-02T07:04:47.195Z"
     },
     {
       "id": "D04",
@@ -736,17 +949,88 @@
     {
       "id": "D18",
       "platform": "windows-x64",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "threshold": "Для каждого формата выполнено ручное обновление N → N+1. Настройки, горячие клавиши, история и бюджет сохранены; dirty buffer защищён; постоянный ключ доступен там, где это заявлено. Удаление приложения по умолчанию сохраняет проекты и профиль.",
-      "observed": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Isolated final installer uninstall preserved its test project/profile. N to N+1 update and all persistence cases remain untested.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-package-validation.json",
+          "sha256": "507461e7cad564e6939d38af47beea58fc4e1578852746d24b079e120edb56ea"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/summary.json",
+          "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-1.json",
+          "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-2.json",
+          "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-3.json",
+          "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/summary.json",
+          "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-1.json",
+          "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-2.json",
+          "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-3.json",
+          "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+        },
+        {
+          "path": "evidence/windows-final-install.json",
+          "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+        },
+        {
+          "path": "evidence/windows-final-archive.json",
+          "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+        },
+        {
+          "path": "evidence/windows-final-uninstall.json",
+          "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+        },
+        {
+          "path": "evidence/windows-final-manifest.json",
+          "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+        },
+        {
+          "path": "evidence/windows-installer-resume-provenance.json",
+          "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+        },
+        {
+          "path": "evidence/native-windows-installer-resume-result.json",
+          "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+          "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+          "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+        }
+      ],
+      "git_sha": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Final standalone package unavailable: MSVC and Windows SDK missing",
-      "unblock": "Install upstream native build prerequisites; build and test final package"
+      "run_id": "windows-final-20261202",
+      "timestamp": "2026-12-02T07:04:47.195Z"
     },
     {
       "id": "D18",
@@ -783,15 +1067,88 @@
       "platform": "windows-x64",
       "status": "BLOCKED",
       "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
-      "observed": "Authorized native CI runner unavailable",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Final local EXE/ZIP have own brand, manifest and licenses. Remote native CI and runtime network audit remain unperformed.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-package-validation.json",
+          "sha256": "507461e7cad564e6939d38af47beea58fc4e1578852746d24b079e120edb56ea"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/summary.json",
+          "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-1.json",
+          "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-2.json",
+          "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115817/run-3.json",
+          "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/summary.json",
+          "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-1.json",
+          "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-2.json",
+          "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-115845/run-3.json",
+          "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+        },
+        {
+          "path": "evidence/windows-final-install.json",
+          "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+        },
+        {
+          "path": "evidence/windows-final-archive.json",
+          "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+        },
+        {
+          "path": "evidence/windows-final-uninstall.json",
+          "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+        },
+        {
+          "path": "evidence/windows-final-manifest.json",
+          "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+        },
+        {
+          "path": "evidence/windows-installer-resume-provenance.json",
+          "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+        },
+        {
+          "path": "evidence/native-windows-installer-resume-result.json",
+          "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+          "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+        },
+        {
+          "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+          "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+        }
+      ],
+      "git_sha": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Authorized native CI runner unavailable",
-      "unblock": "Provide and execute authorized native CI runner"
+      "run_id": "windows-final-20261202",
+      "timestamp": "2026-12-02T07:04:47.195Z",
+      "blocker": "No authorized native remote CI runner has been supplied; runtime network audit incomplete",
+      "unblock": "Run documented CI on native runner and complete runtime network audit"
     },
     {
       "id": "D19",

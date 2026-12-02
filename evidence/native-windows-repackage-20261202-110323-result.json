@@ -1,0 +1,8 @@
+﻿{
+    "startedAt":  "2026-12-02T06:03:23.9387152Z",
+    "completedAt":  "2026-12-02T06:03:27.0532806Z",
+    "exitCode":  1,
+    "phase":  "validation",
+    "node":  "v24.22.1",
+    "sourceCommit":  "6966152987cf32a89db3cd02a09d1a6d248b747d"
+}

@@ -1,0 +1,8 @@
+﻿{
+    "startedAt":  "2026-12-02T06:47:43.8238510Z",
+    "completedAt":  "2026-12-02T06:56:59.9151440Z",
+    "exitCode":  0,
+    "phase":  "archives",
+    "node":  "v24.22.1",
+    "sourceCommit":  "65af22bb47ce3d96ca6ed8813f37cea047939e04"
+}

@@ -1,0 +1,16 @@
+﻿{
+    "helpers":  [
+                    {
+                        "sha256":  "535a3e2e573f36801507e9bb5ed58ca61439b74f7dd4153c3aee06a10d6414fa",
+                        "matchesPinnedSourceArchive":  true,
+                        "file":  "inno_updater.exe"
+                    },
+                    {
+                        "sha256":  "c3eb5b01a3b490b983d76d27d02c5ac440a8fcce931559bdaed5a6964beb1cd7",
+                        "matchesPinnedSourceArchive":  true,
+                        "file":  "vcruntime140.dll"
+                    }
+                ],
+    "timestamp":  "2026-12-02T06:48:06.9188832Z",
+    "archive":  ".runtime/vscode-source.zip"
+}

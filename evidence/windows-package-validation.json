@@ -1,0 +1,130 @@
+{
+  "timestamp": "2026-12-02T07:04:47.195Z",
+  "scope": "Final Windows x64 EXE/ZIP smoke, D03; not full technical or release acceptance",
+  "sourceCommit": "65af22bb47ce3d96ca6ed8813f37cea047939e04",
+  "bundleSourceCommit": "22ccdd1",
+  "resumedInstallerBuild": true,
+  "cleanCheckoutReplay": false,
+  "signed": false,
+  "openAIRequests": 0,
+  "openAIStatus": "Deferred by user; no API key",
+  "packages": [
+    {
+      "file": "Mango-IDE-win32-x64.zip",
+      "sha256": "8b6062309908371449f2e50582640cf527d8114302d8256b13f9f30bf7260201",
+      "bytes": 422840759
+    },
+    {
+      "file": "Mango-IDESetup.exe",
+      "sha256": "011dd79d2dacd3003b74d5471e7cde00a255c1b992eb834621b5ec7a7ea5ddf8",
+      "bytes": 291766234
+    }
+  ],
+  "launches": [
+    {
+      "format": "ZIP",
+      "run": 1,
+      "readyMs": 3847
+    },
+    {
+      "format": "ZIP",
+      "run": 2,
+      "readyMs": 2763
+    },
+    {
+      "format": "ZIP",
+      "run": 3,
+      "readyMs": 2763
+    },
+    {
+      "format": "EXE",
+      "run": 1,
+      "readyMs": 6583
+    },
+    {
+      "format": "EXE",
+      "run": 2,
+      "readyMs": 3583
+    },
+    {
+      "format": "EXE",
+      "run": 3,
+      "readyMs": 3439
+    }
+  ],
+  "checksPassed": 36,
+  "checksFailed": 0,
+  "hostNodeRemovedFromPath": true,
+  "hostNodeStillInstalledOnMachine": true,
+  "readinessMeasurement": "From process launch to extension test runner entry after workbench startup; each run then opens/edits a real editor and executes all six checks",
+  "evidence": [
+    {
+      "path": "evidence/package-smoke-20261202-115817/summary.json",
+      "sha256": "6e7f086238e63d1fe78426d1dcf878102b8281bc20dffd6518ddda15d4512515"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115817/run-1.json",
+      "sha256": "5df6fad51b3970f4a6a3e2b386ef5e92a7d1c81e6812da0f21b381e23e5417bb"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115817/run-2.json",
+      "sha256": "e63489be68c1802848224af93ee9eac57a125d4447f9655d6d816ca6e4b5a435"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115817/run-3.json",
+      "sha256": "a3e501b165a570bfd3b0255f4b012b8bf86c52913f6bbfb5991dbeedefc0bf6b"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115845/summary.json",
+      "sha256": "c254a56beedf279dfd1ea0027d68412b390204ef3950e24d8b225d79d395813a"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115845/run-1.json",
+      "sha256": "6b510b06f136e32d6d830a69e524928b9c31174b14a86756d84c68e752d355b2"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115845/run-2.json",
+      "sha256": "251d108daebee1ed36392d2eea03626c1ad84e082ea848f3914257ff8f99f626"
+    },
+    {
+      "path": "evidence/package-smoke-20261202-115845/run-3.json",
+      "sha256": "22b6621876cc3931a8a4505fa07c4837f240141d65c871c8b4c6290e28ad286c"
+    },
+    {
+      "path": "evidence/windows-final-install.json",
+      "sha256": "31ab662ceccd90c1bbf4854dcf919720b7af4329d89d79f2e388c9de19f1299a"
+    },
+    {
+      "path": "evidence/windows-final-archive.json",
+      "sha256": "b3cbcbb28eda677695f0237a7ce7f01aee3b872d54cb272ab36bf607791515aa"
+    },
+    {
+      "path": "evidence/windows-final-uninstall.json",
+      "sha256": "8a8fb063a67b7e4ecb4c2a8f45d522059582d0906d5fde5e869e005995c54b53"
+    },
+    {
+      "path": "evidence/windows-final-manifest.json",
+      "sha256": "54a5951ea17f13ed667fa19ecf61625d4eb3426c29977c018e0edaa5fd1d459d"
+    },
+    {
+      "path": "evidence/windows-installer-resume-provenance.json",
+      "sha256": "c05b51bad6b9e436091e6a40d4ffdda4fe51a0b52ee69a01756e497435a441ac"
+    },
+    {
+      "path": "evidence/native-windows-installer-resume-result.json",
+      "sha256": "6bb0b0c67f3d12614e01ec2ed0ea3e0ec4974069b3fd093a8511c50555a829c9"
+    },
+    {
+      "path": "evidence/windows-final-test-sources/ENVIRONMENT.json",
+      "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+    },
+    {
+      "path": "evidence/windows-final-test-sources/native-package-smoke.cjs",
+      "sha256": "337db490a2b3f1b0430aafc5cbe14db6d51993a31175efc84300b73795adea24"
+    },
+    {
+      "path": "evidence/windows-final-test-sources/test-windows-package.ps1",
+      "sha256": "ba058c80ae240c0c741012c15dfa07651c33e7529ba56b1bbcf8d56831f3834e"
+    }
+  ]
+}

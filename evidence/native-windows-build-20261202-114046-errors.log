@@ -1,0 +1,14 @@
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-win32-x64
+(node:26220) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-win32-x64-user-setup
+Error on line 107 in C:\dev\mango-ide\vendor\code-oss\build\win32\code.iss: No files found matching "C:\dev\mango-ide\vendor\VSCode-win32-x64\tools\*"
+Compile aborted.
+[11:46:11] 'vscode-win32-x64-user-setup' errored after 1.87 s
+[11:46:11] Error: InnoSetup returned exit code: 2
+    at ChildProcess.<anonymous> (file:///C:/dev/mango-ide/vendor/code-oss/build/gulpfile.vscode.win32.ts:56:8)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess.emit (node:domain:552:15)
+    at ChildProcess._handle.onexit (node:internal/child_process:324:12)
+    at Process.callbackTrampoline (node:internal/async_hooks:131:17)
+[ELIFECYCLE] Command failed with exit code 1.

@@ -1,0 +1,8 @@
+﻿{
+    "startedAt":  "2026-12-02T06:05:20.7238775Z",
+    "completedAt":  "2026-12-02T06:08:04.5917356Z",
+    "exitCode":  1,
+    "phase":  "native-package",
+    "node":  "v24.22.1",
+    "sourceCommit":  "6966152987cf32a89db3cd02a09d1a6d248b747d"
+}
