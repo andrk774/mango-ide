@@ -4,6 +4,10 @@ const root=path.resolve(__dirname,'..'),source=path.join(root,'vendor/code-oss')
 const targets={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'};
 const target=targets[process.platform];
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native x64 Windows/Linux or arm64 macOS required');
+if(process.platform==='win32'){
+  const trackedOutput=path.join(source,'node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build/Release/obj/windows_process_tree/windows_.00000000.tlog/link-cvtres.write.1.tlog');
+  if(trackedOutput.length>=260)throw Error('Checkout path is too long for the pinned MSBuild FileTracker output ('+trackedOutput.length+' characters). Use a shorter isolated checkout, for example C:\\dev\\mango-ide. No system-wide long-path setting is changed.');
+}
 const pkg=JSON.parse(fs.readFileSync(path.join(source,'package.json')));
 const requiredNode=fs.readFileSync(path.join(source,'.nvmrc'),'utf8').trim();
 if(process.versions.node!==requiredNode)throw Error('Build requires Node '+requiredNode+'; current '+process.versions.node);
@@ -11,6 +15,10 @@ if(pkg.packageManager!=='pnpm@12.16.0')throw Error('Unexpected package manager p
 const pnpm=path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs');
 if(!fs.existsSync(pnpm))throw Error('Install isolated build tools as described in BUILD.md');
 const buildEnv={...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit};
+// Upstream packaging explicitly excludes Foundry prebuilds and provisions
+// dictation separately through a product feed. Mango has no dictation feed.
+// Do not fetch unused ONNX binaries from NuGet during a source build.
+buildEnv.FOUNDRY_LOCAL_SKIP_INSTALL='1';
 // Editor-host variables can redirect a packaged Electron process to the host's
 // extension-host entrypoint/profile. Build children must start independently.
 for(const key of Object.keys(buildEnv))if(/^VSCODE_/i.test(key)||key.toUpperCase()==='ELECTRON_RUN_AS_NODE')delete buildEnv[key];
