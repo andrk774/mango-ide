@@ -79,6 +79,27 @@
           "after": "/*---------------------------------------------------------------------------------------------\n *  Copyright (c) Microsoft Corporation. All rights reserved.\n *  Licensed under the MIT License. See License.txt in the project root for license information.\n *--------------------------------------------------------------------------------------------*/\n\n// Mango uses the ordinary Welcome editor; Copilot onboarding requires an absent provider configuration.\nimport { Emitter } from '../../../../base/common/event.js';\nimport { Disposable } from '../../../../base/common/lifecycle.js';\nimport { onUnexpectedError } from '../../../../base/common/errors.js';\nimport { ICommandService } from '../../../../platform/commands/common/commands.js';\nimport { InstantiationType, registerSingleton } from '../../../../platform/instantiation/common/extensions.js';\nimport { IOnboardingService } from '../common/onboardingService.js';\n\nclass MangoWelcomeService extends Disposable implements IOnboardingService {\n\tdeclare readonly _serviceBrand: undefined;\n\tprivate readonly dismissed = this._register(new Emitter<void>());\n\treadonly onDidDismiss = this.dismissed.event;\n\tconstructor(@ICommandService private readonly commandService: ICommandService) { super(); }\n\tshow(): void {\n\t\tthis.commandService.executeCommand('workbench.action.openWalkthrough').then(() => this.dismissed.fire(), onUnexpectedError);\n\t}\n}\n\nregisterSingleton(IOnboardingService, MangoWelcomeService, InstantiationType.Delayed);\n"
         }
       ]
+    },
+    {
+      "path": "src/vs/workbench/services/accounts/browser/defaultAccount.ts",
+      "replacements": [
+        {
+          "before": "\tprivate readonly defaultAccountConfig: IDefaultAccountConfig;\n\tprivate defaultAccountProvider:",
+          "after": "\tprivate readonly defaultAccountConfig: IDefaultAccountConfig | undefined;\n\tprivate defaultAccountProvider:"
+        },
+        {
+          "before": "\t\tthis.defaultAccountConfig = toDefaultAccountConfig(productService.defaultChatAgent);",
+          "after": "\t\tthis.defaultAccountConfig = productService.defaultChatAgent ? toDefaultAccountConfig(productService.defaultChatAgent) : undefined;\n\t\tif (!this.defaultAccountConfig) {\n\t\t\tthis.initBarrier.open(); // Mango has no built-in account/provider to initialize.\n\t\t}"
+        },
+        {
+          "before": "\t\t\t...this.defaultAccountConfig.authenticationProvider.default,\n\t\t\tenterprise: false\n\t\t};\n\t}\n\n\tsetDefaultAccountProvider",
+          "after": "\t\t\t...(this.defaultAccountConfig?.authenticationProvider.default ?? { id: '', name: '' }),\n\t\t\tenterprise: false\n\t\t};\n\t}\n\n\tsetDefaultAccountProvider"
+        },
+        {
+          "before": "\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));",
+          "after": "\t\tif (!productService.defaultChatAgent) {\n\t\t\treturn; // Mango does not configure or start the upstream account provider.\n\t\t}\n\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));"
+        }
+      ]
     }
   ]
 }
