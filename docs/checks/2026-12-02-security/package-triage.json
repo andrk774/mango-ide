@@ -1,0 +1,170 @@
+[
+  {
+    "platform": "win32-x64",
+    "confirmed_advisory_manifest_matches": 0,
+    "false_positive": {
+      "advisory": "GHSA-wx77-rp39-c6vg",
+      "path": "extensions/markdown-basics/package.json",
+      "reason": "VS Code grammar extension vscode.markdown, not npm evilstreak/markdown-js; no JS entrypoint or dependencies"
+    },
+    "unresolved_bundled_candidate": {
+      "advisory": "GHSA-m5mm-p8h7-m29v",
+      "module": "serialize-javascript",
+      "severity": "low",
+      "installed_manifest_matches": 0,
+      "source_edges": [
+        {
+          "extension": "markdown-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "php-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "terminal-suggest",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "typescript-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "json-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "npm",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "ipynb",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "git-base",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "github",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "notebook-renderers",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "emmet",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "git",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "configuration-editing",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        }
+      ],
+      "bundle_token_hits": [],
+      "reason": "Checker maps any retained extension path, including test dependencies. All candidate paths are through mocha; no matching manifest or source tokens found. Bundle absence not proved by token search; build metafiles needed for closure."
+    }
+  },
+  {
+    "platform": "linux-x64",
+    "confirmed_advisory_manifest_matches": 0,
+    "false_positive": {
+      "advisory": "GHSA-wx77-rp39-c6vg",
+      "path": "extensions/markdown-basics/package.json",
+      "reason": "VS Code grammar extension vscode.markdown, not npm evilstreak/markdown-js; no JS entrypoint or dependencies"
+    },
+    "unresolved_bundled_candidate": {
+      "advisory": "GHSA-m5mm-p8h7-m29v",
+      "module": "serialize-javascript",
+      "severity": "low",
+      "installed_manifest_matches": 0,
+      "source_edges": [
+        {
+          "extension": "markdown-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "php-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "terminal-suggest",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "typescript-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "json-language-features",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "npm",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "ipynb",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "git-base",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "github",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "notebook-renderers",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "emmet",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "git",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        },
+        {
+          "extension": "configuration-editing",
+          "mocha_devDependency": "^10.8.2",
+          "mocha_runtimeDependency": null
+        }
+      ],
+      "bundle_token_hits": [],
+      "reason": "Checker maps any retained extension path, including test dependencies. All candidate paths are through mocha; no matching manifest or source tokens found. Bundle absence not proved by token search; build metafiles needed for closure."
+    }
+  }
+]

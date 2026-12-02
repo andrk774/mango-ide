@@ -67,6 +67,8 @@ if(process.platform==='win32'){
 }
 function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status)process.exit(identity.status);
+// Refresh advisory data before installation/build. Registry failures fail closed.
+require('./security-audit.cjs').run(root);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 if(process.platform==='linux')require('./build-ripgrep-linux.cjs').prepare(source);
 run(['install','--frozen-lockfile']);

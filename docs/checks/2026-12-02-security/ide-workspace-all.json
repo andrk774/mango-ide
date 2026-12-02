@@ -1,0 +1,2697 @@
+{
+  "advisories": {
+    "1098094": {
+      "findings": [
+        {
+          "version": "2.3.2",
+          "paths": [
+            ".>gulp>gulp-cli>matchdep>micromatch>braces",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces",
+            ".>gulp>glob-watcher>chokidar>braces",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>braces",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>braces",
+            ".>gulp>glob-watcher>anymatch>micromatch>braces",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>braces",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>braces",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>braces",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>braces",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>braces"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1098094,
+      "title": "Uncontrolled resource consumption in braces",
+      "module_name": "braces",
+      "vulnerable_versions": "<3.0.3",
+      "patched_versions": ">=3.0.3",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-1050",
+      "github_advisory_id": "GHSA-grv7-fg5c-xmjg",
+      "url": "https://github.com/advisories/GHSA-grv7-fg5c-xmjg"
+    },
+    "1098681": {
+      "findings": [
+        {
+          "version": "3.1.10",
+          "paths": [
+            ".>gulp>gulp-cli>matchdep>micromatch",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch",
+            ".>gulp>glob-watcher>anymatch>micromatch",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1098681,
+      "title": "Regular Expression Denial of Service (ReDoS) in micromatch",
+      "module_name": "micromatch",
+      "vulnerable_versions": "<4.0.8",
+      "patched_versions": ">=4.0.8",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-952p-6rrq-rcjv",
+      "url": "https://github.com/advisories/GHSA-952p-6rrq-rcjv"
+    },
+    "1102256": {
+      "findings": [
+        {
+          "version": "3.0.3",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request>@octokit/request-error"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1102256,
+      "title": "@octokit/request-error has a Regular Expression in index that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request-error",
+      "vulnerable_versions": ">=1.0.0 <5.1.1",
+      "patched_versions": ">=5.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-xx4v-prfh-6cgc",
+      "url": "https://github.com/advisories/GHSA-xx4v-prfh-6cgc"
+    },
+    "1109574": {
+      "findings": [
+        {
+          "version": "7.0.39",
+          "paths": [
+            ".>gulp-sourcemaps>@gulp-sourcemaps/identity-map>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1109574,
+      "title": "PostCSS line return parsing error",
+      "module_name": "postcss",
+      "vulnerable_versions": "<8.4.31",
+      "patched_versions": ">=8.4.31",
+      "severity": "moderate",
+      "cwe": "CWE-74, CWE-144",
+      "github_advisory_id": "GHSA-7fh5-64p2-3v2j",
+      "url": "https://github.com/advisories/GHSA-7fh5-64p2-3v2j"
+    },
+    "1112248": {
+      "findings": [
+        {
+          "version": "6.2.8",
+          "paths": [
+            ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112248,
+      "title": "@octokit/request has a Regular Expression in fetchWrapper that Leads to ReDoS Vulnerability Due to Catastrophic Backtracking",
+      "module_name": "@octokit/request",
+      "vulnerable_versions": ">=1.0.0 <8.4.1",
+      "patched_versions": ">=8.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-rmvr-2pp2-xj38",
+      "url": "https://github.com/advisories/GHSA-rmvr-2pp2-xj38"
+    },
+    "1112706": {
+      "findings": [
+        {
+          "version": "7.0.0",
+          "paths": [
+            "test__sanity>mocha>diff",
+            "test__sanity>mocha-junit-reporter>mocha>diff",
+            "extensions__copilot>@vscode/test-cli>mocha>diff",
+            "extensions__copilot>mocha-junit-reporter>mocha>diff",
+            "extensions__copilot>mocha>diff",
+            "extensions__copilot>mocha-multi-reporters>mocha>diff"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1112706,
+      "title": "jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch",
+      "module_name": "diff",
+      "vulnerable_versions": ">=6.0.0 <8.0.3",
+      "patched_versions": ">=8.0.3",
+      "severity": "low",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-73rr-hh4g-fpgx",
+      "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx"
+    },
+    "1117015": {
+      "findings": [
+        {
+          "version": "7.0.39",
+          "paths": [
+            ".>gulp-sourcemaps>@gulp-sourcemaps/identity-map>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1117015,
+      "title": "PostCSS has XSS via Unescaped </style> in its CSS Stringify Output",
+      "module_name": "postcss",
+      "vulnerable_versions": "<8.5.10",
+      "patched_versions": ">=8.5.10",
+      "severity": "moderate",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-qx2v-qp2m-jg93",
+      "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93"
+    },
+    "1119441": {
+      "findings": [
+        {
+          "version": "3.4.0",
+          "paths": [
+            ".>@microsoft/dev-tunnels-connections>uuid"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "8.3.2",
+          "paths": [
+            "extensions__copilot>@azure/identity>@azure/msal-node>uuid"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1119441,
+      "title": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+      "module_name": "uuid",
+      "vulnerable_versions": "<11.1.1",
+      "patched_versions": ">=11.1.1",
+      "severity": "moderate",
+      "cwe": "CWE-787, CWE-1285",
+      "github_advisory_id": "GHSA-w5hq-g745-h8pq",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq"
+    },
+    "1124252": {
+      "findings": [
+        {
+          "version": "7.0.39",
+          "paths": [
+            ".>gulp-sourcemaps>@gulp-sourcemaps/identity-map>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124252,
+      "title": "PostCSS: Arbitrary file read and information disclosure via attacker-controlled sourceMappingURL in CSS comments",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.11",
+      "patched_versions": ">=8.5.12",
+      "severity": "high",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-6g55-p6wh-862q",
+      "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+    },
+    "1130709": {
+      "findings": [
+        {
+          "version": "7.0.39",
+          "paths": [
+            ".>gulp-sourcemaps>@gulp-sourcemaps/identity-map>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130709,
+      "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.22",
+      "patched_versions": ">=8.5.23",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-fxqj-rqcc-2cmp",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    "1139510": {
+      "findings": [
+        {
+          "version": "7.0.39",
+          "paths": [
+            ".>gulp-sourcemaps>@gulp-sourcemaps/identity-map>postcss"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139510,
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.17",
+      "patched_versions": ">=8.5.18",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-r28c-9q8g-f849",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    "1147955": {
+      "findings": [
+        {
+          "version": "0.2.2",
+          "paths": [
+            ".>gulp>gulp-cli>matchdep>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-sourcemaps>css>source-map-resolve>decode-uri-component"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1147955,
+      "title": "decode-uri-component: Denial of service via exponential decoding of malformed percent-encoded input",
+      "module_name": "decode-uri-component",
+      "vulnerable_versions": "<=0.4.2",
+      "patched_versions": ">=0.5.0",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-405, CWE-407, CWE-1176",
+      "github_advisory_id": "GHSA-vcc3-ghjq-m6fr",
+      "url": "https://github.com/advisories/GHSA-vcc3-ghjq-m6fr"
+    },
+    "1153174": {
+      "findings": [
+        {
+          "version": "1.30.1",
+          "paths": [
+            "extensions__copilot>applicationinsights>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "2.5.1",
+          "paths": [
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/resources>@opentelemetry/core",
+            "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1153174,
+      "title": "OpenTelemetry Core: Unbounded memory allocation in W3C Baggage propagation",
+      "module_name": "@opentelemetry/core",
+      "vulnerable_versions": "<2.8.0",
+      "patched_versions": ">=2.8.0",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-8988-4f7v-96qf",
+      "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf"
+    },
+    "1193670": {
+      "findings": [
+        {
+          "version": "6.2.1",
+          "paths": [
+            "extensions__copilot>csv-parse"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193670,
+      "title": "node-csv: Prototype replacement still reachable via columns path",
+      "module_name": "csv-parse",
+      "vulnerable_versions": "<7.0.2",
+      "patched_versions": ">=7.0.2",
+      "severity": "moderate",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-8cw4-87c7-c6xx",
+      "url": "https://github.com/advisories/GHSA-8cw4-87c7-c6xx"
+    },
+    "1241210": {
+      "findings": [
+        {
+          "version": "2.0.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+            ".>@modelcontextprotocol/sdk>express>proxy-addr",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express>proxy-addr",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express>proxy-addr",
+            ".>@vscode/component-explorer-cli>express>proxy-addr",
+            "extensions__copilot>express>proxy-addr",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>proxy-addr",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express>proxy-addr",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241210,
+      "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+      "module_name": "proxy-addr",
+      "vulnerable_versions": ">=1.1.0 <2.0.8",
+      "patched_versions": ">=2.0.8",
+      "severity": "critical",
+      "cwe": "CWE-290, CWE-348, CWE-697",
+      "github_advisory_id": "GHSA-jqcg-44mw-7w3h",
+      "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h"
+    },
+    "1241332": {
+      "findings": [
+        {
+          "version": "1.10.0",
+          "paths": [
+            "extensions__copilot>npm-run-all>shell-quote",
+            "extensions__copilot__chat-lib>npm-run-all>shell-quote"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241332,
+      "title": "shell-quote: `quote()` command injection via a line terminator in a token after a `{ comment }` token",
+      "module_name": "shell-quote",
+      "vulnerable_versions": ">=1.8.4 <1.11.0",
+      "patched_versions": ">=1.11.0",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-pqg4-j6r4-53mv",
+      "url": "https://github.com/advisories/GHSA-pqg4-j6r4-53mv"
+    },
+    "1242595": {
+      "findings": [
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242595,
+      "title": "Hono: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.12.4 <4.13.11",
+      "patched_versions": ">=4.13.11",
+      "severity": "moderate",
+      "cwe": "CWE-174",
+      "github_advisory_id": "GHSA-5r4p-p66f-jhc7",
+      "url": "https://github.com/advisories/GHSA-5r4p-p66f-jhc7"
+    },
+    "1242624": {
+      "findings": [
+        {
+          "version": "8.0.16",
+          "paths": [
+            "test__monaco>vite",
+            "extensions__copilot>vite-plugin-wasm>vite",
+            "extensions__copilot>vitest>@vitest/mocker>vite",
+            "extensions__copilot>vitest>vite",
+            "extensions__copilot>vite",
+            "extensions__copilot__chat-lib>vite",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker>vite",
+            "extensions__copilot__chat-lib>vitest>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242624,
+      "title": "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.0.0 <=8.1.5",
+      "patched_versions": ">=8.1.6",
+      "severity": "moderate",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-698v-4r3x-3vcv",
+      "url": "https://github.com/advisories/GHSA-698v-4r3x-3vcv"
+    },
+    "1242628": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242628,
+      "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.24.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-639, CWE-862",
+      "github_advisory_id": "GHSA-22jm-h49p-29qw",
+      "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw"
+    },
+    "1242649": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242649,
+      "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.3.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-46jr-4wx8-v453",
+      "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+    },
+    "1242653": {
+      "findings": [
+        {
+          "version": "8.0.16",
+          "paths": [
+            "test__monaco>vite",
+            "extensions__copilot>vite-plugin-wasm>vite",
+            "extensions__copilot>vitest>@vitest/mocker>vite",
+            "extensions__copilot>vitest>vite",
+            "extensions__copilot>vite",
+            "extensions__copilot__chat-lib>vite",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker>vite",
+            "extensions__copilot__chat-lib>vitest>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242653,
+      "title": "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.0.0 <=8.1.5",
+      "patched_versions": ">=8.1.6",
+      "severity": "moderate",
+      "cwe": "CWE-88",
+      "github_advisory_id": "GHSA-r825-w8mm-5pxw",
+      "url": "https://github.com/advisories/GHSA-r825-w8mm-5pxw"
+    },
+    "1242660": {
+      "findings": [
+        {
+          "version": "8.0.16",
+          "paths": [
+            "test__monaco>vite",
+            "extensions__copilot>vite-plugin-wasm>vite",
+            "extensions__copilot>vitest>@vitest/mocker>vite",
+            "extensions__copilot>vitest>vite",
+            "extensions__copilot>vite",
+            "extensions__copilot__chat-lib>vite",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker>vite",
+            "extensions__copilot__chat-lib>vitest>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242660,
+      "title": "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.0.0 <=8.1.5",
+      "patched_versions": ">=8.1.6",
+      "severity": "high",
+      "cwe": "CWE-77",
+      "github_advisory_id": "GHSA-587h-7wmj-h5pm",
+      "url": "https://github.com/advisories/GHSA-587h-7wmj-h5pm"
+    },
+    "1242667": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242667,
+      "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.6.0 <1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-rvq5-wwqv-78pq",
+      "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+    },
+    "1242726": {
+      "findings": [
+        {
+          "version": "8.0.16",
+          "paths": [
+            "test__monaco>vite",
+            "extensions__copilot>vite-plugin-wasm>vite",
+            "extensions__copilot>vitest>@vitest/mocker>vite",
+            "extensions__copilot>vitest>vite",
+            "extensions__copilot>vite",
+            "extensions__copilot__chat-lib>vite",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker>vite",
+            "extensions__copilot__chat-lib>vitest>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242726,
+      "title": "Vite: Cross origin script execution through Vite custom middleware",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.0.0 <=8.1.5",
+      "patched_versions": ">=8.1.6",
+      "severity": "low",
+      "cwe": "CWE-80",
+      "github_advisory_id": "GHSA-9jrq-w75r-8gcw",
+      "url": "https://github.com/advisories/GHSA-9jrq-w75r-8gcw"
+    },
+    "1242732": {
+      "findings": [
+        {
+          "version": "8.0.16",
+          "paths": [
+            "test__monaco>vite",
+            "extensions__copilot>vite-plugin-wasm>vite",
+            "extensions__copilot>vitest>@vitest/mocker>vite",
+            "extensions__copilot>vitest>vite",
+            "extensions__copilot>vite",
+            "extensions__copilot__chat-lib>vite",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker>vite",
+            "extensions__copilot__chat-lib>vitest>vite"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242732,
+      "title": "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+      "module_name": "vite",
+      "vulnerable_versions": ">=8.0.0 <=8.1.5",
+      "patched_versions": ">=8.1.6",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-284",
+      "github_advisory_id": "GHSA-rq7h-c2jc-7f22",
+      "url": "https://github.com/advisories/GHSA-rq7h-c2jc-7f22"
+    },
+    "1242756": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242756,
+      "title": "Electron: HID and USB permission checks can be attributed to the wrong origin",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.3",
+      "patched_versions": ">=42.11.3",
+      "severity": "moderate",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-fw47-9c62-h3vw",
+      "url": "https://github.com/advisories/GHSA-fw47-9c62-h3vw"
+    },
+    "1242767": {
+      "findings": [
+        {
+          "version": "4.1.11",
+          "paths": [
+            "extensions__copilot>vitest>@vitest/mocker",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242767,
+      "title": "Vitest: Code injection via unauthenticated manual mock registration",
+      "module_name": "@vitest/mocker",
+      "vulnerable_versions": ">=2.1.0-beta.7 <4.1.12",
+      "patched_versions": ">=4.1.12",
+      "severity": "moderate",
+      "cwe": "CWE-94, CWE-116, CWE-306",
+      "github_advisory_id": "GHSA-qxg6-89mg-rqv8",
+      "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
+    },
+    "1242769": {
+      "findings": [
+        {
+          "version": "4.1.11",
+          "paths": [
+            "extensions__copilot>vitest>@vitest/mocker",
+            "extensions__copilot__chat-lib>vitest>@vitest/mocker"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242769,
+      "title": "Vitest: Windows backslash traversal bypasses the @vitest/mocker redirect allowlist fix",
+      "module_name": "@vitest/mocker",
+      "vulnerable_versions": ">=4.1.11 <4.1.12",
+      "patched_versions": ">=4.1.12",
+      "severity": "moderate",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-xp26-3454-mjgp",
+      "url": "https://github.com/advisories/GHSA-xp26-3454-mjgp"
+    },
+    "1242835": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242835,
+      "title": "Electron: SameSite cookie restrictions are not applied to windows opened from links",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.3",
+      "patched_versions": ">=42.11.3",
+      "severity": "moderate",
+      "cwe": "CWE-352",
+      "github_advisory_id": "GHSA-2p8c-gr87-2676",
+      "url": "https://github.com/advisories/GHSA-2p8c-gr87-2676"
+    },
+    "1242839": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242839,
+      "title": "Electron: Pointer lock permission requests can be attributed to the wrong frame",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.9",
+      "patched_versions": ">=42.11.9",
+      "severity": "moderate",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-x562-297c-g43g",
+      "url": "https://github.com/advisories/GHSA-x562-297c-g43g"
+    },
+    "1242843": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242843,
+      "title": "Electron: Extension tabs.query returns tab URLs and titles without the tabs permission",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.1",
+      "patched_versions": ">=42.11.1",
+      "severity": "low",
+      "cwe": "CWE-862",
+      "github_advisory_id": "GHSA-98mx-cjp9-gchm",
+      "url": "https://github.com/advisories/GHSA-98mx-cjp9-gchm"
+    },
+    "1242850": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242850,
+      "title": "Electron: Frame subscription trusts GPU-supplied frame geometry",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.6",
+      "patched_versions": ">=42.11.6",
+      "severity": "low",
+      "cwe": "CWE-125",
+      "github_advisory_id": "GHSA-3qxv-5xgr-q7w9",
+      "url": "https://github.com/advisories/GHSA-3qxv-5xgr-q7w9"
+    },
+    "1242854": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242854,
+      "title": "Electron: Off-screen rendering on macOS trusts GPU-supplied frame geometry",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.6",
+      "patched_versions": ">=42.11.6",
+      "severity": "low",
+      "cwe": "CWE-125",
+      "github_advisory_id": "GHSA-h3v5-h239-pg29",
+      "url": "https://github.com/advisories/GHSA-h3v5-h239-pg29"
+    },
+    "1242858": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242858,
+      "title": "Electron: openExternal permission requests can be attributed to the wrong origin",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.3",
+      "patched_versions": ">=42.11.3",
+      "severity": "moderate",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-997q-gvvc-jwmx",
+      "url": "https://github.com/advisories/GHSA-997q-gvvc-jwmx"
+    },
+    "1243066": {
+      "findings": [
+        {
+          "version": "3.25.76",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>zod",
+            "extensions__copilot>@modelcontextprotocol/sdk>zod-to-json-schema>zod",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>zod",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>zod-to-json-schema>zod",
+            "extensions__copilot>@anthropic-ai/sdk>zod",
+            "extensions__copilot>zod",
+            "extensions__copilot>openai>zod"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243066,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "module_name": "zod",
+      "vulnerable_versions": "<4.6.6",
+      "patched_versions": ">=4.6.6",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-mrhx-c7xc-m3w5",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    "1243069": {
+      "findings": [
+        {
+          "version": "42.10.0",
+          "paths": [
+            "extensions__copilot>electron"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243069,
+      "title": "Electron: Mitigation for compromised eMudhra intermediate certificates",
+      "module_name": "electron",
+      "vulnerable_versions": "<42.11.16",
+      "patched_versions": ">=42.11.16",
+      "severity": "high",
+      "cwe": "CWE-299",
+      "github_advisory_id": "GHSA-jr5w-w6x2-84p9",
+      "url": "https://github.com/advisories/GHSA-jr5w-w6x2-84p9"
+    },
+    "1243074": {
+      "findings": [
+        {
+          "version": "2.3.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+            ".>@modelcontextprotocol/sdk>express>body-parser",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express>body-parser",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express>body-parser",
+            ".>@vscode/component-explorer-cli>express>body-parser",
+            "extensions__copilot>express>body-parser",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express>body-parser",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243074,
+      "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+      "module_name": "body-parser",
+      "vulnerable_versions": ">=2.0.0 <2.4.0",
+      "patched_versions": ">=2.4.0",
+      "severity": "high",
+      "cwe": "CWE-248",
+      "github_advisory_id": "GHSA-27r3-jxmh-p828",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828"
+    },
+    "1243082": {
+      "findings": [
+        {
+          "version": "7.0.5",
+          "paths": [
+            "extensions__markdown-language-features>mocha>serialize-javascript",
+            ".>mocha>serialize-javascript",
+            ".>mocha-junit-reporter>mocha>serialize-javascript",
+            ".>@vscode/test-cli>mocha>serialize-javascript",
+            ".>mocha-multi-reporters>mocha>serialize-javascript",
+            "extensions__php-language-features>mocha>serialize-javascript",
+            "extensions__terminal-suggest>mocha>serialize-javascript",
+            "extensions__typescript-language-features>mocha>serialize-javascript",
+            "extensions__json-language-features>mocha>serialize-javascript",
+            "test__smoke>mocha>serialize-javascript",
+            "extensions__vscode-api-tests>mocha>serialize-javascript",
+            "extensions__npm>mocha>serialize-javascript",
+            "extensions__ipynb>mocha>serialize-javascript",
+            "extensions__git-base>mocha>serialize-javascript",
+            "extensions__github>mocha>serialize-javascript",
+            "extensions__notebook-renderers>mocha>serialize-javascript",
+            "extensions__emmet>mocha>serialize-javascript",
+            "extensions__vscode-colorize-perf-tests>mocha>serialize-javascript",
+            "extensions__vscode-colorize-tests>mocha>serialize-javascript",
+            "test__unit>mocha>serialize-javascript",
+            "test__unit>mocha-junit-reporter>mocha>serialize-javascript",
+            "extensions__git>mocha>serialize-javascript",
+            "extensions__configuration-editing>mocha>serialize-javascript"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243082,
+      "title": "Serialize JavaScript: Cross-site scripting (XSS) via unescaped </script at the end of a serialized function body",
+      "module_name": "serialize-javascript",
+      "vulnerable_versions": "<7.1.3",
+      "patched_versions": ">=7.1.3",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-m5mm-p8h7-m29v",
+      "url": "https://github.com/advisories/GHSA-m5mm-p8h7-m29v"
+    },
+    "1243098": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "test__monaco>file-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243098,
+      "title": "fast-uri vulnerable to URI scheme spoofing via percent-encoded scheme decoding",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-172, CWE-180",
+      "github_advisory_id": "GHSA-w74x-v6f9-j3xg",
+      "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg"
+    },
+    "1243101": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "test__monaco>file-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243101,
+      "title": "fast-uri vulnerable to improper path equivalence in relative reference normalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41",
+      "github_advisory_id": "GHSA-xhq7-xmqj-769h",
+      "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h"
+    },
+    "1243104": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "test__monaco>file-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243104,
+      "title": "fast-uri vulnerable to host confusion via unchecked WHATWG host canonicalization",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.1.3 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-436",
+      "github_advisory_id": "GHSA-wjr9-j795-jxcr",
+      "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr"
+    },
+    "1243107": {
+      "findings": [
+        {
+          "version": "3.1.8",
+          "paths": [
+            "test__monaco>file-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>schema-utils>ajv-keywords>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-formats>ajv>fast-uri",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>schema-utils>ajv-keywords>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv>fast-uri",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv>fast-uri",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+            "extensions__copilot>ajv>fast-uri"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243107,
+      "title": "fast-uri vulnerable to scheme injection via an unescaped first-segment colon in suffix references",
+      "module_name": "fast-uri",
+      "vulnerable_versions": ">=3.0.0 <3.1.9",
+      "patched_versions": ">=3.1.9",
+      "severity": "low",
+      "cwe": "CWE-41, CWE-116",
+      "github_advisory_id": "GHSA-333x-w4r6-6crp",
+      "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp"
+    },
+    "1243111": {
+      "findings": [
+        {
+          "version": "5.4.0",
+          "paths": [
+            "extensions__microsoft-authentication>@azure/msal-node"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243111,
+      "title": "MSAL Node authorization code flow may disclose parameters to an attacker-controlled endpoint",
+      "module_name": "@azure/msal-node",
+      "vulnerable_versions": ">=5.0.0-beta.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "high",
+      "cwe": "CWE-346",
+      "github_advisory_id": "GHSA-xcx6-jx8p-x3h5",
+      "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5"
+    },
+    "1243488": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243488,
+      "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.10.0 <1.30.1",
+      "patched_versions": ">=1.30.1",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-f897-62hf-6gxq",
+      "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq"
+    },
+    "1243661": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243661,
+      "title": "@hono/node-server: `serveStatic` decodes the request path a second time, leading to bypass of middleware on static paths",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": ">=1.19.10 <2.1.3",
+      "patched_versions": ">=2.1.3",
+      "severity": "moderate",
+      "cwe": "CWE-174",
+      "github_advisory_id": "GHSA-rmxm-3fg6-px4f",
+      "url": "https://github.com/advisories/GHSA-rmxm-3fg6-px4f"
+    },
+    "1243687": {
+      "findings": [
+        {
+          "version": "6.16.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            ".>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            ".>@modelcontextprotocol/sdk>express>qs",
+            ".>@modelcontextprotocol/sdk>express>body-parser>qs",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express>qs",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>express>body-parser>qs",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express>qs",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>express>body-parser>qs",
+            ".>@vscode/component-explorer-cli>express>qs",
+            ".>@vscode/component-explorer-cli>express>body-parser>qs",
+            "extensions__copilot>express>qs",
+            "extensions__copilot>express>body-parser>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express>qs",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express>body-parser>qs",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express-rate-limit>express>qs",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243687,
+      "title": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
+      "module_name": "qs",
+      "vulnerable_versions": ">=6.7.0 <=6.16.0",
+      "patched_versions": ">=6.16.1",
+      "severity": "moderate",
+      "cwe": "CWE-248, CWE-704",
+      "github_advisory_id": "GHSA-6pq8-jhm2-2vcw",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw"
+    },
+    "1243857": {
+      "findings": [
+        {
+          "version": "0.2.2",
+          "paths": [
+            ".>gulp>gulp-cli>matchdep>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>matchdep>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>gulp-cli>liftoff>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>readdirp>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp>glob-watcher>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>matchdep>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>gulp-cli>liftoff>findup-sync>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>readdirp>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>chokidar>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>extglob>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>extglob>expand-brackets>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>nanomatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>braces>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-bom>gulp>glob-watcher>anymatch>micromatch>snapdragon>source-map-resolve>decode-uri-component",
+            ".>gulp-sourcemaps>css>source-map-resolve>decode-uri-component"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1243857,
+      "title": "decode-uri-component vulnerable to denial of service via quadratic replacement of percent-encoded runs",
+      "module_name": "decode-uri-component",
+      "vulnerable_versions": "<=0.5.0",
+      "patched_versions": ">=0.5.1",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-407",
+      "github_advisory_id": "GHSA-qr28-fpjm-wq7f",
+      "url": "https://github.com/advisories/GHSA-qr28-fpjm-wq7f"
+    },
+    "1244014": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244014,
+      "title": "Forge: ASN.1 OID first arc truncation in asn1.oidToDer",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "low",
+      "cwe": "CWE-190",
+      "github_advisory_id": "GHSA-4642-5mcj-2rqw",
+      "url": "https://github.com/advisories/GHSA-4642-5mcj-2rqw"
+    },
+    "1244015": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244015,
+      "title": "Forge: Prototype Pollution in forge.http cookie handling via a malicious Set-Cookie",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-1321",
+      "github_advisory_id": "GHSA-6wvx-3r32-xmcg",
+      "url": "https://github.com/advisories/GHSA-6wvx-3r32-xmcg"
+    },
+    "1244016": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244016,
+      "title": "Forge: TLS client crash when the server sends no certificate",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-476",
+      "github_advisory_id": "GHSA-525v-9gp9-w22h",
+      "url": "https://github.com/advisories/GHSA-525v-9gp9-w22h"
+    },
+    "1244017": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244017,
+      "title": "Forge: Regular expression denial of service in PEM decoding (pem.decode)",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-7wch-p9px-956x",
+      "url": "https://github.com/advisories/GHSA-7wch-p9px-956x"
+    },
+    "1244018": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244018,
+      "title": "Forge: Denial of Service via infinite loop in BigInteger.modInverse() with negative input (incomplete fix of CVE-2026-33891)",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "low",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-h6cr-wjv9-3cpp",
+      "url": "https://github.com/advisories/GHSA-h6cr-wjv9-3cpp"
+    },
+    "1244019": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244019,
+      "title": "Forge: verifyCertificateChain() removes trusted CA certificates with the same subject from the CA store",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "low",
+      "cwe": "CWE-295, CWE-471",
+      "github_advisory_id": "GHSA-4487-j8r4-4g2f",
+      "url": "https://github.com/advisories/GHSA-4487-j8r4-4g2f"
+    },
+    "1244020": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244020,
+      "title": "Forge: AES-GCM authentication bypass via unvalidated tagLength option",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-354, CWE-1284",
+      "github_advisory_id": "GHSA-5cwg-6vw7-rj6p",
+      "url": "https://github.com/advisories/GHSA-5cwg-6vw7-rj6p"
+    },
+    "1244021": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244021,
+      "title": "Forge: PKCS#12 MAC forgery and constant-key PBE via zero iteration count",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-354, CWE-1284",
+      "github_advisory_id": "GHSA-jc66-7q78-782g",
+      "url": "https://github.com/advisories/GHSA-jc66-7q78-782g"
+    },
+    "1244022": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244022,
+      "title": "Forge: Denial of service in TLS record processing via a record interleaved with a fragmented handshake message",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-248, CWE-476",
+      "github_advisory_id": "GHSA-8hrf-8g6f-7xwp",
+      "url": "https://github.com/advisories/GHSA-8hrf-8g6f-7xwp"
+    },
+    "1244023": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244023,
+      "title": "Forge: Denial of service in TLS record processing via call stack exhaustion",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-674",
+      "github_advisory_id": "GHSA-hqq3-7jhf-c5jx",
+      "url": "https://github.com/advisories/GHSA-hqq3-7jhf-c5jx"
+    },
+    "1244024": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244024,
+      "title": "Forge: X.509 basicConstraints bypass in verifyCertificateChain() via deprecated extension OIDs 2.5.29.10 and 2.5.29.13",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-295, CWE-436",
+      "github_advisory_id": "GHSA-5x38-2vff-x55p",
+      "url": "https://github.com/advisories/GHSA-5x38-2vff-x55p"
+    },
+    "1244498": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244498,
+      "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": "<1.32.0",
+      "patched_versions": ">=1.32.0",
+      "severity": "moderate",
+      "cwe": "CWE-200",
+      "github_advisory_id": "GHSA-6prh-2h8m-c8cw",
+      "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+    },
+    "1244623": {
+      "findings": [
+        {
+          "version": "9.0.9",
+          "paths": [
+            ".>@vscode/telemetry-extractor>ts-morph>@ts-morph/common>minimatch",
+            ".>@vscode/test-cli>minimatch",
+            ".>@vscode/test-cli>glob>minimatch",
+            ".>@vscode/l10n-dev>glob>minimatch",
+            ".>@vscode/component-explorer-cli>vite-plugin-istanbul>test-exclude>glob>minimatch",
+            "test__sanity>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>minimatch",
+            "extensions__copilot>@vscode/test-cli>mocha>glob>minimatch",
+            "extensions__copilot>@vscode/test-cli>mocha>minimatch",
+            "extensions__copilot>@vscode/test-cli>glob>minimatch",
+            "extensions__copilot>@vscode/test-cli>minimatch",
+            "extensions__copilot>mocha-junit-reporter>mocha>glob>minimatch",
+            "extensions__copilot>mocha-junit-reporter>mocha>minimatch",
+            "extensions__copilot>mocha>glob>minimatch",
+            "extensions__copilot>mocha>minimatch",
+            "extensions__copilot>mocha-multi-reporters>mocha>glob>minimatch",
+            "extensions__copilot>mocha-multi-reporters>mocha>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1244623,
+      "title": "minimatch has potential denial of service via globparts amplification",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.0.0 <11.0.1",
+      "patched_versions": ">=11.0.1",
+      "severity": "moderate",
+      "cwe": "CWE-405",
+      "github_advisory_id": "GHSA-g3hv-75wg-m249",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249"
+    },
+    "1245925": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1245925,
+      "title": "Forge: Certificate signature verified with the issuer's RSA signature scheme",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "low",
+      "cwe": "CWE-347",
+      "github_advisory_id": "GHSA-9wg5-mj3p-v49q",
+      "url": "https://github.com/advisories/GHSA-9wg5-mj3p-v49q"
+    },
+    "1245926": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1245926,
+      "title": "Forge: Incomplete PKCS#7 padding validation in AES/DES CBC and ECB decryption",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "low",
+      "cwe": "CWE-20, CWE-354",
+      "github_advisory_id": "GHSA-2vgq-wchc-25w7",
+      "url": "https://github.com/advisories/GHSA-2vgq-wchc-25w7"
+    },
+    "1245927": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1245927,
+      "title": "Forge: X.509 pathLenConstraint not enforced by verifyCertificateChain() for CA certificates without keyUsage",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "moderate",
+      "cwe": "CWE-295",
+      "github_advisory_id": "GHSA-h46v-rmh6-fq4f",
+      "url": "https://github.com/advisories/GHSA-h46v-rmh6-fq4f"
+    },
+    "1245928": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1245928,
+      "title": "Forge: ASN.1 resource exhaustion via BIT STRING decoding in asn1.fromDer",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-400, CWE-674",
+      "github_advisory_id": "GHSA-rhr8-3pm8-cq29",
+      "url": "https://github.com/advisories/GHSA-rhr8-3pm8-cq29"
+    },
+    "1245929": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1245929,
+      "title": "Forge: RSA PKCS#1 v1.5 signature forgery via non-canonical DigestInfo encoding",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-347",
+      "github_advisory_id": "GHSA-6qrw-m8cv-hcxf",
+      "url": "https://github.com/advisories/GHSA-6qrw-m8cv-hcxf"
+    },
+    "1246029": {
+      "findings": [
+        {
+          "version": "5.8.0",
+          "paths": [
+            ".>gulp-azure-storage>@azure/storage-blob>@azure/core-xml>fast-xml-parser"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246029,
+      "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+      "module_name": "fast-xml-parser",
+      "vulnerable_versions": "<=5.11.2",
+      "patched_versions": ">=5.12.0",
+      "severity": "low",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-474x-hrwr-fgx4",
+      "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4"
+    },
+    "1246031": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246031,
+      "title": "Forge: Ed25519 signature verification accepts small-order public keys",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.2",
+      "patched_versions": ">=1.4.3",
+      "severity": "low",
+      "cwe": "CWE-347",
+      "github_advisory_id": "GHSA-6889-vf6x-f3g5",
+      "url": "https://github.com/advisories/GHSA-6889-vf6x-f3g5"
+    },
+    "1246032": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246032,
+      "title": "Forge: TLS client crash on an unsupported ServerHello compression method",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.2",
+      "patched_versions": ">=1.4.3",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-248",
+      "github_advisory_id": "GHSA-w4xr-hqv8-ch44",
+      "url": "https://github.com/advisories/GHSA-w4xr-hqv8-ch44"
+    },
+    "1246034": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246034,
+      "title": "Forge: TLS client crash on a handshake record received without a session",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.2",
+      "patched_versions": ">=1.4.3",
+      "severity": "moderate",
+      "cwe": "CWE-476",
+      "github_advisory_id": "GHSA-j8rw-jp99-435v",
+      "url": "https://github.com/advisories/GHSA-j8rw-jp99-435v"
+    },
+    "1246357": {
+      "findings": [
+        {
+          "version": "1.19.17",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246357,
+      "title": "@hono/node-server: Backslash in the request path is parsed as a path separator, bypassing path-based access control at a reverse proxy",
+      "module_name": "@hono/node-server",
+      "vulnerable_versions": "<1.19.18",
+      "patched_versions": ">=1.19.18",
+      "severity": "moderate",
+      "cwe": "CWE-436",
+      "github_advisory_id": "GHSA-jpvv-r467-5p4w",
+      "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w"
+    },
+    "1246368": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246368,
+      "title": "Hono: `mount()` and `app.mount()` can forward a path that bypasses middleware scoped inside the mount prefix",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-288",
+      "github_advisory_id": "GHSA-4m76-xfj5-7975",
+      "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975"
+    },
+    "1246369": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246369,
+      "title": "Hono: RegExpRouter skips wildcard middleware for some route sets and for paths with an encoded line terminator",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.1.4 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-863",
+      "github_advisory_id": "GHSA-h7mg-cq63-vhpq",
+      "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq"
+    },
+    "1246373": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246373,
+      "title": "Hono: `csrf()` does not check requests sent by hyperlink auditing (`text/ping`)",
+      "module_name": "hono",
+      "vulnerable_versions": "<4.13.16",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-352",
+      "github_advisory_id": "GHSA-46wx-v44x-9hh2",
+      "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2"
+    },
+    "1246374": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246374,
+      "title": "Hono: `validator('form')` skips validation for `multipart/form-data` requests with extra parameters",
+      "module_name": "hono",
+      "vulnerable_versions": ">=4.5.1 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "moderate",
+      "cwe": "CWE-20, CWE-1471",
+      "github_advisory_id": "GHSA-4h7h-rv7c-7m2v",
+      "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v"
+    },
+    "1250728": {
+      "findings": [
+        {
+          "version": "1.29.0",
+          "paths": [
+            ".>@modelcontextprotocol/sdk",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "1.30.0",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250728,
+      "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+      "module_name": "@modelcontextprotocol/sdk",
+      "vulnerable_versions": ">=1.12.0 <1.31.0",
+      "patched_versions": ">=1.31.0",
+      "severity": "high",
+      "cwe": "CWE-345, CWE-522",
+      "github_advisory_id": "GHSA-6qxp-vccf-f47h",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h"
+    },
+    "1250742": {
+      "findings": [
+        {
+          "version": "10.5.0",
+          "paths": [
+            ".>@vscode/test-cli>glob",
+            ".>@vscode/l10n-dev>glob",
+            ".>@vscode/component-explorer-cli>vite-plugin-istanbul>test-exclude>glob",
+            "test__sanity>mocha>glob",
+            "test__sanity>mocha-junit-reporter>mocha>glob",
+            "extensions__copilot>@vscode/test-cli>mocha>glob",
+            "extensions__copilot>@vscode/test-cli>glob",
+            "extensions__copilot>mocha-junit-reporter>mocha>glob",
+            "extensions__copilot>mocha>glob",
+            "extensions__copilot>mocha-multi-reporters>mocha>glob"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "11.1.0",
+          "paths": [
+            "extensions__copilot>glob",
+            "extensions__copilot>rimraf>glob",
+            "extensions__copilot__chat-lib>rimraf>glob"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250742,
+      "title": "Glob: AbortSignal cancellation bypass allows post-timeout filesystem traversal",
+      "module_name": "glob",
+      "vulnerable_versions": ">=9.0.0 <13.0.7",
+      "patched_versions": ">=13.0.7",
+      "severity": "moderate",
+      "cwe": "CWE-400",
+      "github_advisory_id": "GHSA-3g3m-2fjr-6pw4",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4"
+    },
+    "1250776": {
+      "findings": [
+        {
+          "version": "4.13.13",
+          "paths": [
+            "extensions__copilot>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>hono",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>@hono/node-server>hono"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        },
+        {
+          "version": "4.13.7",
+          "paths": [
+            ".>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@modelcontextprotocol/sdk>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>@hono/node-server>hono",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>hono"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250776,
+      "title": "Hono: `css` helper does not escape a closing tag split between the template and an interpolated value, allowing HTML injection",
+      "module_name": "hono",
+      "vulnerable_versions": ">=3.12.0 <=4.13.15",
+      "patched_versions": ">=4.13.16",
+      "severity": "low",
+      "cwe": "CWE-79",
+      "github_advisory_id": "GHSA-3gg2-335m-rxc6",
+      "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6"
+    },
+    "1250778": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250778,
+      "title": "Forge: ReDoS in forge.http response header and cookie trimming",
+      "module_name": "node-forge",
+      "vulnerable_versions": ">=0.1.2 <=1.4.2",
+      "patched_versions": ">=1.4.3",
+      "severity": "moderate",
+      "cwe": "CWE-1333",
+      "github_advisory_id": "GHSA-6cv4-p8m7-4r25",
+      "url": "https://github.com/advisories/GHSA-6cv4-p8m7-4r25"
+    },
+    "1250822": {
+      "findings": [
+        {
+          "version": "6.0.6",
+          "paths": [
+            "extensions__copilot>npm-run-all>cross-spawn",
+            "extensions__copilot__chat-lib>npm-run-all>cross-spawn"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250822,
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "module_name": "cross-spawn",
+      "vulnerable_versions": "<6.0.7",
+      "patched_versions": ">=6.0.7",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-ghv9-86vm-4v8m",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    "1250823": {
+      "findings": [
+        {
+          "version": "7.0.6",
+          "paths": [
+            "test__monaco>file-loader>webpack>webpack-cli>cross-spawn",
+            "test__monaco>css-loader>webpack>webpack-cli>cross-spawn",
+            "test__monaco>webpack>webpack-cli>cross-spawn",
+            "test__monaco>webpack-cli>cross-spawn",
+            "test__monaco>style-loader>webpack>webpack-cli>cross-spawn",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>webpack-cli>cross-spawn",
+            ".>@modelcontextprotocol/sdk>cross-spawn",
+            ".>@vscode/gulp-electron>rcedit>cross-spawn-windows-exe>@malept/cross-spawn-promise>cross-spawn",
+            ".>npm-run-all2>cross-spawn",
+            ".>@vscode/test-cli>c8>foreground-child>cross-spawn",
+            ".>@vscode/test-cli>glob>foreground-child>cross-spawn",
+            ".>@vscode/l10n-dev>glob>foreground-child>cross-spawn",
+            ".>@anthropic-ai/claude-agent-sdk>@modelcontextprotocol/sdk>cross-spawn",
+            ".>c8>foreground-child>cross-spawn",
+            ".>@vscode/component-explorer-cli>@modelcontextprotocol/sdk>cross-spawn",
+            ".>@vscode/component-explorer-cli>vite-plugin-istanbul>test-exclude>glob>foreground-child>cross-spawn",
+            "test__sanity>mocha>glob>foreground-child>cross-spawn",
+            "test__sanity>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+            "extensions__copilot>@modelcontextprotocol/sdk>cross-spawn",
+            "extensions__copilot>@google/genai>@modelcontextprotocol/sdk>cross-spawn",
+            "extensions__copilot>@vscode/test-cli>mocha>glob>foreground-child>cross-spawn",
+            "extensions__copilot>@vscode/test-cli>c8>foreground-child>cross-spawn",
+            "extensions__copilot>@vscode/test-cli>glob>foreground-child>cross-spawn",
+            "extensions__copilot>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+            "extensions__copilot>glob>foreground-child>cross-spawn",
+            "extensions__copilot>mocha>glob>foreground-child>cross-spawn",
+            "extensions__copilot>rimraf>glob>foreground-child>cross-spawn",
+            "extensions__copilot>mocha-multi-reporters>mocha>glob>foreground-child>cross-spawn",
+            "test__smoke>npm-run-all2>cross-spawn",
+            "test__scenario>npm-run-all2>cross-spawn",
+            "test__automation>npm-run-all2>cross-spawn",
+            "extensions__copilot__chat-lib>rimraf>glob>foreground-child>cross-spawn"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1250823,
+      "title": "cross-spawn: Command injection on Windows when spawning batch files",
+      "module_name": "cross-spawn",
+      "vulnerable_versions": ">=7.0.0 <7.1.0",
+      "patched_versions": ">=7.1.0",
+      "severity": "critical",
+      "cwe": "CWE-78",
+      "github_advisory_id": "GHSA-ghv9-86vm-4v8m",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m"
+    },
+    "1251019": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251019,
+      "title": "node-forge: RSA PKCS#1 v1.5 signature forgery via extra elements in nested DigestAlgorithm",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.0",
+      "patched_versions": ">=1.4.1",
+      "severity": "high",
+      "cwe": "CWE-347",
+      "github_advisory_id": "GHSA-2g46-22mc-6gwp",
+      "url": "https://github.com/advisories/GHSA-2g46-22mc-6gwp"
+    },
+    "1251034": {
+      "findings": [
+        {
+          "version": "9.0.9",
+          "paths": [
+            ".>@vscode/telemetry-extractor>ts-morph>@ts-morph/common>minimatch",
+            ".>@vscode/test-cli>minimatch",
+            ".>@vscode/test-cli>glob>minimatch",
+            ".>@vscode/l10n-dev>glob>minimatch",
+            ".>@vscode/component-explorer-cli>vite-plugin-istanbul>test-exclude>glob>minimatch",
+            "test__sanity>mocha>glob>minimatch",
+            "test__sanity>mocha>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+            "test__sanity>mocha-junit-reporter>mocha>minimatch",
+            "extensions__copilot>@vscode/test-cli>mocha>glob>minimatch",
+            "extensions__copilot>@vscode/test-cli>mocha>minimatch",
+            "extensions__copilot>@vscode/test-cli>glob>minimatch",
+            "extensions__copilot>@vscode/test-cli>minimatch",
+            "extensions__copilot>mocha-junit-reporter>mocha>glob>minimatch",
+            "extensions__copilot>mocha-junit-reporter>mocha>minimatch",
+            "extensions__copilot>mocha>glob>minimatch",
+            "extensions__copilot>mocha>minimatch",
+            "extensions__copilot>mocha-multi-reporters>mocha>glob>minimatch",
+            "extensions__copilot>mocha-multi-reporters>mocha>minimatch"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251034,
+      "title": "minimatch: minimatch.escape() output matches more or less than the literal input",
+      "module_name": "minimatch",
+      "vulnerable_versions": ">=7.4.0 <=11.0.7",
+      "patched_versions": ">=11.0.8",
+      "severity": "moderate",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-c859-jr93-m5j4",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4"
+    },
+    "1251036": {
+      "findings": [
+        {
+          "version": "1.4.0",
+          "paths": [
+            "extensions__vscode-api-tests>node-forge"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251036,
+      "title": "Forge: RSA multi-prime private keys are read as two-prime keys, and signatures leak a factor of the modulus",
+      "module_name": "node-forge",
+      "vulnerable_versions": "<=1.4.3",
+      "patched_versions": ">=1.4.4",
+      "severity": "low",
+      "cwe": "CWE-20, CWE-325",
+      "github_advisory_id": "GHSA-w73w-hhm4-q25p",
+      "url": "https://github.com/advisories/GHSA-w73w-hhm4-q25p"
+    },
+    "1251040": {
+      "findings": [
+        {
+          "version": "5.46.0",
+          "paths": [
+            "test__monaco>file-loader>webpack>terser-webpack-plugin>terser",
+            "test__monaco>css-loader>webpack>terser-webpack-plugin>terser",
+            "test__monaco>webpack>terser-webpack-plugin>terser",
+            "test__monaco>webpack-cli>@webpack-cli/configtest>webpack>terser-webpack-plugin>terser",
+            "test__monaco>webpack-cli>webpack>terser-webpack-plugin>terser",
+            "test__monaco>webpack-cli>@webpack-cli/serve>webpack>terser-webpack-plugin>terser",
+            "test__monaco>webpack-cli>@webpack-cli/info>webpack>terser-webpack-plugin>terser",
+            "test__monaco>style-loader>webpack>terser-webpack-plugin>terser",
+            "test__monaco>warnings-to-errors-webpack-plugin>webpack>terser-webpack-plugin>terser"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251040,
+      "title": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+      "module_name": "terser",
+      "vulnerable_versions": ">=5.0.0 <5.51.3",
+      "patched_versions": ">=5.51.3",
+      "severity": "moderate",
+      "cwe": "CWE-540",
+      "github_advisory_id": "GHSA-6jpm-p5cq-9q44",
+      "url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
+    },
+    "1251098": {
+      "findings": [
+        {
+          "version": "5.8.0",
+          "paths": [
+            ".>gulp-azure-storage>@azure/storage-blob>@azure/core-xml>fast-xml-parser"
+          ],
+          "dev": true,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1251098,
+      "title": "fast-xml-parser: Quadratic-time (ReDoS-class) denial of service in XMLValidator attribute scanner, default options",
+      "module_name": "fast-xml-parser",
+      "vulnerable_versions": "<=5.12.0",
+      "patched_versions": ">=5.12.1",
+      "severity": "moderate",
+      "cwe": "CWE-400, CWE-1333",
+      "github_advisory_id": "GHSA-7cfw-w2rf-f3jc",
+      "url": "https://github.com/advisories/GHSA-7cfw-w2rf-f3jc"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 17,
+      "moderate": 43,
+      "high": 21,
+      "critical": 4
+    },
+    "dependencies": 872,
+    "devDependencies": 1408,
+    "optionalDependencies": 234,
+    "totalDependencies": 2356
+  }
+}

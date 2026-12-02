@@ -1,0 +1,13 @@
+✔ malformed/network-error responses cannot pass (0.6492ms)
+✔ critical metadata blocks even without advisory details (0.1373ms)
+✔ critical advisory blocks even if count is inconsistent (0.1089ms)
+✔ negative or string counts cannot pass (0.1349ms)
+✔ HIGH is reported distinctly from critical gate result (0.0768ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.2389

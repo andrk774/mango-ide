@@ -1,0 +1,29 @@
+# Reviewed false positives only: public GPG fingerprint and evidence SHA-256 digests.
+# Exact historic commit/path/rule/line fingerprints; future occurrences remain scanned.
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/resilience-core-2026-12-02T11-54-44.481Z/report.json:generic-api-key:522
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/resilience-core-2026-12-02T10-34-27.566Z/report.json:generic-api-key:522
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/resilience-core-2026-12-02T10-30-48.932Z/report.json:generic-api-key:420
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json:generic-api-key:522
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/exe-seed.json:generic-api-key:31
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/exe-seed.json:generic-api-key:34
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/exe-verify.json:generic-api-key:35
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/zip-seed.json:generic-api-key:31
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/zip-seed.json:generic-api-key:34
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-170537/zip-verify.json:generic-api-key:35
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/exe-seed.json:generic-api-key:31
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/exe-seed.json:generic-api-key:34
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/exe-verify.json:generic-api-key:35
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/zip-seed.json:generic-api-key:31
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/zip-seed.json:generic-api-key:34
+3e0e3f878c89b230c0c1e7f83fc97b5c131825ca:evidence/windows-update-20261202-185928/zip-verify.json:generic-api-key:35
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143433/zip-verify.json:generic-api-key:31
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143759/zip-seed.json:generic-api-key:31
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143759/zip-seed.json:generic-api-key:34
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143433/zip-seed.json:generic-api-key:31
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143433/zip-seed.json:generic-api-key:34
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143759/zip-verify.json:generic-api-key:35
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950/exe-seed.json:generic-api-key:31
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950/exe-seed.json:generic-api-key:34
+f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950/exe-verify.json:generic-api-key:35
+4fbb1c05b147f00e15ab827cba5a719a1f9b3cbb:evidence/local-fixes-validation.json:generic-api-key:48
+4fbb1c05b147f00e15ab827cba5a719a1f9b3cbb:evidence/local-fixes-validation.json:generic-api-key:52

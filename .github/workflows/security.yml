@@ -1,0 +1,51 @@
+name: Dependency and secret security gates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '31 3 * * *'
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.1'
+      - name: Prepare pinned upstream and reviewed dependency overlay
+        run: |
+          mkdir -p vendor/code-oss .runtime/build-tools security-reports
+          git -C vendor/code-oss init
+          git -C vendor/code-oss remote add origin https://github.com/microsoft/vscode.git
+          git -C vendor/code-oss fetch --depth=1 origin 661626d0e72f97806550790a98fb87116c9db825
+          git -C vendor/code-oss checkout --detach FETCH_HEAD
+          npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
+          node scripts/build-patches.cjs vendor/code-oss
+      - name: Critical upstream gate and complete advisory report
+        run: |
+          node --test scripts/security-audit.test.cjs
+          node scripts/security-audit.cjs
+      - name: Audit Mango core
+        if: ${{ !cancelled() }}
+        run: npm --prefix packages/core audit --audit-level=low
+      - name: Scan reachable Git history for credentials
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p security-reports
+          curl --fail --location --retry 3 -o /tmp/gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum --check
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          /tmp/gitleaks git . --log-opts=--all --redact --report-format json --report-path security-reports/secrets.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dependency-and-secret-reports
+          path: security-reports/
+          if-no-files-found: error

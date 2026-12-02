@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-02T17:58:13.309Z",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Pinned installed runtime versions",
+      "status": "PASS"
+    },
+    {
+      "name": "tar v8 archive round-trip and traversal refusal",
+      "status": "PASS",
+      "strictRejected": true
+    },
+    {
+      "name": "Sandbox schema valid/invalid policy decisions preserved across zod upgrade",
+      "status": "PASS",
+      "cases": 8
+    },
+    {
+      "name": "Emmet image-size v2 file/data URL and malformed ICNS rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "Markdown rendering and unsafe-link filtering",
+      "status": "PASS"
+    },
+    {
+      "name": "Updated DOMPurify and KaTeX preserve rendering and reject unsafe/inherited trust",
+      "status": "PASS"
+    },
+    {
+      "name": "Proxy IP validation and CSS/HTML/JSON glob matching remain compatible",
+      "status": "PASS"
+    },
+    {
+      "name": "Anthropic SDK API compatibility using synthetic transport only",
+      "status": "PASS"
+    },
+    {
+      "name": "undici fetch and bounded follow-redirects transport",
+      "status": "PASS"
+    },
+    {
+      "name": "ws v7/v8 local client-server compatibility",
+      "status": "PASS"
+    },
+    {
+      "name": "Dependency overlay tamper refusal is atomic and valid replay is idempotent",
+      "status": "PASS"
+    }
+  ],
+  "patches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "767e0ed9aceb72a8125f5c91639f5481c992807a20f900e587b17f2dff5a8e87"
+    },
+    {
+      "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
+      "sha256": "333ab2a81da08a3a4ba965855a0592b21e0893d9ed7f3699358404c075b2ce23"
+    }
+  ],
+  "limitations": [
+    "Compatibility checks target retained runtime APIs; final packaged inventory and native application tests are separate",
+    "Production workspace audit includes excluded Copilot/Microsoft extensions and test workspaces"
+  ]
+}

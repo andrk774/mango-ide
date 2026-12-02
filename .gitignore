@@ -1,6 +1,7 @@
 vendor/
 node_modules/
 .runtime/
+security-reports/
 out/
 artifacts/
 *.vsix
