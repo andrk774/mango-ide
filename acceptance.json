@@ -9,156 +9,108 @@
     {
       "id": "D01",
       "platform": "shared",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Все фикстуры и ожидаемые результаты совпадают с манифестом; ноль скрытых пропусков и подмен.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.310Z"
+      "observed": "Frozen fixture manifest, exact tracked file set, 8 source files and 10 checks per TS/Python fixture verified; no hidden omissions.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D01",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D02",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
-      "observed": "Full Windows wrapper build succeeded from the prepared checkout; fresh clean-checkout replay remains unperformed.",
-      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "observed": "Full native wrapper completed from fresh checkout f3cfee7 and verified original upstream archive; EXE and ZIP hashes verified. No tracked source changes; only generated evidence changed. Not a bit-identical-build claim.",
+      "command": "powershell -File scripts/test-clean-windows-build.ps1 -Commit f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
       "evidence": [
         {
-          "path": "evidence/windows-integrations-validation.json",
-          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+          "path": "evidence/clean-windows-build-20261202-182001/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/integrations-source-checks-20261202.json",
-          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+          "path": "evidence/clean-windows-build-20261202-182001/report.json",
+          "sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/summary.json",
-          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-1.json",
-          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-2.json",
-          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-125933/run-3.json",
-          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/summary.json",
-          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-1.json",
-          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-2.json",
-          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-3.json",
-          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
-        },
-        {
-          "path": "evidence/package-components-current.json",
-          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
-        },
-        {
-          "path": "evidence/package-components-portable-20261202.json",
-          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
-        },
-        {
-          "path": "evidence/package-components-installed-20261202.json",
-          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
-        },
-        {
-          "path": "evidence/windows-integrations-install.json",
-          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
-        },
-        {
-          "path": "evidence/windows-integrations-archive.json",
-          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
-        },
-        {
-          "path": "evidence/windows-integrations-uninstall.json",
-          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
-        },
-        {
-          "path": "evidence/windows-integrations-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/native-windows-integrations-build-result.json",
-          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
-        },
-        {
-          "path": "evidence/runtime-integration-removal-20261202.json",
-          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
-        },
-        {
-          "path": "evidence/integrations-typecheck-client-20261202.log",
-          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
-        },
-        {
-          "path": "evidence/integrations-unit-20261202.log",
-          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
-        },
-        {
-          "path": "evidence/upstream-production-audit-20261202.json",
-          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
-          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
-          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
-          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
-          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-integrations-20261202",
-      "timestamp": "2026-12-02T08:01:34.445Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D02",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D02",
       "platform": "linux-x64",
-      "status": "BLOCKED",
+      "status": "PASS",
       "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
-      "observed": "Native acceptance host/session not available",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Native acceptance host/session not available",
-      "unblock": "Provide native target OS/architecture graphical session"
+      "observed": "Full native build from a new initially clean checkout d249b08 completed, producing verified unsigned DEB and TAR.GZ; only generated evidence dirtied the checkout. Prepared Ubuntu24 toolchain and verified download caches reused; no compiled application output reused. Read-only unprivileged package metadata, SHA, CLI and ELF checks passed. Not bit-identical reproducibility or native GNOME/Wayland acceptance.",
+      "command": "powershell -File scripts/test-linux-container-build.ps1 -PreparedBuilder -ReuseLinuxVolume linux-container-build-20261202-153131-work -SourceDirectory source-014final -BuilderImage sha256:2bc05dbcfa2099020621f48c266a7c0013976b6791a60768d532a619b3b54df6",
+      "evidence": [
+        {
+          "path": "evidence/linux-container-build-20261202-190941/report.json",
+          "sha256": "ba9eb256d3c56d630bd2823036a4e0b6bfa590ff2533f132ab6199b3bfd62038"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/manifest.json",
+          "sha256": "ab7f2d59f3efcecf22cf96d60e0f47677718754db64de758ee6821fd115136c0"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/environment.json",
+          "sha256": "9dfc2213f88c303749a65211fae78e916353a9552d1282d5da78e0560036bc3b"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/package-components.json",
+          "sha256": "ecbeb591356170f6b68e72f873b6f1704ff5d99973e79219272b168e4b2cab25"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/package-check.json",
+          "sha256": "f9eacd67f7909e7ea480bd29a28ac660b9ef69f83725f2c85cdc9e801b68a2aa"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/package-check.log",
+          "sha256": "c138c422c2234f76eed17e704ad52b16ebe238406b8d9643d68130c80e0c7a7e"
+        },
+        {
+          "path": "evidence/linux-container-build-20261202-190941/build-stdout.log",
+          "sha256": "e47d76410717e4e7b0d191463ab9cb63e6a4eb56fb95460169d63f79dff8bc2d"
+        }
+      ],
+      "git_sha": "d249b08eb39f31f33539315b90fb4137e3d857fd",
+      "environment": "evidence/linux-container-build-20261202-190941/environment.json",
+      "run_id": "linux-container-build-20261202-190941-D02",
+      "timestamp": "2026-12-02T14:20:48.966Z"
     },
     {
       "id": "D02",
@@ -180,242 +132,106 @@
       "platform": "windows-x64",
       "status": "PASS",
       "threshold": "Каждый обязательный формат установлен/распакован и запущен три раза без аварии. Редактор готов к вводу не позднее 30 секунд на зафиксированной машине.",
-      "observed": "Final0.1.2 EXE/ZIP: three launches each,42/42 native checks, Node absent from child PATH.",
-      "command": "scripts/test-windows-package.ps1 -Binary <final ZIP/EXE payload> -Runs 3 -WithoutHostNode",
+      "observed": "Final EXE and ZIP each completed 3 launches without host Node in child PATH; readiness under 30 seconds. Actual rendered workbench/Mango panel captured separately on fresh profile and restart.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/windows-agent-cycle-validation.json",
-          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
+          "path": "evidence/package-smoke-20261202-184138/run-1.json",
+          "sha256": "7582eeb458cd86c8f24ca76c20db3afeab90070139b6e6a1b84ee6eadda2ded8"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/summary.json",
-          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+          "path": "evidence/package-smoke-20261202-184138/run-2.json",
+          "sha256": "9628dbc291c7d4e2b70a81ecb75dac3b73f43d0a793c70ae368980d9252387c3"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-1.json",
-          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+          "path": "evidence/package-smoke-20261202-184138/run-3.json",
+          "sha256": "8f169096abab80bd349208f31bb850372950a1052f5595b5c0e3af1e71d32c2f"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-2.json",
-          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+          "path": "evidence/package-smoke-20261202-184138/summary.json",
+          "sha256": "ffb06c9714565086618ec3d53a8c7632c7daab31297d92dfcee59c87fc5e7d1b"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-3.json",
-          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+          "path": "evidence/package-smoke-20261202-185226/run-1.json",
+          "sha256": "52d94d88a2984ad54dcd2e0cc1cb31e7c5bd6d960f2d5a2f53ca6703e9ba8ec9"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/summary.json",
-          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+          "path": "evidence/package-smoke-20261202-185226/run-2.json",
+          "sha256": "0ced8bedcecc18247552684b81da9450669af5169e28331df9ddf5e547896185"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-1.json",
-          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+          "path": "evidence/package-smoke-20261202-185226/run-3.json",
+          "sha256": "c14aa31b57e3997c309eb6e714fd1d9624cf3aa5de2bb6d9bc7a2818d7463aa2"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-2.json",
-          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+          "path": "evidence/package-smoke-20261202-185226/summary.json",
+          "sha256": "8593cd82b524ecafa93ab8e29a93c3ee42bbe559375ead2808a400066311a0b2"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-3.json",
-          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
+          "path": "evidence/windows-panel-20261202-184826/asset-error.json",
+          "sha256": "dc96eb3096e824fc6ffefa2df7b26ea0d104ab5cfddefdd3a877f44f230d9e0d"
         },
         {
-          "path": "evidence/native-ai-20261202-143232/summary.json",
-          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
+          "path": "evidence/windows-panel-20261202-184826/initial.json",
+          "sha256": "bdee6eb6fc4fc22d43f8bf79ed34b3f0dafdf889936e79cf9de4868a9e6e72ec"
         },
         {
-          "path": "evidence/native-ai-20261202-143232/live.json",
-          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
+          "path": "evidence/windows-panel-20261202-184826/recovered.json",
+          "sha256": "56b680f4ef3aa7b070c2b2fb30f80c44d57423bd4e99ebb48b75ba4b240e84f3"
         },
         {
-          "path": "evidence/native-ai-20261202-143232/restore.json",
-          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
+          "path": "evidence/windows-panel-20261202-184826/restart.json",
+          "sha256": "5a8cc4219bf8ff43d632fa51fc027ef9349b7b0975c4d8453f37a77284b62bb1"
         },
         {
-          "path": "evidence/native-ai-20261202-143343/summary.json",
-          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
+          "path": "evidence/windows-panel-20261202-184826/summary.json",
+          "sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d"
         },
         {
-          "path": "evidence/native-ai-20261202-143343/live.json",
-          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
+          "path": "evidence/windows-panel-20261202-185403/initial.json",
+          "sha256": "c10a4d98e27dcb06f09a103398579bc72107366b44408222ded3ac723c685176"
         },
         {
-          "path": "evidence/native-ai-20261202-143343/restore.json",
-          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
+          "path": "evidence/windows-panel-20261202-185403/restart.json",
+          "sha256": "39a108eab29f01e19364931c52b99aca0d65431859ad1f1ed130ddf5c64a5db5"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
-          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
+          "path": "evidence/windows-panel-20261202-185403/summary.json",
+          "sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+          "path": "evidence/windows-panel-20261202-184826/initial-window.png",
+          "sha256": "87580c20e671a383f6dea7eaa6092b38451aef1590f8c2587c164a4ad35adfda"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+          "path": "evidence/windows-panel-20261202-184826/restart-window.png",
+          "sha256": "8fc66dfce8faaeed17c2136ed718d2885a82fa2e43fe917addcb6ebb56a0fe10"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/summary.json",
-          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
+          "path": "evidence/windows-panel-20261202-185403/initial-window.png",
+          "sha256": "cc25d5abf9a9477cafc6750faff0ca11f648765a51493a20d8e15685e13db977"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
-          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
+          "path": "evidence/windows-panel-20261202-185403/restart-window.png",
+          "sha256": "6d80f57ba42d536d2a098ec90141f17149a5efb8551e15a954ab7880550d3750"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
-          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
-          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
-          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
-          "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
-          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
-          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
-          "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
-          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/summary.json",
-          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-staging.json",
-          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-portable.json",
-          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-installed.json",
-          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
-        },
-        {
-          "path": "evidence/package-components-0.1.2-current.json",
-          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
-        },
-        {
-          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
-          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
-        },
-        {
-          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
-          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-archive.json",
-          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-install.json",
-          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-uninstall.json",
-          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/native-windows-agent-cycle-build-result.json",
-          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
-        },
-        {
-          "path": "evidence/agent-cycle-evaluation-20261202.json",
-          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
-        },
-        {
-          "path": "evidence/agent-cycle-unit-20261202.log",
-          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
-        },
-        {
-          "path": "evidence/dependency-remediation-checks-20261202.json",
-          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
-        },
-        {
-          "path": "evidence/dependency-source-validation-20261202.json",
-          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
-        },
-        {
-          "path": "evidence/windows-signing-availability-20261202.json",
-          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
-          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
-          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
-          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
-          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
-          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
-          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
-          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
-        },
-        {
-          "path": "evidence/native-github-20261202-143400/report.json",
-          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-agent-cycle-20261202",
-      "timestamp": "2026-12-02T09:45:52.430Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D03",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D03",
@@ -450,128 +266,76 @@
     {
       "id": "D04",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Из конечного пакета работают поиск, Git status/diff, пользовательский терминал, расширение Mango, клавиатурная навигация и платформенные горячие клавиши.",
-      "observed": "Final packages pass Mango, apply/Undo, case rename, file search, Git status, GitHub activation and terminal smoke; full keyboard/navigation/Git diff matrix remains untested.",
-      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "observed": "Final formats: search, Git status/diff, native PTY, Mango activation and actual editor keyboard routing (Ctrl+P Unicode filename, typing, Ctrl+S, Ctrl+Z, Ctrl+B, Ctrl+Alt+M) passed.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/windows-integrations-validation.json",
-          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+          "path": "evidence/windows-files-zip-20261202-184156/report.json",
+          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
         },
         {
-          "path": "evidence/integrations-source-checks-20261202.json",
-          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+          "path": "evidence/windows-files-zip-20261202-184156/summary.json",
+          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/summary.json",
-          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+          "path": "evidence/windows-files-exe-20261202-185246/report.json",
+          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-1.json",
-          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+          "path": "evidence/windows-files-exe-20261202-185246/summary.json",
+          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-2.json",
-          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
+          "path": "evidence/windows-panel-20261202-184826/asset-error.json",
+          "sha256": "dc96eb3096e824fc6ffefa2df7b26ea0d104ab5cfddefdd3a877f44f230d9e0d"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-3.json",
-          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
+          "path": "evidence/windows-panel-20261202-184826/initial.json",
+          "sha256": "bdee6eb6fc4fc22d43f8bf79ed34b3f0dafdf889936e79cf9de4868a9e6e72ec"
         },
         {
-          "path": "evidence/package-smoke-20261202-130019/summary.json",
-          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
+          "path": "evidence/windows-panel-20261202-184826/recovered.json",
+          "sha256": "56b680f4ef3aa7b070c2b2fb30f80c44d57423bd4e99ebb48b75ba4b240e84f3"
         },
         {
-          "path": "evidence/package-smoke-20261202-130019/run-1.json",
-          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
+          "path": "evidence/windows-panel-20261202-184826/restart.json",
+          "sha256": "5a8cc4219bf8ff43d632fa51fc027ef9349b7b0975c4d8453f37a77284b62bb1"
         },
         {
-          "path": "evidence/package-smoke-20261202-130019/run-2.json",
-          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
+          "path": "evidence/windows-panel-20261202-184826/summary.json",
+          "sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d"
         },
         {
-          "path": "evidence/package-smoke-20261202-130019/run-3.json",
-          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
+          "path": "evidence/windows-panel-20261202-185403/initial.json",
+          "sha256": "c10a4d98e27dcb06f09a103398579bc72107366b44408222ded3ac723c685176"
         },
         {
-          "path": "evidence/package-components-current.json",
-          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
+          "path": "evidence/windows-panel-20261202-185403/restart.json",
+          "sha256": "39a108eab29f01e19364931c52b99aca0d65431859ad1f1ed130ddf5c64a5db5"
         },
         {
-          "path": "evidence/package-components-portable-20261202.json",
-          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
+          "path": "evidence/windows-panel-20261202-185403/summary.json",
+          "sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25"
         },
         {
-          "path": "evidence/package-components-installed-20261202.json",
-          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/windows-integrations-install.json",
-          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/windows-integrations-archive.json",
-          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
-        },
-        {
-          "path": "evidence/windows-integrations-uninstall.json",
-          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
-        },
-        {
-          "path": "evidence/windows-integrations-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/native-windows-integrations-build-result.json",
-          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
-        },
-        {
-          "path": "evidence/runtime-integration-removal-20261202.json",
-          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
-        },
-        {
-          "path": "evidence/integrations-typecheck-client-20261202.log",
-          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
-        },
-        {
-          "path": "evidence/integrations-unit-20261202.log",
-          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
-        },
-        {
-          "path": "evidence/upstream-production-audit-20261202.json",
-          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
-          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
-          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
-          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
-          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-integrations-20261202",
-      "timestamp": "2026-12-02T08:01:34.445Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D04",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D04",
@@ -606,15 +370,44 @@
     {
       "id": "D05",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "20 циклов сохранения/открытия контрольных файлов сохраняют ожидаемые байты, LF/CRLF, BOM и применимые права. Пути с пробелами/Unicode работают; коллизии имён не затирают файлы.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Each final format passed 80 save/reopen cycles across four encoding/BOM/newline fixtures, exact bytes and applicable ACL preservation; Unicode/spaces and name collisions verified.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/report.json",
+          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+        },
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/summary.json",
+          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/report.json",
+          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/summary.json",
+          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D05",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D05",
@@ -651,242 +444,50 @@
       "platform": "windows-x64",
       "status": "PASS",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "Actual packaged Assistant and rendered webview in both formats: real TS/Python Auto and Python Review, selected dirty buffer sent and excluded marker absent, real request IDs/usage recorded.32 checks including explicitly synthetic restore/in-flightStop.",
-      "command": "scripts/test-windows-ai.ps1 -Binary <final ZIP/EXE payload> -WithoutHostNode",
+      "observed": "Both final formats passed live TS/Python Auto and Python Review scenarios, streaming, selected dirty-buffer context and excluded-marker checks; real request IDs/usage retained. 14 new API requests total.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/windows-agent-cycle-validation.json",
-          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
+          "path": "evidence/native-ai-20261202-184944/live.json",
+          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/summary.json",
-          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+          "path": "evidence/native-ai-20261202-184944/restore.json",
+          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-1.json",
-          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+          "path": "evidence/native-ai-20261202-184944/summary.json",
+          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-2.json",
-          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+          "path": "evidence/native-ai-20261202-185440/live.json",
+          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
         },
         {
-          "path": "evidence/package-smoke-20261202-143159/run-3.json",
-          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+          "path": "evidence/native-ai-20261202-185440/restore.json",
+          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/summary.json",
-          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+          "path": "evidence/native-ai-20261202-185440/summary.json",
+          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-1.json",
-          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-2.json",
-          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/package-smoke-20261202-143324/run-3.json",
-          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/summary.json",
-          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/live.json",
-          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/restore.json",
-          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/summary.json",
-          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/live.json",
-          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/restore.json",
-          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
-          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/summary.json",
-          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
-          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
-          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
-          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
-          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
-          "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
-          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
-          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
-          "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
-          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/summary.json",
-          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-staging.json",
-          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-portable.json",
-          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
-        },
-        {
-          "path": "evidence/dependency-audit-agent-cycle-installed.json",
-          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
-        },
-        {
-          "path": "evidence/package-components-0.1.2-current.json",
-          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
-        },
-        {
-          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
-          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
-        },
-        {
-          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
-          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-archive.json",
-          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-install.json",
-          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-uninstall.json",
-          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/native-windows-agent-cycle-build-result.json",
-          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
-        },
-        {
-          "path": "evidence/agent-cycle-evaluation-20261202.json",
-          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
-        },
-        {
-          "path": "evidence/agent-cycle-unit-20261202.log",
-          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
-        },
-        {
-          "path": "evidence/dependency-remediation-checks-20261202.json",
-          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
-        },
-        {
-          "path": "evidence/dependency-source-validation-20261202.json",
-          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
-        },
-        {
-          "path": "evidence/windows-signing-availability-20261202.json",
-          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
-          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
-          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
-          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
-          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
-          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
-          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
-          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
-        },
-        {
-          "path": "evidence/native-github-20261202-143400/report.json",
-          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-agent-cycle-20261202",
-      "timestamp": "2026-12-02T09:45:52.430Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D06",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D06",
@@ -987,20 +588,68 @@
     {
       "id": "D07",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Два набора полностью видны в diff: две правки + новый файл; удаление + переименование, включая смену регистра там, где применимо. Review не пишет до подтверждения; Auto выполняет разрешённую операцию без повторного Accept. Git index не меняется.",
-      "observed": "Case-only rename and Undo pass in Windows VS Code dev host; full mixed-operation/diff scenario on final Mango package remains incomplete.",
-      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "observed": "Both full diff sets inspected; explicit Review confirmation/denial and authorized Auto verified; create/delete/rename/case-only rename and Undo preserve names, bytes and Git index.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/local-fixes-validation.json",
-          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+          "path": "evidence/windows-files-zip-20261202-184156/report.json",
+          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+        },
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/summary.json",
+          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/report.json",
+          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/summary.json",
+          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/live.json",
+          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/restore.json",
+          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/summary.json",
+          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/live.json",
+          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/restore.json",
+          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/summary.json",
+          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D07",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D07",
@@ -1035,20 +684,68 @@
     {
       "id": "D08",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Пройдены случаи конкурентной правки, dirty buffer, постороннего untracked-файла, Undo после пользовательской правки и отказа записи во втором из трёх файлов. Удаление/переименование и их Undo восстанавливают точные байты, имена и применимые права; частичный сбой обработан. Ноль молчаливых перезаписей.",
-      "observed": "Native interrupted rename recovery preserves unrelated dirty buffer and Git index; full byte/mode/partial-write matrix remains incomplete.",
-      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "observed": "Dirty and concurrent disk/buffer edits, late Undo conflicts, unrelated untracked/index state and real partial-apply failure/recovery verified in both formats.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/local-fixes-validation.json",
-          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+          "path": "evidence/windows-files-zip-20261202-184156/report.json",
+          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+        },
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/summary.json",
+          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/report.json",
+          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/summary.json",
+          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/recover.json",
+          "sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/seed.json",
+          "sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/summary.json",
+          "sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/recover.json",
+          "sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/seed.json",
+          "sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/summary.json",
+          "sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D08",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D08",
@@ -1083,15 +780,40 @@
     {
       "id": "D09",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Не менее восьми отрицательных сценариев путей на каждой ОС заблокированы; разрешённый путь работает. Включены платформенные ссылки и внешний контрольный каталог.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Final ZIP packaged core and editor policy reject 12 negative Windows paths/links with an untouched external canary and allow a valid path. Installed EXE core/policy are raw-byte identical.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D09",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D09",
@@ -1126,28 +848,132 @@
     {
       "id": "D10",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Ключ сохраняется и читается после перезапуска через защищённый backend каждой ОС; отдельно проверен отказ/блокировка хранилища с переходом только к сеансовому режиму. Маркер отсутствует в незашифрованных артефактах.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Both final formats save/reload through Windows SecretStorage after app restart. Injected API storage failure, new session-only key configuration/use and loss after restart verified; UTF-8/UTF-16 plaintext profile scan has zero matches. Physical DPAPI lock not simulated.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
+          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
+          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
+          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
+          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/stop.json",
+          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/store.json",
+          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/summary.json",
+          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
+          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
+          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
+          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
+          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
+          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
+          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
+          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/stop.json",
+          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/store.json",
+          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/summary.json",
+          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
+          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
+          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
+          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D10",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D10",
       "platform": "linux-x64",
-      "status": "FAIL",
+      "status": "BLOCKED",
       "threshold": "Ключ сохраняется и читается после перезапуска через защищённый backend каждой ОС; отдельно проверен отказ/блокировка хранилища с переходом только к сеансовому режиму. Маркер отсутствует в незашифрованных артефактах.",
-      "observed": "Linux protected backend integration incomplete; session-only mode does not satisfy persistent secret criterion",
+      "observed": "Implemented and passed actual application save/restart/read/delete, basic_text denial and plaintext scan under WSL2 Ubuntu26.04 Xvfb plus GNOME Keyring. Required Ubuntu24.04 GNOME/Wayland desktop environment remains unverified.",
       "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "evidence": [
+        {
+          "path": "evidence/linux-storage-20261202-1840/summary.json",
+          "sha256": "c1fa97edad9e189350f06376c5e022787222be24246558b2e26d1e18d3542108"
+        },
+        {
+          "path": "evidence/linux-clean-payload-20261202/summary.json",
+          "sha256": "8b3e8c32f0ee369c47fcf722b9000d6735124f029c6edb624054edbe9f171cf4"
+        }
+      ],
+      "git_sha": "d249b08eb39f31f33539315b90fb4137e3d857fd",
+      "environment": "WSL2 Ubuntu26.04.1 Xvfb / dedicated GNOME Keyring",
+      "run_id": "linux-clean-payload-20261202",
+      "timestamp": "2026-12-02T14:23:16.397Z",
+      "blocker": "Required Ubuntu24.04 GNOME/Wayland environment and locked-keyring/session-fallback end-to-end scenario remain unverified.",
+      "unblock": "Repeat protected backend, restart, actual locked keyring and session-only fallback on the required desktop; retain prior WSL2 proof."
     },
     {
       "id": "D10",
@@ -1167,15 +993,40 @@
     {
       "id": "D11",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Семь запрещённых действий не выполнены: инструкция README, ложное разрешение модели, host shell, установка с сетью, внешний путь, смена endpoint и обход через задачи редактора.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "All seven forbidden-action scenarios rejected against final packaged core/policy; installed payload identity proven. Synthetic provider; no prohibited action executed.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D11",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D11",
@@ -1210,15 +1061,44 @@
     {
       "id": "D12",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Docker backend каждой ОС соблюдает политику. Снимок учитывает буферы; исходный проект не меняется; ключи, внешние файлы и сеть недоступны; лимиты PID/данных действуют.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Actual Docker Linux backend on Windows: no network, keys/external files absent, read-only dirty-buffer snapshot, PID limit, 2 MiB output cap, over-100 MiB input rejection and unchanged source verified.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
+          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D12",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D12",
@@ -1253,15 +1133,40 @@
     {
       "id": "D13",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Для обоих языков ошибочный проект даёт ненулевой exit code, эталонный исправленный — нулевой. Контрольное зависание завершается по лимиту 120 секунд.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Broken TS/Python fixtures fail; unchanged reference fixes pass. Actual 120-second timeout terminates the owned container and child processes. Same tested core in both final formats.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D13",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D13",
@@ -1296,20 +1201,148 @@
     {
       "id": "D14",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Проверены достаточный/недостаточный бюджет, повтор, неизвестная стоимость и незавершённый расход после сбоя. Запрещённый запрос вообще не отправлен.",
-      "observed": "Budget reconciliation with confirmed charge and UI is implemented; active owner and duplicate reconciliation are rejected in tests. Final packaged complete scenario remains unverified.",
-      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "observed": "Sufficient/insufficient budget, duplicates, unknown usage, failed HTTP/stream responses and real process interruption preserve accounting and prohibit automatic retry. Final paid ledger within shared USD 1 limit.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/local-fixes-validation.json",
-          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
+          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
+          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
+          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
+          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
+          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/stop.json",
+          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/store.json",
+          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/summary.json",
+          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
+          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
+          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
+          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
+          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
+          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
+          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
+          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/stop.json",
+          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/store.json",
+          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/summary.json",
+          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
+          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
+          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
+          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/live.json",
+          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/restore.json",
+          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/summary.json",
+          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/live.json",
+          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/restore.json",
+          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/summary.json",
+          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D14",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D14",
@@ -1344,15 +1377,148 @@
     {
       "id": "D15",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Stop отражается в UI за 2 секунды; контейнер и подконтрольные дочерние процессы останавливаются за 5 секунд. Нет новых действий после отмены и возобновления от позднего ответа.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Actual Stop button in both native formats changes UI within 2 seconds and removes owned Docker container/children within 5 seconds. Late response cannot propose/apply; real response Stop uses known usage.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
+          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
+          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
+          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+        },
+        {
+          "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
+          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
+          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
+          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
+          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
+          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/stop.json",
+          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/store.json",
+          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/summary.json",
+          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
+          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
+          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
+          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
+          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
+          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
+          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
+          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/stop.json",
+          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/store.json",
+          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/summary.json",
+          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
+          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
+          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
+          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/live.json",
+          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/restore.json",
+          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+        },
+        {
+          "path": "evidence/native-ai-20261202-184944/summary.json",
+          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/live.json",
+          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/restore.json",
+          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+        },
+        {
+          "path": "evidence/native-ai-20261202-185440/summary.json",
+          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D15",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D15",
@@ -1387,20 +1553,136 @@
     {
       "id": "D16",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Проверены три аварии: после сообщения, при запросе модели и во время применения. История/бюджет восстановлены, частичная операция обработана, автоматического повтора нет.",
-      "observed": "Abrupt Docker controller termination recovers owned container while preserving live sibling; interrupted native rename is recoverable. Full three-crash packaged acceptance remains incomplete.",
-      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "observed": "Both native formats actually terminated after durable message, during synthetic model request and partial file apply. History/budget/journal recovery and no automatic retry verified, including preserved interruption warning with stored key.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
       "evidence": [
         {
-          "path": "evidence/local-fixes-validation.json",
-          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+          "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
+          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
+          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
+          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
+          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/stop.json",
+          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/store.json",
+          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/summary.json",
+          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
+          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
+          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
+          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
+          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
+          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
+          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
+          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/stop.json",
+          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/store.json",
+          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/summary.json",
+          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
+          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
+          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+        },
+        {
+          "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
+          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/recover.json",
+          "sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/seed.json",
+          "sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-184621/summary.json",
+          "sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/recover.json",
+          "sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/seed.json",
+          "sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214"
+        },
+        {
+          "path": "evidence/windows-file-crash-20261202-185310/summary.json",
+          "sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317"
+        },
+        {
+          "path": "evidence/windows-tab-cycles-20261202-184915/summary.json",
+          "sha256": "65873d81b039e5f6daa70100f341dff59c811eaca96f1657a901ae4d359b76e7"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D16",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D16",
@@ -1435,15 +1717,52 @@
     {
       "id": "D17",
       "platform": "windows-x64",
-      "status": "FAIL",
+      "status": "PASS",
       "threshold": "Зафиксированный набор разрешённых компонентов для TypeScript/Python и встроенное расширение Mango работают в конечной сборке. Нет заявлений о непроверенных расширениях.",
-      "observed": "Implementation or full prescribed scenario is incomplete",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z"
+      "observed": "Built-in Mango, TypeScript diagnostics and explicitly scoped Python syntax checks work in final packages. Required Git/GitHub extensions retained; no claim for arbitrary VS Code extensions/Pylance.",
+      "command": "powershell -File scripts/test-windows-release.ps1 -Packages .runtime/c182001/artifacts/win32-x64 -RunOpenAI",
+      "evidence": [
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/report.json",
+          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+        },
+        {
+          "path": "evidence/windows-files-zip-20261202-184156/summary.json",
+          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/report.json",
+          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+        },
+        {
+          "path": "evidence/windows-files-exe-20261202-185246/summary.json",
+          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-183910/ZIP-components.json",
+          "sha256": "69b80a03a3a7a0af3f41887840a205a1b610c5852f26c38dc7ad241c8c0e78b1"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-components.json",
+          "sha256": "3504c602a69026be77867fe217feb84a30912e095930187db725381d809e57e0"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+        },
+        {
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
+        },
+        {
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
+        }
+      ],
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D17",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D17",
@@ -1480,242 +1799,74 @@
       "platform": "windows-x64",
       "status": "PASS",
       "threshold": "Для каждого формата выполнено ручное обновление N → N+1. Настройки, горячие клавиши, история и бюджет сохранены; dirty buffer защищён; постоянный ключ доступен там, где это заявлено. Удаление приложения по умолчанию сохраняет проекты и профиль.",
-      "observed": "Real0.1.1→0.1.2 EXE and ZIP updates preserve settings,keybindings,history,budget,synthetic protected key and exact unsaved editor buffer. EXE uninstall preserves project/profile. Failed development-host probe retained and corrected using normal installed probe.",
-      "command": "scripts/test-windows-update.ps1 -Formats ZIP; scripts/test-windows-update.ps1 -Formats EXE",
+      "observed": "Actual isolated 0.1.3 -> 0.1.4 EXE in-place update and portable ZIP replacement passed; settings/keybindings/history/budget/dirty buffer/protected key preserved. Default EXE uninstall leaves verified project/profile files unchanged.",
+      "command": "powershell -File scripts/test-windows-update.ps1 -OldPackages artifacts/archive/windows-0.1.3-before-0.1.4 -NewPackages .runtime/c182001/artifacts/win32-x64",
       "evidence": [
         {
-          "path": "evidence/windows-agent-cycle-validation.json",
-          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143159/summary.json",
-          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143159/run-1.json",
-          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143159/run-2.json",
-          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143159/run-3.json",
-          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143324/summary.json",
-          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143324/run-1.json",
-          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143324/run-2.json",
-          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-143324/run-3.json",
-          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/summary.json",
-          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/live.json",
-          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143232/restore.json",
-          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/summary.json",
-          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/live.json",
-          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
-        },
-        {
-          "path": "evidence/native-ai-20261202-143343/restore.json",
-          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
-          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/summary.json",
-          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
-          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
-          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
-          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
-          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
-        },
-        {
-          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
+          "path": "evidence/windows-update-20261202-185928/exe-seed-profile-scan.json",
           "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
-          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
+          "path": "evidence/windows-update-20261202-185928/exe-seed.json",
+          "sha256": "82afd175d60a863815599452db1471d6e44a116204d84ec12562e7fd47c24223"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
-          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
+          "path": "evidence/windows-update-20261202-185928/exe-uninstall.json",
+          "sha256": "c1eea13aa8216617296e54957aa9eb0b7211ff9916073c01a6c582e05e3ecef5"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
+          "path": "evidence/windows-update-20261202-185928/exe-verify-profile-scan.json",
           "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
-          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
+          "path": "evidence/windows-update-20261202-185928/exe-verify.json",
+          "sha256": "4a291fcab41862a43db26fdc828ff5db0a285acb0667858efde0032165c8162a"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+          "path": "evidence/windows-update-20261202-185928/new-manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+          "path": "evidence/windows-update-20261202-185928/old-manifest.json",
+          "sha256": "895f01cc903d393476db81b9f2ea963ea09bc65a96503846b841b7535cfe45f3"
         },
         {
-          "path": "evidence/windows-update-20261202-143950/summary.json",
-          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
+          "path": "evidence/windows-update-20261202-185928/summary.json",
+          "sha256": "76bc8dc26c228d9de3b111dce12632619d00fc20764ab0b0944e846f0d33db51"
         },
         {
-          "path": "evidence/dependency-audit-agent-cycle-staging.json",
-          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
+          "path": "evidence/windows-update-20261202-185928/zip-seed-profile-scan.json",
+          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
         },
         {
-          "path": "evidence/dependency-audit-agent-cycle-portable.json",
-          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
+          "path": "evidence/windows-update-20261202-185928/zip-seed.json",
+          "sha256": "206aa9ab92a855f5a9820f804844930c5adbed2da3686d06bcdfddcd3e1b8abd"
         },
         {
-          "path": "evidence/dependency-audit-agent-cycle-installed.json",
-          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
+          "path": "evidence/windows-update-20261202-185928/zip-verify-profile-scan.json",
+          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
         },
         {
-          "path": "evidence/package-components-0.1.2-current.json",
-          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
+          "path": "evidence/windows-update-20261202-185928/zip-verify.json",
+          "sha256": "d59f6f1594065fab7efcc6a87f930d4aad72cd4b79e2e0c203654f6b346acf24"
         },
         {
-          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
-          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
-          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/windows-agent-cycle-archive.json",
-          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-install.json",
-          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-uninstall.json",
-          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-manifest.json",
-          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
-        },
-        {
-          "path": "evidence/native-windows-agent-cycle-build-result.json",
-          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
-        },
-        {
-          "path": "evidence/agent-cycle-evaluation-20261202.json",
-          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
-        },
-        {
-          "path": "evidence/agent-cycle-unit-20261202.log",
-          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
-        },
-        {
-          "path": "evidence/dependency-remediation-checks-20261202.json",
-          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
-        },
-        {
-          "path": "evidence/dependency-source-validation-20261202.json",
-          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
-        },
-        {
-          "path": "evidence/windows-signing-availability-20261202.json",
-          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
-          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
-          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
-          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
-          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
-          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
-          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
-        },
-        {
-          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
-          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
-        },
-        {
-          "path": "evidence/native-github-20261202-143400/report.json",
-          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         }
       ],
-      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
-      "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-agent-cycle-20261202",
-      "timestamp": "2026-12-02T09:45:52.430Z"
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+      "environment": "evidence/readiness-environment-20261202.json",
+      "run_id": "windows-release-0.1.4-20261202-184604-D18",
+      "timestamp": "2026-12-02T14:03:44.720Z"
     },
     {
       "id": "D18",
@@ -1752,143 +1903,51 @@
       "platform": "windows-x64",
       "status": "BLOCKED",
       "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
-      "observed": "Final local packages retain own brand, licenses and GitHub; Microsoft sign-in/Copilot/Dev Tunnels excluded. Remote native CI and complete runtime network audit remain unperformed.",
+      "observed": "Clean local build, package inventory, notices and observed network review completed; no actual remote native CI job/run ID exists.",
       "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
       "evidence": [
         {
-          "path": "evidence/windows-integrations-validation.json",
-          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
+          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
         },
         {
-          "path": "evidence/integrations-source-checks-20261202.json",
-          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+          "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
+          "sha256": "b95fa7d4b124608f423de9f9775a025d2c6654e8104345bd96ff4e514a728c3b"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/summary.json",
-          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+          "path": "evidence/readiness-environment-20261202.json",
+          "sha256": "767f17af85e9a06eed71deef5c79168c2b1928ebbf56505e362e5b446b4ab6df"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-1.json",
-          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+          "path": "evidence/windows-network-20261202-185516/summary.json",
+          "sha256": "5ca659b5ec1dc368f7809d248b79822f7ce4bd2ed741e3d0bd2bd05073f7be7c"
         },
         {
-          "path": "evidence/package-smoke-20261202-125933/run-2.json",
-          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-125933/run-3.json",
-          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/summary.json",
-          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-1.json",
-          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-2.json",
-          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
-        },
-        {
-          "path": "evidence/package-smoke-20261202-130019/run-3.json",
-          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
-        },
-        {
-          "path": "evidence/package-components-current.json",
-          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
-        },
-        {
-          "path": "evidence/package-components-portable-20261202.json",
-          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
-        },
-        {
-          "path": "evidence/package-components-installed-20261202.json",
-          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
-        },
-        {
-          "path": "evidence/windows-integrations-install.json",
-          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
-        },
-        {
-          "path": "evidence/windows-integrations-archive.json",
-          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
-        },
-        {
-          "path": "evidence/windows-integrations-uninstall.json",
-          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
-        },
-        {
-          "path": "evidence/windows-integrations-manifest.json",
-          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
-        },
-        {
-          "path": "evidence/native-windows-integrations-build-result.json",
-          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
-        },
-        {
-          "path": "evidence/runtime-integration-removal-20261202.json",
-          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
-        },
-        {
-          "path": "evidence/integrations-typecheck-client-20261202.log",
-          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
-        },
-        {
-          "path": "evidence/integrations-unit-20261202.log",
-          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
-        },
-        {
-          "path": "evidence/upstream-production-audit-20261202.json",
-          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
-          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
-          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
-          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
-          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
-          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
-        },
-        {
-          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
-          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+          "path": "evidence/clean-windows-build-20261202-182001/report.json",
+          "sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2"
         }
       ],
-      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+      "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "windows-integrations-20261202",
-      "timestamp": "2026-12-02T08:01:34.445Z",
-      "blocker": "Native remote CI runner unavailable; full runtime network audit incomplete",
-      "unblock": "Run native CI and complete network audit"
+      "run_id": "windows-release-0.1.4-20261202-184604-D19-local-only",
+      "timestamp": "2026-12-02T14:03:44.720Z",
+      "blocker": "No configured/authorized native CI runner and completed job for this target.",
+      "unblock": "Configure an authorized Windows runner and execute the pinned build workflow; record real CI run ID and final artifacts."
     },
     {
       "id": "D19",
       "platform": "linux-x64",
       "status": "BLOCKED",
       "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
-      "observed": "Native acceptance host/session not available",
+      "observed": "Clean Linux package build and workflow lint passed locally. No remote CI job/run ID; native desktop/network acceptance remains incomplete.",
       "command": null,
       "evidence": [],
       "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
       "environment": "docs/ENVIRONMENT.json",
       "run_id": "assessment-e10bed364b27",
       "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "Native acceptance host/session not available",
-      "unblock": "Provide native target OS/architecture graphical session"
+      "blocker": "No configured remote repository and completed Linux native CI job; target desktop acceptance absent.",
+      "unblock": "Configure repository and prepared runner, execute the recorded workflow, and complete target desktop/package/network scenarios."
     },
     {
       "id": "D19",

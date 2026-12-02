@@ -1,0 +1,95 @@
+ac4b6b14b4cec027a22a51bbbb049b3504958a78106c8a8d5cec144206b767d1  x86_64-linux-gnu-glibc-2.28-gcc-10.5.0.tar.gz
+/inputs/linux-sysroot.tar.gz: OK
+[{"file":"patches/code-oss-mango-build.json","sha256":"86b5091662037c8c1fce260a294c52ffea38d8233aa8037570262df73c64f057"},{"file":"patches/code-oss-dependencies/pnpm-lock.yaml","sha256":"0db71e547f27d7dba14a77c6947bd08a19f4affeb6b1eda9601628d87120dd3c"}]
+[14:02:19] Using gulpfile /work/mango-build/source-014d/vendor/code-oss/gulpfile.mjs
+[14:02:19] Starting 'vscode-linux-x64-prepare-deb'...
+[14:02:19] Starting [36mclean-amd64[39m ...
+[14:02:19] Finished [36mclean-amd64[39m after [35m1 ms[39m
+[14:02:19] Starting [36mvscode-linux-x64-prepare-deb[39m ...
+Fetching x86_64-linux-gnu-glibc-2.28-gcc-10.5.0.tar.gz for x86_64-linux-gnu
+Downloaded Chromium 150.0.7871.250 third_party/dpkg-shlibdeps/dpkg-shlibdeps.pl from raw.githubusercontent.com
+[14:02:28] Finished [36mvscode-linux-x64-prepare-deb[39m after [35m8902 ms[39m
+[14:02:28] Finished 'vscode-linux-x64-prepare-deb' after 8.91 s
+[14:02:37] Using gulpfile /work/mango-build/source-014d/vendor/code-oss/gulpfile.mjs
+[14:02:37] Starting 'vscode-linux-x64-build-deb'...
+[14:05:44] Finished 'vscode-linux-x64-build-deb' after 3.12 min
+✔ user disk edit during checkpoint write is rechecked before editor apply (18.400005ms)
+✔ loading a stored key preserves interrupted-task warning and never resumes work (18.166846ms)
+✔ editor adapter applies proposal then Undo preserves disk and restores buffer (7.757143ms)
+✔ concurrent user edit after request prevents preparing stale patch (2.436799ms)
+✔ case-only rename and Undo preserve contents and exact filename (17.44373ms)
+✔ user edit after proposal and cancellation prevent apply (2.374668ms)
+✔ Undo conflict preserves later user changes (4.821317ms)
+✔ rejected editor batch retains recovery journal and never claims applied (5.260424ms)
+✔ new controller restores applied checkpoint without resetting index or other files (6.93398ms)
+✔ two chat sends reuse persisted budget and second paid call is denied (21.958641ms)
+✔ new controller recovers case-only rename with persisted stage record (16.076789ms)
+✔ budget reconciliation requires explicit reviewed amount and refuses during a live run (3.458494ms)
+﹣ Windows delete checkpoint restores explicit ACL including Unicode paths without elevation (0.403584ms) # SKIP
+✔ Linux protected backend round trip and deletion (0.63342ms)
+✔ Linux rejects plaintext, unknown, absent, memory and unavailable backends before secret access (4.70803ms)
+✔ backend loss during save cannot be reported as successful persistence (0.335834ms)
+✔ desktop run forwards fresh dirty buffers and persists structured outcome (10.072804ms)
+✔ review desktop session does not grant apply or Docker execution (3.610836ms)
+✔ missing panel asset produces visible error, stops latest task once and permits only explicit reload (2.266093ms)
+✔ normal panel boot clears watchdog; later rendering failure still stops without resending task (1.022041ms)
+✔ draft and selection survive destroyed webview without sending a model request (14.93739ms)
+✔ submitted draft is cleared from restored state and whitespace-only draft is retained (1.356064ms)
+✔ invalid persisted state cannot inject code or exceed prompt limit (1.156593ms)
+✔ reject traversal, streams, devices, controls and secret paths (1.053447ms)
+✔ rename targets cannot collide with another edit (0.29087ms)
+✔ safePath denies hardlink and external parent (5.774208ms)
+✔ protocol rejects malformed requests and arbitrary commands (0.345229ms)
+✔ case rename uses distinct awaited filesystem stages and recovery restores exact original spelling (17.767236ms)
+✔ interruption between rename stages leaves a recoverable checkpoint (6.549797ms)
+✔ recovery preserves post-crash user changes and occupied original target (7.854528ms)
+✔ persistent adapter round trip and deletion (0.828647ms)
+✔ Linux never silently accepts unverified keyring and failed storage propagates (0.435107ms)
+✔ baseline context and remaining-call plan lead to apply plus checks without an extra tool request (26.986034ms)
+✔ fourth call can apply and verify, with no fifth model request (16.059664ms)
+✔ Review proposes but never automatically applies or runs checks (5.363629ms)
+✔ failed or truncated checks cannot be represented as verified success (20.571324ms)
+✔ Stop during automatic checks retains applied status and prevents further calls (8.088793ms)
+✔ editor rejection does not consume proposal or claim an applied revision (7.004484ms)
+✔ a later failed revision invalidates earlier successful checks (14.80985ms)
+✔ combined Auto operation preserves proposal, application, check and read-back evidence (14.012451ms)
+✔ combined action cannot bypass Review or denied check permission (2.757212ms)
+✔ external edit during a successful check cannot mark the new revision verified (20.136765ms)
+✔ external edit after a green check and before the final answer invalidates verified status (10.975276ms)
+✔ repair after a failed automatic check uses refreshed text and baseline without another model read (16.690835ms)
+✔ related JS context follows literal dependencies recursively and related tests deterministically (22.938726ms)
+✔ Python context resolves nested local and relative packages, excluding import text inside docstrings (13.38219ms)
+✔ selected dirty buffers choose their actual dependencies and preserve disk baseline (6.133358ms)
+✔ automatic dependencies never expose ignored files, secret text or outside-root targets (12.161756ms)
+✔ linked dependencies are excluded without exposing their targets (7.475779ms)
+✔ context file and byte limits preserve explicit selections and report bounded omissions (40.814446ms)
+✔ dependency discovery attempts are bounded for unresolved Python imports (47.320657ms)
+✔ workspace confines paths, ignores secrets and overlays unsaved text without disk changes (17.419639ms)
+✔ hardlinks cannot expose outside contents (3.520418ms)
+✔ ledger concurrent reservations, duplicate settlement and unknown crash state fail closed (18.212552ms)
+✔ zero-charge reservation still has one owner (0.293468ms)
+✔ distinct windows cannot reserve or overwrite the same durable ledger concurrently (11.381745ms)
+✔ stale paid lock is retained and never automatically removed (11.090953ms)
+✔ OpenAI streaming accumulates split CRLF and redacts split secret tokens (17.434242ms)
+✔ OpenAI rejects incomplete streams and HTTP failures without body leakage (1.76327ms)
+✔ proposal rejects unauthorized configuration, duplicates and forged permissions (0.388801ms)
+✔ review policy denies apply and read-time baseline survives concurrent edit (4.771726ms)
+✔ late model response after Stop never invokes proposed action (6.867739ms)
+✔ insufficient budget prevents transport request (1.914761ms)
+✔ bounded runtime loops through safe tool and settles each call exactly once (3.396147ms)
+✔ known opaque key is excluded from context before transport (2.378466ms)
+✔ reconciliation rejects active owner then accounts explicit charge exactly once (33.302594ms)
+✔ orphan cleanup skips active owner and rejects wrong Docker label (4.317296ms)
+✔ unavailable Docker never discards ownership evidence (1.750898ms)
+✔ dead request owner can reconcile a crash before first ledger save (12.176583ms)
+✔ interrupted reconciliation guard retains budget until explicit operator recovery (10.703011ms)
+✔ dead controller with live Docker client is recovered only after its container exists (2.563658ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 70
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 439.750111
+{"status":"PASS","expectedFailureSnapshot":false,"preservedExtensions":["github","github-authentication","git","mango"],"missingExtensions":[],"forbiddenCount":0,"inventoryErrors":0,"inspectedPaths":8400,"report":"evidence/linux-resume-components.json"}

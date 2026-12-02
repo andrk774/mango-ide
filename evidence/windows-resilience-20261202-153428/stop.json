@@ -1,0 +1,12 @@
+{
+  "phase": "stop",
+  "startedAt": "2026-12-02T10:37:04.159Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [],
+  "status": "FAIL",
+  "error": "Error: Extension 'mango-test.resilience' CANNOT use API proposal: extensionRuntime.\nIts package.json#enabledApiProposals-property declares: [] but NOT extensionRuntime.\n The missing proposal MUST be added and you must start in extension development mode or use the following command line switch: --enable-proposed-api mango-test.resilience\n\tat checkProposedApiEnabled (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:38120:11)\n\tat get extensionRuntime (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:71592:11)\n\tat exports.run (C:\\dev\\mango-ide\\scripts\\native-resilience-smoke.cjs:35:25)\n\tat async exports.activate (c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\data\\extensions\\mango-test.resilience-0.0.1\\extension.js:1:67)\n\tat async ActivationOperation._activate (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)",
+  "completedAt": "2026-12-02T10:37:04.571Z"
+}

@@ -1,0 +1,231 @@
+{
+  "status": "PASS_OBSERVED_SCOPE",
+  "startedAt": "2026-12-02T12:04:53.172Z",
+  "completedAt": "2026-12-02T12:05:33.369Z",
+  "chromiumEvents": 141,
+  "addresses": [
+    {
+      "time": "977418245",
+      "sourceId": 12,
+      "type": "CORS_REQUEST",
+      "field": "url",
+      "address": "http://127.0.0.1:63777/chromium-control"
+    },
+    {
+      "time": "977418245",
+      "sourceId": 12,
+      "type": "REQUEST_ALIVE",
+      "field": "url",
+      "address": "http://127.0.0.1:63777/chromium-control"
+    },
+    {
+      "time": "977418245",
+      "sourceId": 12,
+      "type": "TRANSPORT_SECURITY_STATE_SHOULD_UPGRADE_TO_SSL",
+      "field": "host",
+      "address": "127.0.0.1"
+    },
+    {
+      "time": "977418245",
+      "sourceId": 12,
+      "type": "URL_REQUEST_START_JOB",
+      "field": "url",
+      "address": "http://127.0.0.1:63777/chromium-control"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 14,
+      "type": "HTTP_STREAM_JOB_CONTROLLER",
+      "field": "url",
+      "address": "http://127.0.0.1:63777/chromium-control"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 15,
+      "type": "HTTP_STREAM_JOB",
+      "field": "destination",
+      "address": "http://127.0.0.1:63777/"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 16,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:63777/"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 18,
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 17,
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 18,
+      "type": "UDP_LOCAL_ADDRESS",
+      "field": "address",
+      "address": "[2010:db0:4::a4e:5afc]:59848"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 20,
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "127.0.0.1:443"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 19,
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "127.0.0.1:443"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 20,
+      "type": "UDP_LOCAL_ADDRESS",
+      "field": "address",
+      "address": "127.0.0.1:59216"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 16,
+      "type": "TRANSPORT_CONNECT_JOB_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:63777"
+    },
+    {
+      "time": "977418264",
+      "sourceId": 21,
+      "type": "TCP_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:63777"
+    },
+    {
+      "time": "977418267",
+      "sourceId": 2,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:63777/"
+    },
+    {
+      "time": "977418267",
+      "sourceId": 2,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:63777/"
+    }
+  ],
+  "externalHttp": [],
+  "nodeExternal": [],
+  "socketAssessment": [
+    {
+      "time": "977418264",
+      "sourceId": 18,
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443",
+      "classification": "Correlated Chromium IPv6 route probe; no send event observed",
+      "sendEventObserved": false,
+      "routeProbe": {
+        "udpSourceId": 18,
+        "socketSourceId": 17,
+        "resolverSourceId": 16,
+        "address": "[2001:4860:4860::8888]:443",
+        "ipv6Available": true,
+        "netError": 0,
+        "sendEventObserved": false,
+        "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md#ipv6-and-connectivity"
+      }
+    },
+    {
+      "time": "977418264",
+      "sourceId": 17,
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443",
+      "classification": "Correlated Chromium IPv6 route probe; no send event observed",
+      "sendEventObserved": false,
+      "routeProbe": {
+        "udpSourceId": 18,
+        "socketSourceId": 17,
+        "resolverSourceId": 16,
+        "address": "[2001:4860:4860::8888]:443",
+        "ipv6Available": true,
+        "netError": 0,
+        "sendEventObserved": false,
+        "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md#ipv6-and-connectivity"
+      }
+    },
+    {
+      "time": "977418264",
+      "sourceId": 18,
+      "type": "UDP_LOCAL_ADDRESS",
+      "field": "address",
+      "address": "[2010:db0:4::a4e:5afc]:59848",
+      "classification": "Local address selected for correlated Chromium IPv6 route probe",
+      "sendEventObserved": false,
+      "routeProbe": {
+        "udpSourceId": 18,
+        "socketSourceId": 17,
+        "resolverSourceId": 16,
+        "address": "[2001:4860:4860::8888]:443",
+        "ipv6Available": true,
+        "netError": 0,
+        "sendEventObserved": false,
+        "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md#ipv6-and-connectivity"
+      }
+    }
+  ],
+  "routeProbes": [
+    {
+      "udpSourceId": 18,
+      "socketSourceId": 17,
+      "resolverSourceId": 16,
+      "address": "[2001:4860:4860::8888]:443",
+      "ipv6Available": true,
+      "netError": 0,
+      "sendEventObserved": false,
+      "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md#ipv6-and-connectivity"
+    }
+  ],
+  "unexplainedSendEvents": [],
+  "controls": [
+    {
+      "name": "Node and Chromium loopback observation controls",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Fresh profile startup, idle and Mango panel; Chromium netlog plus extension-host undici diagnostics. Local loopback controls only, no credentials or paid API requests.",
+  "limitations": [
+    "Chromium netlog does not capture all native or Node socket APIs. Undici diagnostics begin at observer activation.",
+    "Fresh-profile startup and Mango panel only; GitHub sign-in and paid OpenAI traffic have separate earlier evidence.",
+    "Route-probe classification is an inference from correlated NetLog events and Chromium documentation, not OS packet capture.",
+    "Not an exhaustive OS packet capture, remote CI, or proof of zero possible egress."
+  ],
+  "zipSha256": "01248ab022a5755a4bfadca9d56c2b83edfcdc4b8b60268b618c9421d149c39f",
+  "netlogSha256": "81367ddfeb8e609535567a5b4f7a7abcce522576ed20b9e207fd2730ccaa33bc",
+  "rawNetlog": ".runtime\\windows-network-20261202-170434\\netlog.json",
+  "analysis": {
+    "analyzerSha256": "31d1dc3ec1be02126b1657d5051691db1c21961b468acfa74be09f15f87d681a",
+    "analyzedAt": "2026-12-02T12:12:22.096Z",
+    "review": {
+      "previousSummary": "C:\\dev\\mango-ide\\evidence\\windows-network-20261202-170434\\original-review-required-summary.json",
+      "previousSummarySha256": "9a67150fffb151df0981d206b27c2651b284175bb9a6a4194016921e8decefb6",
+      "previousAnalyzer": "C:\\dev\\mango-ide\\evidence\\windows-network-20261202-170434\\original-summarize-network.cjs",
+      "previousAnalyzerSha256": "49994bddae387ba8522cb7f94cd793c54040beb373125a3d602a5ece15491702",
+      "previousStatus": "REVIEW_REQUIRED",
+      "applicationRerun": false,
+      "decision": "Reclassified only the exact correlated IPv6 reachability socket pair and its local address, with no send events; all other endpoints/sends remain reviewable.",
+      "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md#ipv6-and-connectivity"
+    }
+  }
+}

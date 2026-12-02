@@ -1,0 +1,13 @@
+﻿{
+    "paidRequests":  0,
+    "zipSha256":  "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+    "phases":  [
+                   "initial",
+                   "restart",
+                   "asset-error"
+               ],
+    "scope":  "Actual panel rendering, fresh profile/restart; optional explicit asset fault and retry. Development overlay is not final package acceptance; no claims about all GPU/renderer failures",
+    "developmentOverlay":  true,
+    "status":  "PASS",
+    "faultInjection":  true
+}

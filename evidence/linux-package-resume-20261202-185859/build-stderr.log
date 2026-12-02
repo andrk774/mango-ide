@@ -1,0 +1,17 @@
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64-prepare-deb
+Attempt 1/4 to download third_party/dpkg-shlibdeps/dpkg-shlibdeps.pl from raw.githubusercontent.com failed: curl failed (status 22, signal null): curl: (22) The requested URL returned error: 429
+Tried to stat ../VSCode-linux-x64/bin/mango-ide-tunnel but failed.
+[13:59:21] 'vscode-linux-x64-prepare-deb' errored after 7.15 s
+[13:59:21] Error: dpkg-shlibdeps failed with exit code 2. stderr:
+dpkg-shlibdeps.pl: warning: binaries to analyze should already be installed in their package's directory
+dpkg-shlibdeps.pl: error: cannot read /work/mango-build/source-014d/vendor/VSCode-linux-x64/bin/mango-ide-tunnel: No such file or directory
+ 
+    at calculatePackageDeps (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/debian/calculate-deps.ts:73:9)
+    at file:///work/mango-build/source-014d/vendor/code-oss/build/linux/debian/calculate-deps.ts:15:56
+    at Array.map (<anonymous>)
+    at generatePackageDeps (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/debian/calculate-deps.ts:15:44)
+    at getDependencies (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/dependencies-generator.ts:72:18)
+    at async file:///work/mango-build/source-014d/vendor/code-oss/build/gulpfile.vscode.linux.ts:46:24
+    at async _execute (file:///work/mango-build/source-014d/vendor/code-oss/build/lib/gulp/task.ts:99:2)
+    at async result (file:///work/mango-build/source-014d/vendor/code-oss/build/lib/gulp/task.ts:55:4)
+[ELIFECYCLE] Command failed with exit code 1.

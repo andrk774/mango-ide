@@ -1,0 +1,56 @@
+{
+  "phase": "restart",
+  "startedAt": "2026-12-02T13:48:58.550Z",
+  "scope": "Actual packaged workbench and Mango webview via loopback CDP; no model key or paid requests",
+  "contexts": [
+    {
+      "title": "keyboard-Юникод.txt - project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 656,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 2,
+      "sessionId": "7E0148218ABE95D70A03D076CD751529"
+    },
+    {
+      "title": "keyboard-Юникод.txt - project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 656,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "7E0148218ABE95D70A03D076CD751529"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 404,
+      "isMango": true,
+      "state": "Провайдер не настроен",
+      "promptVisible": true,
+      "brand": "mango●",
+      "mode": "review",
+      "errorVisible": false,
+      "errorText": "Не удалось загрузить помощникаПанель недоступна. Повторная загрузка не отправляет запрос модели.Повторить загрузку",
+      "contextId": 3,
+      "sessionId": "B3F1ADA5713400E4284C27786747863E"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 0,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "B3F1ADA5713400E4284C27786747863E"
+    }
+  ],
+  "screenshots": [
+    "restart-window.png"
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T13:49:01.142Z"
+}

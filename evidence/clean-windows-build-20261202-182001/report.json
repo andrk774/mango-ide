@@ -1,0 +1,59 @@
+﻿{
+    "finalTrackedChanges":  [
+                                "evidence/windows-ripgrep-artifact.json"
+                            ],
+    "sourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "completedAt":  "2026-12-02T13:37:45.4627973Z",
+    "packages":  [
+                     {
+                         "file":  "Mango-IDE-win32-x64.zip",
+                         "sha256":  "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527"
+                     },
+                     {
+                         "file":  "Mango-IDESetup.exe",
+                         "sha256":  "9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a"
+                     }
+                 ],
+    "checkout":  "C:\\dev\\mango-ide\\.runtime\\c182001",
+    "verifiedSearchDownloadCache":  "bd28761f4918ea8fcb7a95f636b4422a915d55af268d9805be82d8ce0fdfc823",
+    "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+    "startedAt":  "2026-12-02T13:20:01.7976706Z",
+    "status":  "PASS",
+    "steps":  [
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:20:02.6542361Z",
+                      "name":  "clone",
+                      "startedAt":  "2026-12-02T13:20:01.8355926Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:20:02.7659912Z",
+                      "name":  "checkout",
+                      "startedAt":  "2026-12-02T13:20:02.6572395Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:20:30.4043197Z",
+                      "name":  "pinned-build-tools",
+                      "startedAt":  "2026-12-02T13:20:27.1877498Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:20:31.8721001Z",
+                      "name":  "core-lock",
+                      "startedAt":  "2026-12-02T13:20:30.4053263Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:37:44.1991342Z",
+                      "name":  "full-native-wrapper",
+                      "startedAt":  "2026-12-02T13:20:31.8721001Z"
+                  }
+              ],
+    "scope":  "Fresh Mango checkout, verified original upstream source archive, fresh native dependencies; shared download caches permitted; unsigned packages",
+    "finalSourceChanges":  [
+
+                           ],
+    "initialCheckoutClean":  true
+}

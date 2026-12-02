@@ -1,0 +1,35 @@
+{
+  "status": "PASS_IN_OBSERVED_ENVIRONMENT",
+  "productVersion": "0.1.4",
+  "sourceCommit": "d249b08eb39f31f33539315b90fb4137e3d857fd",
+  "environment": "WSL2 Ubuntu26.04.1 Xvfb and dedicated GNOME Keyring; Chromium sandbox enabled",
+  "scope": "Actual app extracted from final clean-build DEB: protected store/read/restart/delete, basic_text rejection and plaintext scan; not system package installation, locked-keyring fallback or Ubuntu24 GNOME/Wayland desktop acceptance.",
+  "apiRequests": 0,
+  "proofs": [
+    {
+      "path": "evidence/linux-clean-payload-20261202/payload.json",
+      "sha256": "b6a83f76feacddc0525eea03e527a00107605f1ea89bbe1bf7c93b6f37e099d5"
+    },
+    {
+      "path": "evidence/linux-clean-payload-20261202/store.json",
+      "sha256": "70c77135d60a57e1ad9b5c181f4f103648b9dc0111ec73d06b81076fb35012be"
+    },
+    {
+      "path": "evidence/linux-clean-payload-20261202/read.json",
+      "sha256": "0d6c9ca36b47ff2259ea1610828a54a9d22b4390aa529e2204155ede3c9e1288"
+    },
+    {
+      "path": "evidence/linux-clean-payload-20261202/basic.json",
+      "sha256": "d693561ad8264f7309720b354c74f0ba83b5b964d696f17d530eddfff5443481"
+    },
+    {
+      "path": "evidence/linux-clean-payload-20261202/delete.json",
+      "sha256": "9ec1f13a6d25a14700c4bad256138502177c1f22e05cbe04f4d5415f1c97bca3"
+    },
+    {
+      "path": "evidence/linux-clean-payload-20261202/exit.json",
+      "sha256": "43d8a86d7c57290808131a77e3034bf316c36e5bf41e888bcf393e85662085dd"
+    }
+  ],
+  "timestamp": "2026-12-02T14:23:15.374Z"
+}

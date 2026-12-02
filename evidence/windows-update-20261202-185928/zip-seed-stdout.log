@@ -1,0 +1,9 @@
+
+[main 2026-12-02T13:59:42.658Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-update-20261202-185928\zip\app\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-update-20261202-185928\zip\app\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T13:59:42.702Z] StorageMainService: creating application shared storage
+[main 2026-12-02T13:59:42.772Z] [shared storage] Creating shared storage database at 'c:\dev\mango-ide\.runtime\windows-update-20261202-185928\zip\app\data\shared-data\sharedStorage\state.vscdb' (wasCreated: true)
+[main 2026-12-02T13:59:42.774Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\windows-update-20261202-185928\zip\app\data\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T13:59:42.777Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T13:59:42.778Z] update#setState disabled
+[main 2026-12-02T13:59:42.778Z] update#ctor - updates are disabled as there is no update URL
+[main 2026-12-02T13:59:46.610Z] Extension host with pid 37904 exited with code: 0, signal: unknown.

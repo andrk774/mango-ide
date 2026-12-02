@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-02T10:43:45.068Z",
+  "platform": "win32",
+  "scope": "Exact packaged core; actual abrupt controller termination with running Docker child. Only generated owned containers, no model requests.",
+  "controllerExit": {
+    "exitCode": null,
+    "signal": "SIGTERM"
+  },
+  "recoveryMs": 442,
+  "recovery": {
+    "removed": [
+      "mango-ide-check-063e116c-0adb-414c-a274-90bc067af346"
+    ],
+    "skipped": [
+      {
+        "file": "mango-ide-check-f519cc2e-0e94-492b-bce9-b69bb66c1fd8.json",
+        "reason": "owner_alive"
+      }
+    ],
+    "errors": []
+  },
+  "liveSiblingPreserved": true,
+  "attachedDockerClientExited": true,
+  "status": "PASS",
+  "completedAt": "2026-12-02T10:43:46.654Z"
+}

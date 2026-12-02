@@ -1,0 +1,3 @@
+No default agent contributed: CodeExpectedError: No default agent contributed
+    at ChatService.activateDefaultAgent (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-release-0.1.3-20261202-165422/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683698:13)
+    at async ChatService.initializeSession (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-release-0.1.3-20261202-165422/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683691:7)

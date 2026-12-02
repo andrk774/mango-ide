@@ -1,0 +1,12 @@
+﻿{
+    "scope":  "Linux x64 source unit tests in Ubuntu24.04 container, not native editor acceptance",
+    "exitCode":  0,
+    "command":  "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js",
+    "sourceCommit":  "968bb1be4eae7317f8b38dd1638f1b135c5bcb91",
+    "counts":  {
+                   "pass":  64,
+                   "skipped":  1,
+                   "fail":  0,
+                   "total":  65
+               }
+}

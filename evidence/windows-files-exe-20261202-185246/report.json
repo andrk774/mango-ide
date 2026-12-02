@@ -1,0 +1,249 @@
+{
+  "startedAt": "2026-12-02T13:52:49.584Z",
+  "platform": "win32",
+  "arch": "x64",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
+  "harnessSha256": "9c468dbe7c682ad05cc689737dbe922d6de0775014073eb5dbf4547f3e02fa59",
+  "scope": "Packaged editor and actual Mango controller; no provider calls. Dialog answers are explicitly automated for confirmation/recovery; hardware keyboard input is not claimed.",
+  "results": [
+    {
+      "id": "D05",
+      "name": "twenty_save_reopen_cycles_exact_encodings",
+      "status": "PASS",
+      "durationMs": 11054,
+      "evidence": [
+        {
+          "path": "Мango Проект/日本語 café/utf8-lf.txt",
+          "cycles": 20,
+          "bytes": 43,
+          "sha256": "2737834acecfdaa19e975b8d54e941a37013a74ea6dd9e45e0140300b93cfa40",
+          "aclBefore": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)",
+          "aclAfter": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)"
+        },
+        {
+          "path": "Мango Проект/日本語 café/utf8-bom-crlf.txt",
+          "cycles": 20,
+          "bytes": 48,
+          "sha256": "4ac97290ee0446f71cbe1cd92e6d5507150a511bc5d311d2ccd2b9029125f19d",
+          "aclBefore": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)",
+          "aclAfter": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)"
+        },
+        {
+          "path": "Мango Проект/日本語 café/utf16le-bom.txt",
+          "cycles": 20,
+          "bytes": 64,
+          "sha256": "e076d22270edbb67d98d5faa15e0d1109ac2f2e9c47c4090026561cb9c93c982",
+          "aclBefore": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)",
+          "aclAfter": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)"
+        },
+        {
+          "path": "Mango Проект/日本語 café/bom.txt",
+          "cycles": 20,
+          "bytes": 18,
+          "sha256": "7d00111004b3faa8a6cb23f25bf6fecddb5e885636e3c3b6c8ba8a4d8c21bcf1",
+          "aclBefore": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)",
+          "aclAfter": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "name": "case_and_destination_collisions_preserve_files",
+      "status": "PASS",
+      "durationMs": 18,
+      "evidence": {
+        "collisions": 3,
+        "original": "source\n",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "D07",
+      "name": "review_diff_two_edits_create_auto_apply_undo",
+      "status": "PASS",
+      "durationMs": 833,
+      "evidence": {
+        "diffs": [
+          {
+            "before": "export const a = 1;\n",
+            "after": "export const a = 10;\n"
+          },
+          {
+            "before": "export const b = 2;\n",
+            "after": "export const b = 20;\n"
+          },
+          {
+            "before": "",
+            "after": "export const c = 30;\n"
+          }
+        ],
+        "reviewDenied": true,
+        "autoApplied": true,
+        "indexUnchanged": true
+      }
+    },
+    {
+      "id": "D07",
+      "name": "delete_rename_case_rename_diff_and_exact_undo",
+      "status": "PASS",
+      "durationMs": 1520,
+      "evidence": {
+        "operations": 3,
+        "exactNamesAndBytesRestored": true,
+        "indexUnchanged": true
+      }
+    },
+    {
+      "id": "D07",
+      "name": "review_explicit_confirmation_applies_only_selected_proposal",
+      "status": "PASS",
+      "durationMs": 52,
+      "evidence": {
+        "prompt": {
+          "message": "Применить показанное предложение: 1 файлов?",
+          "modal": true,
+          "items": [
+            "Применить"
+          ]
+        },
+        "confirmation": "Exact user-confirmation response supplied by native automation proxy",
+        "diskUnchanged": true
+      }
+    },
+    {
+      "id": "D08",
+      "name": "concurrent_edit_dirty_buffer_untracked_and_undo_conflict",
+      "status": "PASS",
+      "durationMs": 65,
+      "evidence": {
+        "concurrentApplyRejected": true,
+        "dirtyPreserved": true,
+        "undoConflictRejected": true,
+        "untrackedAndIndexUnchanged": true
+      }
+    },
+    {
+      "id": "D08",
+      "name": "concurrent_external_disk_write_is_not_overwritten",
+      "status": "PASS",
+      "durationMs": 11,
+      "evidence": {
+        "externalBytesPreserved": true
+      }
+    },
+    {
+      "id": "D08",
+      "name": "prescribed_dirty_fixture_preserves_staged_index_disk_buffer_and_untracked",
+      "status": "PASS",
+      "durationMs": 104,
+      "evidence": {
+        "fixtureSha256": "2eafac4718a4ffa7b619ea77a353afad672a15bab93aba03358a2c97ced4d9d9",
+        "buffer": "unsaved user edit\r\n",
+        "disk": "user disk edit\r\n",
+        "staged": "staged version\r\n",
+        "indexUnchanged": true
+      }
+    },
+    {
+      "id": "D08",
+      "name": "windows_explicit_acl_survives_delete_undo",
+      "status": "PASS",
+      "durationMs": 1584,
+      "evidence": {
+        "before": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:PAI(A;;0x1301bf;;;AU)(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1200a9;;;BU)",
+        "after": "O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:PAI(A;;0x1301bf;;;AU)(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1200a9;;;BU)",
+        "bytes": "3af4d8f3cb17ded7aca1d7fab6a4ec7923a3585a5f196daa76f0bf6a16c8fc12"
+      }
+    },
+    {
+      "id": "D08",
+      "name": "concurrent_permissions_change_blocks_delete",
+      "status": "PASS",
+      "durationMs": 890,
+      "evidence": {
+        "concurrentAclPreserved": true
+      }
+    },
+    {
+      "id": "D08",
+      "name": "second_file_denied_real_windows_lock_and_recovery",
+      "status": "PASS",
+      "durationMs": 1925,
+      "evidence": {
+        "failure": "Редактор отклонил изменение. Проверьте журнал восстановления; не повторяйте автоматически",
+        "partialBefore": [
+          "first.txt",
+          "locked.txt"
+        ],
+        "journalBefore": "recovery_required",
+        "journalAfter": "recovered",
+        "confirmation": "Automated exact recovery dialog response",
+        "indexUnchanged": true
+      }
+    },
+    {
+      "id": "D04",
+      "name": "git_diff_search_terminal_commands",
+      "status": "PASS",
+      "durationMs": 1008,
+      "evidence": {
+        "gitDiff": "diff --git a/index.txt b/index.txt\nindex d3029c2..07698ff 100644\n--- a/index.txt\n+++ b/index.txt\n@@ -1 +1 @@\n-index original\n+index changed\n",
+        "search": true,
+        "nativeTerminal": true,
+        "keyboard": "NOT TESTED"
+      }
+    },
+    {
+      "id": "D17",
+      "name": "typescript_python_builtin_language_features",
+      "status": "PASS",
+      "durationMs": 574,
+      "evidence": {
+        "components": [
+          {
+            "id": "mango.mango-assistant",
+            "version": "0.1.3",
+            "license": "MIT",
+            "active": true
+          },
+          {
+            "id": "vscode.typescript-language-features",
+            "version": "10.0.0",
+            "license": "MIT",
+            "active": true
+          },
+          {
+            "id": "vscode.typescript",
+            "version": "10.0.0",
+            "license": "MIT",
+            "active": true
+          },
+          {
+            "id": "vscode.python",
+            "version": "10.0.0",
+            "license": "MIT",
+            "active": true
+          },
+          {
+            "id": "vscode.git",
+            "version": "10.0.0",
+            "license": "MIT",
+            "active": true
+          }
+        ],
+        "typescriptErrors": [
+          {
+            "message": "Type 'number' is not assignable to type 'string'.",
+            "code": 2322
+          }
+        ],
+        "python": "Built-in syntax/language identification only; no Python LSP or debugger claimed"
+      }
+    }
+  ],
+  "mangoVersion": "0.1.4",
+  "extensionSha256": "acc253b27322b1b108df8dc26f34974d120960e5151b99c4e4ca484ab1b2da2d",
+  "completedAt": "2026-12-02T13:53:09.838Z",
+  "status": "PASS"
+}

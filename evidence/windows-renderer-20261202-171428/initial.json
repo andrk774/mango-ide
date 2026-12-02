@@ -1,0 +1,31 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T12:14:41.247Z",
+  "apiRequests": 0,
+  "status": "CRASH_REQUESTED",
+  "scope": "Own loopback CDP browser, exact workbench target, actual renderer crash and normal native reopen",
+  "document": {
+    "dirty": true,
+    "bufferSha256": "dc69949f0ee4c753657407d1e6c950ec033c767930c82ae0924ae781c5559139",
+    "diskSha256": "8f8b09d784ffe3ef8db065e2a66156d2b1a89b704de61f4649d494f1c056007e",
+    "backupSetting": "onExit"
+  },
+  "panel": {
+    "promptVisible": true,
+    "state": "Провайдер не настроен",
+    "errorVisible": false,
+    "brand": "mango●"
+  },
+  "target": {
+    "id": "BDE4A1B1D6A32A24A567EF2339422CFB",
+    "type": "page",
+    "url": "vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-renderer-20261202-171428/app/resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+  },
+  "screenshot": "initial-window.png",
+  "crashRequestedAt": "2026-12-02T12:14:50.917Z",
+  "crashEvent": "Inspector.targetCrashed",
+  "crashCommandResult": {
+    "awaitingNativeDialog": true
+  },
+  "completedAt": "2026-12-02T12:14:54.929Z"
+}

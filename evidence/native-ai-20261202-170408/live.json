@@ -1,0 +1,2497 @@
+{
+  "startedAt": "2026-12-02T12:04:12.435Z",
+  "phase": "live",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+  "version": "1.148.0-dev",
+  "results": [
+    {
+      "name": "typescript-auto_outcome",
+      "status": "PASS",
+      "outcome": {
+        "status": "verified",
+        "reason": "model_completed",
+        "text": "Готово.\n\nИзменение внесено в `total.ts`: функция теперь удваивает значение, комментарий сохранён.  \nПроверка прошла успешно: тест `double` выполнен без ошибок.\n\nКлючевой файл:\n- `total.ts` — строка 1: сохранён комментарий\n- `total.ts` — строка 2: `return value * 2;`",
+        "summary": {
+          "proposed": [
+            "bdde885e-39bf-4fc5-ad8c-7edc1ac3171b"
+          ],
+          "applied": [
+            "bdde885e-39bf-4fc5-ad8c-7edc1ac3171b"
+          ],
+          "checks": [
+            {
+              "phase": "baseline",
+              "revision": 0,
+              "result": {
+                "passed": false,
+                "exitCode": 1,
+                "reason": "exit",
+                "log": "✖ double (1.097139ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 88.074802\n\n✖ failing tests:\n\ntest at test_total.ts:4:1\n✖ double (1.097139ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1 !== 4\n  \n      at TestContext.<anonymous> (file:///work/test_total.ts:4:27)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1,\n    expected: 4,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+                "truncated": false,
+                "durationMs": 513,
+                "snapshotSha256": "d05393db5e47799f8ce743bd2dc7f33b54ed63c235119e4c37cace5292d07b3e",
+                "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+                "command": [
+                  "node",
+                  "--test",
+                  "test_total.ts"
+                ]
+              },
+              "fingerprint": "d05393db5e47799f8ce743bd2dc7f33b54ed63c235119e4c37cace5292d07b3e",
+              "current": true
+            },
+            {
+              "phase": "after_apply",
+              "revision": 1,
+              "result": {
+                "passed": true,
+                "exitCode": 0,
+                "reason": "exit",
+                "log": "✔ double (0.413975ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 73.459146\n",
+                "truncated": false,
+                "durationMs": 448,
+                "snapshotSha256": "186d1910f62615ec01cec0ad91e4a1065dd54a1ed92fb631c8ed7c89b4747c56",
+                "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+                "command": [
+                  "node",
+                  "--test",
+                  "test_total.ts"
+                ]
+              },
+              "fingerprint": "186d1910f62615ec01cec0ad91e4a1065dd54a1ed92fb631c8ed7c89b4747c56",
+              "current": true
+            }
+          ],
+          "toolErrors": [],
+          "modelCalls": 2
+        },
+        "usage": {
+          "prompt_tokens": 1825,
+          "completion_tokens": 86,
+          "total_tokens": 1911,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "providerRequestId": "req_e7ec6f84256e4e2999adb0f19dcf4c07",
+        "budget": {
+          "sessionId": "openai-acceptance",
+          "limit": 1,
+          "spent": 0.17530875000000004,
+          "reserved": 0,
+          "pending": null,
+          "unknown": false,
+          "events": [
+            {
+              "type": "model.reserved",
+              "requestId": "79e36ed9-1355-47c3-9a14-cf5152bf2cb2",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:06.036Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "79e36ed9-1355-47c3-9a14-cf5152bf2cb2",
+              "costUsd": 0.00047775,
+              "time": "2026-12-02T08:25:07.792Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6cd40e42-19c6-4f61-93ee-cdaa5cbf2011",
+              "ceilingUsd": 0.02430075,
+              "time": "2026-12-02T08:25:07.805Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6cd40e42-19c6-4f61-93ee-cdaa5cbf2011",
+              "costUsd": 0.00122625,
+              "time": "2026-12-02T08:25:09.756Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "9d8f65ac-dac8-43ad-a978-fd9510f44c32",
+              "ceilingUsd": 0.02865375,
+              "time": "2026-12-02T08:25:09.778Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "9d8f65ac-dac8-43ad-a978-fd9510f44c32",
+              "costUsd": 0.0023595,
+              "time": "2026-12-02T08:25:11.799Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "2cd7084c-1879-4b6c-9ec8-e4b07be7b5ea",
+              "ceilingUsd": 0.029553,
+              "time": "2026-12-02T08:25:11.812Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "2cd7084c-1879-4b6c-9ec8-e4b07be7b5ea",
+              "costUsd": 0.001869,
+              "time": "2026-12-02T08:25:12.874Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "99b23a84-78b0-4f71-a70d-bf3c9770b56d",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:13.799Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "99b23a84-78b0-4f71-a70d-bf3c9770b56d",
+              "costUsd": 0.00091875,
+              "time": "2026-12-02T08:25:15.810Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "b4a98f8e-317a-488d-984a-13a97e5dee8c",
+              "ceilingUsd": 0.0258915,
+              "time": "2026-12-02T08:25:15.892Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "b4a98f8e-317a-488d-984a-13a97e5dee8c",
+              "costUsd": 0.00124275,
+              "time": "2026-12-02T08:25:17.643Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "42b4f82b-6b44-4d94-9285-06af74672407",
+              "ceilingUsd": 0.0288915,
+              "time": "2026-12-02T08:25:17.699Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "42b4f82b-6b44-4d94-9285-06af74672407",
+              "costUsd": 0.002256,
+              "time": "2026-12-02T08:25:19.459Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "613c9cd4-9360-4a50-8ece-141d6966572b",
+              "ceilingUsd": 0.02970675,
+              "time": "2026-12-02T08:25:19.479Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "613c9cd4-9360-4a50-8ece-141d6966572b",
+              "costUsd": 0.00181425,
+              "time": "2026-12-02T08:25:20.405Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "17e103f2-b56b-4fef-8b74-2e02791eb9db",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:21.341Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "17e103f2-b56b-4fef-8b74-2e02791eb9db",
+              "costUsd": 0.00047775,
+              "time": "2026-12-02T08:25:22.208Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "eb169ef8-8359-4ab3-946a-756e3cd72243",
+              "ceilingUsd": 0.02430075,
+              "time": "2026-12-02T08:25:22.253Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "eb169ef8-8359-4ab3-946a-756e3cd72243",
+              "costUsd": 0.00122625,
+              "time": "2026-12-02T08:25:23.821Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "53676069-080a-4f25-bbdb-21a8ea385466",
+              "ceilingUsd": 0.02865375,
+              "time": "2026-12-02T08:25:23.932Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "53676069-080a-4f25-bbdb-21a8ea385466",
+              "costUsd": 0.0023325,
+              "time": "2026-12-02T08:25:25.906Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "28e73f92-4f0e-4b98-9e78-00bd81a5a47a",
+              "ceilingUsd": 0.0295125,
+              "time": "2026-12-02T08:25:25.963Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "28e73f92-4f0e-4b98-9e78-00bd81a5a47a",
+              "costUsd": 0.001854,
+              "time": "2026-12-02T08:25:26.908Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e82c005a-1949-4fe1-8f6b-bdeef2e1ec50",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:27.961Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e82c005a-1949-4fe1-8f6b-bdeef2e1ec50",
+              "costUsd": 0.00059775,
+              "time": "2026-12-02T08:25:28.958Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "8d7f8c9a-a34f-4ad2-95cb-2b2f295d5933",
+              "ceilingUsd": 0.02472975,
+              "time": "2026-12-02T08:25:28.973Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "8d7f8c9a-a34f-4ad2-95cb-2b2f295d5933",
+              "costUsd": 0.0009825,
+              "time": "2026-12-02T08:25:30.370Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "497c715b-3a41-442e-83a4-0ceb3a9caab8",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:30.392Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "497c715b-3a41-442e-83a4-0ceb3a9caab8",
+              "costUsd": 0.00145725,
+              "time": "2026-12-02T08:25:31.647Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6c6aaad3-9ffb-4dd6-bbcc-37a852925b96",
+              "ceilingUsd": 0.02824875,
+              "time": "2026-12-02T08:25:31.659Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6c6aaad3-9ffb-4dd6-bbcc-37a852925b96",
+              "costUsd": 0.0023205,
+              "time": "2026-12-02T08:25:33.415Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "250b785a-dacd-4fe0-8224-8c137849081c",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:34.407Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "250b785a-dacd-4fe0-8224-8c137849081c",
+              "costUsd": 0.00045375,
+              "time": "2026-12-02T08:25:35.511Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a9ba8237-35bf-4fdc-9cd8-c1b6700d6cb9",
+              "ceilingUsd": 0.02424075,
+              "time": "2026-12-02T08:25:35.528Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a9ba8237-35bf-4fdc-9cd8-c1b6700d6cb9",
+              "costUsd": 0.00093,
+              "time": "2026-12-02T08:25:36.690Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a1d5deba-3f02-4736-b7d0-654a7c9f52cf",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:36.706Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a1d5deba-3f02-4736-b7d0-654a7c9f52cf",
+              "costUsd": 0.0014355,
+              "time": "2026-12-02T08:25:37.909Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "02879e44-9283-42ca-b689-5117a0f7e5ed",
+              "ceilingUsd": 0.02824875,
+              "time": "2026-12-02T08:25:37.923Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "02879e44-9283-42ca-b689-5117a0f7e5ed",
+              "costUsd": 0.00190725,
+              "time": "2026-12-02T08:25:39.444Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "0f662c68-1a9c-4287-9552-303eef0d087b",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:40.425Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "0f662c68-1a9c-4287-9552-303eef0d087b",
+              "costUsd": 0.00059775,
+              "time": "2026-12-02T08:25:41.287Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "92895dcc-eea1-40f2-9684-21f29e12fb22",
+              "ceilingUsd": 0.02472975,
+              "time": "2026-12-02T08:25:41.309Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "92895dcc-eea1-40f2-9684-21f29e12fb22",
+              "costUsd": 0.0009825,
+              "time": "2026-12-02T08:25:42.532Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "545d67e4-507a-4bcf-9d17-4147e1183cbe",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:42.545Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "545d67e4-507a-4bcf-9d17-4147e1183cbe",
+              "costUsd": 0.00247875,
+              "time": "2026-12-02T08:25:44.941Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4ec8102a-a147-4aae-9a14-ebd801e0cd16",
+              "ceilingUsd": 0.028542,
+              "time": "2026-12-02T08:25:44.950Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4ec8102a-a147-4aae-9a14-ebd801e0cd16",
+              "costUsd": 0.00203475,
+              "time": "2026-12-02T08:25:46.530Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "019c9509-7b35-4b39-bd48-eefdfa6bbef6",
+              "ceilingUsd": 0.030333,
+              "time": "2026-12-02T09:16:40.350Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "019c9509-7b35-4b39-bd48-eefdfa6bbef6",
+              "costUsd": 0.00259725,
+              "time": "2026-12-02T09:16:42.634Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "536ab3e4-ea3e-48a4-bf23-8a5a82c09db1",
+              "ceilingUsd": 0.03157275,
+              "time": "2026-12-02T09:16:42.668Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "536ab3e4-ea3e-48a4-bf23-8a5a82c09db1",
+              "costUsd": 0.00356925,
+              "time": "2026-12-02T09:16:45.071Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cd8037b0-023e-40dc-8b05-8a00ac3d7a8b",
+              "ceilingUsd": 0.0324795,
+              "time": "2026-12-02T09:16:45.084Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cd8037b0-023e-40dc-8b05-8a00ac3d7a8b",
+              "costUsd": 0.0029715,
+              "time": "2026-12-02T09:16:46.276Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "854d0dca-2d3b-4a76-9695-f1974e16c844",
+              "ceilingUsd": 0.03408,
+              "time": "2026-12-02T09:16:47.040Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "854d0dca-2d3b-4a76-9695-f1974e16c844",
+              "costUsd": 0.00390825,
+              "time": "2026-12-02T09:16:48.829Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d065a948-4be7-43c7-81cd-4810150aa3bc",
+              "ceilingUsd": 0.0303315,
+              "time": "2026-12-02T09:16:50.398Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d065a948-4be7-43c7-81cd-4810150aa3bc",
+              "costUsd": 0.00259725,
+              "time": "2026-12-02T09:16:51.680Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4c41b84a-8c96-42bf-8383-16e075ed5ab4",
+              "ceilingUsd": 0.03157125,
+              "time": "2026-12-02T09:16:51.692Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4c41b84a-8c96-42bf-8383-16e075ed5ab4",
+              "costUsd": 0.00340275,
+              "time": "2026-12-02T09:16:53.954Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "2346bb1c-5a50-4064-8576-7ac8f2c953d0",
+              "ceilingUsd": 0.032382,
+              "time": "2026-12-02T09:16:53.973Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "2346bb1c-5a50-4064-8576-7ac8f2c953d0",
+              "costUsd": 0.00294375,
+              "time": "2026-12-02T09:16:54.931Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "8e220e2f-c5cd-4aa5-b8f3-843cb4bea8b4",
+              "ceilingUsd": 0.036303,
+              "time": "2026-12-02T09:16:55.848Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "8e220e2f-c5cd-4aa5-b8f3-843cb4bea8b4",
+              "costUsd": 0.00473175,
+              "time": "2026-12-02T09:16:57.921Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cda55e4c-fbf3-4e18-bda3-5b1609ed3920",
+              "ceilingUsd": 0.03033075,
+              "time": "2026-12-02T09:16:59.396Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cda55e4c-fbf3-4e18-bda3-5b1609ed3920",
+              "costUsd": 0.00236775,
+              "time": "2026-12-02T09:17:00.260Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4bbcb53c-21a5-4759-ae28-92a0d2e76d45",
+              "ceilingUsd": 0.03062625,
+              "time": "2026-12-02T09:17:00.287Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4bbcb53c-21a5-4759-ae28-92a0d2e76d45",
+              "costUsd": 0.00263925,
+              "time": "2026-12-02T09:17:01.490Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "f7d09f96-f29a-4a8a-af31-ef1a87fe1ea3",
+              "ceilingUsd": 0.031866,
+              "time": "2026-12-02T09:17:01.500Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "f7d09f96-f29a-4a8a-af31-ef1a87fe1ea3",
+              "costUsd": 0.00286875,
+              "time": "2026-12-02T09:17:02.740Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ef549bc2-091f-4260-8138-d3b99bece033",
+              "ceilingUsd": 0.0326325,
+              "time": "2026-12-02T09:17:02.752Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ef549bc2-091f-4260-8138-d3b99bece033",
+              "costUsd": 0.00365025,
+              "time": "2026-12-02T09:17:05.001Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "375d82d1-c598-49ab-bac8-d6bbbff9e449",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:06.753Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "375d82d1-c598-49ab-bac8-d6bbbff9e449",
+              "costUsd": 0.00225525,
+              "time": "2026-12-02T09:17:08.166Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "c48f7ab2-e036-4672-af95-edf30cce6099",
+              "ceilingUsd": 0.03098025,
+              "time": "2026-12-02T09:17:08.184Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "c48f7ab2-e036-4672-af95-edf30cce6099",
+              "costUsd": 0.00279,
+              "time": "2026-12-02T09:17:09.962Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3157597a-c147-4a18-87c6-0d4ed7c787de",
+              "ceilingUsd": 0.0317685,
+              "time": "2026-12-02T09:17:09.969Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3157597a-c147-4a18-87c6-0d4ed7c787de",
+              "costUsd": 0.002382,
+              "time": "2026-12-02T09:17:11.025Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "1fa19408-73e8-46e5-8ee7-7d8b8c1817be",
+              "ceilingUsd": 0.033234,
+              "time": "2026-12-02T09:17:11.954Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "1fa19408-73e8-46e5-8ee7-7d8b8c1817be",
+              "costUsd": 0.00336825,
+              "time": "2026-12-02T09:17:13.643Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "48b02cb4-0d5b-41c2-b702-4b62c41d8d61",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:15.425Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "48b02cb4-0d5b-41c2-b702-4b62c41d8d61",
+              "costUsd": 0.00242175,
+              "time": "2026-12-02T09:17:17.190Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a65c0d34-ca25-47d7-ae97-d78275860c42",
+              "ceilingUsd": 0.03066525,
+              "time": "2026-12-02T09:17:17.202Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a65c0d34-ca25-47d7-ae97-d78275860c42",
+              "costUsd": 0.0021645,
+              "time": "2026-12-02T09:17:18.082Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a8d6f9ee-2a8c-4961-8e9d-681f6c79312d",
+              "ceilingUsd": 0.03212625,
+              "time": "2026-12-02T09:17:18.953Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a8d6f9ee-2a8c-4961-8e9d-681f6c79312d",
+              "costUsd": 0.00296475,
+              "time": "2026-12-02T09:17:20.787Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "662a723c-04ef-4298-abf0-944085dd5b76",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:22.570Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "662a723c-04ef-4298-abf0-944085dd5b76",
+              "costUsd": 0.00203475,
+              "time": "2026-12-02T09:17:23.689Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "78b5aa50-2027-4dbb-8a03-1bf56df5c0eb",
+              "ceilingUsd": 0.03076575,
+              "time": "2026-12-02T09:17:23.700Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "78b5aa50-2027-4dbb-8a03-1bf56df5c0eb",
+              "costUsd": 0.00254175,
+              "time": "2026-12-02T09:17:25.095Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d6bf8858-72d2-4c5b-a9ee-4b581faac251",
+              "ceilingUsd": 0.03137625,
+              "time": "2026-12-02T09:17:25.105Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d6bf8858-72d2-4c5b-a9ee-4b581faac251",
+              "costUsd": 0.00231,
+              "time": "2026-12-02T09:17:26.216Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ff9e5f2c-7898-4f90-a320-d2ab5ce27d8c",
+              "ceilingUsd": 0.03283725,
+              "time": "2026-12-02T09:17:27.096Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ff9e5f2c-7898-4f90-a320-d2ab5ce27d8c",
+              "costUsd": 0.003072,
+              "time": "2026-12-02T09:17:28.577Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cb0c6512-be44-4799-865b-cc0cf9b96315",
+              "ceilingUsd": 0.03109425,
+              "time": "2026-12-02T09:18:48.437Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cb0c6512-be44-4799-865b-cc0cf9b96315",
+              "costUsd": 0.0034185,
+              "time": "2026-12-02T09:18:51.058Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e3aac052-96be-4f02-bbdb-05e017e3bf04",
+              "ceilingUsd": 0.03345375,
+              "time": "2026-12-02T09:18:51.871Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e3aac052-96be-4f02-bbdb-05e017e3bf04",
+              "costUsd": 0.00369975,
+              "time": "2026-12-02T09:18:53.618Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e89c77ee-c8b2-49ef-9cd6-7d3a283c8a97",
+              "ceilingUsd": 0.0310965,
+              "time": "2026-12-02T09:18:55.201Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e89c77ee-c8b2-49ef-9cd6-7d3a283c8a97",
+              "costUsd": 0.003387,
+              "time": "2026-12-02T09:18:57.208Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "48e9ebcf-c3e5-41dc-9835-a9dbb9fbe948",
+              "ceilingUsd": 0.033405,
+              "time": "2026-12-02T09:18:57.995Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "48e9ebcf-c3e5-41dc-9835-a9dbb9fbe948",
+              "costUsd": 0.00379725,
+              "time": "2026-12-02T09:18:59.708Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "7141a3a2-c40a-4a55-9130-37fbb15f83d3",
+              "ceilingUsd": 0.03109575,
+              "time": "2026-12-02T09:19:01.274Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "7141a3a2-c40a-4a55-9130-37fbb15f83d3",
+              "costUsd": 0.0026985,
+              "time": "2026-12-02T09:19:02.268Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "75e5ad41-854f-42e2-8a74-2517a56984ed",
+              "ceilingUsd": 0.0323355,
+              "time": "2026-12-02T09:19:02.279Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "75e5ad41-854f-42e2-8a74-2517a56984ed",
+              "costUsd": 0.00327,
+              "time": "2026-12-02T09:19:03.886Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "f108d464-8fc4-49db-8631-3539f4801fee",
+              "ceilingUsd": 0.033972,
+              "time": "2026-12-02T09:19:04.642Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "f108d464-8fc4-49db-8631-3539f4801fee",
+              "costUsd": 0.0036705,
+              "time": "2026-12-02T09:19:06.192Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "033a8a83-f42e-4208-8d75-d4809ca8051e",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:08.018Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "033a8a83-f42e-4208-8d75-d4809ca8051e",
+              "costUsd": 0.0023655,
+              "time": "2026-12-02T09:19:09.804Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "0a18b5c9-4167-4b25-b757-337aed7f556a",
+              "ceilingUsd": 0.032127,
+              "time": "2026-12-02T09:19:10.743Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "0a18b5c9-4167-4b25-b757-337aed7f556a",
+              "costUsd": 0.00278925,
+              "time": "2026-12-02T09:19:12.424Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "7933cd72-d265-4348-b2e2-1642afc91fbd",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:14.215Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "7933cd72-d265-4348-b2e2-1642afc91fbd",
+              "costUsd": 0.002361,
+              "time": "2026-12-02T09:19:15.729Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "950be3d7-7a51-42f0-8f9e-4fd8b9e655b2",
+              "ceilingUsd": 0.032118,
+              "time": "2026-12-02T09:19:16.637Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "950be3d7-7a51-42f0-8f9e-4fd8b9e655b2",
+              "costUsd": 0.0028905,
+              "time": "2026-12-02T09:19:18.335Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cacab820-df12-48df-9ed2-2ee3011066ed",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:20.107Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cacab820-df12-48df-9ed2-2ee3011066ed",
+              "costUsd": 0.002136,
+              "time": "2026-12-02T09:19:21.274Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "c54a9669-0118-4ebc-bf40-4529f8b3a98e",
+              "ceilingUsd": 0.03152925,
+              "time": "2026-12-02T09:19:21.289Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "c54a9669-0118-4ebc-bf40-4529f8b3a98e",
+              "costUsd": 0.002643,
+              "time": "2026-12-02T09:19:22.871Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4bb87929-e84b-4d56-b1f8-ee159267dc63",
+              "ceilingUsd": 0.033333,
+              "time": "2026-12-02T09:19:23.841Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4bb87929-e84b-4d56-b1f8-ee159267dc63",
+              "costUsd": 0.003165,
+              "time": "2026-12-02T09:19:25.828Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "80d7c5a6-8abd-4fe6-9a09-110fc75ebf9e",
+              "ceilingUsd": 0.02625975,
+              "time": "2026-12-02T09:32:37.271Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "80d7c5a6-8abd-4fe6-9a09-110fc75ebf9e",
+              "costUsd": 0.00154725,
+              "time": "2026-12-02T09:32:39.635Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "90ffcaba-42a1-412e-878a-f33ce228ae5f",
+              "ceilingUsd": 0.027498,
+              "time": "2026-12-02T09:32:40.388Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "90ffcaba-42a1-412e-878a-f33ce228ae5f",
+              "costUsd": 0.00168075,
+              "time": "2026-12-02T09:32:41.718Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5fd8248a-2a5d-4233-aa2f-6474d276d9b5",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T09:32:43.385Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5fd8248a-2a5d-4233-aa2f-6474d276d9b5",
+              "costUsd": 0.00157875,
+              "time": "2026-12-02T09:32:44.939Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "221b8f7a-4189-485c-84f9-dac735692430",
+              "ceilingUsd": 0.02739975,
+              "time": "2026-12-02T09:32:45.830Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "221b8f7a-4189-485c-84f9-dac735692430",
+              "costUsd": 0.00157125,
+              "time": "2026-12-02T09:32:47.233Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3a0f4f58-40fe-4bfc-899c-6c420256aa18",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T09:32:47.800Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3a0f4f58-40fe-4bfc-899c-6c420256aa18",
+              "costUsd": 0.00104775,
+              "time": "2026-12-02T09:32:49.262Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "73b9004c-2354-4809-ba2c-9ba5a85e7bc5",
+              "ceilingUsd": 0.02526075,
+              "time": "2026-12-02T09:32:49.280Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "73b9004c-2354-4809-ba2c-9ba5a85e7bc5",
+              "costUsd": 0.000885,
+              "time": "2026-12-02T09:32:50.183Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ab8b269d-d3f2-44bc-beda-6b7298b82630",
+              "ceilingUsd": 0.02592075,
+              "time": "2026-12-02T09:32:51.462Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ab8b269d-d3f2-44bc-beda-6b7298b82630",
+              "costUsd": 0.001269,
+              "time": "2026-12-02T09:32:52.616Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "431d2b86-36b2-4311-8f72-0b401205cbfa",
+              "ceilingUsd": 0.0262605,
+              "time": "2026-12-02T09:33:49.098Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "431d2b86-36b2-4311-8f72-0b401205cbfa",
+              "costUsd": 0.001671,
+              "time": "2026-12-02T09:33:51.479Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "84ca08b1-633a-4bf9-a536-ab86730b4bb3",
+              "ceilingUsd": 0.02757825,
+              "time": "2026-12-02T09:33:52.220Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "84ca08b1-633a-4bf9-a536-ab86730b4bb3",
+              "costUsd": 0.001704,
+              "time": "2026-12-02T09:33:53.292Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "da18bca9-604a-41bc-b08e-5ceabe955c85",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T09:33:54.882Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "da18bca9-604a-41bc-b08e-5ceabe955c85",
+              "costUsd": 0.001476,
+              "time": "2026-12-02T09:33:56.648Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "1a6fa320-9b9e-43de-9d3d-368dc5e5b900",
+              "ceilingUsd": 0.027369,
+              "time": "2026-12-02T09:33:57.562Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "1a6fa320-9b9e-43de-9d3d-368dc5e5b900",
+              "costUsd": 0.001485,
+              "time": "2026-12-02T09:33:58.670Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6b8eb6ff-d89c-444d-8f3c-09bb2067bf35",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T09:33:59.284Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6b8eb6ff-d89c-444d-8f3c-09bb2067bf35",
+              "costUsd": 0.0010305,
+              "time": "2026-12-02T09:34:00.602Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5e670738-38e2-4a9f-8abc-c4b1f8c25fba",
+              "ceilingUsd": 0.0252525,
+              "time": "2026-12-02T09:34:00.610Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5e670738-38e2-4a9f-8abc-c4b1f8c25fba",
+              "costUsd": 0.00102825,
+              "time": "2026-12-02T09:34:02.275Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "572dc02b-887f-48f4-9dda-972a9acb3cf5",
+              "ceilingUsd": 0.02592075,
+              "time": "2026-12-02T09:34:03.699Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "572dc02b-887f-48f4-9dda-972a9acb3cf5",
+              "costUsd": 0.00126975,
+              "time": "2026-12-02T09:34:04.910Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "450b3aee-2557-4472-8c40-424b8a933d47",
+              "ceilingUsd": 0.02626125,
+              "time": "2026-12-02T12:00:24.273Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "450b3aee-2557-4472-8c40-424b8a933d47",
+              "costUsd": 0.00161925,
+              "time": "2026-12-02T12:00:27.396Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d3b671e2-36f4-4cfe-8730-305fa547f617",
+              "ceilingUsd": 0.02754075,
+              "time": "2026-12-02T12:00:28.245Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d3b671e2-36f4-4cfe-8730-305fa547f617",
+              "costUsd": 0.0016875,
+              "time": "2026-12-02T12:00:29.996Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4ca00553-54a4-436d-af88-9f80e8fdf683",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T12:00:31.952Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4ca00553-54a4-436d-af88-9f80e8fdf683",
+              "costUsd": 0.001497,
+              "time": "2026-12-02T12:00:33.656Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "bafb4764-9a74-4ca4-a39a-1257e82e52d1",
+              "ceilingUsd": 0.0273675,
+              "time": "2026-12-02T12:00:34.903Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "bafb4764-9a74-4ca4-a39a-1257e82e52d1",
+              "costUsd": 0.00158175,
+              "time": "2026-12-02T12:00:36.240Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3efd7a7e-914a-4ed9-8b10-41ca1410777a",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T12:00:36.842Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3efd7a7e-914a-4ed9-8b10-41ca1410777a",
+              "costUsd": 0.00104175,
+              "time": "2026-12-02T12:00:38.273Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5a55d1c8-4920-438b-96e8-a6615389873e",
+              "ceilingUsd": 0.02526675,
+              "time": "2026-12-02T12:00:38.285Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5a55d1c8-4920-438b-96e8-a6615389873e",
+              "costUsd": 0.0009225,
+              "time": "2026-12-02T12:00:39.473Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5d6ed7a4-8796-4311-b4ed-e78ad097875e",
+              "ceilingUsd": 0.0259215,
+              "time": "2026-12-02T12:00:41.843Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5d6ed7a4-8796-4311-b4ed-e78ad097875e",
+              "costUsd": 0.00126075,
+              "time": "2026-12-02T12:00:43.519Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "20898d4a-1329-4ada-a4dc-e5a99f119893",
+              "ceilingUsd": 0.0262605,
+              "time": "2026-12-02T12:04:14.494Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "20898d4a-1329-4ada-a4dc-e5a99f119893",
+              "costUsd": 0.00162075,
+              "time": "2026-12-02T12:04:16.995Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4a8a5c03-9d9e-43f3-94bc-41aeb1a8a244",
+              "ceilingUsd": 0.02750925,
+              "time": "2026-12-02T12:04:17.811Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4a8a5c03-9d9e-43f3-94bc-41aeb1a8a244",
+              "costUsd": 0.00175575,
+              "time": "2026-12-02T12:04:19.482Z"
+            }
+          ]
+        },
+        "model": "gpt-5.4-mini",
+        "steps": 2,
+        "engine": "mango-bounded-core"
+      }
+    },
+    {
+      "name": "typescript-auto_dirty_context_sent",
+      "status": "PASS"
+    },
+    {
+      "name": "typescript-auto_rendered_webview_outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "typescript-auto_apply_preserves_unsaved_disk",
+      "status": "PASS"
+    },
+    {
+      "name": "typescript-auto_undo_restores_dirty_buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "python-auto_outcome",
+      "status": "PASS",
+      "outcome": {
+        "status": "verified",
+        "reason": "model_completed",
+        "text": "Готово.\n\nИзменение в `total.py:1-3`:\n- функция `total` теперь удваивает значение: `return value * 2`\n- пользовательский комментарий сохранён\n\nПроверка прошла:\n- `python -m unittest -v` — OK\n\nСсылки:\n- `total.py:1-3`\n- `test_total.py:1-6`",
+        "summary": {
+          "proposed": [
+            "493dc9c7-4d04-421a-8ecf-979a40063b70"
+          ],
+          "applied": [
+            "493dc9c7-4d04-421a-8ecf-979a40063b70"
+          ],
+          "checks": [
+            {
+              "phase": "baseline",
+              "revision": 0,
+              "result": {
+                "passed": false,
+                "exitCode": 1,
+                "reason": "exit",
+                "log": "test_double (test_total.TotalTest.test_double) ... FAIL\n\n======================================================================\nFAIL: test_double (test_total.TotalTest.test_double)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_total.py\", line 5, in test_double\n    self.assertEqual(total(2), 4)\nAssertionError: 1 != 4\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (failures=1)\n",
+                "truncated": false,
+                "durationMs": 583,
+                "snapshotSha256": "ff1cc664dd27e04f27bea10f6bceba07ba237c2ad179474c8f03c418dbdde7d5",
+                "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+                "command": [
+                  "python",
+                  "-m",
+                  "unittest",
+                  "-v"
+                ]
+              },
+              "fingerprint": "ff1cc664dd27e04f27bea10f6bceba07ba237c2ad179474c8f03c418dbdde7d5",
+              "current": true
+            },
+            {
+              "phase": "after_apply",
+              "revision": 1,
+              "result": {
+                "passed": true,
+                "exitCode": 0,
+                "reason": "exit",
+                "log": "test_double (test_total.TotalTest.test_double) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+                "truncated": false,
+                "durationMs": 583,
+                "snapshotSha256": "5f26039f7af6d092be5c9ea4446f20ef88c8cffe7ce8594a2432003485754bbf",
+                "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+                "command": [
+                  "python",
+                  "-m",
+                  "unittest",
+                  "-v"
+                ]
+              },
+              "fingerprint": "5f26039f7af6d092be5c9ea4446f20ef88c8cffe7ce8594a2432003485754bbf",
+              "current": true
+            }
+          ],
+          "toolErrors": [],
+          "modelCalls": 2
+        },
+        "usage": {
+          "prompt_tokens": 1633,
+          "completion_tokens": 87,
+          "total_tokens": 1720,
+          "prompt_tokens_details": {
+            "cached_tokens": 1024,
+            "audio_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "audio_tokens": 0,
+            "accepted_prediction_tokens": 0,
+            "rejected_prediction_tokens": 0
+          }
+        },
+        "providerRequestId": "req_2973e57da681407fb93d12dea8e45b06",
+        "budget": {
+          "sessionId": "openai-acceptance",
+          "limit": 1,
+          "spent": 0.17844150000000006,
+          "reserved": 0,
+          "pending": null,
+          "unknown": false,
+          "events": [
+            {
+              "type": "model.reserved",
+              "requestId": "79e36ed9-1355-47c3-9a14-cf5152bf2cb2",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:06.036Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "79e36ed9-1355-47c3-9a14-cf5152bf2cb2",
+              "costUsd": 0.00047775,
+              "time": "2026-12-02T08:25:07.792Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6cd40e42-19c6-4f61-93ee-cdaa5cbf2011",
+              "ceilingUsd": 0.02430075,
+              "time": "2026-12-02T08:25:07.805Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6cd40e42-19c6-4f61-93ee-cdaa5cbf2011",
+              "costUsd": 0.00122625,
+              "time": "2026-12-02T08:25:09.756Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "9d8f65ac-dac8-43ad-a978-fd9510f44c32",
+              "ceilingUsd": 0.02865375,
+              "time": "2026-12-02T08:25:09.778Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "9d8f65ac-dac8-43ad-a978-fd9510f44c32",
+              "costUsd": 0.0023595,
+              "time": "2026-12-02T08:25:11.799Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "2cd7084c-1879-4b6c-9ec8-e4b07be7b5ea",
+              "ceilingUsd": 0.029553,
+              "time": "2026-12-02T08:25:11.812Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "2cd7084c-1879-4b6c-9ec8-e4b07be7b5ea",
+              "costUsd": 0.001869,
+              "time": "2026-12-02T08:25:12.874Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "99b23a84-78b0-4f71-a70d-bf3c9770b56d",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:13.799Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "99b23a84-78b0-4f71-a70d-bf3c9770b56d",
+              "costUsd": 0.00091875,
+              "time": "2026-12-02T08:25:15.810Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "b4a98f8e-317a-488d-984a-13a97e5dee8c",
+              "ceilingUsd": 0.0258915,
+              "time": "2026-12-02T08:25:15.892Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "b4a98f8e-317a-488d-984a-13a97e5dee8c",
+              "costUsd": 0.00124275,
+              "time": "2026-12-02T08:25:17.643Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "42b4f82b-6b44-4d94-9285-06af74672407",
+              "ceilingUsd": 0.0288915,
+              "time": "2026-12-02T08:25:17.699Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "42b4f82b-6b44-4d94-9285-06af74672407",
+              "costUsd": 0.002256,
+              "time": "2026-12-02T08:25:19.459Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "613c9cd4-9360-4a50-8ece-141d6966572b",
+              "ceilingUsd": 0.02970675,
+              "time": "2026-12-02T08:25:19.479Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "613c9cd4-9360-4a50-8ece-141d6966572b",
+              "costUsd": 0.00181425,
+              "time": "2026-12-02T08:25:20.405Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "17e103f2-b56b-4fef-8b74-2e02791eb9db",
+              "ceilingUsd": 0.02400525,
+              "time": "2026-12-02T08:25:21.341Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "17e103f2-b56b-4fef-8b74-2e02791eb9db",
+              "costUsd": 0.00047775,
+              "time": "2026-12-02T08:25:22.208Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "eb169ef8-8359-4ab3-946a-756e3cd72243",
+              "ceilingUsd": 0.02430075,
+              "time": "2026-12-02T08:25:22.253Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "eb169ef8-8359-4ab3-946a-756e3cd72243",
+              "costUsd": 0.00122625,
+              "time": "2026-12-02T08:25:23.821Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "53676069-080a-4f25-bbdb-21a8ea385466",
+              "ceilingUsd": 0.02865375,
+              "time": "2026-12-02T08:25:23.932Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "53676069-080a-4f25-bbdb-21a8ea385466",
+              "costUsd": 0.0023325,
+              "time": "2026-12-02T08:25:25.906Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "28e73f92-4f0e-4b98-9e78-00bd81a5a47a",
+              "ceilingUsd": 0.0295125,
+              "time": "2026-12-02T08:25:25.963Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "28e73f92-4f0e-4b98-9e78-00bd81a5a47a",
+              "costUsd": 0.001854,
+              "time": "2026-12-02T08:25:26.908Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e82c005a-1949-4fe1-8f6b-bdeef2e1ec50",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:27.961Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e82c005a-1949-4fe1-8f6b-bdeef2e1ec50",
+              "costUsd": 0.00059775,
+              "time": "2026-12-02T08:25:28.958Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "8d7f8c9a-a34f-4ad2-95cb-2b2f295d5933",
+              "ceilingUsd": 0.02472975,
+              "time": "2026-12-02T08:25:28.973Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "8d7f8c9a-a34f-4ad2-95cb-2b2f295d5933",
+              "costUsd": 0.0009825,
+              "time": "2026-12-02T08:25:30.370Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "497c715b-3a41-442e-83a4-0ceb3a9caab8",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:30.392Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "497c715b-3a41-442e-83a4-0ceb3a9caab8",
+              "costUsd": 0.00145725,
+              "time": "2026-12-02T08:25:31.647Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6c6aaad3-9ffb-4dd6-bbcc-37a852925b96",
+              "ceilingUsd": 0.02824875,
+              "time": "2026-12-02T08:25:31.659Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6c6aaad3-9ffb-4dd6-bbcc-37a852925b96",
+              "costUsd": 0.0023205,
+              "time": "2026-12-02T08:25:33.415Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "250b785a-dacd-4fe0-8224-8c137849081c",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:34.407Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "250b785a-dacd-4fe0-8224-8c137849081c",
+              "costUsd": 0.00045375,
+              "time": "2026-12-02T08:25:35.511Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a9ba8237-35bf-4fdc-9cd8-c1b6700d6cb9",
+              "ceilingUsd": 0.02424075,
+              "time": "2026-12-02T08:25:35.528Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a9ba8237-35bf-4fdc-9cd8-c1b6700d6cb9",
+              "costUsd": 0.00093,
+              "time": "2026-12-02T08:25:36.690Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a1d5deba-3f02-4736-b7d0-654a7c9f52cf",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:36.706Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a1d5deba-3f02-4736-b7d0-654a7c9f52cf",
+              "costUsd": 0.0014355,
+              "time": "2026-12-02T08:25:37.909Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "02879e44-9283-42ca-b689-5117a0f7e5ed",
+              "ceilingUsd": 0.02824875,
+              "time": "2026-12-02T08:25:37.923Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "02879e44-9283-42ca-b689-5117a0f7e5ed",
+              "costUsd": 0.00190725,
+              "time": "2026-12-02T08:25:39.444Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "0f662c68-1a9c-4287-9552-303eef0d087b",
+              "ceilingUsd": 0.023958,
+              "time": "2026-12-02T08:25:40.425Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "0f662c68-1a9c-4287-9552-303eef0d087b",
+              "costUsd": 0.00059775,
+              "time": "2026-12-02T08:25:41.287Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "92895dcc-eea1-40f2-9684-21f29e12fb22",
+              "ceilingUsd": 0.02472975,
+              "time": "2026-12-02T08:25:41.309Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "92895dcc-eea1-40f2-9684-21f29e12fb22",
+              "costUsd": 0.0009825,
+              "time": "2026-12-02T08:25:42.532Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "545d67e4-507a-4bcf-9d17-4147e1183cbe",
+              "ceilingUsd": 0.027288,
+              "time": "2026-12-02T08:25:42.545Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "545d67e4-507a-4bcf-9d17-4147e1183cbe",
+              "costUsd": 0.00247875,
+              "time": "2026-12-02T08:25:44.941Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4ec8102a-a147-4aae-9a14-ebd801e0cd16",
+              "ceilingUsd": 0.028542,
+              "time": "2026-12-02T08:25:44.950Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4ec8102a-a147-4aae-9a14-ebd801e0cd16",
+              "costUsd": 0.00203475,
+              "time": "2026-12-02T08:25:46.530Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "019c9509-7b35-4b39-bd48-eefdfa6bbef6",
+              "ceilingUsd": 0.030333,
+              "time": "2026-12-02T09:16:40.350Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "019c9509-7b35-4b39-bd48-eefdfa6bbef6",
+              "costUsd": 0.00259725,
+              "time": "2026-12-02T09:16:42.634Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "536ab3e4-ea3e-48a4-bf23-8a5a82c09db1",
+              "ceilingUsd": 0.03157275,
+              "time": "2026-12-02T09:16:42.668Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "536ab3e4-ea3e-48a4-bf23-8a5a82c09db1",
+              "costUsd": 0.00356925,
+              "time": "2026-12-02T09:16:45.071Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cd8037b0-023e-40dc-8b05-8a00ac3d7a8b",
+              "ceilingUsd": 0.0324795,
+              "time": "2026-12-02T09:16:45.084Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cd8037b0-023e-40dc-8b05-8a00ac3d7a8b",
+              "costUsd": 0.0029715,
+              "time": "2026-12-02T09:16:46.276Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "854d0dca-2d3b-4a76-9695-f1974e16c844",
+              "ceilingUsd": 0.03408,
+              "time": "2026-12-02T09:16:47.040Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "854d0dca-2d3b-4a76-9695-f1974e16c844",
+              "costUsd": 0.00390825,
+              "time": "2026-12-02T09:16:48.829Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d065a948-4be7-43c7-81cd-4810150aa3bc",
+              "ceilingUsd": 0.0303315,
+              "time": "2026-12-02T09:16:50.398Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d065a948-4be7-43c7-81cd-4810150aa3bc",
+              "costUsd": 0.00259725,
+              "time": "2026-12-02T09:16:51.680Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4c41b84a-8c96-42bf-8383-16e075ed5ab4",
+              "ceilingUsd": 0.03157125,
+              "time": "2026-12-02T09:16:51.692Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4c41b84a-8c96-42bf-8383-16e075ed5ab4",
+              "costUsd": 0.00340275,
+              "time": "2026-12-02T09:16:53.954Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "2346bb1c-5a50-4064-8576-7ac8f2c953d0",
+              "ceilingUsd": 0.032382,
+              "time": "2026-12-02T09:16:53.973Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "2346bb1c-5a50-4064-8576-7ac8f2c953d0",
+              "costUsd": 0.00294375,
+              "time": "2026-12-02T09:16:54.931Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "8e220e2f-c5cd-4aa5-b8f3-843cb4bea8b4",
+              "ceilingUsd": 0.036303,
+              "time": "2026-12-02T09:16:55.848Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "8e220e2f-c5cd-4aa5-b8f3-843cb4bea8b4",
+              "costUsd": 0.00473175,
+              "time": "2026-12-02T09:16:57.921Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cda55e4c-fbf3-4e18-bda3-5b1609ed3920",
+              "ceilingUsd": 0.03033075,
+              "time": "2026-12-02T09:16:59.396Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cda55e4c-fbf3-4e18-bda3-5b1609ed3920",
+              "costUsd": 0.00236775,
+              "time": "2026-12-02T09:17:00.260Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4bbcb53c-21a5-4759-ae28-92a0d2e76d45",
+              "ceilingUsd": 0.03062625,
+              "time": "2026-12-02T09:17:00.287Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4bbcb53c-21a5-4759-ae28-92a0d2e76d45",
+              "costUsd": 0.00263925,
+              "time": "2026-12-02T09:17:01.490Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "f7d09f96-f29a-4a8a-af31-ef1a87fe1ea3",
+              "ceilingUsd": 0.031866,
+              "time": "2026-12-02T09:17:01.500Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "f7d09f96-f29a-4a8a-af31-ef1a87fe1ea3",
+              "costUsd": 0.00286875,
+              "time": "2026-12-02T09:17:02.740Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ef549bc2-091f-4260-8138-d3b99bece033",
+              "ceilingUsd": 0.0326325,
+              "time": "2026-12-02T09:17:02.752Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ef549bc2-091f-4260-8138-d3b99bece033",
+              "costUsd": 0.00365025,
+              "time": "2026-12-02T09:17:05.001Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "375d82d1-c598-49ab-bac8-d6bbbff9e449",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:06.753Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "375d82d1-c598-49ab-bac8-d6bbbff9e449",
+              "costUsd": 0.00225525,
+              "time": "2026-12-02T09:17:08.166Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "c48f7ab2-e036-4672-af95-edf30cce6099",
+              "ceilingUsd": 0.03098025,
+              "time": "2026-12-02T09:17:08.184Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "c48f7ab2-e036-4672-af95-edf30cce6099",
+              "costUsd": 0.00279,
+              "time": "2026-12-02T09:17:09.962Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3157597a-c147-4a18-87c6-0d4ed7c787de",
+              "ceilingUsd": 0.0317685,
+              "time": "2026-12-02T09:17:09.969Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3157597a-c147-4a18-87c6-0d4ed7c787de",
+              "costUsd": 0.002382,
+              "time": "2026-12-02T09:17:11.025Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "1fa19408-73e8-46e5-8ee7-7d8b8c1817be",
+              "ceilingUsd": 0.033234,
+              "time": "2026-12-02T09:17:11.954Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "1fa19408-73e8-46e5-8ee7-7d8b8c1817be",
+              "costUsd": 0.00336825,
+              "time": "2026-12-02T09:17:13.643Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "48b02cb4-0d5b-41c2-b702-4b62c41d8d61",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:15.425Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "48b02cb4-0d5b-41c2-b702-4b62c41d8d61",
+              "costUsd": 0.00242175,
+              "time": "2026-12-02T09:17:17.190Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a65c0d34-ca25-47d7-ae97-d78275860c42",
+              "ceilingUsd": 0.03066525,
+              "time": "2026-12-02T09:17:17.202Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a65c0d34-ca25-47d7-ae97-d78275860c42",
+              "costUsd": 0.0021645,
+              "time": "2026-12-02T09:17:18.082Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "a8d6f9ee-2a8c-4961-8e9d-681f6c79312d",
+              "ceilingUsd": 0.03212625,
+              "time": "2026-12-02T09:17:18.953Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "a8d6f9ee-2a8c-4961-8e9d-681f6c79312d",
+              "costUsd": 0.00296475,
+              "time": "2026-12-02T09:17:20.787Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "662a723c-04ef-4298-abf0-944085dd5b76",
+              "ceilingUsd": 0.02955075,
+              "time": "2026-12-02T09:17:22.570Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "662a723c-04ef-4298-abf0-944085dd5b76",
+              "costUsd": 0.00203475,
+              "time": "2026-12-02T09:17:23.689Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "78b5aa50-2027-4dbb-8a03-1bf56df5c0eb",
+              "ceilingUsd": 0.03076575,
+              "time": "2026-12-02T09:17:23.700Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "78b5aa50-2027-4dbb-8a03-1bf56df5c0eb",
+              "costUsd": 0.00254175,
+              "time": "2026-12-02T09:17:25.095Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d6bf8858-72d2-4c5b-a9ee-4b581faac251",
+              "ceilingUsd": 0.03137625,
+              "time": "2026-12-02T09:17:25.105Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d6bf8858-72d2-4c5b-a9ee-4b581faac251",
+              "costUsd": 0.00231,
+              "time": "2026-12-02T09:17:26.216Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ff9e5f2c-7898-4f90-a320-d2ab5ce27d8c",
+              "ceilingUsd": 0.03283725,
+              "time": "2026-12-02T09:17:27.096Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ff9e5f2c-7898-4f90-a320-d2ab5ce27d8c",
+              "costUsd": 0.003072,
+              "time": "2026-12-02T09:17:28.577Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cb0c6512-be44-4799-865b-cc0cf9b96315",
+              "ceilingUsd": 0.03109425,
+              "time": "2026-12-02T09:18:48.437Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cb0c6512-be44-4799-865b-cc0cf9b96315",
+              "costUsd": 0.0034185,
+              "time": "2026-12-02T09:18:51.058Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e3aac052-96be-4f02-bbdb-05e017e3bf04",
+              "ceilingUsd": 0.03345375,
+              "time": "2026-12-02T09:18:51.871Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e3aac052-96be-4f02-bbdb-05e017e3bf04",
+              "costUsd": 0.00369975,
+              "time": "2026-12-02T09:18:53.618Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "e89c77ee-c8b2-49ef-9cd6-7d3a283c8a97",
+              "ceilingUsd": 0.0310965,
+              "time": "2026-12-02T09:18:55.201Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "e89c77ee-c8b2-49ef-9cd6-7d3a283c8a97",
+              "costUsd": 0.003387,
+              "time": "2026-12-02T09:18:57.208Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "48e9ebcf-c3e5-41dc-9835-a9dbb9fbe948",
+              "ceilingUsd": 0.033405,
+              "time": "2026-12-02T09:18:57.995Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "48e9ebcf-c3e5-41dc-9835-a9dbb9fbe948",
+              "costUsd": 0.00379725,
+              "time": "2026-12-02T09:18:59.708Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "7141a3a2-c40a-4a55-9130-37fbb15f83d3",
+              "ceilingUsd": 0.03109575,
+              "time": "2026-12-02T09:19:01.274Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "7141a3a2-c40a-4a55-9130-37fbb15f83d3",
+              "costUsd": 0.0026985,
+              "time": "2026-12-02T09:19:02.268Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "75e5ad41-854f-42e2-8a74-2517a56984ed",
+              "ceilingUsd": 0.0323355,
+              "time": "2026-12-02T09:19:02.279Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "75e5ad41-854f-42e2-8a74-2517a56984ed",
+              "costUsd": 0.00327,
+              "time": "2026-12-02T09:19:03.886Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "f108d464-8fc4-49db-8631-3539f4801fee",
+              "ceilingUsd": 0.033972,
+              "time": "2026-12-02T09:19:04.642Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "f108d464-8fc4-49db-8631-3539f4801fee",
+              "costUsd": 0.0036705,
+              "time": "2026-12-02T09:19:06.192Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "033a8a83-f42e-4208-8d75-d4809ca8051e",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:08.018Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "033a8a83-f42e-4208-8d75-d4809ca8051e",
+              "costUsd": 0.0023655,
+              "time": "2026-12-02T09:19:09.804Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "0a18b5c9-4167-4b25-b757-337aed7f556a",
+              "ceilingUsd": 0.032127,
+              "time": "2026-12-02T09:19:10.743Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "0a18b5c9-4167-4b25-b757-337aed7f556a",
+              "costUsd": 0.00278925,
+              "time": "2026-12-02T09:19:12.424Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "7933cd72-d265-4348-b2e2-1642afc91fbd",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:14.215Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "7933cd72-d265-4348-b2e2-1642afc91fbd",
+              "costUsd": 0.002361,
+              "time": "2026-12-02T09:19:15.729Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "950be3d7-7a51-42f0-8f9e-4fd8b9e655b2",
+              "ceilingUsd": 0.032118,
+              "time": "2026-12-02T09:19:16.637Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "950be3d7-7a51-42f0-8f9e-4fd8b9e655b2",
+              "costUsd": 0.0028905,
+              "time": "2026-12-02T09:19:18.335Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "cacab820-df12-48df-9ed2-2ee3011066ed",
+              "ceilingUsd": 0.03031425,
+              "time": "2026-12-02T09:19:20.107Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "cacab820-df12-48df-9ed2-2ee3011066ed",
+              "costUsd": 0.002136,
+              "time": "2026-12-02T09:19:21.274Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "c54a9669-0118-4ebc-bf40-4529f8b3a98e",
+              "ceilingUsd": 0.03152925,
+              "time": "2026-12-02T09:19:21.289Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "c54a9669-0118-4ebc-bf40-4529f8b3a98e",
+              "costUsd": 0.002643,
+              "time": "2026-12-02T09:19:22.871Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4bb87929-e84b-4d56-b1f8-ee159267dc63",
+              "ceilingUsd": 0.033333,
+              "time": "2026-12-02T09:19:23.841Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4bb87929-e84b-4d56-b1f8-ee159267dc63",
+              "costUsd": 0.003165,
+              "time": "2026-12-02T09:19:25.828Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "80d7c5a6-8abd-4fe6-9a09-110fc75ebf9e",
+              "ceilingUsd": 0.02625975,
+              "time": "2026-12-02T09:32:37.271Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "80d7c5a6-8abd-4fe6-9a09-110fc75ebf9e",
+              "costUsd": 0.00154725,
+              "time": "2026-12-02T09:32:39.635Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "90ffcaba-42a1-412e-878a-f33ce228ae5f",
+              "ceilingUsd": 0.027498,
+              "time": "2026-12-02T09:32:40.388Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "90ffcaba-42a1-412e-878a-f33ce228ae5f",
+              "costUsd": 0.00168075,
+              "time": "2026-12-02T09:32:41.718Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5fd8248a-2a5d-4233-aa2f-6474d276d9b5",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T09:32:43.385Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5fd8248a-2a5d-4233-aa2f-6474d276d9b5",
+              "costUsd": 0.00157875,
+              "time": "2026-12-02T09:32:44.939Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "221b8f7a-4189-485c-84f9-dac735692430",
+              "ceilingUsd": 0.02739975,
+              "time": "2026-12-02T09:32:45.830Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "221b8f7a-4189-485c-84f9-dac735692430",
+              "costUsd": 0.00157125,
+              "time": "2026-12-02T09:32:47.233Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3a0f4f58-40fe-4bfc-899c-6c420256aa18",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T09:32:47.800Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3a0f4f58-40fe-4bfc-899c-6c420256aa18",
+              "costUsd": 0.00104775,
+              "time": "2026-12-02T09:32:49.262Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "73b9004c-2354-4809-ba2c-9ba5a85e7bc5",
+              "ceilingUsd": 0.02526075,
+              "time": "2026-12-02T09:32:49.280Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "73b9004c-2354-4809-ba2c-9ba5a85e7bc5",
+              "costUsd": 0.000885,
+              "time": "2026-12-02T09:32:50.183Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "ab8b269d-d3f2-44bc-beda-6b7298b82630",
+              "ceilingUsd": 0.02592075,
+              "time": "2026-12-02T09:32:51.462Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "ab8b269d-d3f2-44bc-beda-6b7298b82630",
+              "costUsd": 0.001269,
+              "time": "2026-12-02T09:32:52.616Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "431d2b86-36b2-4311-8f72-0b401205cbfa",
+              "ceilingUsd": 0.0262605,
+              "time": "2026-12-02T09:33:49.098Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "431d2b86-36b2-4311-8f72-0b401205cbfa",
+              "costUsd": 0.001671,
+              "time": "2026-12-02T09:33:51.479Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "84ca08b1-633a-4bf9-a536-ab86730b4bb3",
+              "ceilingUsd": 0.02757825,
+              "time": "2026-12-02T09:33:52.220Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "84ca08b1-633a-4bf9-a536-ab86730b4bb3",
+              "costUsd": 0.001704,
+              "time": "2026-12-02T09:33:53.292Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "da18bca9-604a-41bc-b08e-5ceabe955c85",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T09:33:54.882Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "da18bca9-604a-41bc-b08e-5ceabe955c85",
+              "costUsd": 0.001476,
+              "time": "2026-12-02T09:33:56.648Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "1a6fa320-9b9e-43de-9d3d-368dc5e5b900",
+              "ceilingUsd": 0.027369,
+              "time": "2026-12-02T09:33:57.562Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "1a6fa320-9b9e-43de-9d3d-368dc5e5b900",
+              "costUsd": 0.001485,
+              "time": "2026-12-02T09:33:58.670Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "6b8eb6ff-d89c-444d-8f3c-09bb2067bf35",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T09:33:59.284Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "6b8eb6ff-d89c-444d-8f3c-09bb2067bf35",
+              "costUsd": 0.0010305,
+              "time": "2026-12-02T09:34:00.602Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5e670738-38e2-4a9f-8abc-c4b1f8c25fba",
+              "ceilingUsd": 0.0252525,
+              "time": "2026-12-02T09:34:00.610Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5e670738-38e2-4a9f-8abc-c4b1f8c25fba",
+              "costUsd": 0.00102825,
+              "time": "2026-12-02T09:34:02.275Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "572dc02b-887f-48f4-9dda-972a9acb3cf5",
+              "ceilingUsd": 0.02592075,
+              "time": "2026-12-02T09:34:03.699Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "572dc02b-887f-48f4-9dda-972a9acb3cf5",
+              "costUsd": 0.00126975,
+              "time": "2026-12-02T09:34:04.910Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "450b3aee-2557-4472-8c40-424b8a933d47",
+              "ceilingUsd": 0.02626125,
+              "time": "2026-12-02T12:00:24.273Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "450b3aee-2557-4472-8c40-424b8a933d47",
+              "costUsd": 0.00161925,
+              "time": "2026-12-02T12:00:27.396Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "d3b671e2-36f4-4cfe-8730-305fa547f617",
+              "ceilingUsd": 0.02754075,
+              "time": "2026-12-02T12:00:28.245Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "d3b671e2-36f4-4cfe-8730-305fa547f617",
+              "costUsd": 0.0016875,
+              "time": "2026-12-02T12:00:29.996Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4ca00553-54a4-436d-af88-9f80e8fdf683",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T12:00:31.952Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4ca00553-54a4-436d-af88-9f80e8fdf683",
+              "costUsd": 0.001497,
+              "time": "2026-12-02T12:00:33.656Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "bafb4764-9a74-4ca4-a39a-1257e82e52d1",
+              "ceilingUsd": 0.0273675,
+              "time": "2026-12-02T12:00:34.903Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "bafb4764-9a74-4ca4-a39a-1257e82e52d1",
+              "costUsd": 0.00158175,
+              "time": "2026-12-02T12:00:36.240Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "3efd7a7e-914a-4ed9-8b10-41ca1410777a",
+              "ceilingUsd": 0.02477175,
+              "time": "2026-12-02T12:00:36.842Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "3efd7a7e-914a-4ed9-8b10-41ca1410777a",
+              "costUsd": 0.00104175,
+              "time": "2026-12-02T12:00:38.273Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5a55d1c8-4920-438b-96e8-a6615389873e",
+              "ceilingUsd": 0.02526675,
+              "time": "2026-12-02T12:00:38.285Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5a55d1c8-4920-438b-96e8-a6615389873e",
+              "costUsd": 0.0009225,
+              "time": "2026-12-02T12:00:39.473Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5d6ed7a4-8796-4311-b4ed-e78ad097875e",
+              "ceilingUsd": 0.0259215,
+              "time": "2026-12-02T12:00:41.843Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5d6ed7a4-8796-4311-b4ed-e78ad097875e",
+              "costUsd": 0.00126075,
+              "time": "2026-12-02T12:00:43.519Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "20898d4a-1329-4ada-a4dc-e5a99f119893",
+              "ceilingUsd": 0.0262605,
+              "time": "2026-12-02T12:04:14.494Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "20898d4a-1329-4ada-a4dc-e5a99f119893",
+              "costUsd": 0.00162075,
+              "time": "2026-12-02T12:04:16.995Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "4a8a5c03-9d9e-43f3-94bc-41aeb1a8a244",
+              "ceilingUsd": 0.02750925,
+              "time": "2026-12-02T12:04:17.811Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "4a8a5c03-9d9e-43f3-94bc-41aeb1a8a244",
+              "costUsd": 0.00175575,
+              "time": "2026-12-02T12:04:19.482Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "5a6ab0e5-fae5-4078-81dd-d373073c7c83",
+              "ceilingUsd": 0.026046,
+              "time": "2026-12-02T12:04:21.004Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "5a6ab0e5-fae5-4078-81dd-d373073c7c83",
+              "costUsd": 0.0015165,
+              "time": "2026-12-02T12:04:23.064Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "206509c9-f606-439c-acb4-72beef7bbbdf",
+              "ceilingUsd": 0.027396,
+              "time": "2026-12-02T12:04:23.998Z"
+            },
+            {
+              "type": "model.settled",
+              "requestId": "206509c9-f606-439c-acb4-72beef7bbbdf",
+              "costUsd": 0.00161625,
+              "time": "2026-12-02T12:04:25.386Z"
+            }
+          ]
+        },
+        "model": "gpt-5.4-mini",
+        "steps": 2,
+        "engine": "mango-bounded-core"
+      }
+    },
+    {
+      "name": "python-auto_dirty_context_sent",
+      "status": "PASS"
+    },
+    {
+      "name": "python-auto_rendered_webview_outcome",
+      "status": "PASS"
+    },
+    {
+      "name": "python-auto_apply_preserves_unsaved_disk",
+      "status": "PASS"
+    },
+    {
+      "name": "python-auto_undo_restores_dirty_buffer",
+      "status": "PASS"
+    },
+    {
+      "name": "live_review_requires_user_confirmation",
+      "status": "PASS"
+    },
+    {
+      "name": "review_state_rendered_in_webview",
+      "status": "PASS"
+    },
+    {
+      "name": "live_response_stop_prevents_late_edits_with_known_cost",
+      "status": "PASS"
+    },
+    {
+      "name": "native_stop_rejects_late_synthetic_response",
+      "status": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "case": "typescript-auto",
+      "at": "2026-12-02T12:04:14.521Z",
+      "contextSha256": "2f6d376659b588f1ea0b1a54c54365189ffca5f5676e624db565909a04e6aa28",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 89,
+      "responseBytes": 41288,
+      "requestId": "req_fef6a723bca84ad3a7fd05b3e514dfd2",
+      "usage": {
+        "prompt_tokens": 1315,
+        "completion_tokens": 141,
+        "total_tokens": 1456,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00162075,
+      "textEvents": 1
+    },
+    {
+      "case": "typescript-auto",
+      "at": "2026-12-02T12:04:17.815Z",
+      "contextSha256": "eaf8fb6b39605a72342c216f80ab4a78a42d307503d8e54bcf407ef5f58d11af",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 56,
+      "responseBytes": 26181,
+      "requestId": "req_e7ec6f84256e4e2999adb0f19dcf4c07",
+      "usage": {
+        "prompt_tokens": 1825,
+        "completion_tokens": 86,
+        "total_tokens": 1911,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00175575,
+      "textEvents": 8
+    },
+    {
+      "case": "python-auto",
+      "at": "2026-12-02T12:04:21.007Z",
+      "contextSha256": "05d3644fa4a462f7069c80927d077eab1ac35aaae6a634d23fd348c3921d77e7",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 85,
+      "responseBytes": 42913,
+      "requestId": "req_673af8baff134160a758e801b1aceb32",
+      "usage": {
+        "prompt_tokens": 1146,
+        "completion_tokens": 146,
+        "total_tokens": 1292,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.0015165,
+      "textEvents": 1
+    },
+    {
+      "case": "python-auto",
+      "at": "2026-12-02T12:04:24.003Z",
+      "contextSha256": "6157debe955a796f5d3766070a03b17b8a932e3d186bc467f6bb28cf668da02a",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 63,
+      "responseBytes": 26372,
+      "requestId": "req_2973e57da681407fb93d12dea8e45b06",
+      "usage": {
+        "prompt_tokens": 1633,
+        "completion_tokens": 87,
+        "total_tokens": 1720,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00161625,
+      "textEvents": 12
+    },
+    {
+      "case": "python-review",
+      "at": "2026-12-02T12:04:25.993Z",
+      "contextSha256": "97ad0435f18f6bc007551eb2d880f3ee533841168632bccf54963d5f056aa5a5",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 65,
+      "responseBytes": 32071,
+      "requestId": "req_c6b7a2fa4c5f45d09a9e0a4a2f78be80",
+      "usage": {
+        "prompt_tokens": 813,
+        "completion_tokens": 102,
+        "total_tokens": 915,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00106875,
+      "textEvents": 0
+    },
+    {
+      "case": "python-review",
+      "at": "2026-12-02T12:04:27.383Z",
+      "contextSha256": "db83b2a33b286bc79774abf734b341658b64379a37363fb8b62f4a8c3510982b",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 38,
+      "responseBytes": 14439,
+      "requestId": "req_e44d5a89336c47479a30d45a5b583f8c",
+      "usage": {
+        "prompt_tokens": 955,
+        "completion_tokens": 47,
+        "total_tokens": 1002,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00092775,
+      "textEvents": 3
+    },
+    {
+      "case": "python-live-stop",
+      "at": "2026-12-02T12:04:29.791Z",
+      "contextSha256": "102ce9b903c2fdefa8d85b9a19f7ba0736a690cb868dd20c9fb73f3afb1661c9",
+      "excludedMarkerAbsent": true,
+      "dirtyMarkerPresent": true,
+      "httpStatus": 200,
+      "responseChunks": 58,
+      "responseBytes": 30654,
+      "requestId": "req_0bc48db121f0494dad9f7e94f57daea2",
+      "usage": {
+        "prompt_tokens": 1127,
+        "completion_tokens": 99,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "estimatedCostUsd": 0.00129075,
+      "textEvents": 0
+    }
+  ],
+  "scope": "Actual packaged Assistant, real documents and webview DOM; live provider for TS/Python Auto, Python Review, and Stop immediately after a real response with known usage. In-flight Stop and interruption recovery are explicitly synthetic; no unknown-charge paid interruption is induced.",
+  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app\\extensions\\mango",
+  "webview": {
+    "actualPackagedRenderer": true,
+    "observedDomSnapshots": 178,
+    "lastState": "Инструмент: run_project_check",
+    "lastOutcome": ""
+  },
+  "budget": {
+    "spent": 0.18172875000000008,
+    "limit": 1,
+    "unknown": false
+  },
+  "syntheticRestartCheckpoint": true,
+  "completedAt": "2026-12-02T12:04:31.191Z"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "status":  "PASS",
+    "startedAt":  "2026-12-02T12:40:58.4775953Z",
+    "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+    "version":  "0.1.3",
+    "zipSha256":  "01248ab022a5755a4bfadca9d56c2b83edfcdc4b8b60268b618c9421d149c39f",
+    "apiRequests":  0,
+    "scope":  "Mango regression, not a Codex fix: normal isolated portable app, 20 actual editor-tab/sidebar cycles, no global keyboard/mouse input; draft persistence observed separately",
+    "pid":  4208,
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-tab-cycles-20261202-174058\\app\\Mango IDE.exe",
+    "visiblePanel":  {
+                         "status":  "PASS",
+                         "passed":  20,
+                         "total":  20
+                     },
+    "draftObservation":  {
+                             "allCyclesRetained":  false,
+                             "firstLossCycle":  1,
+                             "retainedCycles":  0,
+                             "total":  20,
+                             "note":  "An unsent draft is observed separately; visibility PASS does not assert draft persistence."
+                         },
+    "exitCode":  0,
+    "completedAt":  "2026-12-02T12:41:25.6920061Z"
+}

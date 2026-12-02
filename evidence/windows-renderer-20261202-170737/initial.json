@@ -1,0 +1,9 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T12:07:52.195Z",
+  "apiRequests": 0,
+  "status": "FAIL",
+  "scope": "Own loopback CDP browser, exact workbench target, actual renderer crash and normal native reopen",
+  "error": "AssertionError [ERR_ASSERTION]: AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'c:\\\\dev\\\\mango-ide\\\\.runtime\\\\windows-renderer-20261202-170737\\\\project'\n- 'C:\\\\dev\\\\mango-ide\\\\.runtime\\\\windows-renderer-20261202-170737\\\\project'\n\n\tat exports.activate (c:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170737\\app\\data\\extensions\\mango-test.renderer-observer-0.0.1\\extension.js:11:10)\n\tat async ActivationOperation._activate (file:///c:/dev/mango-ide/.runtime/windows-renderer-20261202-170737/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///c:/dev/mango-ide/.runtime/windows-renderer-20261202-170737/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///c:/dev/mango-ide/.runtime/windows-renderer-20261202-170737/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)\n\n'FAIL' !== 'PASS'\n\n    at main (C:\\dev\\mango-ide\\scripts\\capture-renderer-recovery.cjs:18:117)",
+  "completedAt": "2026-12-02T12:07:55.218Z"
+}

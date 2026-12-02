@@ -1,0 +1,8 @@
+﻿{
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "exitCode":  0,
+    "checks":  10,
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+    "status":  "PASS",
+    "format":  "ZIP"
+}

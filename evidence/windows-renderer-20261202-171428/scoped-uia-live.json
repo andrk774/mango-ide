@@ -1,0 +1,50 @@
+﻿[
+    {
+        "processId":  40672,
+        "level":  "window",
+        "class":  "#32770",
+        "name":  "Mango IDE"
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.Image",
+        "level":  "descendant",
+        "class":  "Element",
+        "name":  "MainInstructionIcon"
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.Text",
+        "level":  "descendant",
+        "class":  "Element",
+        "name":  "The window terminated unexpectedly (reason: \u0027crashed\u0027, code: \u0027-2147483645\u0027)"
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.Text",
+        "level":  "descendant",
+        "class":  "Element",
+        "name":  "We are sorry for the inconvenience. You can reopen the window to continue where you left off."
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.CheckBox",
+        "level":  "descendant",
+        "class":  "CheckBoxGlyph",
+        "name":  "Don\u0027t restore editors"
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.Pane",
+        "level":  "descendant",
+        "class":  "CCPushButton",
+        "name":  "Reopen"
+    },
+    {
+        "processId":  40672,
+        "type":  "ControlType.Pane",
+        "level":  "descendant",
+        "class":  "CCPushButton",
+        "name":  "Close"
+    }
+]

@@ -1,0 +1,97 @@
+﻿{
+    "runId":  "windows-resilience-20261202-170257",
+    "startedAt":  "2026-12-02T12:02:57.0999067Z",
+    "apiRequests":  0,
+    "status":  "PASS",
+    "phases":  [
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\store.json",
+                       "phase":  "store",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  3,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\verify-storage.json",
+                       "phase":  "verify-storage",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\verify-session-only.json",
+                       "phase":  "verify-session-only",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  true,
+                       "exitCode":  1,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\crash-after-message.json",
+                       "phase":  "crash-after-message",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\restore-after-message.json",
+                       "phase":  "restore-after-message",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  true,
+                       "exitCode":  1,
+                       "checks":  0,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\crash-inflight.json",
+                       "phase":  "crash-inflight",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\restore-inflight.json",
+                       "phase":  "restore-inflight",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\stop.json",
+                       "phase":  "stop",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-170257\\vault-crash-state.json",
+                       "phase":  "vault-crash-state",
+                       "status":  "PASS"
+                   }
+               ],
+    "scope":  "Normal isolated final application. Synthetic-only transport. Actual Windows vault save/restart; storage API failure injected explicitly. Exact isolated process tree killed for crash probes.",
+    "format":  "EXE",
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "product":  {
+                    "mangoVersion":  "0.1.3",
+                    "commit":  "661626d0e72f97806550790a98fb87116c9db825"
+                },
+    "profileScan":  {
+                        "encodings":  [
+                                          "UTF-8",
+                                          "UTF-16LE"
+                                      ],
+                        "plaintextMatches":  0,
+                        "files":  292
+                    },
+    "completedAt":  "2026-12-02T12:03:39.4716485Z"
+}

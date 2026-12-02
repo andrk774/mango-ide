@@ -1,0 +1,34 @@
+Cloning into 'source-014d'...
+Note: switching to 'f3cfee7d12ffccb68dee353e7c467a7751a5f67e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at f3cfee7 Make native secret storage patches safe to reapply
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64
+(node:3076) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64-prepare-deb
+[13:35:53] 'vscode-linux-x64-prepare-deb' errored after 1.45 min
+[13:35:53] Error: Request https://api.github.com/repos/microsoft/vscode-linux-build-agent/releases/assets/354882747 failed with status code: 403
+    at download (file:///work/mango-build/source-014d/vendor/code-oss/build/lib/download.ts:34:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async fetchUrl (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/debian/install-sysroot.ts:86:36)
+    at async getVSCodeSysroot (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/debian/install-sysroot.ts:143:2)
+    at async getDependencies (file:///work/mango-build/source-014d/vendor/code-oss/build/linux/dependencies-generator.ts:71:25)
+    at async file:///work/mango-build/source-014d/vendor/code-oss/build/gulpfile.vscode.linux.ts:46:24
+    at async _execute (file:///work/mango-build/source-014d/vendor/code-oss/build/lib/gulp/task.ts:99:2)
+    at async result (file:///work/mango-build/source-014d/vendor/code-oss/build/lib/gulp/task.ts:55:4)
+[ELIFECYCLE] Command failed with exit code 1.

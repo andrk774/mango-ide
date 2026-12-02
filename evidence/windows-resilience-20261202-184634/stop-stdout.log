@@ -1,0 +1,9 @@
+
+[main 2026-12-02T13:48:16.123Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-resilience-20261202-184634\app\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-resilience-20261202-184634\app\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T13:48:16.140Z] StorageMainService: creating application shared storage
+[main 2026-12-02T13:48:16.209Z] [shared storage] Creating shared storage database at 'c:\dev\mango-ide\.runtime\windows-resilience-20261202-184634\app\data\shared-data\sharedStorage\state.vscdb' (wasCreated: false)
+[main 2026-12-02T13:48:16.210Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\windows-resilience-20261202-184634\app\data\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T13:48:16.221Z] [shared storage] Fallback application storage initialized with 53 items
+[main 2026-12-02T13:48:16.223Z] update#setState disabled
+[main 2026-12-02T13:48:16.223Z] update#ctor - updates are disabled as there is no update URL
+[main 2026-12-02T13:48:20.782Z] Extension host with pid 45960 exited with code: 0, signal: unknown.

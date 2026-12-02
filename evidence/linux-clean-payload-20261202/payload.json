@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "tarFiles": 50751303,
+  "debFiles": 50751303,
+  "debOmittedDevelopmentDotfiles": [
+    "resources/app/extensions/debug-auto-launch/.vscode/launch.json",
+    "resources/app/extensions/git/node_modules/@vscode/fs-copyfile/.gitattributes",
+    "resources/app/extensions/terminal-suggest/.gitignore",
+    "resources/app/extensions/tunnel-forwarding/.vscode/launch.json"
+  ],
+  "criticalFilesIdenticalToTestedStage": [
+    "mango-ide",
+    "resources/app/extensions/mango/secret-store.js"
+  ],
+  "workbenchComparison": {
+    "previousProductDate": "2026-12-02T18:19:58+05:00",
+    "productDate": "2026-12-02T19:01:58+05:00",
+    "onlyExactEmbeddedProductDateChanged": true,
+    "previousSha256": "638fdb9b46a0cc3125a84a31cb901c9f0aea6279fe6fa27fcdeeb98fec156a92",
+    "sha256": "91d899b0715aa5c89902fb316fcbb8a143bc1ea15b314e30a3a96ddf29c0dda5"
+  },
+  "scope": "Extracted final TAR and DEB payload hashes, symlinks and modes; not a system package-manager installation"
+}

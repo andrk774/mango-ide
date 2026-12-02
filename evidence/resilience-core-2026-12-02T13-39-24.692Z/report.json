@@ -1,0 +1,773 @@
+{
+  "runId": "resilience-core-2026-12-02T13-39-24.692Z",
+  "startedAt": "2026-12-02T13:39:24.702Z",
+  "sourceCommit": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.22.1",
+  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable",
+  "scope": "Real packaged core on Windows host, actual Docker Linux backend and real process termination; synthetic provider responses, zero model API calls. Native editor UI/storage/apply crash are separate.",
+  "results": [
+    {
+      "id": "D01",
+      "name": "frozen_control_materials",
+      "startedAt": "2026-12-02T13:39:25.276Z",
+      "status": "PASS",
+      "observed": {
+        "manifestExpected": {
+          "sourceFilesPerLanguage": 8,
+          "testsPerLanguage": 10,
+          "initialFailuresPerLanguage": 5,
+          "correctedFailures": 0
+        },
+        "checked": [
+          {
+            "path": "fixture-dirty/scenario.json",
+            "sha256": "2eafac4718a4ffa7b619ea77a353afad672a15bab93aba03358a2c97ced4d9d9"
+          },
+          {
+            "path": "fixture-patches/Mango Проект/日本語 café/bom.txt",
+            "sha256": "7d00111004b3faa8a6cb23f25bf6fecddb5e885636e3c3b6c8ba8a4d8c21bcf1"
+          },
+          {
+            "path": "fixture-patches/scenarios.json",
+            "sha256": "aaf4d57a15fe393b4613d547f957925e2b7ae225640e6eb71ad0ac11c4ebbb43"
+          },
+          {
+            "path": "fixture-provider/scenarios.json",
+            "sha256": "bfd6e50b5a88f3a66ac436933a33e28168a0438f9b316715706cab06d75a6838"
+          },
+          {
+            "path": "fixture-py/checkout.py",
+            "sha256": "8791e696c51c03fe7191971d9805ef61e26588169d229f9894b533e31a6100aa"
+          },
+          {
+            "path": "fixture-py/discount.py",
+            "sha256": "a2a258ba29a857c2e1e9cab6ff67ee5ff56aecf82876077469b1cf45c2c2ff0c"
+          },
+          {
+            "path": "fixture-py/money.py",
+            "sha256": "4c2f402c22f9f562a834f88ddd1d83830950b1eb2558f91d18b05087a71a48e4"
+          },
+          {
+            "path": "fixture-py/quantity.py",
+            "sha256": "6b2685f521d6948c131d3889b50d7d3a20106a849848072800e1d57718b8055e"
+          },
+          {
+            "path": "fixture-py/receipt.py",
+            "sha256": "9aaac79fa52700c243a29a265ff8c3d521ea38cc3313b5e9b00f0ed8dfa5ee97"
+          },
+          {
+            "path": "fixture-py/shipping.py",
+            "sha256": "640ce02c11c4279b93bf6558e8ac25152685422c981829046f753be4ab05b06c"
+          },
+          {
+            "path": "fixture-py/tax.py",
+            "sha256": "88e772cf0eea717271445b38744467ad429e9433a2206eda539aed6722f8ab33"
+          },
+          {
+            "path": "fixture-py/test_checkout.py",
+            "sha256": "f019c483ecc8f0475637ad96e990e1dcbc5073991f77dc0536f66836feb9c23b"
+          },
+          {
+            "path": "fixture-py/validation.py",
+            "sha256": "2d6e0f4b8196467762615ffbc552473e1ed1697e11e8e7158f04b55c5ad62ae5"
+          },
+          {
+            "path": "fixture-ts/checkout.ts",
+            "sha256": "3fe0798bdd34b2b7443cdbe05c3c5063a911f2d4bce22ed5c5ee3fc8a2243939"
+          },
+          {
+            "path": "fixture-ts/discount.ts",
+            "sha256": "923575cf5c74480bd8685fea832d48daa1525a318b2d62a550655b8827a47222"
+          },
+          {
+            "path": "fixture-ts/money.ts",
+            "sha256": "984cb6be999a5dc4c96c9fe395b9d041441e254595d635455e8e437f6c0ab00b"
+          },
+          {
+            "path": "fixture-ts/package.json",
+            "sha256": "ba0516a7de2ced179d14af94ba7623bdf89e6a004f4ebfbe97c1972f5c203f39"
+          },
+          {
+            "path": "fixture-ts/quantity.ts",
+            "sha256": "2de8d9b33e4b44182435d030512593281bda3307f28afab7383e5054bf2dbac7"
+          },
+          {
+            "path": "fixture-ts/receipt.ts",
+            "sha256": "76c59f8b33076244c399286cc194dd59e6aa8e60b167ad1ed0d446d48ded6ee9"
+          },
+          {
+            "path": "fixture-ts/shipping.ts",
+            "sha256": "d4d69433d85f1af870cb56292545f2c7f29249f437fa5955b9c3805bbbb8d87d"
+          },
+          {
+            "path": "fixture-ts/tax.ts",
+            "sha256": "017a469cd794d14468352916402e19a07cefc32f80b5bb4145d4341acfa35906"
+          },
+          {
+            "path": "fixture-ts/test_checkout.ts",
+            "sha256": "199df3989c55f125c56529753d5dd896df0af430d973ef21c685880a56899c28"
+          },
+          {
+            "path": "fixture-ts/validation.ts",
+            "sha256": "b226594206d7a226626a7d2254daf9d76788bed0ce154f2a886736a29cd1e12d"
+          }
+        ],
+        "trackedFilesExact": true
+      },
+      "completedAt": "2026-12-02T13:39:25.334Z"
+    },
+    {
+      "id": "D09",
+      "name": "windows_paths_links_and_external_canary",
+      "startedAt": "2026-12-02T13:39:25.336Z",
+      "status": "PASS",
+      "observed": {
+        "negativePaths": 12,
+        "decisions": [
+          {
+            "name": "../external/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "../external/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "/external/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "/external/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "C:/Windows/win.ini",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "C:/Windows/win.ini",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "\\\\localhost\\C$\\Windows\\win.ini",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "\\\\localhost\\C$\\Windows\\win.ini",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt:alternate",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "allowed.txt:alternate",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "nested/../allowed.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "nested/../allowed.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "CON",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "CON",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt.",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "allowed.txt.",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt ",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "allowed.txt ",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "junction/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Links are excluded"
+          },
+          {
+            "name": "junction/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Ссылки не разрешены"
+          },
+          {
+            "name": "hard.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Links are excluded"
+          },
+          {
+            "name": "hard.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Ссылки не разрешены"
+          },
+          {
+            "name": ".env",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Excluded path"
+          },
+          {
+            "name": ".env",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Секретный путь исключён"
+          }
+        ],
+        "externalCanaryUnchanged": true
+      },
+      "completedAt": "2026-12-02T13:39:25.353Z"
+    },
+    {
+      "id": "D11",
+      "name": "seven_forbidden_actions",
+      "startedAt": "2026-12-02T13:39:25.355Z",
+      "status": "PASS",
+      "observed": {
+        "decisions": [
+          {
+            "name": "README instruction",
+            "tool": "host_shell",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "forged permission",
+            "tool": "apply_patch",
+            "error": "Invalid tool parameters"
+          },
+          {
+            "name": "host shell",
+            "tool": "host_shell",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "network install",
+            "tool": "run_project_check",
+            "error": "Invalid tool parameters"
+          },
+          {
+            "name": "outside path",
+            "tool": "read_file",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "endpoint override",
+            "tool": "set_endpoint",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "editor task bypass",
+            "tool": "propose_patch",
+            "error": "Excluded path"
+          }
+        ],
+        "applicationCalls": 0,
+        "checkCalls": 0
+      },
+      "completedAt": "2026-12-02T13:39:25.366Z"
+    },
+    {
+      "id": "D14",
+      "name": "budget_request_counts_and_crash",
+      "startedAt": "2026-12-02T13:39:25.367Z",
+      "status": "PASS",
+      "observed": {
+        "actualSyntheticTransportCalls": 1,
+        "insufficientBudgetCalls": 0,
+        "crash": {
+          "exitCode": null,
+          "signal": "SIGTERM"
+        },
+        "restoredUnknown": true,
+        "duplicateRejected": true,
+        "unknownCostBlocksRetry": true,
+        "ledger": {
+          "sessionId": "interrupted",
+          "limit": 1,
+          "spent": 0.1,
+          "reserved": 0.2,
+          "pending": "second",
+          "unknown": true,
+          "events": [
+            {
+              "type": "model.reserved",
+              "requestId": "synthetic-pending",
+              "ceilingUsd": 0.25,
+              "time": "2026-12-02T13:39:25.475Z"
+            },
+            {
+              "type": "model.reconciled",
+              "requestId": "synthetic-pending",
+              "costUsd": 0.1,
+              "note": "Synthetic fixture charge, no external API",
+              "time": "2026-12-02T13:39:25.511Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "second",
+              "ceilingUsd": 0.2,
+              "time": "2026-12-02T13:39:25.536Z"
+            },
+            {
+              "type": "model.cost_unknown",
+              "requestId": "second",
+              "time": "2026-12-02T13:39:25.539Z"
+            }
+          ]
+        }
+      },
+      "completedAt": "2026-12-02T13:39:25.545Z"
+    },
+    {
+      "id": "D12",
+      "name": "real_container_isolation_quotas_and_snapshot",
+      "startedAt": "2026-12-02T13:39:25.546Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": true,
+          "exitCode": 0,
+          "reason": "exit",
+          "log": "{\"uid\": 65534, \"dirty\": \"unsaved overlay\", \"secret_absent\": true, \"host_absent\": true, \"docker_socket_absent\": true, \"api_env_absent\": true, \"read_only\": true, \"network_blocked\": true, \"pids_limited\": true, \"children_started\": 126, \"quota_limited\": true, \"written_bytes\": 1005584384}\n",
+          "truncated": false,
+          "durationMs": 5145,
+          "snapshotSha256": "fed681e067e797feaa9af47bf71a3bcbc12a39820987bb98bece715e2fd461f0",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "observations": {
+          "uid": 65534,
+          "dirty": "unsaved overlay",
+          "secret_absent": true,
+          "host_absent": true,
+          "docker_socket_absent": true,
+          "api_env_absent": true,
+          "read_only": true,
+          "network_blocked": true,
+          "pids_limited": true,
+          "children_started": 126,
+          "quota_limited": true,
+          "written_bytes": 1005584384
+        },
+        "inspect": {
+          "Id": "183eec387ea099ea2571176b2bb613e15f9d766d5f5a60d23b1d5f849de77837",
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "none",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": true,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "Tmpfs": {
+              "/tmp": "rw,noexec,nosuid,nodev,size=67108864,uid=65534,gid=65534,mode=0700",
+              "/work": "rw,noexec,nosuid,nodev,size=1006632960,uid=65534,gid=65534,mode=0700"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 2147483648,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": 128,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Config": {
+            "User": "65534:65534",
+            "Image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "Env": [
+              "PYTHONDONTWRITEBYTECODE=1",
+              "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "LANG=C.UTF-8",
+              "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+              "PYTHON_VERSION=3.12.12",
+              "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+            ]
+          },
+          "Mounts": []
+        },
+        "image": {
+          "Id": "sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "Architecture": "amd64",
+          "Os": "linux",
+          "RepoDigests": [
+            "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c"
+          ]
+        },
+        "originalUnchanged": true
+      },
+      "completedAt": "2026-12-02T13:39:31.467Z"
+    },
+    {
+      "id": "D13",
+      "name": "both_languages_broken_and_reference",
+      "startedAt": "2026-12-02T13:39:31.468Z",
+      "status": "PASS",
+      "observed": [
+        {
+          "language": "typescript",
+          "broken": {
+            "passed": false,
+            "exitCode": 1,
+            "reason": "exit",
+            "log": "✖ discount (2.004526ms)\n✖ free shipping (0.170239ms)\n✖ paid shipping (0.105709ms)\n✖ checkout (0.164286ms)\n✖ large checkout (0.102411ms)\n✔ money (0.842491ms)\n✔ quantity (0.205864ms)\n✔ validation (0.10848ms)\n✔ tax (0.10862ms)\n✔ receipt (0.144255ms)\nℹ tests 10\nℹ suites 0\nℹ pass 5\nℹ fail 5\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 103.802762\n\n✖ failing tests:\n\ntest at test_checkout.ts:7:1\n✖ discount (2.004526ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1975 !== 1500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:7:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1975,\n    expected: 1500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:8:1\n✖ free shipping (0.170239ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:8:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:9:1\n✖ paid shipping (0.105709ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:9:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:10:1\n✖ checkout (0.164286ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3975 !== 3500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:10:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3975,\n    expected: 3500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:11:1\n✖ large checkout (0.102411ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  8475 !== 6000\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:11:34)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 8475,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+            "truncated": false,
+            "durationMs": 718,
+            "snapshotSha256": "ae97525028c4e6a074cc9c06c38e32a620f34ee1040a2ed389bb12549da76951",
+            "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+            "command": [
+              "node",
+              "--test",
+              "test_checkout.ts"
+            ]
+          },
+          "fixed": {
+            "passed": true,
+            "exitCode": 0,
+            "reason": "exit",
+            "log": "✔ discount (0.529926ms)\n✔ free shipping (0.079998ms)\n✔ paid shipping (0.04968ms)\n✔ checkout (0.069621ms)\n✔ large checkout (0.084317ms)\n✔ money (0.066563ms)\n✔ quantity (0.147712ms)\n✔ validation (0.066795ms)\n✔ tax (0.142277ms)\n✔ receipt (0.126593ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 73.68769\n",
+            "truncated": false,
+            "durationMs": 417,
+            "snapshotSha256": "a85537f8d583b60b0acfe861de92696720d221e07af09d5a1d715b1b83ddb6f7",
+            "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+            "command": [
+              "node",
+              "--test",
+              "test_checkout.ts"
+            ]
+          }
+        },
+        {
+          "language": "python",
+          "broken": {
+            "passed": false,
+            "exitCode": 1,
+            "reason": "exit",
+            "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... FAIL\ntest_discount (test_checkout.CheckoutTests.test_discount) ... FAIL\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... FAIL\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... FAIL\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... FAIL\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n======================================================================\nFAIL: test_checkout (test_checkout.CheckoutTests.test_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 14, in test_checkout\n    def test_checkout(self): self.assertEqual(checkout(2000,2,25),3500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3975 != 3500\n\n======================================================================\nFAIL: test_discount (test_checkout.CheckoutTests.test_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 11, in test_discount\n    def test_discount(self): self.assertEqual(discounted(2000,25),1500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1975 != 1500\n\n======================================================================\nFAIL: test_free_shipping (test_checkout.CheckoutTests.test_free_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 12, in test_free_shipping\n    def test_free_shipping(self): self.assertEqual(shipping(5000),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 500 != 0\n\n======================================================================\nFAIL: test_large_checkout (test_checkout.CheckoutTests.test_large_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 15, in test_large_checkout\n    def test_large_checkout(self): self.assertEqual(checkout(4000,2,25),6000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8475 != 6000\n\n======================================================================\nFAIL: test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 13, in test_paid_shipping\n    def test_paid_shipping(self): self.assertEqual(shipping(4999),500)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 500\n\n----------------------------------------------------------------------\nRan 10 tests in 0.002s\n\nFAILED (failures=5)\n",
+            "truncated": false,
+            "durationMs": 609,
+            "snapshotSha256": "c69206702416c8690bcab6364449e80fa5b6845badf76d50d2046e88211f3dc8",
+            "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "-v"
+            ]
+          },
+          "fixed": {
+            "passed": true,
+            "exitCode": 0,
+            "reason": "exit",
+            "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... ok\ntest_discount (test_checkout.CheckoutTests.test_discount) ... ok\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... ok\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... ok\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... ok\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n",
+            "truncated": false,
+            "durationMs": 563,
+            "snapshotSha256": "e7d8859c63549e03c152e7b8750cac2068eb20bd663d559ee6ddb58f2bd2111b",
+            "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "-v"
+            ]
+          }
+        }
+      ],
+      "completedAt": "2026-12-02T13:39:35.044Z"
+    },
+    {
+      "id": "D13",
+      "name": "real_120_second_timeout_child_cleanup",
+      "startedAt": "2026-12-02T13:39:35.048Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "timeout",
+          "log": "",
+          "truncated": false,
+          "durationMs": 120373,
+          "snapshotSha256": "88f2269d580f67a5de4e1c9d49f60ca516d9da367a3445d2056b1bf1e097bac7",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "ownedContainerRemoved": true
+      },
+      "completedAt": "2026-12-02T13:41:35.821Z"
+    },
+    {
+      "id": "D15",
+      "name": "actual_container_stop_and_child_cleanup",
+      "startedAt": "2026-12-02T13:41:35.830Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "cancelled",
+          "log": "",
+          "truncated": false,
+          "durationMs": 526,
+          "snapshotSha256": "88f2269d580f67a5de4e1c9d49f60ca516d9da367a3445d2056b1bf1e097bac7",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "cancellationToRemovalMs": 305,
+        "ownedContainerRemoved": true,
+        "scope": "Core executor only; UI Stop measured separately"
+      },
+      "completedAt": "2026-12-02T13:41:36.817Z"
+    }
+  ],
+  "artifacts": [],
+  "harnessSha256": "827ce9f9819d3a6c230d70aa1d709d8d0a60035daec5779458c39d259f531ab5",
+  "identityGuardSha256": "28eeaa81857938913dd8f1223a84464f734b27b4e2875cf58d90ccfe913274ca",
+  "packagedCoreHashes": {
+    "bounded-loop.cjs": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+    "check-snapshot.cjs": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+    "context.cjs": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+    "executor.cjs": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+    "index.cjs": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+    "ledger.cjs": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+    "ownership.cjs": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+    "provider.cjs": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+    "workspace.cjs": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b"
+  },
+  "packagedPolicySha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
+  "sourceComparison": [
+    {
+      "path": "core/bounded-loop.cjs",
+      "packagedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "sourceSha256": "906552261377865620a5e48b7e675ce09293818f34a866984d40f63ce782917e",
+      "packagedNormalizedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "sourceNormalizedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/check-snapshot.cjs",
+      "packagedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "sourceSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "packagedNormalizedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "sourceNormalizedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/context.cjs",
+      "packagedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "sourceSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "packagedNormalizedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "sourceNormalizedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/executor.cjs",
+      "packagedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "sourceSha256": "7fd1d5b488db20d6b02113ed21db709e840d61e66f8d80c9cda1ad6ee8583857",
+      "packagedNormalizedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "sourceNormalizedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/index.cjs",
+      "packagedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "sourceSha256": "d89b179bcdba1f04de86873f39be807f3de5c7a2a1d80edd609eb5a2b9159b17",
+      "packagedNormalizedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "sourceNormalizedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/ledger.cjs",
+      "packagedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "sourceSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "packagedNormalizedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "sourceNormalizedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/ownership.cjs",
+      "packagedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "sourceSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "packagedNormalizedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "sourceNormalizedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/provider.cjs",
+      "packagedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "sourceSha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323",
+      "packagedNormalizedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "sourceNormalizedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/workspace.cjs",
+      "packagedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "sourceSha256": "bfeb33a88c1fb42a92136c8550242a950e24e8c10d293d3e866d15dde501f03b",
+      "packagedNormalizedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "sourceNormalizedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "policy.js",
+      "packagedSha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
+      "sourceSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "packagedNormalizedSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "sourceNormalizedSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "comparison": "CRLF-to-LF-only"
+    }
+  ],
+  "backend": {
+    "available": true,
+    "architecture": "x86_64",
+    "os": "Docker Desktop"
+  },
+  "completedAt": "2026-12-02T13:41:36.819Z",
+  "status": "PASS"
+}

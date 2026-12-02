@@ -1,0 +1,103 @@
+{
+  "status": "PASS_OBSERVED_SCOPE",
+  "zipSha256": "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+  "startedAt": "2026-12-02T10:04:19.500Z",
+  "completedAt": "2026-12-02T10:04:59.901Z",
+  "chromiumEvents": 131,
+  "addresses": [
+    {
+      "time": "970184753",
+      "type": "CORS_REQUEST",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184753",
+      "type": "REQUEST_ALIVE",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184753",
+      "type": "TRANSPORT_SECURITY_STATE_SHOULD_UPGRADE_TO_SSL",
+      "field": "host",
+      "address": "127.0.0.1"
+    },
+    {
+      "time": "970184753",
+      "type": "URL_REQUEST_START_JOB",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184807",
+      "type": "HTTP_STREAM_JOB_CONTROLLER",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184807",
+      "type": "HTTP_STREAM_JOB",
+      "field": "destination",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184807",
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184807",
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443"
+    },
+    {
+      "time": "970184808",
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443"
+    },
+    {
+      "time": "970184808",
+      "type": "TRANSPORT_CONNECT_JOB_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:60473"
+    },
+    {
+      "time": "970184808",
+      "type": "TCP_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:60473"
+    },
+    {
+      "time": "970184810",
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184810",
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    }
+  ],
+  "external": [],
+  "nodeExternal": [],
+  "controls": [
+    {
+      "name": "Node and Chromium loopback observation controls",
+      "status": "PASS"
+    }
+  ],
+  "netlogSha256": "0e45f4dba831a6cc99891963cf97edaa8b31a9f36b0f704d4a0ab95d0936c198",
+  "rawNetlog": "C:\\dev\\mango-ide\\.runtime\\windows-network-20261202-150400\\netlog.json",
+  "scope": "Fresh profile startup, idle and Mango panel; Chromium netlog plus extension-host undici diagnostics. Local loopback controls only, no credentials or paid API requests.",
+  "limitations": [
+    "Chromium netlog does not capture all native or Node socket APIs. Undici diagnostics begin at observer activation.",
+    "Fresh-profile startup and Mango panel only; GitHub sign-in and paid OpenAI traffic have separate earlier evidence.",
+    "Not an exhaustive OS packet capture, remote CI, or proof of zero possible egress."
+  ]
+}

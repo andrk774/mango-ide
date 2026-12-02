@@ -1,0 +1,6 @@
+From /inputs/source.bundle
+ * branch            d249b08eb39f31f33539315b90fb4137e3d857fd -> FETCH_HEAD
+Previous HEAD position was 5d4f2f0 Fix Linux dependency scan for omitted remote tunnel CLI
+HEAD is now at d249b08 Pin Linux dependencies for native Mango payload
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64-prepare-deb
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64-build-deb

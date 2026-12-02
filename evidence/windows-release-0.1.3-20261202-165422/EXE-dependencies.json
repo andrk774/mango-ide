@@ -1,0 +1,531 @@
+{
+  "timestamp": "2026-12-02T12:01:44.920Z",
+  "application": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
+  "status": "PASS",
+  "componentStatus": "PASS",
+  "auditFile": "C:\\dev\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
+  "auditSha256": "44433e7d1b194a0cb46e465db551b0526c05d4eefd42bcd578578cf8eec28bdc",
+  "workspaceAuditMetadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 4,
+      "moderate": 18,
+      "high": 7,
+      "critical": 2
+    },
+    "dependencies": 871,
+    "devDependencies": 0,
+    "optionalDependencies": 77,
+    "totalDependencies": 948
+  },
+  "remaining": [],
+  "allFindings": [
+    {
+      "id": 1102256,
+      "module": "@octokit/request-error",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-xx4v-prfh-6cgc",
+      "affectedVersions": [
+        "3.0.3"
+      ],
+      "patchedVersions": ">=5.1.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request>@octokit/request-error"
+      ]
+    },
+    {
+      "id": 1112248,
+      "module": "@octokit/request",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rmvr-2pp2-xj38",
+      "affectedVersions": [
+        "6.2.8"
+      ],
+      "patchedVersions": ">=8.4.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        ".vscode__extensions__vscode-pr-pinger>@octokit/graphql>@octokit/request"
+      ]
+    },
+    {
+      "id": 1112706,
+      "module": "diff",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-73rr-hh4g-fpgx",
+      "affectedVersions": [
+        "7.0.0"
+      ],
+      "patchedVersions": ">=8.0.3",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "test__sanity>mocha>diff",
+        "test__sanity>mocha-junit-reporter>mocha>diff"
+      ]
+    },
+    {
+      "id": 1119441,
+      "module": "uuid",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w5hq-g745-h8pq",
+      "affectedVersions": [
+        "3.4.0"
+      ],
+      "patchedVersions": ">=11.1.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        ".>@microsoft/dev-tunnels-connections>uuid"
+      ]
+    },
+    {
+      "id": 1153174,
+      "module": "@opentelemetry/core",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-8988-4f7v-96qf",
+      "affectedVersions": [
+        "1.30.1",
+        "2.5.1"
+      ],
+      "patchedVersions": ">=2.8.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/core",
+        "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+        "extensions__copilot__chat-lib>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+        "extensions__copilot>applicationinsights>@opentelemetry/core",
+        "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/core",
+        "extensions__copilot>applicationinsights>@opentelemetry/sdk-trace-base>@opentelemetry/resources>@opentelemetry/core",
+        "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/core",
+        "extensions__copilot>@opentelemetry/sdk-logs>@opentelemetry/resources>@opentelemetry/core"
+      ]
+    },
+    {
+      "id": 1241210,
+      "module": "proxy-addr",
+      "severity": "critical",
+      "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+      "affectedVersions": [
+        "2.0.7"
+      ],
+      "patchedVersions": ">=2.0.8",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>express>proxy-addr",
+        "extensions__copilot>@modelcontextprotocol/sdk>express>proxy-addr",
+        "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr"
+      ]
+    },
+    {
+      "id": 1242628,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.32.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1242649,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.32.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1242667,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.32.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1243066,
+      "module": "zod",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+      "affectedVersions": [
+        "3.25.76"
+      ],
+      "patchedVersions": ">=4.6.6",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>zod-to-json-schema>zod",
+        "extensions__copilot>@modelcontextprotocol/sdk>zod"
+      ]
+    },
+    {
+      "id": 1243074,
+      "module": "body-parser",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+      "affectedVersions": [
+        "2.3.0"
+      ],
+      "patchedVersions": ">=2.4.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>express>body-parser",
+        "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser",
+        "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser"
+      ]
+    },
+    {
+      "id": 1243098,
+      "module": "fast-uri",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-w74x-v6f9-j3xg",
+      "affectedVersions": [
+        "3.1.8"
+      ],
+      "patchedVersions": ">=3.1.9",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+        "extensions__copilot>ajv>fast-uri"
+      ]
+    },
+    {
+      "id": 1243101,
+      "module": "fast-uri",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-xhq7-xmqj-769h",
+      "affectedVersions": [
+        "3.1.8"
+      ],
+      "patchedVersions": ">=3.1.9",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+        "extensions__copilot>ajv>fast-uri"
+      ]
+    },
+    {
+      "id": 1243104,
+      "module": "fast-uri",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-wjr9-j795-jxcr",
+      "affectedVersions": [
+        "3.1.8"
+      ],
+      "patchedVersions": ">=3.1.9",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+        "extensions__copilot>ajv>fast-uri"
+      ]
+    },
+    {
+      "id": 1243107,
+      "module": "fast-uri",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-333x-w4r6-6crp",
+      "affectedVersions": [
+        "3.1.8"
+      ],
+      "patchedVersions": ">=3.1.9",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv-formats>ajv>fast-uri",
+        "extensions__copilot>@modelcontextprotocol/sdk>ajv>fast-uri",
+        "extensions__copilot>ajv>fast-uri"
+      ]
+    },
+    {
+      "id": 1243111,
+      "module": "@azure/msal-node",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5",
+      "affectedVersions": [
+        "5.4.0"
+      ],
+      "patchedVersions": ">=7.1.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__microsoft-authentication>@azure/msal-node"
+      ]
+    },
+    {
+      "id": 1243488,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.30.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1243661,
+      "module": "@hono/node-server",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-rmxm-3fg6-px4f",
+      "affectedVersions": [
+        "1.19.17"
+      ],
+      "patchedVersions": ">=2.1.3",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+      ]
+    },
+    {
+      "id": 1243687,
+      "module": "qs",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6pq8-jhm2-2vcw",
+      "affectedVersions": [
+        "6.16.0"
+      ],
+      "patchedVersions": ">=6.16.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>express>body-parser>qs",
+        "extensions__copilot>express>qs",
+        "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser>qs",
+        "extensions__copilot>@modelcontextprotocol/sdk>express>qs",
+        "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser>qs",
+        "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>qs"
+      ]
+    },
+    {
+      "id": 1244498,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.32.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1244623,
+      "module": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+      "affectedVersions": [
+        "9.0.9"
+      ],
+      "patchedVersions": ">=11.0.1",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "test__sanity>mocha>glob>minimatch",
+        "test__sanity>mocha>minimatch",
+        "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+        "test__sanity>mocha-junit-reporter>mocha>minimatch"
+      ]
+    },
+    {
+      "id": 1246357,
+      "module": "@hono/node-server",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-jpvv-r467-5p4w",
+      "affectedVersions": [
+        "1.19.17"
+      ],
+      "patchedVersions": ">=1.19.18",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server"
+      ]
+    },
+    {
+      "id": 1246368,
+      "module": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4m76-xfj5-7975",
+      "affectedVersions": [
+        "4.13.13"
+      ],
+      "patchedVersions": ">=4.13.16",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+        "extensions__copilot>@modelcontextprotocol/sdk>hono"
+      ]
+    },
+    {
+      "id": 1246369,
+      "module": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-h7mg-cq63-vhpq",
+      "affectedVersions": [
+        "4.13.13"
+      ],
+      "patchedVersions": ">=4.13.16",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+        "extensions__copilot>@modelcontextprotocol/sdk>hono"
+      ]
+    },
+    {
+      "id": 1246373,
+      "module": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-46wx-v44x-9hh2",
+      "affectedVersions": [
+        "4.13.13"
+      ],
+      "patchedVersions": ">=4.13.16",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+        "extensions__copilot>@modelcontextprotocol/sdk>hono"
+      ]
+    },
+    {
+      "id": 1246374,
+      "module": "hono",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-4h7h-rv7c-7m2v",
+      "affectedVersions": [
+        "4.13.13"
+      ],
+      "patchedVersions": ">=4.13.16",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+        "extensions__copilot>@modelcontextprotocol/sdk>hono"
+      ]
+    },
+    {
+      "id": 1250728,
+      "module": "@modelcontextprotocol/sdk",
+      "severity": "high",
+      "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
+      "affectedVersions": [
+        "1.30.0"
+      ],
+      "patchedVersions": ">=1.31.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk"
+      ]
+    },
+    {
+      "id": 1250742,
+      "module": "glob",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-3g3m-2fjr-6pw4",
+      "affectedVersions": [
+        "10.5.0"
+      ],
+      "patchedVersions": ">=13.0.7",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "test__sanity>mocha>glob",
+        "test__sanity>mocha-junit-reporter>mocha>glob"
+      ]
+    },
+    {
+      "id": 1250776,
+      "module": "hono",
+      "severity": "low",
+      "url": "https://github.com/advisories/GHSA-3gg2-335m-rxc6",
+      "affectedVersions": [
+        "4.13.13"
+      ],
+      "patchedVersions": ">=4.13.16",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "extensions__copilot>@modelcontextprotocol/sdk>@hono/node-server>hono",
+        "extensions__copilot>@modelcontextprotocol/sdk>hono"
+      ]
+    },
+    {
+      "id": 1250823,
+      "module": "cross-spawn",
+      "severity": "critical",
+      "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+      "affectedVersions": [
+        "7.0.6"
+      ],
+      "patchedVersions": ">=7.1.0",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "test__sanity>mocha>glob>foreground-child>cross-spawn",
+        "test__sanity>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+        "extensions__copilot>@modelcontextprotocol/sdk>cross-spawn"
+      ]
+    },
+    {
+      "id": 1251034,
+      "module": "minimatch",
+      "severity": "moderate",
+      "url": "https://github.com/advisories/GHSA-c859-jr93-m5j4",
+      "affectedVersions": [
+        "9.0.9"
+      ],
+      "patchedVersions": ">=11.0.8",
+      "installed": [],
+      "bundledExtensionCandidates": [],
+      "sourcePaths": [
+        "test__sanity>mocha>glob>minimatch",
+        "test__sanity>mocha>minimatch",
+        "test__sanity>mocha-junit-reporter>mocha>glob>minimatch",
+        "test__sanity>mocha-junit-reporter>mocha>minimatch"
+      ]
+    }
+  ],
+  "scope": "All severities from the recorded production-workspace audit compared with packaged manifest versions and retained bundled-extension paths. Missing manifest matches do not prove absence of arbitrary vendored code; not a complete supply-chain or exploitability audit."
+}

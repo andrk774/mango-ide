@@ -1,0 +1,7 @@
+﻿{
+    "subsequentVerifiedRun":  "clean-windows-build-20261202-152923",
+    "status":  "INCOMPLETE",
+    "assessedAt":  "2026-12-02T11:42:29.4830130Z",
+    "reason":  "Original execution ended without completion record; no matching checkout process remains. Not accepted as a successful build.",
+    "originalReportStatus":  "RUNNING"
+}

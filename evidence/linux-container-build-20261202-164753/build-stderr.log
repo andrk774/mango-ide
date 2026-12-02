@@ -1,0 +1,49 @@
+Cloning into 'source-013c'...
+Note: switching to '968bb1be4eae7317f8b38dd1638f1b135c5bcb91'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 968bb1b Expose pinned node-gyp to POSIX native dependency builds
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64
+Build failed: Error: [bundle] Syntax errors in post-processed JS files:
+cli.js: The service is no longer running: write EPIPE
+mainImpl.js: The service is no longer running: write EPIPE
+vs/code/electron-utility/sharedProcess/sharedProcessMain.js: The service is no longer running: write EPIPE
+vs/code/node/cliProcessMain.js: The service is no longer running: write EPIPE
+vs/editor/common/services/editorWebWorkerMain.js: The service is no longer running: write EPIPE
+vs/platform/agentHost/node/agentHostMain.js: The service is no longer running: write EPIPE
+vs/platform/files/node/watcher/watcherMain.js: The service is no longer running: write EPIPE
+vs/platform/localTranscription/node/localTranscriptionMain.js: The service is no longer running: write EPIPE
+vs/platform/profiling/electron-browser/profileAnalysisWorkerMain.js: The service is no longer running: write EPIPE
+vs/platform/terminal/node/ptyHostMain.js: The service is no longer running: write EPIPE
+vs/sessions/sessions.desktop.main.js: The service is no longer running: write EPIPE
+vs/workbench/api/node/extensionHostProcess.js: The service is no longer running: write EPIPE
+vs/workbench/api/worker/extensionHostWorkerMain.js: The service is no longer running: write EPIPE
+vs/workbench/contrib/debug/node/telemetryApp.js: The service is no longer running: write EPIPE
+vs/workbench/contrib/notebook/common/services/notebookWebWorkerMain.js: The service is no longer running: write EPIPE
+vs/workbench/services/textMate/browser/backgroundTokenization/worker/textMateTokenizationWorker.workerMain.js: The service is no longer running: write EPIPE
+vs/workbench/workbench.desktop.main.js: The service is no longer running: write EPIPE
+    at bundleToOutput (file:///work/mango-build/source-013c/vendor/code-oss/build/next/index.ts:723:10)
+    at async main (file:///work/mango-build/source-013c/vendor/code-oss/build/next/index.ts:959:5)
+[12:03:28] 'vscode-linux-x64' errored after 3.52 min
+[12:03:28] Error: esbuild bundle failed with exit code 1 (outDir: out-vscode, minify: false, nls: true, target: desktop)
+    at ChildProcess.<anonymous> (file:///work/mango-build/source-013c/vendor/code-oss/build/lib/esbuild.ts:77:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess.emit (node:domain:552:15)
+    at maybeClose (node:internal/child_process:1172:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:335:5)
+    at Process.callbackTrampoline (node:internal/async_hooks:131:17)
+[ELIFECYCLE] Command failed with exit code 1.

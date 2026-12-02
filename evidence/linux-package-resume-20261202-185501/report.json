@@ -1,0 +1,16 @@
+﻿{
+    "image":  "sha256:e6af341caa0730fc90f533466267f99df0da0f4aa0ffbba66ee6d356ef8117d0",
+    "runId":  "linux-package-resume-20261202-185501",
+    "container":  "ec723bf49a6bf972634522968e8684517cd61d9df27719cc16d07443e86f6a84",
+    "sysrootSha256":  "ac4b6b14b4cec027a22a51bbbb049b3504958a78106c8a8d5cec144206b767d1",
+    "startedAt":  "2026-12-02T13:55:31.0847261Z",
+    "signed":  false,
+    "sourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "scope":  "Continue packaging the unchanged compiled clean-checkout application after verified prerequisite download; original failed build retained",
+    "originalBuild":  "linux-container-build-20261202-182000",
+    "status":  "FAIL",
+    "sourceDirectory":  "source-014d",
+    "completedAt":  "2026-12-02T13:55:36.377713021Z",
+    "exitCode":  1,
+    "oomKilled":  false
+}

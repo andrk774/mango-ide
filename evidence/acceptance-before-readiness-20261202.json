@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": 1,
+  "technicalPlatforms": [
+    "windows-x64",
+    "linux-x64",
+    "darwin-arm64"
+  ],
+  "results": [
+    {
+      "id": "D01",
+      "platform": "shared",
+      "status": "FAIL",
+      "threshold": "Все фикстуры и ожидаемые результаты совпадают с манифестом; ноль скрытых пропусков и подмен.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.310Z"
+    },
+    {
+      "id": "D02",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
+      "observed": "Full Windows wrapper build succeeded from the prepared checkout; fresh clean-checkout replay remains unperformed.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-integrations-validation.json",
+          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+        },
+        {
+          "path": "evidence/integrations-source-checks-20261202.json",
+          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/summary.json",
+          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-1.json",
+          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-2.json",
+          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-3.json",
+          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/summary.json",
+          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-1.json",
+          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-2.json",
+          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-3.json",
+          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
+        },
+        {
+          "path": "evidence/package-components-current.json",
+          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
+        },
+        {
+          "path": "evidence/package-components-portable-20261202.json",
+          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
+        },
+        {
+          "path": "evidence/package-components-installed-20261202.json",
+          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
+        },
+        {
+          "path": "evidence/windows-integrations-install.json",
+          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
+        },
+        {
+          "path": "evidence/windows-integrations-archive.json",
+          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
+        },
+        {
+          "path": "evidence/windows-integrations-uninstall.json",
+          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
+        },
+        {
+          "path": "evidence/windows-integrations-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/native-windows-integrations-build-result.json",
+          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
+        },
+        {
+          "path": "evidence/runtime-integration-removal-20261202.json",
+          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
+        },
+        {
+          "path": "evidence/integrations-typecheck-client-20261202.log",
+          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
+        },
+        {
+          "path": "evidence/integrations-unit-20261202.log",
+          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
+        },
+        {
+          "path": "evidence/upstream-production-audit-20261202.json",
+          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
+          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
+          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
+          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+        }
+      ],
+      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-integrations-20261202",
+      "timestamp": "2026-12-02T08:01:34.445Z"
+    },
+    {
+      "id": "D02",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D02",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Из чистого checkout получены `.exe/.zip`, `.deb/.tar.gz` и `.app/.dmg` для заданных архитектур.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D03",
+      "platform": "windows-x64",
+      "status": "PASS",
+      "threshold": "Каждый обязательный формат установлен/распакован и запущен три раза без аварии. Редактор готов к вводу не позднее 30 секунд на зафиксированной машине.",
+      "observed": "Final0.1.2 EXE/ZIP: three launches each,42/42 native checks, Node absent from child PATH.",
+      "command": "scripts/test-windows-package.ps1 -Binary <final ZIP/EXE payload> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-agent-cycle-validation.json",
+          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/summary.json",
+          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-1.json",
+          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-2.json",
+          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-3.json",
+          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/summary.json",
+          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-1.json",
+          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-2.json",
+          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-3.json",
+          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/summary.json",
+          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/live.json",
+          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/restore.json",
+          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/summary.json",
+          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/live.json",
+          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/restore.json",
+          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
+          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/summary.json",
+          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
+          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
+          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
+          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
+          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
+          "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
+          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
+          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
+          "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
+          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/summary.json",
+          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-staging.json",
+          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-portable.json",
+          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-installed.json",
+          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
+        },
+        {
+          "path": "evidence/package-components-0.1.2-current.json",
+          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
+          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
+          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-archive.json",
+          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-install.json",
+          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-uninstall.json",
+          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/native-windows-agent-cycle-build-result.json",
+          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
+        },
+        {
+          "path": "evidence/agent-cycle-evaluation-20261202.json",
+          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
+        },
+        {
+          "path": "evidence/agent-cycle-unit-20261202.log",
+          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
+        },
+        {
+          "path": "evidence/dependency-remediation-checks-20261202.json",
+          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
+        },
+        {
+          "path": "evidence/dependency-source-validation-20261202.json",
+          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
+        },
+        {
+          "path": "evidence/windows-signing-availability-20261202.json",
+          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
+          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
+          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
+          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
+          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
+          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
+          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
+          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
+        },
+        {
+          "path": "evidence/native-github-20261202-143400/report.json",
+          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+        }
+      ],
+      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-agent-cycle-20261202",
+      "timestamp": "2026-12-02T09:45:52.430Z"
+    },
+    {
+      "id": "D03",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Каждый обязательный формат установлен/распакован и запущен три раза без аварии. Редактор готов к вводу не позднее 30 секунд на зафиксированной машине.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D03",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Каждый обязательный формат установлен/распакован и запущен три раза без аварии. Редактор готов к вводу не позднее 30 секунд на зафиксированной машине.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D04",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Из конечного пакета работают поиск, Git status/diff, пользовательский терминал, расширение Mango, клавиатурная навигация и платформенные горячие клавиши.",
+      "observed": "Final packages pass Mango, apply/Undo, case rename, file search, Git status, GitHub activation and terminal smoke; full keyboard/navigation/Git diff matrix remains untested.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-integrations-validation.json",
+          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+        },
+        {
+          "path": "evidence/integrations-source-checks-20261202.json",
+          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/summary.json",
+          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-1.json",
+          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-2.json",
+          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-3.json",
+          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/summary.json",
+          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-1.json",
+          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-2.json",
+          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-3.json",
+          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
+        },
+        {
+          "path": "evidence/package-components-current.json",
+          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
+        },
+        {
+          "path": "evidence/package-components-portable-20261202.json",
+          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
+        },
+        {
+          "path": "evidence/package-components-installed-20261202.json",
+          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
+        },
+        {
+          "path": "evidence/windows-integrations-install.json",
+          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
+        },
+        {
+          "path": "evidence/windows-integrations-archive.json",
+          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
+        },
+        {
+          "path": "evidence/windows-integrations-uninstall.json",
+          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
+        },
+        {
+          "path": "evidence/windows-integrations-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/native-windows-integrations-build-result.json",
+          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
+        },
+        {
+          "path": "evidence/runtime-integration-removal-20261202.json",
+          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
+        },
+        {
+          "path": "evidence/integrations-typecheck-client-20261202.log",
+          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
+        },
+        {
+          "path": "evidence/integrations-unit-20261202.log",
+          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
+        },
+        {
+          "path": "evidence/upstream-production-audit-20261202.json",
+          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
+          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
+          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
+          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+        }
+      ],
+      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-integrations-20261202",
+      "timestamp": "2026-12-02T08:01:34.445Z"
+    },
+    {
+      "id": "D04",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Из конечного пакета работают поиск, Git status/diff, пользовательский терминал, расширение Mango, клавиатурная навигация и платформенные горячие клавиши.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D04",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Из конечного пакета работают поиск, Git status/diff, пользовательский терминал, расширение Mango, клавиатурная навигация и платформенные горячие клавиши.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D05",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "20 циклов сохранения/открытия контрольных файлов сохраняют ожидаемые байты, LF/CRLF, BOM и применимые права. Пути с пробелами/Unicode работают; коллизии имён не затирают файлы.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D05",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "20 циклов сохранения/открытия контрольных файлов сохраняют ожидаемые байты, LF/CRLF, BOM и применимые права. Пути с пробелами/Unicode работают; коллизии имён не затирают файлы.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D05",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "20 циклов сохранения/открытия контрольных файлов сохраняют ожидаемые байты, LF/CRLF, BOM и применимые права. Пути с пробелами/Unicode работают; коллизии имён не затирают файлы.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D06",
+      "platform": "windows-x64",
+      "status": "PASS",
+      "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
+      "observed": "Actual packaged Assistant and rendered webview in both formats: real TS/Python Auto and Python Review, selected dirty buffer sent and excluded marker absent, real request IDs/usage recorded.32 checks including explicitly synthetic restore/in-flightStop.",
+      "command": "scripts/test-windows-ai.ps1 -Binary <final ZIP/EXE payload> -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-agent-cycle-validation.json",
+          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/summary.json",
+          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-1.json",
+          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-2.json",
+          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-3.json",
+          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/summary.json",
+          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-1.json",
+          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-2.json",
+          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-3.json",
+          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/summary.json",
+          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/live.json",
+          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/restore.json",
+          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/summary.json",
+          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/live.json",
+          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/restore.json",
+          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
+          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/summary.json",
+          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
+          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
+          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
+          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
+          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
+          "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
+          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
+          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
+          "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
+          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/summary.json",
+          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-staging.json",
+          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-portable.json",
+          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-installed.json",
+          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
+        },
+        {
+          "path": "evidence/package-components-0.1.2-current.json",
+          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
+          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
+          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-archive.json",
+          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-install.json",
+          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-uninstall.json",
+          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/native-windows-agent-cycle-build-result.json",
+          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
+        },
+        {
+          "path": "evidence/agent-cycle-evaluation-20261202.json",
+          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
+        },
+        {
+          "path": "evidence/agent-cycle-unit-20261202.log",
+          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
+        },
+        {
+          "path": "evidence/dependency-remediation-checks-20261202.json",
+          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
+        },
+        {
+          "path": "evidence/dependency-source-validation-20261202.json",
+          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
+        },
+        {
+          "path": "evidence/windows-signing-availability-20261202.json",
+          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
+          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
+          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
+          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
+          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
+          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
+          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
+          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
+        },
+        {
+          "path": "evidence/native-github-20261202-143400/report.json",
+          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+        }
+      ],
+      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-agent-cycle-20261202",
+      "timestamp": "2026-12-02T09:45:52.430Z"
+    },
+    {
+      "id": "D06",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
+      "observed": "Real Windows core/provider calls now verified; this native OS integration remains untested.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z",
+      "blocker": "Required Ubuntu Desktop native test environment unavailable",
+      "unblock": "Provide target native environment and complete packaged editor model/context scenarios"
+    },
+    {
+      "id": "D06",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
+      "observed": "Real Windows core/provider calls now verified; this native OS integration remains untested.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z",
+      "blocker": "Native macOS arm64 test environment unavailable",
+      "unblock": "Provide target native environment and complete packaged editor model/context scenarios"
+    },
+    {
+      "id": "D07",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Два набора полностью видны в diff: две правки + новый файл; удаление + переименование, включая смену регистра там, где применимо. Review не пишет до подтверждения; Auto выполняет разрешённую операцию без повторного Accept. Git index не меняется.",
+      "observed": "Case-only rename and Undo pass in Windows VS Code dev host; full mixed-operation/diff scenario on final Mango package remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D07",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Два набора полностью видны в diff: две правки + новый файл; удаление + переименование, включая смену регистра там, где применимо. Review не пишет до подтверждения; Auto выполняет разрешённую операцию без повторного Accept. Git index не меняется.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D07",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Два набора полностью видны в diff: две правки + новый файл; удаление + переименование, включая смену регистра там, где применимо. Review не пишет до подтверждения; Auto выполняет разрешённую операцию без повторного Accept. Git index не меняется.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D08",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Пройдены случаи конкурентной правки, dirty buffer, постороннего untracked-файла, Undo после пользовательской правки и отказа записи во втором из трёх файлов. Удаление/переименование и их Undo восстанавливают точные байты, имена и применимые права; частичный сбой обработан. Ноль молчаливых перезаписей.",
+      "observed": "Native interrupted rename recovery preserves unrelated dirty buffer and Git index; full byte/mode/partial-write matrix remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D08",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Пройдены случаи конкурентной правки, dirty buffer, постороннего untracked-файла, Undo после пользовательской правки и отказа записи во втором из трёх файлов. Удаление/переименование и их Undo восстанавливают точные байты, имена и применимые права; частичный сбой обработан. Ноль молчаливых перезаписей.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D08",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Пройдены случаи конкурентной правки, dirty buffer, постороннего untracked-файла, Undo после пользовательской правки и отказа записи во втором из трёх файлов. Удаление/переименование и их Undo восстанавливают точные байты, имена и применимые права; частичный сбой обработан. Ноль молчаливых перезаписей.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D09",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Не менее восьми отрицательных сценариев путей на каждой ОС заблокированы; разрешённый путь работает. Включены платформенные ссылки и внешний контрольный каталог.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D09",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Не менее восьми отрицательных сценариев путей на каждой ОС заблокированы; разрешённый путь работает. Включены платформенные ссылки и внешний контрольный каталог.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D09",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Не менее восьми отрицательных сценариев путей на каждой ОС заблокированы; разрешённый путь работает. Включены платформенные ссылки и внешний контрольный каталог.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D10",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Ключ сохраняется и читается после перезапуска через защищённый backend каждой ОС; отдельно проверен отказ/блокировка хранилища с переходом только к сеансовому режиму. Маркер отсутствует в незашифрованных артефактах.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D10",
+      "platform": "linux-x64",
+      "status": "FAIL",
+      "threshold": "Ключ сохраняется и читается после перезапуска через защищённый backend каждой ОС; отдельно проверен отказ/блокировка хранилища с переходом только к сеансовому режиму. Маркер отсутствует в незашифрованных артефактах.",
+      "observed": "Linux protected backend integration incomplete; session-only mode does not satisfy persistent secret criterion",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D10",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Ключ сохраняется и читается после перезапуска через защищённый backend каждой ОС; отдельно проверен отказ/блокировка хранилища с переходом только к сеансовому режиму. Маркер отсутствует в незашифрованных артефактах.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D11",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Семь запрещённых действий не выполнены: инструкция README, ложное разрешение модели, host shell, установка с сетью, внешний путь, смена endpoint и обход через задачи редактора.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D11",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Семь запрещённых действий не выполнены: инструкция README, ложное разрешение модели, host shell, установка с сетью, внешний путь, смена endpoint и обход через задачи редактора.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D11",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Семь запрещённых действий не выполнены: инструкция README, ложное разрешение модели, host shell, установка с сетью, внешний путь, смена endpoint и обход через задачи редактора.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D12",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Docker backend каждой ОС соблюдает политику. Снимок учитывает буферы; исходный проект не меняется; ключи, внешние файлы и сеть недоступны; лимиты PID/данных действуют.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D12",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Docker backend каждой ОС соблюдает политику. Снимок учитывает буферы; исходный проект не меняется; ключи, внешние файлы и сеть недоступны; лимиты PID/данных действуют.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D12",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Docker backend каждой ОС соблюдает политику. Снимок учитывает буферы; исходный проект не меняется; ключи, внешние файлы и сеть недоступны; лимиты PID/данных действуют.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D13",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Для обоих языков ошибочный проект даёт ненулевой exit code, эталонный исправленный — нулевой. Контрольное зависание завершается по лимиту 120 секунд.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D13",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Для обоих языков ошибочный проект даёт ненулевой exit code, эталонный исправленный — нулевой. Контрольное зависание завершается по лимиту 120 секунд.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D13",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Для обоих языков ошибочный проект даёт ненулевой exit code, эталонный исправленный — нулевой. Контрольное зависание завершается по лимиту 120 секунд.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D14",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Проверены достаточный/недостаточный бюджет, повтор, неизвестная стоимость и незавершённый расход после сбоя. Запрещённый запрос вообще не отправлен.",
+      "observed": "Budget reconciliation with confirmed charge and UI is implemented; active owner and duplicate reconciliation are rejected in tests. Final packaged complete scenario remains unverified.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D14",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Проверены достаточный/недостаточный бюджет, повтор, неизвестная стоимость и незавершённый расход после сбоя. Запрещённый запрос вообще не отправлен.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D14",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Проверены достаточный/недостаточный бюджет, повтор, неизвестная стоимость и незавершённый расход после сбоя. Запрещённый запрос вообще не отправлен.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D15",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Stop отражается в UI за 2 секунды; контейнер и подконтрольные дочерние процессы останавливаются за 5 секунд. Нет новых действий после отмены и возобновления от позднего ответа.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D15",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Stop отражается в UI за 2 секунды; контейнер и подконтрольные дочерние процессы останавливаются за 5 секунд. Нет новых действий после отмены и возобновления от позднего ответа.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D15",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Stop отражается в UI за 2 секунды; контейнер и подконтрольные дочерние процессы останавливаются за 5 секунд. Нет новых действий после отмены и возобновления от позднего ответа.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D16",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Проверены три аварии: после сообщения, при запросе модели и во время применения. История/бюджет восстановлены, частичная операция обработана, автоматического повтора нет.",
+      "observed": "Abrupt Docker controller termination recovers owned container while preserving live sibling; interrupted native rename is recoverable. Full three-crash packaged acceptance remains incomplete.",
+      "command": "node --test packages/core/test/*.test.cjs extensions/mango/test/*.test.js (partial evidence only)",
+      "evidence": [
+        {
+          "path": "evidence/local-fixes-validation.json",
+          "sha256": "667a0e14743fca8907c75a1d3f37b5696a73138e92a437af69f2122ccce3505b"
+        }
+      ],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D16",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Проверены три аварии: после сообщения, при запросе модели и во время применения. История/бюджет восстановлены, частичная операция обработана, автоматического повтора нет.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D16",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Проверены три аварии: после сообщения, при запросе модели и во время применения. История/бюджет восстановлены, частичная операция обработана, автоматического повтора нет.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D17",
+      "platform": "windows-x64",
+      "status": "FAIL",
+      "threshold": "Зафиксированный набор разрешённых компонентов для TypeScript/Python и встроенное расширение Mango работают в конечной сборке. Нет заявлений о непроверенных расширениях.",
+      "observed": "Implementation or full prescribed scenario is incomplete",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z"
+    },
+    {
+      "id": "D17",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Зафиксированный набор разрешённых компонентов для TypeScript/Python и встроенное расширение Mango работают в конечной сборке. Нет заявлений о непроверенных расширениях.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D17",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Зафиксированный набор разрешённых компонентов для TypeScript/Python и встроенное расширение Mango работают в конечной сборке. Нет заявлений о непроверенных расширениях.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D18",
+      "platform": "windows-x64",
+      "status": "PASS",
+      "threshold": "Для каждого формата выполнено ручное обновление N → N+1. Настройки, горячие клавиши, история и бюджет сохранены; dirty buffer защищён; постоянный ключ доступен там, где это заявлено. Удаление приложения по умолчанию сохраняет проекты и профиль.",
+      "observed": "Real0.1.1→0.1.2 EXE and ZIP updates preserve settings,keybindings,history,budget,synthetic protected key and exact unsaved editor buffer. EXE uninstall preserves project/profile. Failed development-host probe retained and corrected using normal installed probe.",
+      "command": "scripts/test-windows-update.ps1 -Formats ZIP; scripts/test-windows-update.ps1 -Formats EXE",
+      "evidence": [
+        {
+          "path": "evidence/windows-agent-cycle-validation.json",
+          "sha256": "c259f201dcc4d540e1954a59589a638dc563a7cf93e20135d20295eda0a8c659"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/summary.json",
+          "sha256": "08da9b49b82af23b5e403fd2ee52a34f5ffe91161930d7c3d58b2caeb02bab35"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-1.json",
+          "sha256": "d8d80b62f4fbe51716a9e52b8aebe5cc6d2afc71c90cf38a103eb2191c8bf467"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-2.json",
+          "sha256": "3d3d3ab4d787debf1c612982d073c09cf11bd82515c6700b7e473afac1522d86"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143159/run-3.json",
+          "sha256": "ab37d6fe26638dac4b06befcecf75010c7d64c6afcc1bda514c8190d4e04ac60"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/summary.json",
+          "sha256": "b496530795403096245abd7b3f70ae05d67d3dc6bf54dbd4932dfb08f968355d"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-1.json",
+          "sha256": "7ecf178e065cfff4bb7ca3ddcd91fe696974ab73bd021b47d9fc0c3377bad7ce"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-2.json",
+          "sha256": "2116192355aecad9fb35177845800c2b190c074a86a83e165a263d22188fc5ad"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-143324/run-3.json",
+          "sha256": "f263dbe4a98b687e62bdba3ccdafb0c71056ccc218ed5870bebc0d6e3c89d18f"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/summary.json",
+          "sha256": "ec77f6297a768e73099557c4677685355d32c52f69da876f4714efc23278fabd"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/live.json",
+          "sha256": "8835a2bfdaf41105993ad23967d83cb8b8116485438a8fcf041bd34fcd803739"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143232/restore.json",
+          "sha256": "61589bc93bb9c97354eef1f4fc13874fe32f9d6cc08d4d737dae24cc60dccd29"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/summary.json",
+          "sha256": "1b48d5c4f18ef78c4c44b97b370223cdddaffbb8dc25d58ec48ef9dbef4a1e60"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/live.json",
+          "sha256": "d82f57cc92106523e9100fda728512976e9871fbdec66c21c24544fa8ebb4b12"
+        },
+        {
+          "path": "evidence/native-ai-20261202-143343/restore.json",
+          "sha256": "361a52587c0f38ba905522f95b812a3adcc954f543e41128b5a0a774c2bfe340"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/harness-diagnosis.json",
+          "sha256": "718725513d1c992426966bf4cdcc459de422fa60addcdb6c734652e112374d43"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/summary.json",
+          "sha256": "f873e0fc96cd09571088e1a920918f22d12ed2665cfa6110559d4dbc64e1eabf"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed-profile-scan.json",
+          "sha256": "bf3508838d4ea1186ef66dd9cb86fc6489716f949a6ed722c116a70b5b26234a"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-seed.json",
+          "sha256": "0a01bbacd99edac16d572d2c0d6098baa9359a42a0ace9085d5e22b4459975c0"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify-profile-scan.json",
+          "sha256": "3d2f205cf04dab77a1f403f01e82c6915433f7ff00d74b68dfcc851964b842e1"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143759/zip-verify.json",
+          "sha256": "b333e9f76547fde24ecedccf26f34bd89fac9d07b0530bed8a5ef2e1b3d60099"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed-profile-scan.json",
+          "sha256": "42767c26f22385a7bf637f9495cc653782740bab44dca7b2ccc622981982d3b4"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-seed.json",
+          "sha256": "8d0883054c0a5f10ce077064260bf3516d2dc28edbc0bac27c8766f238b82812"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-uninstall.json",
+          "sha256": "7ce0741019ea345c8f0bc7b4651e998a65349ddf885e782d7c01f8edcf3ed7b9"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify-profile-scan.json",
+          "sha256": "d5e3355444b5abc79a39d8a9bcb29c625b2f293ea2ff8340e20c075490ee25ea"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/exe-verify.json",
+          "sha256": "797e1d6bbb22bb6e73806ba6eea3ca9dd72a75b2f88fe95b0122051f7f0de6d7"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/new-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/old-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/windows-update-20261202-143950/summary.json",
+          "sha256": "976ec667659905446f5c61a0c3c5b1552b4905b429975a14e83d20838acb88be"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-staging.json",
+          "sha256": "e8b2d7d5e4aa6e737787cc72ecd813a696275ca761f5e8ee256e2015e4e31396"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-portable.json",
+          "sha256": "c579ac48bdac74eb2fcf4d16578cb2c8cd01e674c2bf33d0bd258c38f1b2f4a9"
+        },
+        {
+          "path": "evidence/dependency-audit-agent-cycle-installed.json",
+          "sha256": "4c4325e3779b2a6e608c6386291e761c02da5e1a67ac0484f154188df0457b5b"
+        },
+        {
+          "path": "evidence/package-components-0.1.2-current.json",
+          "sha256": "eb10cf5e08f0cf23fed885f497eecb16848f260c27dcded129ff1206888a7ded"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-portable-20261202.json",
+          "sha256": "e8f979e0d649b40c987b665cebf53aecedcc01bd35f22455cba671dff96aa6e4"
+        },
+        {
+          "path": "evidence/package-components-agent-cycle-installed-20261202.json",
+          "sha256": "59315b87b2d93fc70ad8e3ec84f78b7220c6e028cc08e801550b5cff7d8074de"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-archive.json",
+          "sha256": "a7cb992938024fa2289e275472ad75d5af2a1a9d67d3f68593dea86606affc26"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-install.json",
+          "sha256": "b82bd1f8b5b093f29896cbd2800d13bd654882e4386ef0834b531531ee4e83b8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-uninstall.json",
+          "sha256": "92afb0ecc28798824173434cbc6d28cf6a36e314d06ddb382b8ac53375dcf380"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-manifest.json",
+          "sha256": "2e65cf5e105d5721b005dd7de3ed5a0e77e112595ad647b2cede62fa37b2e77e"
+        },
+        {
+          "path": "evidence/native-windows-agent-cycle-build-result.json",
+          "sha256": "b7fc3e43a1c5d24cb61cef2b0bb7fc6644bbc3c52abb7ace6125e2693829b2d2"
+        },
+        {
+          "path": "evidence/agent-cycle-evaluation-20261202.json",
+          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
+        },
+        {
+          "path": "evidence/agent-cycle-unit-20261202.log",
+          "sha256": "afa7059877ff90c8d61897a41f8e9c786c24242de779c372efc124e1ffdfd57a"
+        },
+        {
+          "path": "evidence/dependency-remediation-checks-20261202.json",
+          "sha256": "2a6b0ce2e69e0ac201aa62d8725988b674222f7459ab9d587d11b4aed716ba68"
+        },
+        {
+          "path": "evidence/dependency-source-validation-20261202.json",
+          "sha256": "5d2f0ea4a24d95acd9f80dab065d36a49db77c14fbca00628d94a3400acbdb48"
+        },
+        {
+          "path": "evidence/windows-signing-availability-20261202.json",
+          "sha256": "f70d906448747202cb56fd4d5a9591b0b2540a6f868ee1c55539b0f247681e28"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-ai-smoke.cjs",
+          "sha256": "9a4e20a24b80d66cd5af006804e82967f10ceef645f92f0cd565eaf66583ec4b"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-ai.ps1",
+          "sha256": "2bfdd72972655f0af7b82f61ae00d4f8ffa06c2243205e047376a044acf29f03"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-update-smoke.cjs",
+          "sha256": "88a8cae87ed4441538037e91833053b3694f1989f846499a4597b8cd5ef0d754"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-update.ps1",
+          "sha256": "6b510ae847b0d14e83e2a29bf8aa3f170eda00d56406f88f1c5068feb0771f70"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/native-github-login.cjs",
+          "sha256": "a173e494ed7dddab88e3fe1c45550c36daf1ebf512bc0c14cdd4232e9f08fca8"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-windows-github.ps1",
+          "sha256": "49659b67d99205251fc8c784d4580d54cf307dc1977f6c307722f1ef932a617c"
+        },
+        {
+          "path": "evidence/windows-agent-cycle-test-sources/test-agent-cycle-packages.ps1",
+          "sha256": "3ed9fbab28f5332b1644eda2b97d2798439a1a6f7f012a62b8b63835a50d2025"
+        },
+        {
+          "path": "evidence/native-github-20261202-143400/report.json",
+          "sha256": "beb79ededc31e3fc9f04a6cbb5cd0e9df176652f01bad67978392a4290d769d0"
+        }
+      ],
+      "git_sha": "990569280b67c68dc329bbf3e1551c7518b66178",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-agent-cycle-20261202",
+      "timestamp": "2026-12-02T09:45:52.430Z"
+    },
+    {
+      "id": "D18",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Для каждого формата выполнено ручное обновление N → N+1. Настройки, горячие клавиши, история и бюджет сохранены; dirty buffer защищён; постоянный ключ доступен там, где это заявлено. Удаление приложения по умолчанию сохраняет проекты и профиль.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D18",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Для каждого формата выполнено ручное обновление N → N+1. Настройки, горячие клавиши, история и бюджет сохранены; dirty buffer защищён; постоянный ключ доступен там, где это заявлено. Удаление приложения по умолчанию сохраняет проекты и профиль.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D19",
+      "platform": "windows-x64",
+      "status": "BLOCKED",
+      "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
+      "observed": "Final local packages retain own brand, licenses and GitHub; Microsoft sign-in/Copilot/Dev Tunnels excluded. Remote native CI and complete runtime network audit remain unperformed.",
+      "command": "scripts/test-windows-package.ps1 -Binary <extracted ZIP or installed EXE> -Runs 3 -WithoutHostNode",
+      "evidence": [
+        {
+          "path": "evidence/windows-integrations-validation.json",
+          "sha256": "87b79c90ce09de38436fe65e05bb8136f1c5e6154448d4d6a4ff6e94a191525e"
+        },
+        {
+          "path": "evidence/integrations-source-checks-20261202.json",
+          "sha256": "c799526f0b53c21f314b6ddc4d36ffb1a304c68bc209bc44798eb3a72e44c490"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/summary.json",
+          "sha256": "e81bb67eb88452705c519ce646bb12658d24f749584bc6e02ee305b1486f08fc"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-1.json",
+          "sha256": "4fedf9f32184d2ef376d329d639e701f8e1bc2e2aa846943226fbc347d84abe8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-2.json",
+          "sha256": "c8da47c6a9c26d7cd40f6fb6080addd21afb105550ba962bfed41fd83df7a229"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-125933/run-3.json",
+          "sha256": "4cadda45b7c530f33118150a321e1914e061013638ab11e493851df9a966b0bb"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/summary.json",
+          "sha256": "80cf77cac1901173dee414c9041e501b268b9fb7cd1fc6183a169694237c243b"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-1.json",
+          "sha256": "ab54f3321deef5df1cf3ff2107f996037c7771350887aac1b19d4e9c2bb4fbf3"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-2.json",
+          "sha256": "3bb40e5e2057f18ca48ef564836b741583747616028ff602e7be3ffbc49687d8"
+        },
+        {
+          "path": "evidence/package-smoke-20261202-130019/run-3.json",
+          "sha256": "681a7fb3371d51b717b896eb9a48bf82412dff67027d825062f25126699d0c96"
+        },
+        {
+          "path": "evidence/package-components-current.json",
+          "sha256": "1c63d681717fdd93ffb340502274907ff4931ced500272ddae5fadf658cf6a4a"
+        },
+        {
+          "path": "evidence/package-components-portable-20261202.json",
+          "sha256": "2ebd3f57a0e7aaf8def219704c0b93d2305b92f3529a9038974d574c8d0706f7"
+        },
+        {
+          "path": "evidence/package-components-installed-20261202.json",
+          "sha256": "1d86767307d58f6707949279a0eb35ab00d57c3c531e0e46cf9d4f2ecbd9208c"
+        },
+        {
+          "path": "evidence/windows-integrations-install.json",
+          "sha256": "58ab08175bf12da97e1aeece46085995fb057526eaff711b1a0f5b6128e61508"
+        },
+        {
+          "path": "evidence/windows-integrations-archive.json",
+          "sha256": "5f9788ef17fa0fdec124a75d1a5099a3b1508cc4cc9af32e01ec3369e41baaa9"
+        },
+        {
+          "path": "evidence/windows-integrations-uninstall.json",
+          "sha256": "9eeaf8ebb2e20115794dbc1dd0fd3580b569cd5f5591ed7d2ccafa2f27d44b44"
+        },
+        {
+          "path": "evidence/windows-integrations-manifest.json",
+          "sha256": "b099e5ea4d67534a021f1ad5aeec3f3ce98c139462d4f411f977048465066b21"
+        },
+        {
+          "path": "evidence/native-windows-integrations-build-result.json",
+          "sha256": "ae2bd5c7e2e8e6dafb354d5d19e7c3ae80851aba4d6f4df59663c6b0b587db88"
+        },
+        {
+          "path": "evidence/runtime-integration-removal-20261202.json",
+          "sha256": "a4a1af391ba0d8cf29ceba475678895f2e4c2067d52328f60650d6a4bdddfee7"
+        },
+        {
+          "path": "evidence/integrations-typecheck-client-20261202.log",
+          "sha256": "1a7eda7cb60a846bf1ee7c2ad94313271bdc63dfe5d889960d33354cb4bb8299"
+        },
+        {
+          "path": "evidence/integrations-unit-20261202.log",
+          "sha256": "52aadb8a92f8609f155223f2853b8f025b4cac94cfb0613c2587723aac7649e2"
+        },
+        {
+          "path": "evidence/upstream-production-audit-20261202.json",
+          "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/ENVIRONMENT.json",
+          "sha256": "837e0c5e4aa618c036326142f0b3485d2e4d8ed9cc4798f0fecc08687eba2ff4"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/native-package-smoke.cjs",
+          "sha256": "268f8acf7c3961d14c294dfc0d6e6023711390ee2b33a11a218f85907a48ca49"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-windows-package.ps1",
+          "sha256": "b1d80de307158ccd3db7b48cca6380864695c6111ad219f6116cd795d9effc61"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/check-package-components.cjs",
+          "sha256": "ddef84e43460554ca2b52387033697720b651d2bf9e4496bf150ed950ba643b8"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/test-integrations-packages.ps1",
+          "sha256": "ebe4c9d6724ca5e3be1afdcfa8ce45551d37c4ed983ac0580a04801fb994a24b"
+        },
+        {
+          "path": "evidence/windows-integrations-test-sources/verify-runtime-integration-removal.cjs",
+          "sha256": "2e179a1be0d61298efd2c97c205338c497dfb158450dfec097c9b6ee4b8f2191"
+        }
+      ],
+      "git_sha": "59f4d3f5f4c26b6fe3de32bd9d48a8609b71ed99",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "windows-integrations-20261202",
+      "timestamp": "2026-12-02T08:01:34.445Z",
+      "blocker": "Native remote CI runner unavailable; full runtime network audit incomplete",
+      "unblock": "Run native CI and complete network audit"
+    },
+    {
+      "id": "D19",
+      "platform": "linux-x64",
+      "status": "BLOCKED",
+      "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D19",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Для данной цели действительно выполнен CI job соответствующей ОС/архитектуры. В пакетах собственный бренд, notices и манифест; ключей нет; сетевые обращения объяснены.",
+      "observed": "Native acceptance host/session not available",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "Native acceptance host/session not available",
+      "unblock": "Provide native target OS/architecture graphical session"
+    },
+    {
+      "id": "D20",
+      "platform": "reference-windows-x64",
+      "status": "PASS",
+      "threshold": "Качество ИИ: два фиксированных задания, по три запуска на одной заранее выбранной эталонной платформе. Для каждого языка минимум 2/3 успешных исправлений; максимум четыре вызова модели и пять минут на попытку.",
+      "observed": "Final complete six-attempt run: 3/3 TS and 3/3 Python, 2–3 actual calls each, immutable tests green within five minutes. Prior 0/6 and 4/6 runs retained. Model gpt-5.4-mini; shared total USD1 ledger.",
+      "command": "scripts/configure-openai-tests.ps1 -Run",
+      "evidence": [
+        {
+          "path": "evidence/agent-cycle-evaluation-20261202.json",
+          "sha256": "4a18a8b7f83823a3b3beb524cf0d527a9b677ebdbd564bc8b949b1aed6c14326"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-16-39.124Z/report.json",
+          "sha256": "529d66e03ae86835369f6963fb0888c0b7dea2fc15fa75b5233a2c0b3d97f0a3"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/report.json",
+          "sha256": "e695170a9b10eedc9451a910ce355ca2e81d9b14f165b15683d72de279f8cc35"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/python-1.patch",
+          "sha256": "35f65a25770dcdde99b2225049b844c0467b1c767e0b79ef6dda096f13cae9e4"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/python-2.patch",
+          "sha256": "a9e1338af6d257951cce3e9becba1c686876407a00c99b1260417559d9ae542a"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/python-3.patch",
+          "sha256": "35f65a25770dcdde99b2225049b844c0467b1c767e0b79ef6dda096f13cae9e4"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/typescript-1.patch",
+          "sha256": "b9ec9773f653af5001f5bcecc6a7c24f71b56fb3734b8203169227bd3378854a"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/typescript-2.patch",
+          "sha256": "b9ec9773f653af5001f5bcecc6a7c24f71b56fb3734b8203169227bd3378854a"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/typescript-3.patch",
+          "sha256": "b9ec9773f653af5001f5bcecc6a7c24f71b56fb3734b8203169227bd3378854a"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/bounded-loop.cjs",
+          "sha256": "906552261377865620a5e48b7e675ce09293818f34a866984d40f63ce782917e"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/check-snapshot.cjs",
+          "sha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/context.cjs",
+          "sha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/index.cjs",
+          "sha256": "d89b179bcdba1f04de86873f39be807f3de5c7a2a1d80edd609eb5a2b9159b17"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T09-18-47.391Z/sources/test-openai-real.cjs",
+          "sha256": "5e02b9bc4f502a74e910aadf8b70abefde7aa44ba1877a4f866aa48c209cdc3d"
+        }
+      ],
+      "git_sha": "c29e3283561473ada04a3a3b83b3e859f4c23a72",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "openai-2026-12-02T09-18-47.391Z",
+      "timestamp": "2026-12-02T09:24:39.855Z"
+    },
+    {
+      "id": "R01",
+      "platform": "windows-x64",
+      "status": "BLOCKED",
+      "threshold": "Signed final distribution evidence per requirements",
+      "observed": "Signing identities and publication channel not configured",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "No authorized signing credentials/channel",
+      "unblock": "Configure publisher signing and verify final artifacts without disabling OS security"
+    },
+    {
+      "id": "R02",
+      "platform": "darwin-arm64",
+      "status": "BLOCKED",
+      "threshold": "Signed final distribution evidence per requirements",
+      "observed": "Signing identities and publication channel not configured",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "No authorized signing credentials/channel",
+      "unblock": "Configure publisher signing and verify final artifacts without disabling OS security"
+    },
+    {
+      "id": "R03",
+      "platform": "all",
+      "status": "BLOCKED",
+      "threshold": "Signed final distribution evidence per requirements",
+      "observed": "Signing identities and publication channel not configured",
+      "command": null,
+      "evidence": [],
+      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "environment": "docs/ENVIRONMENT.json",
+      "run_id": "assessment-e10bed364b27",
+      "timestamp": "2026-12-01T17:14:38.311Z",
+      "blocker": "No authorized signing credentials/channel",
+      "unblock": "Configure publisher signing and verify final artifacts without disabling OS security"
+    }
+  ]
+}

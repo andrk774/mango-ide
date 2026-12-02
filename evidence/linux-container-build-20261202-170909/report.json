@@ -1,0 +1,37 @@
+﻿{
+    "processMemoryPolicy":  {
+                                "nodeHeapMiB":  4096,
+                                "goGc":  50,
+                                "goMaxProcs":  2,
+                                "goMemoryLimit":  "2048MiB"
+                            },
+    "sourceCommit":  "968bb1be4eae7317f8b38dd1638f1b135c5bcb91",
+    "cpus":  4,
+    "linuxDownloadCacheReuse":  true,
+    "volume":  "linux-container-build-20261202-153131-work",
+    "signed":  false,
+    "containerId":  "48bb7df668bf0929c88b6d34c64a743ce06a1f95be46f67cd1ef677e05dd8efd",
+    "preparedBuilder":  true,
+    "startedAt":  "2026-12-02T12:09:10.2916089Z",
+    "sourceDirectory":  "source-013e",
+    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-170909\\inputs",
+    "status":  "FAIL",
+    "memoryBytes":  10737418240,
+    "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+    "container":  "linux-container-build-20261202-170909",
+    "image":  "mango-ide-linux-builder:20261202-cached",
+    "completedAt":  "2026-12-02T12:20:52.011749637Z",
+    "exitCode":  1,
+    "oomKilled":  false,
+    "failureStage":  "upstream Node compile-cache Electron launch",
+    "failureReason":  "Electron SUID helper configuration failed; separate correctly configured helper probe then confirmed namespace Operation not permitted under default Docker security.",
+    "completedStages":  [
+                            "native dependencies",
+                            "extension media and typechecking",
+                            "desktop bundle and JS syntax validation",
+                            "native extensions",
+                            "package-linux-x64 staging"
+                        ],
+    "finalPackagesProduced":  false,
+    "stagingInventory":  "PASS: 8400 paths, no forbidden components or inventory errors; staging-components.json"
+}

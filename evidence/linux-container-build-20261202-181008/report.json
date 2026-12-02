@@ -1,0 +1,26 @@
+﻿{
+    "processMemoryPolicy":  {
+                                "nodeHeapMiB":  4096,
+                                "goGc":  50,
+                                "goMaxProcs":  2,
+                                "goMemoryLimit":  "2048MiB"
+                            },
+    "sourceCommit":  "1db6be924005b04d127699c8fd7ff4a500cf8a2d",
+    "cpus":  4,
+    "linuxDownloadCacheReuse":  true,
+    "volume":  "linux-container-build-20261202-153131-work",
+    "signed":  false,
+    "containerId":  "bcb27bc8221d311412fa45040d6548387aded604ee6b02a320bd35bf12f71226",
+    "preparedBuilder":  true,
+    "startedAt":  "2026-12-02T13:10:08.8182242Z",
+    "sourceDirectory":  "source-014b",
+    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-181008\\inputs",
+    "status":  "FAIL",
+    "memoryBytes":  10737418240,
+    "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+    "container":  "linux-container-build-20261202-181008",
+    "image":  "mango-ide-linux-builder:20261202-cached",
+    "completedAt":  "2026-12-02T13:13:43.6810158Z",
+    "exitCode":  1,
+    "oomKilled":  false
+}

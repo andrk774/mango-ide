@@ -1,0 +1,37 @@
+Cloning into 'source-013e'...
+Note: switching to '968bb1be4eae7317f8b38dd1638f1b135c5bcb91'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 968bb1b Expose pinned node-gyp to POSIX native dependency builds
+$ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/bin/gulp.js vscode-linux-x64
+(node:3103) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[12:20:51] 'vscode-linux-x64' errored after 4 min
+[12:20:51] Error: Node.js compile cache generation exited with code null and signal SIGTRAP.
+[4197:1202/122051.922669:FATAL:sandbox/linux/suid/client/setuid_sandbox_host.cc:166] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /work/mango-build/source-013e/vendor/VSCode-linux-x64/chrome-sandbox is owned by root and has mode 4755.
+[4199:0100/000000.940176:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+
+    at ChildProcess.<anonymous> (file:///work/mango-build/source-013e/vendor/code-oss/build/lib/nodeCompileCache.ts:160:12)
+    at ChildProcess.emit (node:events:514:28)
+    at ChildProcess.emit (node:domain:552:15)
+    at maybeClose (node:internal/child_process:1172:16)
+    at Socket.<anonymous> (node:internal/child_process:527:11)
+    at Socket.emit (node:events:514:28)
+    at Socket.emit (node:domain:552:15)
+    at Pipe.<anonymous> (node:net:362:12)
+    at Pipe.callbackTrampoline (node:internal/async_hooks:131:17)
+[ELIFECYCLE] Command failed with exit code 1.

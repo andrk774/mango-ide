@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-02T12:04:53.172Z",
+  "scope": "Fresh profile startup, idle and Mango panel; Chromium netlog plus extension-host undici diagnostics. Local loopback controls only, no credentials or paid API requests.",
+  "events": [
+    {
+      "at": "2026-12-02T12:05:33.239Z",
+      "phase": "loopback-observability-control",
+      "transport": "undici",
+      "origin": "http://127.0.0.1:63777",
+      "path": "/node-control"
+    },
+    {
+      "phase": "loopback-observability-control",
+      "transport": "local-server",
+      "path": "/node-control"
+    },
+    {
+      "phase": "loopback-observability-control",
+      "transport": "local-server",
+      "path": "/chromium-control"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Node and Chromium loopback observation controls",
+      "status": "PASS"
+    }
+  ],
+  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-network-20261202-170434\\app\\resources\\app\\extensions\\mango",
+  "status": "PASS",
+  "completedAt": "2026-12-02T12:05:33.369Z"
+}

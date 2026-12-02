@@ -1,0 +1,18 @@
+{
+  "phase": "recovered",
+  "apiRequests": 0,
+  "startedAt": "2026-12-02T12:10:31.895Z",
+  "status": "PASS",
+  "workspace": {
+    "actual": "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
+    "expected": "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
+    "comparison": "realpath plus platform-aware path.relative equality"
+  },
+  "document": {
+    "dirty": true,
+    "bufferSha256": "dc69949f0ee4c753657407d1e6c950ec033c767930c82ae0924ae781c5559139",
+    "diskSha256": "8f8b09d784ffe3ef8db065e2a66156d2b1a89b704de61f4649d494f1c056007e",
+    "backupSetting": "onExit"
+  },
+  "completedAt": "2026-12-02T12:10:32.130Z"
+}

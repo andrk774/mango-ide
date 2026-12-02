@@ -1,0 +1,30 @@
+{
+  "phase": "vault-crash-state",
+  "startedAt": "2026-12-02T11:00:56.213Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": "evidence/resilience-vault-diagnostic-overlay-20261202.json",
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "vault_load_preserves_interrupted_task_warning",
+      "status": "PASS",
+      "observed": {
+        "state": "Предыдущая задача прервана. Автоповтор отключён",
+        "keyLoaded": true,
+        "historyContainsInterruptedMessage": true,
+        "running": false
+      }
+    }
+  ],
+  "status": "PASS",
+  "harnessSha256": "492095e4ff878e02658a1872877e9ce8bde65727c3ab9ef8b98b29859b54a32c",
+  "vaultBackedState": {
+    "state": "Предыдущая задача прервана. Автоповтор отключён",
+    "keyLoaded": true,
+    "historyContainsInterruptedMessage": true,
+    "running": false
+  },
+  "completedAt": "2026-12-02T11:00:57.210Z"
+}

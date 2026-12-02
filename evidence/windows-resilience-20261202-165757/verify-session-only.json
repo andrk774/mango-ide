@@ -1,0 +1,24 @@
+{
+  "phase": "verify-session-only",
+  "startedAt": "2026-12-02T11:59:02.333Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-165757\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-165757\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": null,
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "session_key_absent_after_real_app_restart",
+      "status": "PASS",
+      "observed": {
+        "realApplicationRestart": true,
+        "keyLoaded": false,
+        "historyRestored": true,
+        "noAutomaticRetry": true
+      }
+    }
+  ],
+  "status": "PASS",
+  "harnessSha256": "ab29df32bdcbc60f2aa87f2642a1cd47a86347f37808cca8296ae2833a2a1d7e",
+  "completedAt": "2026-12-02T11:59:02.796Z"
+}

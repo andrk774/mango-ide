@@ -1,0 +1,5 @@
+store PASS
+read PASS
+basic PASS
+delete PASS
+PASS: no plaintext synthetic secret in profiles/keyring files

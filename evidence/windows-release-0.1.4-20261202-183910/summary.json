@@ -1,0 +1,69 @@
+﻿{
+    "status":  "FAIL",
+    "version":  "0.1.4",
+    "sourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "startedAt":  "2026-12-02T13:39:10.3722577Z",
+    "packages":  [
+                     {
+                         "file":  "Mango-IDE-win32-x64.zip",
+                         "sha256":  "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527"
+                     },
+                     {
+                         "file":  "Mango-IDESetup.exe",
+                         "sha256":  "9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a"
+                     }
+                 ],
+    "openAIRequested":  true,
+    "steps":  [
+                  {
+                      "reports":  [
+
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:39:24.5814212Z",
+                      "name":  "ZIP components and audit",
+                      "startedAt":  "2026-12-02T13:39:23.3148263Z"
+                  },
+                  {
+                      "reports":  [
+                                      "linux-storage-20261202-1840",
+                                      "resilience-core-2026-12-02T13-39-24.692Z",
+                                      "resilience-limits-2026-12-02T13-41-36.894Z"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:41:38.2705113Z",
+                      "name":  "ZIP packaged core and limits",
+                      "startedAt":  "2026-12-02T13:39:24.5892603Z"
+                  },
+                  {
+                      "reports":  [
+                                      "package-smoke-20261202-184138"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:41:56.4746324Z",
+                      "name":  "ZIP startup",
+                      "startedAt":  "2026-12-02T13:41:38.3295412Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-files-zip-20261202-184156"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:42:17.9602068Z",
+                      "name":  "ZIP files",
+                      "startedAt":  "2026-12-02T13:41:56.4787990Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-file-crash-20261202-184218"
+                                  ],
+                      "startedAt":  "2026-12-02T13:42:17.9635284Z",
+                      "completedAt":  "2026-12-02T13:42:22.2105046Z",
+                      "error":  "Exact isolated process kill failed",
+                      "name":  "ZIP partial apply crash",
+                      "status":  "FAIL"
+                  }
+              ],
+    "error":  "Exact isolated process kill failed",
+    "completedAt":  "2026-12-02T13:42:22.2460330Z"
+}

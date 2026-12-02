@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "version": "0.1.4",
+  "sourceCommit": "d249b08eb39f31f33539315b90fb4137e3d857fd",
+  "signed": false,
+  "output": "C:\\dev\\mango-ide\\artifacts\\linux-x64",
+  "packages": [
+    {
+      "file": "Mango-IDE-linux-x64.tar.gz",
+      "sha256": "a727da4b5d383f752f61e83d07eaf59a5826b52c4b1664d5c56f444301076709"
+    },
+    {
+      "file": "mango-ide_1.148.0-1796220905_amd64.deb",
+      "sha256": "0fee086bfc026ed2a940bf89d1c5e29a5256b72c6873099e860785f8ee95e07c"
+    }
+  ],
+  "build": "evidence/linux-container-build-20261202-190941/report.json",
+  "nativeStorage": "evidence/linux-clean-payload-20261202/summary.json",
+  "scope": "Unsigned Linux package candidate; target native desktop acceptance incomplete",
+  "timestamp": "2026-12-02T14:23:16.394Z"
+}

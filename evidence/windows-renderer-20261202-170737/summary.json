@@ -1,0 +1,14 @@
+﻿{
+    "status":  "FAIL",
+    "startedAt":  "2026-12-02T12:07:37.6879029Z",
+    "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+    "version":  "0.1.3",
+    "zipSha256":  "01248ab022a5755a4bfadca9d56c2b83edfcdc4b8b60268b618c9421d149c39f",
+    "apiRequests":  0,
+    "scope":  "Normal isolated portable application; explicit workbench renderer crash; native dialog scoped to exact main PID; no global keyboard/mouse injection or GPU setting changes",
+    "pid":  39168,
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170737\\app\\Mango IDE.exe",
+    "error":  "Initial render/crash targeting failed",
+    "remainingIsolatedPid":  39168,
+    "completedAt":  "2026-12-02T12:07:55.2490987Z"
+}

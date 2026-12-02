@@ -1,0 +1,6 @@
+﻿{
+    "scope":  "Unprivileged read-only no-network native CLI, ELF linkage, DEB metadata and package SHA checks; disposable /tmp tmpfs",
+    "exitCode":  0,
+    "sourceCommit":  "d249b08eb39f31f33539315b90fb4137e3d857fd",
+    "status":  "PASS"
+}

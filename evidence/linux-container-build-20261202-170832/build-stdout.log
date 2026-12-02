@@ -1,0 +1,761 @@
+/usr/bin/gcc
+/usr/bin/g++
+/usr/bin/pkg-config
+/usr/bin/git
+/usr/bin/unzip
+/usr/bin/fakeroot
+/usr/bin/python3
+1.8.7
+1.1.0
+0.21.4
+/inputs/vscode-source.zip: OK
+v24.22.1
+/inputs/node.tar.xz: OK
+
+added 2 packages in 918ms
+
+up to date in 130ms
+Applied Mango product identity
+Scope: all 56 workspace projects
+. preinstall$ node build/npm/preinstall.ts
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | linux | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | linux | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: Overlaying custom header /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-source-location.h
+. preinstall: Overlaying custom header /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8config.h
+. preinstall: Done
+✓ Lockfile passes supply-chain policies (verified 39m ago)
+Lockfile is up to date, resolution step is skipped
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /work/mango-build/.pnpm-store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1340, reused 1340, downloaded 0, added 1333
+Packages: +2155
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 2155, reused 2154, downloaded 0, added 2155, done
+.../@azure/msal-node-runtime install$ node ./copyBinaries.js
+.../node_modules/bufferutil install$ node-gyp-build
+.../node_modules/utf-8-validate install$ node-gyp-build
+.../node_modules/@vscode/deviceid install$ node-gyp rebuild
+.../node_modules/@parcel/watcher install$ node scripts/build-from-source.js
+.../@azure/msal-node-runtime install: Done
+.../node_modules/@vscode/fs-copyfile install$ node-gyp rebuild
+.../node_modules/@parcel/watcher install: (node:184) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+.../node_modules/@parcel/watcher install: (Use `node --trace-deprecation ...` to show where the warning was created)
+.../node_modules/@vscode/deviceid install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/deviceid install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/deviceid install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/fs-copyfile install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/fs-copyfile install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/fs-copyfile install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/bufferutil install: gyp info it worked if it ends with ok
+.../node_modules/bufferutil install: gyp info using node-gyp@12.3.0
+.../node_modules/bufferutil install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@parcel/watcher install: gyp info it worked if it ends with ok
+.../node_modules/@parcel/watcher install: gyp info using node-gyp@12.3.0
+.../node_modules/@parcel/watcher install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/utf-8-validate install: gyp info it worked if it ends with ok
+.../node_modules/utf-8-validate install: gyp info using node-gyp@12.3.0
+.../node_modules/utf-8-validate install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/deviceid install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@parcel/watcher install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/bufferutil install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@vscode/fs-copyfile install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/utf-8-validate install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@vscode/deviceid install: 
+.../node_modules/bufferutil install: 
+.../node_modules/@parcel/watcher install: 
+.../node_modules/@vscode/deviceid install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/deviceid install: gyp info spawn args [
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-f',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'make',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+deviceid@0.1.5/node_modules/@vscode/deviceid/build/config.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+deviceid@0.1.5/node_modules/@vscode/deviceid',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/deviceid install: gyp info spawn args 'build',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/deviceid install: gyp info spawn args ]
+.../node_modules/bufferutil install: gyp info spawn /usr/bin/python3
+.../node_modules/bufferutil install: gyp info spawn args [
+.../node_modules/bufferutil install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/bufferutil install: gyp info spawn args 'binding.gyp',
+.../node_modules/bufferutil install: gyp info spawn args '-f',
+.../node_modules/bufferutil install: gyp info spawn args 'make',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/bufferutil@4.1.0/node_modules/bufferutil/build/config.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-I',
+.../node_modules/bufferutil install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/bufferutil install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/bufferutil install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/bufferutil@4.1.0/node_modules/bufferutil',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/bufferutil install: gyp info spawn args '--depth=.',
+.../node_modules/bufferutil install: gyp info spawn args '--no-parallel',
+.../node_modules/bufferutil install: gyp info spawn args '--generator-output',
+.../node_modules/bufferutil install: gyp info spawn args 'build',
+.../node_modules/bufferutil install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/bufferutil install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install: gyp info spawn /usr/bin/python3
+.../node_modules/@parcel/watcher install: gyp info spawn args [
+.../node_modules/@parcel/watcher install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'binding.gyp',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-f',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'make',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@parcel+watcher@2.5.6/node_modules/@parcel/watcher/build/config.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-I',
+.../node_modules/@parcel/watcher install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@parcel+watcher@2.5.6/node_modules/@parcel/watcher',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--depth=.',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--no-parallel',
+.../node_modules/@parcel/watcher install: gyp info spawn args '--generator-output',
+.../node_modules/@parcel/watcher install: gyp info spawn args 'build',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@parcel/watcher install: gyp info spawn args ]
+.../node_modules/@vscode/fs-copyfile install: 
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args [
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-f',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'make',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+fs-copyfile@2.0.0/node_modules/@vscode/fs-copyfile/build/config.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+fs-copyfile@2.0.0/node_modules/@vscode/fs-copyfile',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'build',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args ]
+.../node_modules/utf-8-validate install: 
+.../node_modules/utf-8-validate install: gyp info spawn /usr/bin/python3
+.../node_modules/utf-8-validate install: gyp info spawn args [
+.../node_modules/utf-8-validate install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/utf-8-validate install: gyp info spawn args 'binding.gyp',
+.../node_modules/utf-8-validate install: gyp info spawn args '-f',
+.../node_modules/utf-8-validate install: gyp info spawn args 'make',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/utf-8-validate@5.0.10/node_modules/utf-8-validate/build/config.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-I',
+.../node_modules/utf-8-validate install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/utf-8-validate@5.0.10/node_modules/utf-8-validate',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/utf-8-validate install: gyp info spawn args '--depth=.',
+.../node_modules/utf-8-validate install: gyp info spawn args '--no-parallel',
+.../node_modules/utf-8-validate install: gyp info spawn args '--generator-output',
+.../node_modules/utf-8-validate install: gyp info spawn args 'build',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/utf-8-validate install: gyp info spawn args ]
+.../node_modules/@vscode/deviceid install: gyp info spawn make
+.../node_modules/bufferutil install: gyp info spawn make
+.../node_modules/bufferutil install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/deviceid install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn make
+.../node_modules/utf-8-validate install: gyp info spawn make
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/utf-8-validate install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/deviceid install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+deviceid@0.1.5/node_modules/@vscode/deviceid/build'
+.../node_modules/bufferutil install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/bufferutil@4.1.0/node_modules/bufferutil/build'
+.../node_modules/@vscode/fs-copyfile install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+fs-copyfile@2.0.0/node_modules/@vscode/fs-copyfile/build'
+.../node_modules/utf-8-validate install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/utf-8-validate@5.0.10/node_modules/utf-8-validate/build'
+.../node_modules/@vscode/deviceid install:   SOLINK_MODULE(target) Release/obj.target/windows.node
+.../node_modules/utf-8-validate install:   CC(target) Release/obj.target/validation/src/validation.o
+.../node_modules/bufferutil install:   CC(target) Release/obj.target/bufferutil/src/bufferutil.o
+.../node_modules/@vscode/fs-copyfile install:   TOUCH Release/obj.target/vscode_fs.stamp
+.../node_modules/@vscode/fs-copyfile install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+fs-copyfile@2.0.0/node_modules/@vscode/fs-copyfile/build'
+.../node_modules/@vscode/fs-copyfile install: gyp info ok 
+.../node_modules/@vscode/fs-copyfile install: Done
+.../node_modules/@vscode/native-watchdog install$ node-gyp rebuild
+.../node_modules/@parcel/watcher install: gyp info spawn make
+.../node_modules/@parcel/watcher install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@parcel/watcher install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@parcel+watcher@2.5.6/node_modules/@parcel/watcher/build'
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/binding.o
+.../node_modules/@vscode/deviceid install:   COPY Release/windows.node
+.../node_modules/@vscode/deviceid install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+deviceid@0.1.5/node_modules/@vscode/deviceid/build'
+.../node_modules/@vscode/deviceid install: gyp info ok 
+.../node_modules/@vscode/deviceid install: Done
+.../node_modules/@vscode/policy-watcher install$ node-gyp rebuild
+.../node_modules/@vscode/native-watchdog install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/native-watchdog install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/native-watchdog install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/policy-watcher install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/policy-watcher install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/policy-watcher install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/native-watchdog install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/utf-8-validate install:   SOLINK_MODULE(target) Release/obj.target/validation.node
+.../node_modules/@vscode/policy-watcher install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/bufferutil install:   SOLINK_MODULE(target) Release/obj.target/bufferutil.node
+.../node_modules/utf-8-validate install:   COPY Release/validation.node
+.../node_modules/utf-8-validate install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/utf-8-validate@5.0.10/node_modules/utf-8-validate/build'
+.../node_modules/utf-8-validate install: gyp info ok 
+.../node_modules/utf-8-validate install: Done
+.../node_modules/@vscode/spdlog install$ node-gyp rebuild
+.../node_modules/bufferutil install:   COPY Release/bufferutil.node
+.../node_modules/bufferutil install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/bufferutil@4.1.0/node_modules/bufferutil/build'
+.../node_modules/bufferutil install: gyp info ok 
+.../node_modules/@vscode/native-watchdog install: 
+.../node_modules/bufferutil install: Done
+.../node_modules/@vscode/sqlite3 install$ node-gyp rebuild
+.../node_modules/@vscode/native-watchdog install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args [
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-f',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'make',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+native-watchdog@1.4.6/node_modules/@vscode/native-watchdog/build/config.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+native-watchdog@1.4.6/node_modules/@vscode/native-watchdog',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'build',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args ]
+.../node_modules/@vscode/policy-watcher install: 
+.../node_modules/@vscode/spdlog install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/spdlog install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/spdlog install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/policy-watcher install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args [
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-f',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'make',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+policy-watcher@1.7.0/node_modules/@vscode/policy-watcher/build/config.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+policy-watcher@1.7.0/node_modules/@vscode/policy-watcher',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'build',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args ]
+.../node_modules/@vscode/sqlite3 install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/sqlite3 install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/sqlite3 install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/spdlog install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@vscode/sqlite3 install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@vscode/native-watchdog install: gyp info spawn make
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/native-watchdog install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+native-watchdog@1.4.6/node_modules/@vscode/native-watchdog/build'
+.../node_modules/@vscode/native-watchdog install:   CXX(target) Release/obj.target/watchdog/src/watchdog.o
+.../node_modules/@vscode/spdlog install: 
+.../node_modules/@vscode/spdlog install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/spdlog install: gyp info spawn args [
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-f',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'make',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+spdlog@0.15.8/node_modules/@vscode/spdlog/build/config.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+spdlog@0.15.8/node_modules/@vscode/spdlog',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/spdlog install: gyp info spawn args 'build',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/spdlog install: gyp info spawn args ]
+.../node_modules/@vscode/sqlite3 install: 
+.../node_modules/@vscode/sqlite3 install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args [
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-f',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'make',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+sqlite3@5.1.12-vscode/node_modules/@vscode/sqlite3/build/config.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+sqlite3@5.1.12-vscode/node_modules/@vscode/sqlite3',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'build',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args ]
+.../node_modules/@vscode/policy-watcher install: gyp info spawn make
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/policy-watcher install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+policy-watcher@1.7.0/node_modules/@vscode/policy-watcher/build'
+.../node_modules/@vscode/policy-watcher install:   TOUCH Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/node_addon_api.stamp
+.../node_modules/@vscode/policy-watcher install:   CXX(target) Release/obj.target/vscode-policy-watcher/src/main.o
+.../node_modules/@vscode/spdlog install: gyp info spawn make
+.../node_modules/@vscode/spdlog install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/spdlog install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+spdlog@0.15.8/node_modules/@vscode/spdlog/build'
+.../node_modules/@vscode/spdlog install:   TOUCH Release/obj.target/../../../../node-addon-api@7.1.0/node_modules/node-addon-api/node_addon_api_except.stamp
+.../node_modules/@vscode/spdlog install:   CXX(target) Release/obj.target/spdlog/src/main.o
+.../node_modules/@vscode/native-watchdog install:   SOLINK_MODULE(target) Release/obj.target/watchdog.node
+.../node_modules/@vscode/native-watchdog install:   COPY Release/watchdog.node
+.../node_modules/@vscode/sqlite3 install: gyp info spawn make
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/sqlite3 install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+sqlite3@5.1.12-vscode/node_modules/@vscode/sqlite3/build'
+.../node_modules/@vscode/sqlite3 install:   TOUCH Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/node_addon_api_except.stamp
+.../node_modules/@vscode/native-watchdog install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+native-watchdog@1.4.6/node_modules/@vscode/native-watchdog/build'
+.../node_modules/@vscode/native-watchdog install: gyp info ok 
+.../node_modules/@vscode/sqlite3 install:   CC(target) Release/obj.target/nothing/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.o
+.../node_modules/@vscode/native-watchdog install: Done
+.../node_modules/@vscode/ripgrep postinstall$ node ./lib/postinstall.js
+.../node_modules/@vscode/sqlite3 install: rm -f Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.a Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.a.ar-file-list; mkdir -p `dirname Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.a`
+.../node_modules/@vscode/sqlite3 install: ar crs Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.a @Release/obj.target/../../../../node-addon-api@8.9.2/node_modules/node-addon-api/nothing.a.ar-file-list
+.../node_modules/@vscode/sqlite3 install:   COPY Release/nothing.a
+.../node_modules/@vscode/sqlite3 install:   ACTION deps_sqlite3_gyp_action_before_build_target_unpack_sqlite_dep Release/obj/gen/sqlite-autoconf-3390400/sqlite3.c
+.../node_modules/@vscode/ripgrep postinstall: Finding release for v15.0.1
+.../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
+.../node_modules/@vscode/sqlite3 install:   TOUCH Release/obj.target/deps/action_before_build.stamp
+.../node_modules/@vscode/sqlite3 install:   CC(target) Release/obj.target/sqlite3/gen/sqlite-autoconf-3390400/sqlite3.o
+.../node_modules/@vscode/ripgrep postinstall: Downloading from https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/assets/370029114
+.../node_modules/@vscode/ripgrep postinstall: Downloading to /tmp/vscode-ripgrep-cache-1.17.1/ripgrep-v15.0.1-x86_64-unknown-linux-musl.tar.gz
+.../node_modules/@vscode/ripgrep postinstall: Download options: {"headers":{"user-agent":"vscode-ripgrep","accept":"application/octet-stream"}}
+.../node_modules/@vscode/ripgrep postinstall: statusCode: 302
+.../node_modules/@vscode/ripgrep postinstall: Following redirect to: https://release-assets.githubusercontent.com/github-production-release-asset/194786020/48705b67-85f2-4892-b9c4-4b0ef36af421?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-02T13%3A06%3A44Z&rscd=attachment%3B+filename%3Dripgrep-v15.0.1-x86_64-unknown-linux-musl.tar.gz&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-02T12%3A06%3A08Z&ske=2026-12-02T13%3A06%3A44Z&sks=b&skv=2018-11-09&sig=WwN0kT10uUadHdTzsBj7fOdaABtKTn3AJ6m2AbQuBfo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NjIxMzYzMywibmJmIjoxNzk2MjEzMzMzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pUi8PDqfa8NvsYjgUm_6BUqYBzfS25ao4zkaxe-nK20&response-content-disposition=attachment%3B%20filename%3Dripgrep-v15.0.1-x86_64-unknown-linux-musl.tar.gz&response-content-type=application%2Foctet-stream
+.../node_modules/@vscode/ripgrep postinstall: Download options: {"headers":{"user-agent":"vscode-ripgrep","accept":"application/octet-stream"}}
+.../node_modules/@vscode/policy-watcher install:   CXX(target) Release/obj.target/vscode-policy-watcher/src/linux/PolicyWatcher.o
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/Watcher.o
+.../node_modules/@vscode/ripgrep postinstall: statusCode: 200
+.../node_modules/@vscode/policy-watcher install:   SOLINK_MODULE(target) Release/obj.target/vscode-policy-watcher.node
+.../node_modules/@vscode/policy-watcher install:   COPY Release/vscode-policy-watcher.node
+.../node_modules/@vscode/policy-watcher install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+policy-watcher@1.7.0/node_modules/@vscode/policy-watcher/build'
+.../node_modules/@vscode/policy-watcher install: gyp info ok 
+.../node_modules/@vscode/policy-watcher install: Done
+.../@playwright/browser-chromium install$ node install.js
+.../@playwright/browser-chromium install: Downloading Chrome for Testing 149.0.7827.55 (playwright chromium v1228) from https://cdn.playwright.dev/builds/cft/149.0.7827.55/linux64/chrome-linux64.zip
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/Backend.o
+.../node_modules/@vscode/ripgrep postinstall: Unzipping to /work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+ripgrep@1.17.1/node_modules/@vscode/ripgrep/bin
+.../node_modules/@vscode/ripgrep postinstall: rg
+.../node_modules/@vscode/ripgrep postinstall: tar xvf exited with 0
+.../node_modules/@vscode/ripgrep postinstall: Done
+.../kerberos@2.1.1/node_modules/kerberos install$ prebuild-install --runtime napi || node-gyp rebuild
+.../kerberos@2.1.1/node_modules/kerberos install: prebuild-install warn This package does not support N-API version 43.8.10
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info it worked if it ends with ok
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info using node-gyp@12.3.0
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info using node@24.22.1 | linux | x64
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../kerberos@2.1.1/node_modules/kerberos install: 
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn /usr/bin/python3
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args [
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'binding.gyp',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-f',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'make',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/kerberos@2.1.1/node_modules/kerberos/build/config.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dlibrary=shared_library',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dvisibility=default',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/kerberos@2.1.1/node_modules/kerberos',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_engine=v8',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--depth=.',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--no-parallel',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--generator-output',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'build',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Goutput_dir=.'
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args ]
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn make
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../kerberos@2.1.1/node_modules/kerberos install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/kerberos@2.1.1/node_modules/kerberos/build'
+.../kerberos@2.1.1/node_modules/kerberos install:   CXX(target) Release/obj.target/kerberos/src/kerberos.o
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/DirTree.o
+.../kerberos@2.1.1/node_modules/kerberos install: In file included from ../src/kerberos.cc:2:
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/kerberos_worker.h: In lambda function:
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/kerberos_worker.h:29:25: warning: implicit capture of 'this' via '[=]' is deprecated in C++20 [-Wdeprecated]
+.../kerberos@2.1.1/node_modules/kerberos install:    29 |         execute_handler([=] (OnFinishedHandler handler) {
+.../kerberos@2.1.1/node_modules/kerberos install:       |                         ^
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/kerberos_worker.h:29:25: note: add explicit 'this' or '*this' capture
+.../node_modules/@parcel/watcher install: ../src/DirTree.cc: In constructor 'DirEntry::DirEntry(FILE*)':
+.../node_modules/@parcel/watcher install: ../src/DirTree.cc:156:13: warning: ignoring return value of 'int fscanf(FILE*, const char*, ...)' declared with attribute 'warn_unused_result' [-Wunused-result]
+.../node_modules/@parcel/watcher install:   156 |       fscanf(f, "%" PRIu64 " %d\n", &mtime, &d);
+.../node_modules/@parcel/watcher install:       |       ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../kerberos@2.1.1/node_modules/kerberos install:   CXX(target) Release/obj.target/kerberos/src/unix/base64.o
+.../@playwright/browser-chromium install: |                                                                                |   0% of 177 MiB
+.../kerberos@2.1.1/node_modules/kerberos install:   CXX(target) Release/obj.target/kerberos/src/unix/kerberos_gss.o
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/Glob.o
+.../node_modules/@vscode/spdlog install:   CXX(target) Release/obj.target/spdlog/src/logger.o
+.../kerberos@2.1.1/node_modules/kerberos install:   CXX(target) Release/obj.target/kerberos/src/unix/kerberos_unix.o
+.../kerberos@2.1.1/node_modules/kerberos install: In file included from ../src/unix/kerberos_unix.cc:4:
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/unix/../kerberos_worker.h: In lambda function:
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/unix/../kerberos_worker.h:29:25: warning: implicit capture of 'this' via '[=]' is deprecated in C++20 [-Wdeprecated]
+.../kerberos@2.1.1/node_modules/kerberos install:    29 |         execute_handler([=] (OnFinishedHandler handler) {
+.../kerberos@2.1.1/node_modules/kerberos install:       |                         ^
+.../kerberos@2.1.1/node_modules/kerberos install: ../src/unix/../kerberos_worker.h:29:25: note: add explicit 'this' or '*this' capture
+.../kerberos@2.1.1/node_modules/kerberos install:   SOLINK_MODULE(target) Release/obj.target/kerberos.node
+.../kerberos@2.1.1/node_modules/kerberos install:   COPY Release/kerberos.node
+.../kerberos@2.1.1/node_modules/kerberos install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/kerberos@2.1.1/node_modules/kerberos/build'
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info ok 
+.../kerberos@2.1.1/node_modules/kerberos install: Done
+.../node_modules/@vscode/windows-mutex install$ node-gyp rebuild
+.../node_modules/@vscode/windows-mutex install: gyp info it worked if it ends with ok
+.../node_modules/@vscode/windows-mutex install: gyp info using node-gyp@12.3.0
+.../node_modules/@vscode/windows-mutex install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/@vscode/windows-mutex install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/@vscode/windows-mutex install: 
+.../node_modules/@vscode/windows-mutex install: gyp info spawn /usr/bin/python3
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args [
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'binding.gyp',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-f',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'make',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-mutex@0.5.3/node_modules/@vscode/windows-mutex/build/config.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-mutex@0.5.3/node_modules/@vscode/windows-mutex',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--depth=.',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--no-parallel',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '--generator-output',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'build',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args ]
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/Debounce.o
+.../node_modules/@vscode/windows-mutex install: gyp info spawn make
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/@vscode/windows-mutex install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-mutex@0.5.3/node_modules/@vscode/windows-mutex/build'
+.../node_modules/@vscode/windows-mutex install:   TOUCH Release/obj.target/../../../../node-addon-api@7.1.0/node_modules/node-addon-api/node_addon_api_except.stamp
+.../node_modules/@vscode/windows-mutex install:   SOLINK_MODULE(target) Release/obj.target/CreateMutex.node
+.../node_modules/@vscode/windows-mutex install:   COPY Release/CreateMutex.node
+.../node_modules/@vscode/windows-mutex install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-mutex@0.5.3/node_modules/@vscode/windows-mutex/build'
+.../node_modules/@vscode/windows-mutex install: gyp info ok 
+.../node_modules/@vscode/windows-mutex install: Done
+.../@vscode/windows-process-tree install$ node-gyp rebuild
+.../@vscode/windows-process-tree install: gyp info it worked if it ends with ok
+.../@vscode/windows-process-tree install: gyp info using node-gyp@12.3.0
+.../@vscode/windows-process-tree install: gyp info using node@24.22.1 | linux | x64
+.../@vscode/windows-process-tree install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../@vscode/windows-process-tree install: 
+.../@vscode/windows-process-tree install: gyp info spawn /usr/bin/python3
+.../@vscode/windows-process-tree install: gyp info spawn args [
+.../@vscode/windows-process-tree install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../@vscode/windows-process-tree install: gyp info spawn args 'binding.gyp',
+.../@vscode/windows-process-tree install: gyp info spawn args '-f',
+.../@vscode/windows-process-tree install: gyp info spawn args 'make',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build/config.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-I',
+.../@vscode/windows-process-tree install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dlibrary=shared_library',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dvisibility=default',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_engine=v8',
+.../@vscode/windows-process-tree install: gyp info spawn args '--depth=.',
+.../@vscode/windows-process-tree install: gyp info spawn args '--no-parallel',
+.../@vscode/windows-process-tree install: gyp info spawn args '--generator-output',
+.../@vscode/windows-process-tree install: gyp info spawn args 'build',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Goutput_dir=.'
+.../@vscode/windows-process-tree install: gyp info spawn args ]
+.../@vscode/windows-process-tree install: gyp info spawn make
+.../@vscode/windows-process-tree install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../@vscode/windows-process-tree install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build'
+.../@vscode/windows-process-tree install:   TOUCH Release/obj.target/../../../../node-addon-api@7.1.0/node_modules/node-addon-api/node_addon_api_except.stamp
+.../@vscode/windows-process-tree install:   SOLINK_MODULE(target) Release/obj.target/windows_process_tree.node
+.../@vscode/windows-process-tree install:   COPY Release/windows_process_tree.node
+.../@vscode/windows-process-tree install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build'
+.../@vscode/windows-process-tree install: gyp info ok 
+.../@vscode/windows-process-tree install: Done
+.../@vscode/windows-registry install$ node-gyp rebuild
+.../@vscode/windows-registry install: gyp info it worked if it ends with ok
+.../@vscode/windows-registry install: gyp info using node-gyp@12.3.0
+.../@vscode/windows-registry install: gyp info using node@24.22.1 | linux | x64
+.../@vscode/windows-registry install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../@vscode/windows-registry install: 
+.../@vscode/windows-registry install: gyp info spawn /usr/bin/python3
+.../@vscode/windows-registry install: gyp info spawn args [
+.../@vscode/windows-registry install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../@vscode/windows-registry install: gyp info spawn args 'binding.gyp',
+.../@vscode/windows-registry install: gyp info spawn args '-f',
+.../@vscode/windows-registry install: gyp info spawn args 'make',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-registry@1.3.0/node_modules/@vscode/windows-registry/build/config.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-I',
+.../@vscode/windows-registry install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '-Dlibrary=shared_library',
+.../@vscode/windows-registry install: gyp info spawn args '-Dvisibility=default',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../@vscode/windows-registry install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-registry@1.3.0/node_modules/@vscode/windows-registry',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_engine=v8',
+.../@vscode/windows-registry install: gyp info spawn args '--depth=.',
+.../@vscode/windows-registry install: gyp info spawn args '--no-parallel',
+.../@vscode/windows-registry install: gyp info spawn args '--generator-output',
+.../@vscode/windows-registry install: gyp info spawn args 'build',
+.../@vscode/windows-registry install: gyp info spawn args '-Goutput_dir=.'
+.../@vscode/windows-registry install: gyp info spawn args ]
+.../@vscode/windows-registry install: gyp info spawn make
+.../@vscode/windows-registry install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../@vscode/windows-registry install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-registry@1.3.0/node_modules/@vscode/windows-registry/build'
+.../@vscode/windows-registry install:   SOLINK_MODULE(target) Release/obj.target/winregistry.node
+.../@vscode/windows-registry install:   COPY Release/winregistry.node
+.../@vscode/windows-registry install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/@vscode+windows-registry@1.3.0/node_modules/@vscode/windows-registry/build'
+.../@vscode/windows-registry install: gyp info ok 
+.../@vscode/windows-registry install: Done
+.../esbuild@0.27.2/node_modules/esbuild postinstall$ node install.js
+.../esbuild@0.27.2/node_modules/esbuild postinstall: Done
+.../esbuild@0.28.1/node_modules/esbuild postinstall$ node install.js
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/watchman/BSER.o
+.../esbuild@0.28.1/node_modules/esbuild postinstall: Done
+.../node_modules/foundry-local-sdk install$ node script/install-native.cjs
+.../node_modules/foundry-local-sdk install: [foundry-local] FOUNDRY_LOCAL_SKIP_INSTALL=1 set; skipping native runtime download.
+.../node_modules/foundry-local-sdk install: Done
+.../node_modules/native-is-elevated install$ node-gyp rebuild
+.../node_modules/native-is-elevated install: gyp info it worked if it ends with ok
+.../node_modules/native-is-elevated install: gyp info using node-gyp@12.3.0
+.../node_modules/native-is-elevated install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/native-is-elevated install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/native-is-elevated install: 
+.../node_modules/native-is-elevated install: gyp info spawn /usr/bin/python3
+.../node_modules/native-is-elevated install: gyp info spawn args [
+.../node_modules/native-is-elevated install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/native-is-elevated install: gyp info spawn args 'binding.gyp',
+.../node_modules/native-is-elevated install: gyp info spawn args '-f',
+.../node_modules/native-is-elevated install: gyp info spawn args 'make',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-is-elevated@0.9.0/node_modules/native-is-elevated/build/config.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-I',
+.../node_modules/native-is-elevated install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-is-elevated@0.9.0/node_modules/native-is-elevated',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/native-is-elevated install: gyp info spawn args '--depth=.',
+.../node_modules/native-is-elevated install: gyp info spawn args '--no-parallel',
+.../node_modules/native-is-elevated install: gyp info spawn args '--generator-output',
+.../node_modules/native-is-elevated install: gyp info spawn args 'build',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/native-is-elevated install: gyp info spawn args ]
+.../node_modules/native-is-elevated install: gyp info spawn make
+.../node_modules/native-is-elevated install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/native-is-elevated install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-is-elevated@0.9.0/node_modules/native-is-elevated/build'
+.../node_modules/native-is-elevated install:   CXX(target) Release/obj.target/iselevated/src/iselevated.o
+.../node_modules/native-is-elevated install:   SOLINK_MODULE(target) Release/obj.target/iselevated.node
+.../node_modules/native-is-elevated install:   COPY Release/iselevated.node
+.../node_modules/native-is-elevated install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-is-elevated@0.9.0/node_modules/native-is-elevated/build'
+.../node_modules/native-is-elevated install: gyp info ok 
+.../node_modules/native-is-elevated install: Done
+.../node_modules/native-keymap install$ node-gyp rebuild
+.../node_modules/native-keymap install: gyp info it worked if it ends with ok
+.../node_modules/native-keymap install: gyp info using node-gyp@12.3.0
+.../node_modules/native-keymap install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/native-keymap install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/native-keymap install: 
+.../node_modules/native-keymap install: gyp info spawn /usr/bin/python3
+.../node_modules/native-keymap install: gyp info spawn args [
+.../node_modules/native-keymap install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/native-keymap install: gyp info spawn args 'binding.gyp',
+.../node_modules/native-keymap install: gyp info spawn args '-f',
+.../node_modules/native-keymap install: gyp info spawn args 'make',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-keymap@3.3.9/node_modules/native-keymap/build/config.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-I',
+.../node_modules/native-keymap install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/native-keymap install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/native-keymap install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/native-keymap install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-keymap@3.3.9/node_modules/native-keymap',
+.../node_modules/native-keymap install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/native-keymap install: gyp info spawn args '--depth=.',
+.../node_modules/native-keymap install: gyp info spawn args '--no-parallel',
+.../node_modules/native-keymap install: gyp info spawn args '--generator-output',
+.../node_modules/native-keymap install: gyp info spawn args 'build',
+.../node_modules/native-keymap install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/native-keymap install: gyp info spawn args ]
+.../node_modules/native-keymap install: gyp info spawn make
+.../node_modules/native-keymap install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/native-keymap install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-keymap@3.3.9/node_modules/native-keymap/build'
+.../node_modules/native-keymap install:   CXX(target) Release/obj.target/keymapping/src/string_conversion.o
+.../node_modules/native-keymap install:   CXX(target) Release/obj.target/keymapping/src/keymapping.o
+.../node_modules/native-keymap install: In file included from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-handle-base.h:8,
+.../node_modules/native-keymap install:                  from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-local-handle.h:13,
+.../node_modules/native-keymap install:                  from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-array-buffer.h:12,
+.../node_modules/native-keymap install:                  from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8.h:24,
+.../node_modules/native-keymap install:                  from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/node.h:80,
+.../node_modules/native-keymap install:                  from ../src/keymapping.cc:7:
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-internal.h:468:1: warning: multi-line comment [-Wcomment]
+.../node_modules/native-keymap install:   468 | //         / \
+.../node_modules/native-keymap install:       | ^
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-internal.h:470:1: warning: multi-line comment [-Wcomment]
+.../node_modules/native-keymap install:   470 | //       / \
+.../node_modules/native-keymap install:       | ^
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/watchman/WatchmanBackend.o
+.../node_modules/native-keymap install: In file included from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-function.h:15,
+.../node_modules/native-keymap install:                  from /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8.h:33:
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h: In static member function 'static v8::Intercepted (* v8::NamedPropertyHandlerConfiguration::ConvertSetter(v8::NamedPropertySetterCallback))(v8::Local<v8::Name>, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<v8::Boolean>&)':
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h:762:12: warning: cast between incompatible function types from 'v8::NamedPropertySetterCallback' {aka 'v8::Intercepted (*)(v8::Local<v8::Name>, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<void>&)'} to 'v8::NamedPropertySetterCallbackV2' {aka 'v8::Intercepted (*)(v8::Local<v8::Name>, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<v8::Boolean>&)'} [-Wcast-function-type]
+.../node_modules/native-keymap install:   762 |     return NamedPropertySetterCallbackV2(value);
+.../node_modules/native-keymap install:       |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h: In static member function 'static v8::Intercepted (* v8::NamedPropertyHandlerConfiguration::ConvertDefiner(v8::NamedPropertyDefinerCallback))(v8::Local<v8::Name>, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<v8::Boolean>&)':
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h:775:12: warning: cast between incompatible function types from 'v8::NamedPropertyDefinerCallback' {aka 'v8::Intercepted (*)(v8::Local<v8::Name>, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<void>&)'} to 'v8::NamedPropertyDefinerCallbackV2' {aka 'v8::Intercepted (*)(v8::Local<v8::Name>, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<v8::Boolean>&)'} [-Wcast-function-type]
+.../node_modules/native-keymap install:   775 |     return NamedPropertyDefinerCallbackV2(value);
+.../node_modules/native-keymap install:       |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h: In static member function 'static v8::Intercepted (* v8::IndexedPropertyHandlerConfiguration::ConvertSetter(v8::IndexedPropertySetterCallbackV2))(uint32_t, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<v8::Boolean>&)':
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h:893:12: warning: cast between incompatible function types from 'v8::IndexedPropertySetterCallbackV2' {aka 'v8::Intercepted (*)(unsigned int, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<void>&)'} to 'v8::IndexedPropertySetterCallback' {aka 'v8::Intercepted (*)(unsigned int, v8::Local<v8::Value>, const v8::PropertyCallbackInfo<v8::Boolean>&)'} [-Wcast-function-type]
+.../node_modules/native-keymap install:   893 |     return IndexedPropertySetterCallback(value);
+.../node_modules/native-keymap install:       |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h: In static member function 'static v8::Intercepted (* v8::IndexedPropertyHandlerConfiguration::ConvertDefiner(v8::IndexedPropertyDefinerCallbackV2))(uint32_t, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<v8::Boolean>&)':
+.../node_modules/native-keymap install: /home/mango-builder/.cache/node-gyp/43.8.10/include/node/v8-template.h:906:12: warning: cast between incompatible function types from 'v8::IndexedPropertyDefinerCallbackV2' {aka 'v8::Intercepted (*)(unsigned int, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<void>&)'} to 'v8::IndexedPropertyDefinerCallback' {aka 'v8::Intercepted (*)(unsigned int, const v8::PropertyDescriptor&, const v8::PropertyCallbackInfo<v8::Boolean>&)'} [-Wcast-function-type]
+.../node_modules/native-keymap install:   906 |     return IndexedPropertyDefinerCallback(value);
+.../node_modules/native-keymap install:       |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.../node_modules/native-keymap install:   CXX(target) Release/obj.target/keymapping/deps/chromium/x/keysym_to_unicode.o
+.../node_modules/native-keymap install:   CXX(target) Release/obj.target/keymapping/src/keyboard_x.o
+.../node_modules/native-keymap install:   SOLINK_MODULE(target) Release/obj.target/keymapping.node
+.../node_modules/native-keymap install:   COPY Release/keymapping.node
+.../node_modules/native-keymap install: make: Leaving directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/native-keymap@3.3.9/node_modules/native-keymap/build'
+.../node_modules/native-keymap install: gyp info ok 
+.../node_modules/native-keymap install: Done
+.../node_modules/node-pty install$ node scripts/prebuild.js || node-gyp rebuild
+.../node_modules/node-pty install: > Removing prebuilds and rebuilding because npm_config_build_from_source is set
+.../node_modules/node-pty install: gyp info it worked if it ends with ok
+.../node_modules/node-pty install: gyp info using node-gyp@12.3.0
+.../node_modules/node-pty install: gyp info using node@24.22.1 | linux | x64
+.../node_modules/node-pty install: gyp info find Python using Python version 3.12.3 found at "/usr/bin/python3"
+.../node_modules/node-pty install: 
+.../node_modules/node-pty install: gyp info spawn /usr/bin/python3
+.../node_modules/node-pty install: gyp info spawn args [
+.../node_modules/node-pty install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/gyp/gyp_main.py',
+.../node_modules/node-pty install: gyp info spawn args 'binding.gyp',
+.../node_modules/node-pty install: gyp info spawn args '-f',
+.../node_modules/node-pty install: gyp info spawn args 'make',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/node-pty@1.2.0-beta.18/node_modules/node-pty/build/config.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args '/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/addon.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-I',
+.../node_modules/node-pty install: gyp info spawn args '/home/mango-builder/.cache/node-gyp/43.8.10/include/node/common.gypi',
+.../node_modules/node-pty install: gyp info spawn args '-Dlibrary=shared_library',
+.../node_modules/node-pty install: gyp info spawn args '-Dvisibility=default',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_root_dir=/home/mango-builder/.cache/node-gyp/43.8.10',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_gyp_dir=/work/mango-build/source-013d/.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_lib_file=/home/mango-builder/.cache/node-gyp/43.8.10/<(target_arch)/node.lib',
+.../node_modules/node-pty install: gyp info spawn args '-Dmodule_root_dir=/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/node-pty@1.2.0-beta.18/node_modules/node-pty',
+.../node_modules/node-pty install: gyp info spawn args '-Dnode_engine=v8',
+.../node_modules/node-pty install: gyp info spawn args '--depth=.',
+.../node_modules/node-pty install: gyp info spawn args '--no-parallel',
+.../node_modules/node-pty install: gyp info spawn args '--generator-output',
+.../node_modules/node-pty install: gyp info spawn args 'build',
+.../node_modules/node-pty install: gyp info spawn args '-Goutput_dir=.'
+.../node_modules/node-pty install: gyp info spawn args ]
+.../node_modules/node-pty install: gyp info spawn make
+.../node_modules/node-pty install: gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+.../node_modules/node-pty install: make: Entering directory '/work/mango-build/source-013d/vendor/code-oss/node_modules/.pnpm/node-pty@1.2.0-beta.18/node_modules/node-pty/build'
+.../node_modules/node-pty install:   TOUCH Release/obj.target/../../../node-addon-api@7.1.1/node_modules/node-addon-api/node_addon_api_except.stamp
+.../node_modules/node-pty install:   CXX(target) Release/obj.target/pty/src/unix/pty.o
+.../node_modules/@parcel/watcher install:   CXX(target) Release/obj.target/watcher/src/shared/BruteForceBackend.o
+.../node_modules/node-pty install:   SOLINK_MODULE(target) Release/obj.target/pty.node

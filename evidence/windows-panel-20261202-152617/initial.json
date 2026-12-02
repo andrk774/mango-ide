@@ -1,0 +1,43 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T10:26:35.561Z",
+  "scope": "Actual packaged workbench and Mango webview via loopback CDP; no model key or paid requests",
+  "contexts": [
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 602,
+      "isMango": false,
+      "promptVisible": false
+    },
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 602,
+      "isMango": false,
+      "promptVisible": false
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 404,
+      "isMango": true,
+      "state": "Провайдер не настроен",
+      "promptVisible": true,
+      "brand": "mango●",
+      "mode": "review"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 0,
+      "isMango": false,
+      "promptVisible": false
+    }
+  ],
+  "screenshots": [
+    "initial-window.png"
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T10:26:38.168Z"
+}

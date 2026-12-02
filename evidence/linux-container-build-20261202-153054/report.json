@@ -1,0 +1,13 @@
+﻿{
+    "image":  "ubuntu:24.04",
+    "container":  "linux-container-build-20261202-153054",
+    "startedAt":  "2026-12-02T10:30:56.8505953Z",
+    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-153054\\inputs",
+    "signed":  false,
+    "sourceCommit":  "2400d3c1908559b2622749c153fbdace2668d228",
+    "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+    "cpus":  4,
+    "memoryBytes":  6442450944,
+    "status":  "FAIL_START",
+    "volume":  "linux-container-build-20261202-153054-work"
+}

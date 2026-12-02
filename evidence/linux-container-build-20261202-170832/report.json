@@ -1,0 +1,27 @@
+﻿{
+    "processMemoryPolicy":  {
+                                "nodeHeapMiB":  3072,
+                                "goGc":  25,
+                                "goMaxProcs":  2,
+                                "goMemoryLimit":  "1536MiB"
+                            },
+    "sourceCommit":  "968bb1be4eae7317f8b38dd1638f1b135c5bcb91",
+    "cpus":  4,
+    "linuxDownloadCacheReuse":  true,
+    "volume":  "linux-container-build-20261202-153131-work",
+    "signed":  false,
+    "containerId":  "362bd77adb922659ceea78fff1502b4af40a8fdab741e2653fcdd2361fe389f2",
+    "preparedBuilder":  true,
+    "startedAt":  "2026-12-02T12:08:33.8482020Z",
+    "sourceDirectory":  "source-013d",
+    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-170832\\inputs",
+    "status":  "SUPERSEDED",
+    "memoryBytes":  6442450944,
+    "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+    "container":  "linux-container-build-20261202-170832",
+    "image":  "mango-ide-linux-builder:20261202-cached",
+    "completedAt":  "2026-12-02T12:09:06.491040602Z",
+    "exitCode":  143,
+    "oomKilled":  false,
+    "reason":  "Stopped during bootstrap after parent authorized a separate 10 GiB retry; no application build claimed."
+}

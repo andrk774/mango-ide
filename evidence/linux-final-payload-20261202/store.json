@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "phase": "store",
+  "platform": "linux",
+  "startedAt": "2026-12-02T14:10:50.613Z",
+  "apiRequests": 0,
+  "checks": [
+    "protected-write-readback"
+  ],
+  "appRoot": "/home/mango-acceptance/acceptance/packages014/deb/usr/share/mango-ide/resources/app",
+  "backend": {
+    "version": 1,
+    "platform": "linux",
+    "available": true,
+    "provider": "gnome_libsecret",
+    "storageType": "persisted"
+  },
+  "markerSha256": "9915e6344744aae212cd40d6f91d7408524286455cc5840225d3b466b5d251b4",
+  "completedAt": "2026-12-02T14:10:50.843Z"
+}

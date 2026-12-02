@@ -1,0 +1,24 @@
+﻿{
+    "privileged":  false,
+    "container":  "/linux-cache-probe-20261202-172200",
+    "networkMode":  "none",
+    "memoryBytes":  2147483648,
+    "nanoCpus":  2000000000,
+    "helperMode":  "root:root 4755",
+    "state":  {
+                  "Status":  "exited",
+                  "Running":  false,
+                  "Paused":  false,
+                  "Restarting":  false,
+                  "OOMKilled":  false,
+                  "Dead":  false,
+                  "Pid":  0,
+                  "ExitCode":  1,
+                  "Error":  "",
+                  "StartedAt":  "2026-12-02T12:22:58.557021292Z",
+                  "FinishedAt":  "2026-12-02T12:22:58.929908375Z"
+              },
+    "sandboxDisabled":  false,
+    "status":  "FAIL_SANDBOX_NAMESPACE",
+    "reason":  "Correct SUID helper still cannot create required namespace under isolated Docker default security profile."
+}

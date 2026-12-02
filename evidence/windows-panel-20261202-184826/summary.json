@@ -1,0 +1,15 @@
+﻿{
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-panel-20261202-184826\\app\\Mango IDE.exe",
+    "faultInjection":  true,
+    "phases":  [
+                   "initial",
+                   "restart",
+                   "asset-error"
+               ],
+    "format":  "ZIP",
+    "scope":  "Actual panel rendering, fresh profile/restart; optional explicit asset fault and retry. Development overlay is not final package acceptance; no claims about all GPU/renderer failures",
+    "developmentOverlay":  false,
+    "paidRequests":  0,
+    "zipSha256":  "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527",
+    "status":  "PASS"
+}

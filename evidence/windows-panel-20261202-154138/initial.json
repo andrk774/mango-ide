@@ -1,0 +1,31 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T10:43:25.559Z",
+  "scope": "Actual packaged workbench and Mango webview via loopback CDP; no model key or paid requests",
+  "contexts": [
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 479,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 2,
+      "sessionId": "6CE0DE6077B45E4BF257FC5210D6AEEE"
+    },
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 479,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "6CE0DE6077B45E4BF257FC5210D6AEEE"
+    }
+  ],
+  "screenshots": [],
+  "status": "FAIL",
+  "error": "Visible Mango prompt was not found in actual rendered contexts",
+  "completedAt": "2026-12-02T10:43:28.091Z"
+}

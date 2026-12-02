@@ -1,0 +1,13 @@
+﻿{
+    "runId":  "windows-file-crash-20261202-184218",
+    "format":  "ZIP",
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\Mango IDE.exe",
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "status":  "FAIL",
+    "apiRequests":  0,
+    "phases":  [
+
+               ],
+    "error":  "Exact isolated process kill failed",
+    "completedAt":  "2026-12-02T13:42:22.1875057Z"
+}

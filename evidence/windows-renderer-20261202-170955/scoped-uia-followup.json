@@ -1,0 +1,22 @@
+﻿[
+    {
+        "processId":  42184,
+        "level":  "window",
+        "class":  "Chrome_WidgetWin_1",
+        "name":  "● renderer-buffer.txt - project - Mango IDE"
+    },
+    {
+        "processId":  42184,
+        "type":  "ControlType.Button",
+        "level":  "descendant",
+        "class":  "WinCaptionButton",
+        "name":  "Close"
+    },
+    {
+        "processId":  42184,
+        "type":  "ControlType.Button",
+        "level":  "descendant",
+        "class":  "action-label codicon codicon-close-small",
+        "name":  "Close (Ctrl+F4)"
+    }
+]

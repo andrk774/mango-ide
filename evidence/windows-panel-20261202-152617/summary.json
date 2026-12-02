@@ -1,0 +1,10 @@
+﻿{
+    "scope":  "Normal packaged panel rendering, fresh profile and restart; no claims about all GPU/renderer failures",
+    "status":  "PASS",
+    "zipSha256":  "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+    "paidRequests":  0,
+    "phases":  [
+                   "initial",
+                   "restart"
+               ]
+}

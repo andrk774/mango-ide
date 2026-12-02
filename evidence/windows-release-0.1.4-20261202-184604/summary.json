@@ -1,0 +1,200 @@
+﻿{
+    "status":  "PASS",
+    "version":  "0.1.4",
+    "sourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "startedAt":  "2026-12-02T13:46:04.9044370Z",
+    "packages":  [
+                     {
+                         "file":  "Mango-IDE-win32-x64.zip",
+                         "sha256":  "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527"
+                     },
+                     {
+                         "file":  "Mango-IDESetup.exe",
+                         "sha256":  "9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a"
+                     }
+                 ],
+    "openAIRequested":  true,
+    "steps":  [
+                  {
+                      "reports":  [
+
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:39:24.5814212Z",
+                      "name":  "ZIP components and audit",
+                      "startedAt":  "2026-12-02T13:39:23.3148263Z",
+                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                  },
+                  {
+                      "reports":  [
+                                      "linux-storage-20261202-1840",
+                                      "resilience-core-2026-12-02T13-39-24.692Z",
+                                      "resilience-limits-2026-12-02T13-41-36.894Z"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:41:38.2705113Z",
+                      "name":  "ZIP packaged core and limits",
+                      "startedAt":  "2026-12-02T13:39:24.5892603Z",
+                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                  },
+                  {
+                      "reports":  [
+                                      "package-smoke-20261202-184138"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:41:56.4746324Z",
+                      "name":  "ZIP startup",
+                      "startedAt":  "2026-12-02T13:41:38.3295412Z",
+                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-files-zip-20261202-184156"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:42:17.9602068Z",
+                      "name":  "ZIP files",
+                      "startedAt":  "2026-12-02T13:41:56.4787990Z",
+                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-file-crash-20261202-184621"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:46:34.3498938Z",
+                      "name":  "ZIP partial apply crash",
+                      "startedAt":  "2026-12-02T13:46:21.3957710Z"
+                  },
+                  {
+                      "reports":  [
+                                      "ci-checks-20261202",
+                                      "windows-resilience-20261202-184634"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:48:26.7134787Z",
+                      "name":  "ZIP storage and crashes",
+                      "startedAt":  "2026-12-02T13:46:34.3710521Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-panel-20261202-184826"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:49:15.1396972Z",
+                      "name":  "ZIP rendering keys and load error",
+                      "startedAt":  "2026-12-02T13:48:26.7180248Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-tab-cycles-20261202-184915"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:49:43.9016055Z",
+                      "name":  "ZIP unsent draft survives 20 hide/show cycles",
+                      "startedAt":  "2026-12-02T13:49:15.1441937Z"
+                  },
+                  {
+                      "reports":  [
+                                      "native-ai-20261202-184944"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:51:20.5872034Z",
+                      "name":  "ZIP live OpenAI",
+                      "startedAt":  "2026-12-02T13:49:43.9066064Z"
+                  },
+                  {
+                      "reports":  [
+
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:52:26.7182854Z",
+                      "name":  "EXE components and audit",
+                      "startedAt":  "2026-12-02T13:52:25.8105677Z"
+                  },
+                  {
+                      "reports":  [
+
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:52:26.8438314Z",
+                      "name":  "EXE identity with tested ZIP core and policy",
+                      "startedAt":  "2026-12-02T13:52:26.7222897Z"
+                  },
+                  {
+                      "reports":  [
+                                      "package-smoke-20261202-185226"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:52:46.9230295Z",
+                      "name":  "EXE startup",
+                      "startedAt":  "2026-12-02T13:52:26.8478400Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-files-exe-20261202-185246"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:53:10.4303300Z",
+                      "name":  "EXE files",
+                      "startedAt":  "2026-12-02T13:52:46.9280405Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-file-crash-20261202-185310"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:53:22.4197509Z",
+                      "name":  "EXE partial apply crash",
+                      "startedAt":  "2026-12-02T13:53:10.4343335Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-resilience-20261202-185322"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:54:03.4874230Z",
+                      "name":  "EXE storage and crashes",
+                      "startedAt":  "2026-12-02T13:53:22.4238663Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-panel-20261202-185403"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:54:40.7202429Z",
+                      "name":  "EXE rendering and keys",
+                      "startedAt":  "2026-12-02T13:54:03.5032975Z"
+                  },
+                  {
+                      "reports":  [
+                                      "linux-package-resume-20261202-185501",
+                                      "native-ai-20261202-185440"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:55:16.3685117Z",
+                      "name":  "EXE live OpenAI",
+                      "startedAt":  "2026-12-02T13:54:40.7242423Z"
+                  },
+                  {
+                      "reports":  [
+                                      "windows-network-20261202-185516"
+                                  ],
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T13:56:16.3252602Z",
+                      "name":  "ZIP observed network",
+                      "startedAt":  "2026-12-02T13:55:16.3725109Z"
+                  }
+              ],
+    "resume":  {
+                   "scope":  "Reuse only completed PASS steps for byte-identical packages; failed and missing steps execute again",
+                   "path":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json",
+                   "sha256":  "3fb8876973747ffc28d8f1388704364294e89c4d407a0847d754d5c12b2cdaf7"
+               },
+    "uninstall":  {
+                      "exitCode":  0,
+                      "registryRemoved":  true,
+                      "removed":  true
+                  },
+    "completedAt":  "2026-12-02T13:56:52.6103693Z"
+}

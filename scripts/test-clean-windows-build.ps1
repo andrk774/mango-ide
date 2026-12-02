@@ -39,9 +39,18 @@ try {
   if(-not $extracted[0].FullName.StartsWith($vendor+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Archive source outside isolated vendor'}
   Move-Item -LiteralPath $extracted[0].FullName -Destination $source
   foreach($forbidden in @('node_modules','out','.build')){if(Test-Path -LiteralPath (Join-Path $source $forbidden)){throw ('Unexpected prepared source: '+$forbidden)}}
+  $searchArchive=Join-Path $projectRoot '.runtime\downloads\ripgrep-v15.0.1-x86_64-pc-windows-msvc.zip'
+  if(Test-Path -LiteralPath $searchArchive){
+    $searchHash=(Get-FileHash -LiteralPath $searchArchive -Algorithm SHA256).Hash.ToLower()
+    if($searchHash -ne 'bd28761f4918ea8fcb7a95f636b4422a915d55af268d9805be82d8ce0fdfc823'){throw 'Cached official ripgrep archive hash mismatch'}
+    $downloadCache=Join-Path $checkout '.runtime\downloads'
+    New-Item -ItemType Directory -Path $downloadCache -Force | Out-Null
+    Copy-Item -LiteralPath $searchArchive -Destination (Join-Path $downloadCache ([IO.Path]::GetFileName($searchArchive)))
+    $record.verifiedSearchDownloadCache=$searchHash
+  }
   Push-Location $checkout
   try {
-    Invoke-Step 'pinned-build-tools' { & npm.cmd install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0 }
+    Invoke-Step 'pinned-build-tools' { & npm.cmd install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund --prefer-offline pnpm@12.16.0 }
     Invoke-Step 'core-lock' { & npm.cmd ci --prefix packages/core --ignore-scripts --no-audit --no-fund }
     Invoke-Step 'full-native-wrapper' {
       # Windows PowerShell treats native stderr progress as ErrorRecord under

@@ -1,0 +1,65 @@
+Using Windows SDK package tools at C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64
+Detected Visual Studio 18.12.12412.261 at C:\BuildTools\MangoIDE
+Applied Mango product identity
+Scope: all 56 workspace projects
+. preinstall$ node build/npm/preinstall.ts
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: gyp info it worked if it ends with ok
+. preinstall: gyp info using node-gyp@12.3.0
+. preinstall: gyp info using node@24.22.1 | win32 | x64
+. preinstall: 
+. preinstall: gyp info ok 
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8-source-location.h
+. preinstall: Overlaying custom header C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\v8config.h
+. preinstall: Done
+✓ Lockfile passes supply-chain policies (verified 1h ago)
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: C:\Users\andrk\AppData\Local\pnpm\store\v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 109, reused 109, downloaded 0, added 94
+Progress: resolved 177, reused 177, downloaded 0, added 162
+Progress: resolved 262, reused 262, downloaded 0, added 247
+Progress: resolved 360, reused 360, downloaded 0, added 345
+Progress: resolved 439, reused 439, downloaded 0, added 424
+Progress: resolved 478, reused 478, downloaded 0, added 463
+Progress: resolved 503, reused 503, downloaded 0, added 488
+Progress: resolved 545, reused 545, downloaded 0, added 530
+Progress: resolved 577, reused 577, downloaded 0, added 562
+Progress: resolved 594, reused 594, downloaded 0, added 579
+Progress: resolved 622, reused 622, downloaded 0, added 607
+Progress: resolved 645, reused 645, downloaded 0, added 630
+Progress: resolved 695, reused 695, downloaded 0, added 680
+Progress: resolved 747, reused 747, downloaded 0, added 732
+Progress: resolved 774, reused 774, downloaded 0, added 759
+Progress: resolved 815, reused 815, downloaded 0, added 800
+Progress: resolved 859, reused 859, downloaded 0, added 844
+Progress: resolved 895, reused 895, downloaded 0, added 880
+Progress: resolved 916, reused 916, downloaded 0, added 901
+Progress: resolved 954, reused 954, downloaded 0, added 939
+Progress: resolved 969, reused 969, downloaded 0, added 954
+Progress: resolved 990, reused 990, downloaded 0, added 975
+Progress: resolved 1026, reused 1026, downloaded 0, added 1011
+Progress: resolved 1083, reused 1083, downloaded 0, added 1068
+Progress: resolved 1180, reused 1180, downloaded 0, added 1165
+Progress: resolved 1272, reused 1272, downloaded 0, added 1257
+Progress: resolved 1350, reused 1350, downloaded 0, added 1335
+Progress: resolved 1405, reused 1405, downloaded 0, added 1390
+Progress: resolved 1455, reused 1455, downloaded 0, added 1440
+Progress: resolved 1522, reused 1522, downloaded 0, added 1507
+Progress: resolved 1554, reused 1554, downloaded 0, added 1541
+Progress: resolved 1633, reused 1633, downloaded 0, added 1618
+Progress: resolved 1696, reused 1696, downloaded 0, added 1681
+Progress: resolved 1785, reused 1785, downloaded 0, added 1770
+Progress: resolved 1848, reused 1848, downloaded 0, added 1833
+Progress: resolved 1906, reused 1906, downloaded 0, added 1891
+Progress: resolved 1962, reused 1962, downloaded 0, added 1947
+Progress: resolved 2008, reused 2008, downloaded 0, added 1996
+Progress: resolved 2054, reused 2054, downloaded 0, added 2035
+Progress: resolved 2120, reused 2120, downloaded 0, added 2102
+Progress: resolved 2151, reused 2151, downloaded 0, added 2136

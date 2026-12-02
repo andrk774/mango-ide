@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-02T10:47:53.607Z",
+  "phase": "seed",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
+  "results": [
+    {
+      "name": "partial_batch_and_recovery_journal_durable",
+      "status": "PASS"
+    }
+  ],
+  "status": "READY_FOR_KILL",
+  "apiRequests": 0,
+  "scope": "Actual normal packaged editor force-killed after real partial file batch and durable operation journal; explicit automated recovery confirmation after restart. Synthetic settled budget, no model requests.",
+  "checkpoint": {
+    "proposalId": "a2ad049e-9ef7-4d8d-84b4-69f48ab37a2d",
+    "indexHash": "74abc836b7f76d74f0effca79d78203e099cffa515220b0ca28fc35d0e752004",
+    "files": {
+      "first": true,
+      "locked": true,
+      "third": false,
+      "lockedSha256": "f5399c8e51b61d0ab5a79dc33a881b637b70662609a06f57caac3903bbcd4064"
+    },
+    "history": [
+      {
+        "role": "user",
+        "text": "Partial batch crash 853cf1e3edb049019d00f82f1b7c01e9"
+      }
+    ],
+    "budget": {
+      "sessionId": "partial-crash-853cf1e3edb049019d00f82f1b7c01e9",
+      "limit": 1,
+      "spent": 0.125,
+      "reserved": 0,
+      "pending": null,
+      "unknown": false,
+      "events": [
+        {
+          "type": "model.reserved",
+          "requestId": "settled-before-apply",
+          "ceilingUsd": 0.125,
+          "time": "2026-12-02T10:47:53.902Z"
+        },
+        {
+          "type": "model.settled",
+          "requestId": "settled-before-apply",
+          "costUsd": 0.125,
+          "time": "2026-12-02T10:47:53.905Z"
+        }
+      ]
+    }
+  }
+}

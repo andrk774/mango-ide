@@ -1,0 +1,10 @@
+ac4b6b14b4cec027a22a51bbbb049b3504958a78106c8a8d5cec144206b767d1  x86_64-linux-gnu-glibc-2.28-gcc-10.5.0.tar.gz
+/inputs/linux-sysroot.tar.gz: OK
+[{"file":"patches/code-oss-mango-build.json","sha256":"06a3e9bffc600ff2c755c29c503ba026334ed47154976a39ea4cbd7d7f7efc39"},{"file":"patches/code-oss-dependencies/pnpm-lock.yaml","sha256":"0db71e547f27d7dba14a77c6947bd08a19f4affeb6b1eda9601628d87120dd3c"}]
+[14:01:13] Using gulpfile /work/mango-build/source-014d/vendor/code-oss/gulpfile.mjs
+[14:01:13] Starting 'vscode-linux-x64-prepare-deb'...
+[14:01:13] Starting [36mclean-amd64[39m ...
+[14:01:13] Finished [36mclean-amd64[39m after [35m2 ms[39m
+[14:01:13] Starting [36mvscode-linux-x64-prepare-deb[39m ...
+Fetching x86_64-linux-gnu-glibc-2.28-gcc-10.5.0.tar.gz for x86_64-linux-gnu
+Downloaded Chromium 150.0.7871.250 third_party/dpkg-shlibdeps/dpkg-shlibdeps.pl from chromium.googlesource.com

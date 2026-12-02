@@ -1,0 +1,88 @@
+{
+  "version": "0.1.3",
+  "sourceCommit": "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+  "releaseDirectory": "evidence/windows-release-0.1.3-20261202-165422",
+  "buildDirectory": "evidence/clean-windows-build-20261202-163255",
+  "updateDirectory": "evidence/windows-update-20261202-170537",
+  "networkDirectory": "evidence/windows-network-20261202-170434",
+  "coreDirectory": "evidence/resilience-core-2026-12-02T11-54-44.481Z",
+  "limitsDirectory": "evidence/resilience-limits-2026-12-02T11-56-57.851Z",
+  "formats": {
+    "ZIP": {
+      "startup": "evidence/package-smoke-20261202-165659",
+      "files": "evidence/windows-files-zip-20261202-165716",
+      "crash": "evidence/windows-file-crash-20261202-165746",
+      "storage": "evidence/windows-resilience-20261202-165757",
+      "panel": "evidence/windows-panel-20261202-165930",
+      "ai": "evidence/native-ai-20261202-170017"
+    },
+    "EXE": {
+      "startup": "evidence/package-smoke-20261202-170145",
+      "files": "evidence/windows-files-exe-20261202-170212",
+      "crash": "evidence/windows-file-crash-20261202-170244",
+      "storage": "evidence/windows-resilience-20261202-170257",
+      "panel": "evidence/windows-panel-20261202-170339",
+      "ai": "evidence/native-ai-20261202-170408"
+    }
+  },
+  "paid": {
+    "requests": 89,
+    "spentUsd": 0.18172875000000008,
+    "limitUsd": 1,
+    "unknown": false,
+    "newRequests": 14
+  },
+  "remaining": "Linux persistent key storage missing; native Linux desktop/macOS, remote CI and signed release acceptance remain incomplete.",
+  "timestamp": "2026-12-02T12:17:24.025Z",
+  "rendererDirectory": "evidence/windows-renderer-20261202-172055",
+  "rendererEvidence": [
+    {
+      "path": "evidence/windows-renderer-20261202-172055/summary.json",
+      "sha256": "f3eabd53022d74a02e08ee815a4b5fdf2fb201a07273ac8b8bfc6705644f7491"
+    },
+    {
+      "path": "evidence/windows-renderer-20261202-172055/native-dialog.json",
+      "sha256": "08a33538b31c5958595d9e89979b3acb703089a2a8c6c27f4bd952b3ef987d59"
+    },
+    {
+      "path": "evidence/windows-renderer-20261202-172055/recovered.json",
+      "sha256": "c403ed9a3415eef88abe60d69c5722c7f30d2b800e31d1ca654ee51df4bb4038"
+    },
+    {
+      "path": "evidence/windows-renderer-20261202-172055/recovered-window.png",
+      "sha256": "aa3bb038c00dcc067d72cdd272dd12401e9377ae1d5f0bf63abf7a734d8f271a"
+    }
+  ],
+  "counts": {
+    "basic": 42,
+    "files": 26,
+    "nativeAI": 32,
+    "resilience": 20,
+    "coreGroups": 8,
+    "limitGroups": 3
+  },
+  "stop": [
+    {
+      "format": "ZIP",
+      "uiMs": 33,
+      "cancelToCompletionMs": 303,
+      "containerName": "mango-ide-check-1030a419-c5ff-48fc-85f0-7b48f28477eb",
+      "containerRemoved": true,
+      "syntheticModelCalls": 0,
+      "uiState": "Остановлено"
+    },
+    {
+      "format": "EXE",
+      "uiMs": 16,
+      "cancelToCompletionMs": 310,
+      "containerName": "mango-ide-check-aa976fe4-2aaf-4209-b2ad-7ea341d83a20",
+      "containerRemoved": true,
+      "syntheticModelCalls": 0,
+      "uiState": "Остановлено"
+    }
+  ],
+  "readyMs": {
+    "min": 2838,
+    "max": 8271
+  }
+}

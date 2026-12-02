@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-02T13:42:20.102Z",
+  "phase": "seed",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\Mango IDE.exe",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
+  "harnessSha256": "24c9949fc951c629e00ea7bc930c72ab6503d5a4a52b7278589a3b5f30851caf",
+  "results": [
+    {
+      "name": "partial_batch_and_recovery_journal_durable",
+      "status": "PASS"
+    }
+  ],
+  "status": "READY_FOR_KILL",
+  "apiRequests": 0,
+  "scope": "Actual normal packaged editor force-killed after real partial file batch and durable operation journal; explicit automated recovery confirmation after restart. Synthetic settled budget, no model requests.",
+  "mangoVersion": "0.1.4",
+  "extensionSha256": "acc253b27322b1b108df8dc26f34974d120960e5151b99c4e4ca484ab1b2da2d",
+  "checkpoint": {
+    "proposalId": "9f4c2764-40c5-4f89-a3f5-be681248a509",
+    "indexHash": "6c32ee36f40c896738fb94174a6a0fcfd5bd07b17bf724a0d8f9b82cd7ae0978",
+    "files": {
+      "first": true,
+      "locked": true,
+      "third": false,
+      "lockedSha256": "f5399c8e51b61d0ab5a79dc33a881b637b70662609a06f57caac3903bbcd4064"
+    },
+    "history": [
+      {
+        "role": "user",
+        "text": "Partial batch crash d8dd222b84ba4e09ba387f1ecc199aca"
+      }
+    ],
+    "budget": {
+      "sessionId": "partial-crash-d8dd222b84ba4e09ba387f1ecc199aca",
+      "limit": 1,
+      "spent": 0.125,
+      "reserved": 0,
+      "pending": null,
+      "unknown": false,
+      "events": [
+        {
+          "type": "model.reserved",
+          "requestId": "settled-before-apply",
+          "ceilingUsd": 0.125,
+          "time": "2026-12-02T13:42:20.425Z"
+        },
+        {
+          "type": "model.settled",
+          "requestId": "settled-before-apply",
+          "costUsd": 0.125,
+          "time": "2026-12-02T13:42:20.428Z"
+        }
+      ]
+    }
+  }
+}

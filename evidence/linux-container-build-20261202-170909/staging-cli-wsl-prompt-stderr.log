@@ -1,0 +1,2 @@
+To use Mango IDE with the Windows Subsystem for Linux, please install Mango IDE in Windows and uninstall the Linux version in WSL. You can then use the `mango-ide` command in a WSL terminal just as you would in a normal command prompt.
+Do you want to continue anyway? [y/N] 

@@ -1,0 +1,61 @@
+﻿{
+    "runId":  "windows-resilience-20261202-153428",
+    "startedAt":  "2026-12-02T10:34:28.0196875Z",
+    "archive":  "C:\\dev\\mango-ide\\artifacts\\win32-x64\\Mango-IDE-win32-x64.zip",
+    "archiveSha256":  "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+    "apiRequests":  0,
+    "status":  "FAIL",
+    "phases":  [
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\store.json",
+                       "phase":  "store",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  2,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\verify-storage.json",
+                       "phase":  "verify-storage",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  true,
+                       "exitCode":  1,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\crash-after-message.json",
+                       "phase":  "crash-after-message",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\restore-after-message.json",
+                       "phase":  "restore-after-message",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  true,
+                       "exitCode":  1,
+                       "checks":  0,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\crash-inflight.json",
+                       "phase":  "crash-inflight",
+                       "status":  "PASS"
+                   },
+                   {
+                       "killedAtCheckpoint":  false,
+                       "exitCode":  0,
+                       "checks":  1,
+                       "report":  "C:\\dev\\mango-ide\\evidence\\windows-resilience-20261202-153428\\restore-inflight.json",
+                       "phase":  "restore-inflight",
+                       "status":  "PASS"
+                   }
+               ],
+    "scope":  "Normal isolated final ZIP application. Synthetic-only transport. Actual Windows vault save/restart; storage API failure injected explicitly. Exact isolated process tree killed for crash probes.",
+    "error":  "Probe failed: stop",
+    "completedAt":  "2026-12-02T10:37:05.5259192Z"
+}

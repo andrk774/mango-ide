@@ -1,0 +1,130 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T13:48:48.367Z",
+  "scope": "Actual packaged workbench and Mango webview via loopback CDP; no model key or paid requests",
+  "contexts": [
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 590,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 2,
+      "sessionId": "FB3A47E9C03053D64BF6BA8D3329E901"
+    },
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 590,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "FB3A47E9C03053D64BF6BA8D3329E901"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 404,
+      "isMango": true,
+      "state": "Провайдер не настроен",
+      "promptVisible": true,
+      "brand": "mango●",
+      "mode": "review",
+      "errorVisible": false,
+      "errorText": "Не удалось загрузить помощникаПанель недоступна. Повторная загрузка не отправляет запрос модели.Повторить загрузку",
+      "contextId": 2,
+      "sessionId": "0A2926A2041042CEF1671037D3E1E943"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 0,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "0A2926A2041042CEF1671037D3E1E943"
+    }
+  ],
+  "screenshots": [
+    "initial-window.png"
+  ],
+  "keyboard": {
+    "status": "PASS",
+    "method": "Chromium Input.dispatchKeyEvent to isolated workbench (actual keybinding routing)",
+    "keys": [
+      {
+        "key": "p",
+        "code": "KeyP",
+        "modifiers": 2
+      },
+      {
+        "key": "Enter",
+        "code": "Enter",
+        "modifiers": 0
+      },
+      {
+        "key": "a",
+        "code": "KeyA",
+        "modifiers": 2
+      },
+      {
+        "key": "s",
+        "code": "KeyS",
+        "modifiers": 2
+      },
+      {
+        "key": "z",
+        "code": "KeyZ",
+        "modifiers": 2
+      },
+      {
+        "key": "s",
+        "code": "KeyS",
+        "modifiers": 2
+      },
+      {
+        "key": "z",
+        "code": "KeyZ",
+        "modifiers": 2
+      },
+      {
+        "key": "s",
+        "code": "KeyS",
+        "modifiers": 2
+      },
+      {
+        "key": "z",
+        "code": "KeyZ",
+        "modifiers": 2
+      },
+      {
+        "key": "s",
+        "code": "KeyS",
+        "modifiers": 2
+      },
+      {
+        "key": "b",
+        "code": "KeyB",
+        "modifiers": 2
+      },
+      {
+        "key": "m",
+        "code": "KeyM",
+        "modifiers": 3
+      }
+    ],
+    "undoSteps": 3,
+    "checks": [
+      "Ctrl+P Unicode filename",
+      "typing through editor input",
+      "Ctrl+S disk save",
+      "Ctrl+Z preserves original",
+      "Ctrl+B hides sidebar then Ctrl+Alt+M reopens Mango"
+    ]
+  },
+  "status": "PASS",
+  "completedAt": "2026-12-02T13:48:56.135Z"
+}

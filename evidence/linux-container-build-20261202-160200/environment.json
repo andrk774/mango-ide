@@ -1,0 +1,47 @@
+﻿{
+    "mounts":  [
+                   {
+                       "Type":  "bind",
+                       "Destination":  "/inputs",
+                       "RW":  false
+                   },
+                   {
+                       "Type":  "volume",
+                       "Destination":  "/work",
+                       "RW":  true
+                   }
+               ],
+    "privileged":  false,
+    "inputHashes":  [
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\build-root.sh",
+                            "Hash":  "C5CD69BB6B6FC8A5BC81C989C1431FFD675A397A3E32C5D68A89B15D447A1A66"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\build-user.sh",
+                            "Hash":  "B541D267A227A9FB96AE82A2970566385AB16E06AFC4295205176DB0F16F0A65"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\commit.txt",
+                            "Hash":  "B07E4D52F59DA819E4652BAD13E4A0B4E0999B07DAF214A5DC250C64CA9A1182"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\mango.bundle",
+                            "Hash":  "B5967BDB6380F08D073EA4DCD57A278AF2C0CAE24F2D4F8E7CA6ED3E399E9100"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\node.tar.xz",
+                            "Hash":  "6C172A9AB6718F7B801FB5A7BD486AF2EE5E32758086A04B84FCCE2AA77095E6"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs\\vscode-source.zip",
+                            "Hash":  "A47F9B00C782DD5A15A9E4F2C0A899BF25160179EDBFE8302C0BF84EB914958C"
+                        }
+                    ],
+    "memoryBytes":  6442450944,
+    "nanoCpus":  4000000000,
+    "imageId":  "sha256:219643eccad3c16166d2530a584169a4695f3ec8276d0e8889f7ba381302b658",
+    "containerId":  "bc19b11f1e884893c78d176cb9165be0c94fa455c1f2c7bfcad6ef22a7e8c7d7",
+    "cacheSource":  "Same Ubuntu24.04 Linux x64 Node24.22.1/Electron43.8.10 pnpm v11 content store from superseded153131. Old node_modules and source directories are not reused.",
+    "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3"
+}

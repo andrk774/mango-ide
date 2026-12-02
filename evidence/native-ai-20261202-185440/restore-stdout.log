@@ -1,0 +1,19 @@
+
+[main 2026-12-02T13:55:14.242Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-184604\installed\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-184604\installed\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T13:55:14.250Z] StorageMainService: creating application shared storage
+[main 2026-12-02T13:55:14.299Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T13:55:14.299Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T13:55:14.326Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T13:55:14.327Z] update#setState disabled
+[main 2026-12-02T13:55:14.328Z] update#ctor - updates are disabled as there is no update URL
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Nzk4MWRkNzItMTg0MS00YThiLWI3YmQtOGRlMmE2YWQxODIw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Nzk4MWRkNzItMTg0MS00YThiLWI3YmQtOGRlMmE2YWQxODIw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Started local extension host with pid 42916.
+Loading development extension at c:\dev\mango-ide\.runtime\native-ai-20261202-185440\probe
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Nzk4MWRkNzItMTg0MS00YThiLWI3YmQtOGRlMmE2YWQxODIw" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[main 2026-12-02T13:55:15.981Z] Extension host with pid 42916 exited with code: 0, signal: unknown.

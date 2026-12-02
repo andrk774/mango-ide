@@ -1,0 +1,29 @@
+{
+  "phase": "verify-storage",
+  "startedAt": "2026-12-02T10:36:42.679Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "native_secret_survives_restart",
+      "status": "PASS",
+      "observed": {
+        "markerSha256": "4528d3d583a5b1efdf7c5e2b5c0523ed57dc1e7ebe988f393125026a64b8903a"
+      }
+    },
+    {
+      "name": "storage_API_failure_is_not_plaintext_fallback",
+      "status": "PASS",
+      "observed": {
+        "injected": true,
+        "storageCalls": 2,
+        "keyLoaded": false,
+        "state": "Хранилище недоступно. Введите ключ на текущий сеанс"
+      }
+    }
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T10:36:43.226Z"
+}

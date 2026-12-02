@@ -1,0 +1,46 @@
+﻿{
+    "containerId":  "b301c32334bf56e474dbd149105a1a5438a57229a230c5c20398f315eae24b80",
+    "mounts":  [
+                   {
+                       "Type":  "bind",
+                       "Destination":  "/inputs",
+                       "RW":  false
+                   },
+                   {
+                       "Type":  "volume",
+                       "Destination":  "/work",
+                       "RW":  true
+                   }
+               ],
+    "inputHashes":  [
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\build-root.sh",
+                            "Hash":  "EF15B7E0A8DC3179058E8CF0C717127FFD95B9945DFD23D6720D62365769D8DA"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\build-user.sh",
+                            "Hash":  "6613E884036C75FB2390FF6E0AD08D0E5855F7CDA4DCD4D752817412AE07529C"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\commit.txt",
+                            "Hash":  "82F50531D51212D9D3F161D217E3C07E629E1AD885FBD50B56AC07FC9C0E5942"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\mango.bundle",
+                            "Hash":  "FDE9F66F6CB5481F1C3698EC5000A956096918A0C64333DCE10A695360FB4E29"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\node.tar.xz",
+                            "Hash":  "6C172A9AB6718F7B801FB5A7BD486AF2EE5E32758086A04B84FCCE2AA77095E6"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs\\vscode-source.zip",
+                            "Hash":  "A47F9B00C782DD5A15A9E4F2C0A899BF25160179EDBFE8302C0BF84EB914958C"
+                        }
+                    ],
+    "nanoCpus":  4000000000,
+    "memoryBytes":  10737418240,
+    "sourceCommit":  "87bb9b5794d139a9113c0eca4fd83401b37bf0fa",
+    "imageId":  "sha256:cd2327b15db241a926c5be2041b7e59c6cb4d4eb71526cef9af347b6d5a78488",
+    "privileged":  false
+}

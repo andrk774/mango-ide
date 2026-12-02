@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "tarFiles": 2212,
+  "debFiles": 2208,
+  "debOmittedDevelopmentDotfiles": [
+    "resources/app/extensions/debug-auto-launch/.vscode/launch.json",
+    "resources/app/extensions/git/node_modules/@vscode/fs-copyfile/.gitattributes",
+    "resources/app/extensions/terminal-suggest/.gitignore",
+    "resources/app/extensions/tunnel-forwarding/.vscode/launch.json"
+  ],
+  "criticalFilesIdenticalToTestedStage": [
+    "mango-ide",
+    "resources/app/extensions/mango/secret-store.js",
+    "resources/app/out/vs/workbench/workbench.desktop.main.js"
+  ],
+  "scope": "Extracted final TAR and DEB payload hashes, symlinks and modes; not a system package-manager installation"
+}

@@ -1,0 +1,25 @@
+Cloning into 'source-013f'...
+Note: switching to '87bb9b5794d139a9113c0eca4fd83401b37bf0fa'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 87bb9b5 Use upstream OSS Linux packaging without compile-cache pre-generation
+Error: ERR_PNPM_EXECUTOR_LIFECYCLE_SCRIPT_FAILED
+
+  × installing dependencies
+  ╰─▶ @vscode/ripgrep@1.17.1 postinstall: `node ./lib/postinstall.js` exited
+      with exit status: 1
+

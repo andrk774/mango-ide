@@ -1,0 +1,22 @@
+{
+  "startedAt": "2026-12-02T12:04:34.399Z",
+  "phase": "restore",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+  "version": "1.148.0-dev",
+  "results": [
+    {
+      "name": "restart_restores_history_without_auto_resume",
+      "status": "PASS"
+    },
+    {
+      "name": "restart_preserves_shared_budget",
+      "status": "PASS"
+    }
+  ],
+  "requests": [],
+  "scope": "Actual packaged Assistant, real documents and webview DOM; live provider for TS/Python Auto, Python Review, and Stop immediately after a real response with known usage. In-flight Stop and interruption recovery are explicitly synthetic; no unknown-charge paid interruption is induced.",
+  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app\\extensions\\mango",
+  "completedAt": "2026-12-02T12:04:34.459Z"
+}

@@ -1,0 +1,17 @@
+﻿{
+    "processId":  9552,
+    "method":  "Native TDM_CLICK_BUTTON; exact PID, dialog/child HWND, class, text and UIA logical button ID checked",
+    "invokedAt":  "2026-12-02T12:21:24.3755410Z",
+    "observedAt":  "2026-12-02T12:21:24.3496548Z",
+    "automationId":  "CommandButton_100",
+    "button":  "Reopen",
+    "windowName":  "Mango IDE",
+    "buttonClass":  "CCPushButton",
+    "windowClass":  "#32770",
+    "status":  "INVOKED",
+    "messages":  [
+                     "The window terminated unexpectedly (reason: \u0027crashed\u0027, code: \u0027-2147483645\u0027)",
+                     "We are sorry for the inconvenience. You can reopen the window to continue where you left off."
+                 ],
+    "reference":  "https://learn.microsoft.com/en-us/windows/win32/controls/tdm-click-button"
+}

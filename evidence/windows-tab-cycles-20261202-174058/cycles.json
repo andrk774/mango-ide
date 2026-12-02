@@ -1,0 +1,683 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-02T12:41:11.737Z",
+  "apiRequests": 0,
+  "scope": "Mango regression only, normal isolated final ZIP; actual editor tab clicks and shortcut routing through CDP. Draft persistence is observed separately from visible-panel acceptance.",
+  "cycles": [
+    {
+      "cycle": 1,
+      "startedAt": "2026-12-02T12:41:15.925Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-01.png",
+      "completedAt": "2026-12-02T12:41:16.276Z"
+    },
+    {
+      "cycle": 2,
+      "startedAt": "2026-12-02T12:41:16.276Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-02.png",
+      "completedAt": "2026-12-02T12:41:16.971Z"
+    },
+    {
+      "cycle": 3,
+      "startedAt": "2026-12-02T12:41:16.971Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-03.png",
+      "completedAt": "2026-12-02T12:41:17.295Z"
+    },
+    {
+      "cycle": 4,
+      "startedAt": "2026-12-02T12:41:17.295Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-04.png",
+      "completedAt": "2026-12-02T12:41:17.674Z"
+    },
+    {
+      "cycle": 5,
+      "startedAt": "2026-12-02T12:41:17.674Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-05.png",
+      "completedAt": "2026-12-02T12:41:18.306Z"
+    },
+    {
+      "cycle": 6,
+      "startedAt": "2026-12-02T12:41:18.306Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-06.png",
+      "completedAt": "2026-12-02T12:41:18.626Z"
+    },
+    {
+      "cycle": 7,
+      "startedAt": "2026-12-02T12:41:18.627Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-07.png",
+      "completedAt": "2026-12-02T12:41:19.014Z"
+    },
+    {
+      "cycle": 8,
+      "startedAt": "2026-12-02T12:41:19.014Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-08.png",
+      "completedAt": "2026-12-02T12:41:19.631Z"
+    },
+    {
+      "cycle": 9,
+      "startedAt": "2026-12-02T12:41:19.631Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-09.png",
+      "completedAt": "2026-12-02T12:41:20.016Z"
+    },
+    {
+      "cycle": 10,
+      "startedAt": "2026-12-02T12:41:20.016Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-10.png",
+      "completedAt": "2026-12-02T12:41:20.631Z"
+    },
+    {
+      "cycle": 11,
+      "startedAt": "2026-12-02T12:41:20.632Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-11.png",
+      "completedAt": "2026-12-02T12:41:21.251Z"
+    },
+    {
+      "cycle": 12,
+      "startedAt": "2026-12-02T12:41:21.252Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-12.png",
+      "completedAt": "2026-12-02T12:41:21.555Z"
+    },
+    {
+      "cycle": 13,
+      "startedAt": "2026-12-02T12:41:21.556Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-13.png",
+      "completedAt": "2026-12-02T12:41:22.177Z"
+    },
+    {
+      "cycle": 14,
+      "startedAt": "2026-12-02T12:41:22.177Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-14.png",
+      "completedAt": "2026-12-02T12:41:22.462Z"
+    },
+    {
+      "cycle": 15,
+      "startedAt": "2026-12-02T12:41:22.462Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-15.png",
+      "completedAt": "2026-12-02T12:41:22.826Z"
+    },
+    {
+      "cycle": 16,
+      "startedAt": "2026-12-02T12:41:22.826Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-16.png",
+      "completedAt": "2026-12-02T12:41:23.444Z"
+    },
+    {
+      "cycle": 17,
+      "startedAt": "2026-12-02T12:41:23.444Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-17.png",
+      "completedAt": "2026-12-02T12:41:24.066Z"
+    },
+    {
+      "cycle": 18,
+      "startedAt": "2026-12-02T12:41:24.067Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-18.png",
+      "completedAt": "2026-12-02T12:41:24.674Z"
+    },
+    {
+      "cycle": 19,
+      "startedAt": "2026-12-02T12:41:24.675Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-19.png",
+      "completedAt": "2026-12-02T12:41:25.001Z"
+    },
+    {
+      "cycle": 20,
+      "startedAt": "2026-12-02T12:41:25.002Z",
+      "status": "PASS",
+      "firstTab": {
+        "name": "tab-b.txt",
+        "selected": [
+          "tab-b.txt"
+        ]
+      },
+      "hiddenSidebarWidth": 0,
+      "secondTab": {
+        "name": "tab-a.txt",
+        "selected": [
+          "tab-a.txt"
+        ]
+      },
+      "visibleSidebarWidth": 300,
+      "panel": {
+        "visible": true,
+        "state": "Провайдер не настроен",
+        "brand": "mango●",
+        "context": "",
+        "mode": "review"
+      },
+      "draft": {
+        "retained": false,
+        "length": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "screenshot": "cycle-20.png",
+      "completedAt": "2026-12-02T12:41:25.309Z"
+    }
+  ],
+  "initialDraftSha256": "193452b20c9cf79070f01ef58ce4ae0ab62cc15cc21c5d66225f01a39186c8ca",
+  "visiblePanel": {
+    "status": "PASS",
+    "passed": 20,
+    "total": 20
+  },
+  "draftObservation": {
+    "allCyclesRetained": false,
+    "firstLossCycle": 1,
+    "retainedCycles": 0,
+    "total": 20,
+    "note": "An unsent draft is observed separately; visibility PASS does not assert draft persistence."
+  },
+  "diskFilesUnchanged": true,
+  "completedAt": "2026-12-02T12:41:25.310Z"
+}

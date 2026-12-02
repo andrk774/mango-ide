@@ -1,0 +1,21 @@
+{
+  "phase": "crash-after-message",
+  "startedAt": "2026-12-02T12:03:14.424Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": null,
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "message_and_budget_durable_before_kill",
+      "status": "PASS",
+      "observed": {
+        "historySha256": "1ba7bb60de630e3562ccc502d96ba80235371322bc4647bede272a93f49037e3",
+        "spent": 0.05
+      }
+    }
+  ],
+  "status": "READY_FOR_KILL",
+  "harnessSha256": "ab29df32bdcbc60f2aa87f2642a1cd47a86347f37808cca8296ae2833a2a1d7e"
+}

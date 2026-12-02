@@ -1,0 +1,140 @@
+{
+  "status": "PASS_OBSERVED_SCOPE",
+  "zipSha256": "0937e3d710df635cf4872d3809ee63476a88df701fce3e8c48f3be3a458140ab",
+  "startedAt": "2026-12-02T10:04:19.500Z",
+  "completedAt": "2026-12-02T10:04:59.901Z",
+  "chromiumEvents": 131,
+  "addresses": [
+    {
+      "time": "970184753",
+      "sourceId": 12,
+      "type": "CORS_REQUEST",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184753",
+      "sourceId": 12,
+      "type": "REQUEST_ALIVE",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184753",
+      "sourceId": 12,
+      "type": "TRANSPORT_SECURITY_STATE_SHOULD_UPGRADE_TO_SSL",
+      "field": "host",
+      "address": "127.0.0.1"
+    },
+    {
+      "time": "970184753",
+      "sourceId": 12,
+      "type": "URL_REQUEST_START_JOB",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184807",
+      "sourceId": 14,
+      "type": "HTTP_STREAM_JOB_CONTROLLER",
+      "field": "url",
+      "address": "http://127.0.0.1:60473/chromium-control"
+    },
+    {
+      "time": "970184807",
+      "sourceId": 15,
+      "type": "HTTP_STREAM_JOB",
+      "field": "destination",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184807",
+      "sourceId": 16,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184807",
+      "sourceId": 18,
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443"
+    },
+    {
+      "time": "970184808",
+      "sourceId": 17,
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443",
+      "netError": -109
+    },
+    {
+      "time": "970184808",
+      "sourceId": 16,
+      "type": "TRANSPORT_CONNECT_JOB_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:60473"
+    },
+    {
+      "time": "970184808",
+      "sourceId": 19,
+      "type": "TCP_CONNECT_ATTEMPT",
+      "field": "address",
+      "address": "127.0.0.1:60473"
+    },
+    {
+      "time": "970184810",
+      "sourceId": 2,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    },
+    {
+      "time": "970184810",
+      "sourceId": 2,
+      "type": "HOST_RESOLVER_MANAGER_REQUEST",
+      "field": "host",
+      "address": "http://127.0.0.1:60473/"
+    }
+  ],
+  "externalHttp": [],
+  "nodeExternal": [],
+  "socketAssessment": [
+    {
+      "time": "970184807",
+      "sourceId": 18,
+      "type": "UDP_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443",
+      "classification": "Chromium IPv6 route probe, failed locally; no send event on this source",
+      "sendEventObserved": false,
+      "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md"
+    },
+    {
+      "time": "970184808",
+      "sourceId": 17,
+      "type": "SOCKET_CONNECT",
+      "field": "address",
+      "address": "[2001:4860:4860::8888]:443",
+      "netError": -109,
+      "classification": "Chromium IPv6 route probe, failed locally; no send event on this source",
+      "sendEventObserved": false,
+      "reference": "https://github.com/chromium/chromium/blob/main/net/dns/README.md"
+    }
+  ],
+  "controls": [
+    {
+      "name": "Node and Chromium loopback observation controls",
+      "status": "PASS"
+    }
+  ],
+  "netlogSha256": "0e45f4dba831a6cc99891963cf97edaa8b31a9f36b0f704d4a0ab95d0936c198",
+  "rawNetlog": ".runtime\\windows-network-20261202-150400\\netlog.json",
+  "scope": "Fresh profile startup, idle and Mango panel; Chromium netlog plus extension-host undici diagnostics. Local loopback controls only, no credentials or paid API requests.",
+  "limitations": [
+    "Chromium netlog does not capture all native or Node socket APIs. Undici diagnostics begin at observer activation.",
+    "Fresh-profile startup and Mango panel only; GitHub sign-in and paid OpenAI traffic have separate earlier evidence.",
+    "Not an exhaustive OS packet capture, remote CI, or proof of zero possible egress."
+  ]
+}

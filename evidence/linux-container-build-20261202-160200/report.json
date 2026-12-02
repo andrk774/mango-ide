@@ -1,0 +1,19 @@
+﻿{
+    "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+    "cpus":  4,
+    "linuxDownloadCacheReuse":  true,
+    "volume":  "linux-container-build-20261202-153131-work",
+    "signed":  false,
+    "containerId":  "bc19b11f1e884893c78d176cb9165be0c94fa455c1f2c7bfcad6ef22a7e8c7d7",
+    "startedAt":  "2026-12-02T11:02:01.0159697Z",
+    "sourceDirectory":  "source-013",
+    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-160200\\inputs",
+    "status":  "FAIL",
+    "memoryBytes":  6442450944,
+    "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+    "container":  "linux-container-build-20261202-160200",
+    "image":  "sha256:219643eccad3c16166d2530a584169a4695f3ec8276d0e8889f7ba381302b658",
+    "completedAt":  "2026-12-02T11:45:20.331878275Z",
+    "exitCode":  1,
+    "oomKilled":  false
+}

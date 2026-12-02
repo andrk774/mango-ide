@@ -1,0 +1,27 @@
+{
+  "processMemoryPolicy": {
+    "nodeHeapMiB": 4096,
+    "goGc": 50,
+    "goMaxProcs": 2,
+    "goMemoryLimit": "2048MiB"
+  },
+  "sourceCommit": "87bb9b5794d139a9113c0eca4fd83401b37bf0fa",
+  "cpus": 4,
+  "linuxDownloadCacheReuse": true,
+  "volume": "linux-container-build-20261202-153131-work",
+  "signed": false,
+  "containerId": "b301c32334bf56e474dbd149105a1a5438a57229a230c5c20398f315eae24b80",
+  "preparedBuilder": true,
+  "startedAt": "2026-12-02T13:09:55.0207866Z",
+  "sourceDirectory": "source-014a",
+  "inputs": "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-180954\\inputs",
+  "status": "SUPERSEDED",
+  "memoryBytes": 10737418240,
+  "scope": "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
+  "container": "linux-container-build-20261202-180954",
+  "image": "mango-ide-linux-builder:20261202-cached",
+  "completedAt": "2026-12-02T13:10:07.502216605Z",
+  "exitCode": 143,
+  "oomKilled": false,
+  "reason": "Explicitly stopped before accepting obsolete source 87bb9b5; new 0.1.4 source built in later runs."
+}

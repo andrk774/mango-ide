@@ -9,7 +9,7 @@ $oldRoot=(Resolve-Path -LiteralPath $OldPackages).Path
 $newRoot=(Resolve-Path -LiteralPath $NewPackages).Path
 $oldManifest=Get-Content -LiteralPath (Join-Path $oldRoot 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $newManifest=Get-Content -LiteralPath (Join-Path $newRoot 'manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($oldManifest.mangoVersion -ne '0.1.1' -or $newManifest.mangoVersion -ne '0.1.2') {throw 'Expected Mango 0.1.1 to 0.1.2 packages'}
+if ($oldManifest.mangoVersion -notmatch '^\d+\.\d+\.\d+$' -or $newManifest.mangoVersion -notmatch '^\d+\.\d+\.\d+$' -or [version]$newManifest.mangoVersion -le [version]$oldManifest.mangoVersion) {throw 'Expected a strictly newer version in the new package manifest'}
 foreach($item in @(@{root=$oldRoot;manifest=$oldManifest},@{root=$newRoot;manifest=$newManifest})) {
     foreach($name in @('Mango-IDESetup.exe','Mango-IDE-win32-x64.zip')) {
         $entry=@($item.manifest.packages | Where-Object {$_.file -eq $name})
@@ -26,7 +26,7 @@ $registry='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{618DE8DB-1
 if($Formats -contains 'EXE' -and (Test-Path -LiteralPath $registry)){throw 'Existing Mango installation is registered; serialize isolated tests and do not overwrite user installs'}
 $utf8=New-Object System.Text.UTF8Encoding($false)
 $marker=[Guid]::NewGuid().ToString('N')
-$summary=[ordered]@{runId=$runId;startedAt=[DateTime]::UtcNow.ToString('o');oldVersion='0.1.1';newVersion='0.1.2';oldSourceCommit=$oldManifest.mangoCommit;newSourceCommit=$newManifest.mangoCommit;oldPackages=$oldManifest.packages;newPackages=$newManifest.packages;apiRequests=0;signed=$false;requestedFormats=$Formats;formats=@();status='RUNNING';scope='Isolated real EXE in-place update and portable ZIP application replacement with preserved data. Normally installed probe extension; no development/test host flags. Synthetic vault/budget metadata only.'}
+$summary=[ordered]@{runId=$runId;startedAt=[DateTime]::UtcNow.ToString('o');oldVersion=$oldManifest.mangoVersion;newVersion=$newManifest.mangoVersion;oldSourceCommit=$oldManifest.mangoCommit;newSourceCommit=$newManifest.mangoCommit;oldPackages=$oldManifest.packages;newPackages=$newManifest.packages;apiRequests=0;signed=$false;requestedFormats=$Formats;formats=@();status='RUNNING';scope='Isolated real EXE in-place update and portable ZIP application replacement with preserved data. Normally installed probe extension; no development/test host flags. Synthetic vault/budget metadata only.'}
 function Save-Summary { $summary | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $evidence 'summary.json') -Encoding UTF8 }
 function Assert-WorkPath([string]$candidate) {
     $absolute=[IO.Path]::GetFullPath($candidate)
@@ -87,7 +87,7 @@ function Run-Probe([string]$binary,[string]$format,[string]$phase,[string]$forma
         $env:MANGO_UPDATE_PHASE=$phase
         $env:MANGO_UPDATE_MARKER=$marker
         $env:MANGO_UPDATE_REPORT=$reportPath
-        $env:MANGO_UPDATE_VERSION=if($phase -eq 'seed'){'0.1.1'}else{'0.1.2'}
+        $env:MANGO_UPDATE_VERSION=if($phase -eq 'seed'){$oldManifest.mangoVersion}else{$newManifest.mangoVersion}
         $env:MANGO_UPDATE_SEED_REPORT=Join-Path $evidence ($format+'-seed.json')
         $arguments=@('--new-window','--skip-welcome','--skip-release-notes','--disable-workspace-trust',('--user-data-dir="'+$profile+'"'),('--extensions-dir="'+$extensionRoot+'"'),('"'+$project+'"'))
         $p=Start-Process -FilePath $binary -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $evidence ($format+'-'+$phase+'-stdout.log')) -RedirectStandardError (Join-Path $evidence ($format+'-'+$phase+'-stderr.log'))

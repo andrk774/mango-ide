@@ -1,0 +1,48 @@
+﻿{
+    "powershell":  "5.1.22621.6931",
+    "recordedAt":  "2026-12-02T11:47:45.4874396Z",
+    "ramBytes":  34049220608,
+    "cpu":  {
+                "Name":  "13th Gen Intel(R) Core(TM) i7-13650HX",
+                "NumberOfCores":  14,
+                "NumberOfLogicalProcessors":  20
+            },
+    "node":  "v24.22.1",
+    "os":  {
+               "caption":  "Майкрософт Windows 11 Pro",
+               "architecture":  "64-разрядная",
+               "build":  "22631",
+               "version":  "10.0.22631"
+           },
+    "scope":  "Windows native acceptance host; Linux Docker build and macOS acceptance tracked separately",
+    "systemDisk":  {
+                       "FileSystem":  "NTFS",
+                       "Size":  1999488675840,
+                       "FreeSpace":  936541184000
+                   },
+    "gpu":  [
+                {
+                    "Name":  "NVIDIA GeForce RTX 4050 Laptop GPU",
+                    "DriverVersion":  "32.0.16.2140"
+                },
+                {
+                    "Name":  "Intel(R) UHD Graphics",
+                    "DriverVersion":  "32.0.101.5542"
+                }
+            ],
+    "administrator":  false,
+    "physicalDisks":  [
+                          {
+                              "Model":  "Samsung SSD 970 EVO Plus 1TB",
+                              "InterfaceType":  "SCSI",
+                              "MediaType":  "Fixed hard disk media",
+                              "Size":  1000202273280
+                          },
+                          {
+                              "Model":  "Samsung SSD 990 EVO Plus 2TB",
+                              "InterfaceType":  "SCSI",
+                              "MediaType":  "Fixed hard disk media",
+                              "Size":  2000396321280
+                          }
+                      ]
+}

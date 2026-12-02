@@ -1,0 +1,18 @@
+root:root 4755 /work/mango-build/source-013e/vendor/VSCode-linux-x64/chrome-sandbox
+file:///work/mango-build/source-013e/vendor/code-oss/build/lib/nodeCompileCache.ts:160
+				reject(new Error(`Node.js compile cache generation exited with code ${code} and signal ${signal ?? 'none'}.\n${output}`));
+				       ^
+
+Error: Node.js compile cache generation exited with code null and signal SIGTRAP.
+Failed to move to new namespace: PID namespaces supported, Network namespace supported, but failed: errno = Operation not permitted
+[34:1202/122258.902163:FATAL:content/browser/zygote_host/zygote_host_impl_linux.cc:207] Check failed: . : Invalid argument (22)
+[36:0100/000000.919000:ERROR:content/zygote/zygote_linux.cc:662] write: Broken pipe (32)
+
+    at ChildProcess.<anonymous> (file:///work/mango-build/source-013e/vendor/code-oss/build/lib/nodeCompileCache.ts:160:12)
+    at ChildProcess.emit (node:events:514:28)
+    at maybeClose (node:internal/child_process:1172:16)
+    at Socket.<anonymous> (node:internal/child_process:527:11)
+    at Socket.emit (node:events:514:28)
+    at Pipe.<anonymous> (node:net:362:12)
+
+Node.js v24.22.1

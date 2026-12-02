@@ -1,0 +1,37 @@
+﻿{
+    "sourceCommit":  "13b29af4a15a4e10deab0abad0c4c41520d61f77",
+    "completedAt":  "2026-12-02T10:00:43.4768182Z",
+    "error":  "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
+    "checkout":  "C:\\dev\\mango-ide\\.runtime\\clean-windows-build-20261202-145929",
+    "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+    "startedAt":  "2026-12-02T09:59:29.3492606Z",
+    "status":  "FAIL",
+    "steps":  [
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T09:59:30.2796377Z",
+                      "name":  "clone",
+                      "startedAt":  "2026-12-02T09:59:29.3828214Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T09:59:30.4156550Z",
+                      "name":  "checkout",
+                      "startedAt":  "2026-12-02T09:59:30.2823682Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:00:42.1662195Z",
+                      "name":  "pinned-build-tools",
+                      "startedAt":  "2026-12-02T09:59:53.3677474Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:00:43.2143517Z",
+                      "name":  "core-lock",
+                      "startedAt":  "2026-12-02T10:00:42.1668318Z"
+                  }
+              ],
+    "scope":  "Fresh Mango checkout, verified original upstream source archive, fresh native dependencies; shared download caches permitted; unsigned packages",
+    "initialCheckoutClean":  true
+}

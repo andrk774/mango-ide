@@ -1,0 +1,37 @@
+{
+  "version": "0.1.4",
+  "sourceCommit": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+  "releaseDirectory": "evidence/windows-release-0.1.4-20261202-184604",
+  "buildDirectory": "evidence/clean-windows-build-20261202-182001",
+  "updateDirectory": "evidence/windows-update-20261202-185928",
+  "networkDirectory": "evidence/windows-network-20261202-185516",
+  "coreDirectory": "evidence/resilience-core-2026-12-02T13-39-24.692Z",
+  "limitsDirectory": "evidence/resilience-limits-2026-12-02T13-41-36.894Z",
+  "formats": {
+    "ZIP": {
+      "startup": "evidence/package-smoke-20261202-184138",
+      "files": "evidence/windows-files-zip-20261202-184156",
+      "crash": "evidence/windows-file-crash-20261202-184621",
+      "storage": "evidence/windows-resilience-20261202-184634",
+      "panel": "evidence/windows-panel-20261202-184826",
+      "ai": "evidence/native-ai-20261202-184944"
+    },
+    "EXE": {
+      "startup": "evidence/package-smoke-20261202-185226",
+      "files": "evidence/windows-files-exe-20261202-185246",
+      "crash": "evidence/windows-file-crash-20261202-185310",
+      "storage": "evidence/windows-resilience-20261202-185322",
+      "panel": "evidence/windows-panel-20261202-185403",
+      "ai": "evidence/native-ai-20261202-185440"
+    }
+  },
+  "paid": {
+    "requests": 103,
+    "spentUsd": 0.20106075,
+    "limitUsd": 1,
+    "unknown": false,
+    "newRequests": 14
+  },
+  "remaining": "Linux clean DEB/TAR build passed; target Linux desktop/macOS, locked-keyring fallback, remote CI and signed release acceptance remain incomplete.",
+  "timestamp": "2026-12-02T14:03:44.720Z"
+}

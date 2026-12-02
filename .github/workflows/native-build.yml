@@ -1,21 +1,18 @@
 name: Native Mango build (prepared runners)
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Prepared native runner to build (unsigned)
+        type: choice
+        required: true
+        default: linux-x64
+        options: [windows-x64, linux-x64, darwin-arm64]
 permissions:
   contents: read
 jobs:
   native:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: windows-x64
-            labels: [self-hosted, Windows, X64, mango-build]
-          - target: linux-x64
-            labels: [self-hosted, Linux, X64, mango-build]
-          - target: darwin-arm64
-            labels: [self-hosted, macOS, ARM64, mango-build]
-    runs-on: ${{ matrix.labels }}
+    runs-on: ${{ fromJSON(inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","mango-build"]' || inputs.target == 'darwin-arm64' && '["self-hosted","macOS","ARM64","mango-build"]' || '["self-hosted","Linux","X64","mango-build"]') }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -24,16 +21,32 @@ jobs:
       - name: Verify native environment
         run: node -e "console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version}));if(process.versions.node!=='24.22.1')process.exit(1)"
       - name: Source and locked local dependencies
+        shell: bash
         run: |
-          git clone https://github.com/microsoft/vscode.git vendor/code-oss
-          git -C vendor/code-oss checkout --detach 661626d0e72f97806550790a98fb87116c9db825
+          set -euo pipefail
+          git init vendor/code-oss
+          git -C vendor/code-oss remote add origin https://github.com/microsoft/vscode.git
+          git -C vendor/code-oss fetch --depth=1 origin 661626d0e72f97806550790a98fb87116c9db825
+          git -C vendor/code-oss checkout --detach FETCH_HEAD
           node -e "require('fs').mkdirSync('.runtime/build-tools',{recursive:true})"
           npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
           npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
       - name: Native build and unsigned packaging
         run: node scripts/build-native.cjs
+      - name: Source regressions and immutable fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm test
+          npm run fixtures:verify
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: mango-${{ matrix.target }}
+          name: mango-${{ inputs.target }}
           path: artifacts/
           if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: build-evidence-${{ inputs.target }}
+          path: evidence/
+          if-no-files-found: warn

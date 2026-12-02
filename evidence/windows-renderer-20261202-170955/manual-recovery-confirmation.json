@@ -1,0 +1,13 @@
+﻿{
+    "originalAutomationSummary":  "summary.json",
+    "recordedAt":  "2026-12-02T12:22:12.8411732Z",
+    "recoveryObservation":  "recovered.json",
+    "userReply":  "Да, нажал Reopen",
+    "originalAutomationStatus":  "FAIL",
+    "screenshot":  "recovered-window.png",
+    "scope":  "Manual recovery confirmation; original automated dialog-detection failure retained unchanged",
+    "attributedRun":  "windows-renderer-20261202-170955",
+    "status":  "PASS",
+    "apiRequests":  0,
+    "confirmationSource":  "User reply relayed by parent agent in this conversation"
+}

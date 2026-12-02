@@ -1,0 +1,23 @@
+﻿{
+    "runId":  "windows-file-crash-20261202-165746",
+    "format":  "ZIP",
+    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\Mango IDE.exe",
+    "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
+    "status":  "PASS",
+    "apiRequests":  0,
+    "phases":  [
+                   {
+                       "phase":  "seed",
+                       "exitCode":  1,
+                       "status":  "PASS",
+                       "killedAtCheckpoint":  true
+                   },
+                   {
+                       "phase":  "recover",
+                       "exitCode":  0,
+                       "status":  "PASS",
+                       "killedAtCheckpoint":  false
+                   }
+               ],
+    "completedAt":  "2026-12-02T11:57:57.0904064Z"
+}

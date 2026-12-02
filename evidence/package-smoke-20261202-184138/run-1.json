@@ -1,0 +1,41 @@
+{
+  "scope": "Standalone package smoke; not full D03-D19 acceptance",
+  "readyAt": 1796218902764,
+  "version": "1.148.0-dev",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
+  "appName": "Mango IDE",
+  "runtimeExecutable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\Mango IDE.exe",
+  "platform": "win32",
+  "arch": "x64",
+  "results": [
+    {
+      "name": "bundled_mango_activation",
+      "status": "PASS"
+    },
+    {
+      "name": "review_apply_and_undo",
+      "status": "PASS"
+    },
+    {
+      "name": "case_rename_and_undo",
+      "status": "PASS"
+    },
+    {
+      "name": "workspace_file_search",
+      "status": "PASS"
+    },
+    {
+      "name": "git_native_extension",
+      "status": "PASS"
+    },
+    {
+      "name": "github_integration_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "native_terminal_exit",
+      "status": "PASS"
+    }
+  ],
+  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app\\extensions\\mango"
+}

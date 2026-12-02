@@ -1,0 +1,38 @@
+{
+  "status": "PASS_IN_OBSERVED_ENVIRONMENT",
+  "sourceCommit": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+  "version": "0.1.4",
+  "environment": {
+    "osRelease": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "identity": "uid=1001(mango-acceptance) gid=1002(mango-acceptance) groups=1002(mango-acceptance)",
+    "display": "Xvfb under WSL2; GNOME Keyring; dedicated acceptance user",
+    "sandboxDisabled": false
+  },
+  "phases": [
+    {
+      "phase": "store",
+      "path": "evidence/linux-storage-20261202-1840/store.json",
+      "sha256": "ec08ba6273f95451cec8e9b26a5264e361e47379d81b8db2e54bce836a4896c9"
+    },
+    {
+      "phase": "read",
+      "path": "evidence/linux-storage-20261202-1840/read.json",
+      "sha256": "4120272c6649ea883c4f8807065011e7407d0f5bd0dc158d7cf3e76b0ea3363f"
+    },
+    {
+      "phase": "basic",
+      "path": "evidence/linux-storage-20261202-1840/basic.json",
+      "sha256": "a44e7a9f0a50403fc9a63fe50422a098f16452e03e902fbbf18cbadcc1eac19c"
+    },
+    {
+      "phase": "delete",
+      "path": "evidence/linux-storage-20261202-1840/delete.json",
+      "sha256": "d2bbb2538026f562ef67904daa0fabbc96ae2ddcbc9db7c5cacc4de42a337f65"
+    }
+  ],
+  "plaintextScan": "PASS: synthetic provider marker absent from profile, basic-profile and keyring files",
+  "applicationHashes": "ee2102cb45937a2ea67082e0212be8807c1c8615e601f7f5505fc997a488a6cf  /home/mango-acceptance/acceptance/app014/VSCode-linux-x64/mango-ide\nf1ddd79dd40e7445f1d317581215b3eaa5b5f4c654f9d2e46e735458b41c8b0e  /home/mango-acceptance/acceptance/app014/VSCode-linux-x64/resources/app/extensions/mango/secret-store.js\n638fdb9b46a0cc3125a84a31cb901c9f0aea6279fe6fa27fcdeeb98fec156a92  /home/mango-acceptance/acceptance/app014/VSCode-linux-x64/resources/app/out/vs/workbench/workbench.desktop.main.js",
+  "apiRequests": 0,
+  "scope": "Actual staged Linux application, protected GNOME backend, restart/delete and denied basic_text. Not Ubuntu24.04 GNOME/Wayland desktop acceptance; DEB packaging is separately pending."
+}

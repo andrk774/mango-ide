@@ -1,0 +1,29 @@
+﻿{
+    "files":  [
+                  {
+                      "sha256":  "11a80663deafeaa90a3e1b178bd81679eb18642e86bf55672e27876ca3823d68",
+                      "path":  "file-metadata.js"
+                  },
+                  {
+                      "sha256":  "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+                      "path":  "policy.js"
+                  },
+                  {
+                      "sha256":  "3b96b96cc1d8fcb6dc4d50032376a48426f7ed09378ce69fcbccf6fc9426de78",
+                      "path":  "rename.js"
+                  },
+                  {
+                      "sha256":  "fef100ceba11eae14f3441597b3956f616bc1e2053a6c02627bd40dc248c4757",
+                      "path":  "secret-store.js"
+                  },
+                  {
+                      "sha256":  "96b8e2eb2d15430ed722b0e1a17ecab16af2bfbf614dd3ae703b819716a8967a",
+                      "path":  "media/panel.js"
+                  },
+                  {
+                      "sha256":  "4dfd9fd42970dc22b6bab5fe3cffd5e39aca364b67d0576441df28d6cbc5386e",
+                      "path":  "media/panel.css"
+                  }
+              ],
+    "scope":  "Additional diagnostic overlay dependencies; no final package claim"
+}

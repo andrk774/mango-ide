@@ -1,0 +1,35 @@
+Cloning into 'source-014c'...
+Note: switching to '1db6be924005b04d127699c8fd7ff4a500cf8a2d'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 1db6be9 Preserve Mango drafts and require protected Linux secret storage
+/work/mango-build/source-014c/scripts/build-patches.cjs:30
+      else if(oldCount!==0||newCount!==1)throw Error('Unexpected upstream patch context in '+entry.path);
+                                         ^
+
+Error: Unexpected upstream patch context in src/vs/platform/encryption/electron-main/encryptionMainService.ts
+    at Object.applyPatches (/work/mango-build/source-014c/scripts/build-patches.cjs:30:48)
+    at Object.<anonymous> (/work/mango-build/source-014c/scripts/build-brand.cjs:9:32)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.1

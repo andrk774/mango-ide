@@ -1,0 +1,37 @@
+﻿{
+    "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+    "completedAt":  "2026-12-02T10:58:58.3453758Z",
+    "error":  "full-native-wrapper failed with exit 1",
+    "checkout":  "C:\\dev\\mango-ide\\.runtime\\c155703",
+    "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
+    "startedAt":  "2026-12-02T10:57:03.7272198Z",
+    "status":  "FAIL",
+    "steps":  [
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:57:04.7921590Z",
+                      "name":  "clone",
+                      "startedAt":  "2026-12-02T10:57:03.7772534Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:57:04.9152152Z",
+                      "name":  "checkout",
+                      "startedAt":  "2026-12-02T10:57:04.7941554Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:58:16.8166654Z",
+                      "name":  "pinned-build-tools",
+                      "startedAt":  "2026-12-02T10:57:29.8325050Z"
+                  },
+                  {
+                      "status":  "PASS",
+                      "completedAt":  "2026-12-02T10:58:17.8422461Z",
+                      "name":  "core-lock",
+                      "startedAt":  "2026-12-02T10:58:16.8205001Z"
+                  }
+              ],
+    "scope":  "Fresh Mango checkout, verified original upstream source archive, fresh native dependencies; shared download caches permitted; unsigned packages",
+    "initialCheckoutClean":  true
+}

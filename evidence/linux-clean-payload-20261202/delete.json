@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "phase": "delete",
+  "platform": "linux",
+  "startedAt": "2026-12-02T14:22:11.594Z",
+  "apiRequests": 0,
+  "checks": [
+    "delete-confirmed"
+  ],
+  "appRoot": "/home/mango-acceptance/acceptance/packages014clean/deb/usr/share/mango-ide/resources/app",
+  "backend": {
+    "version": 1,
+    "platform": "linux",
+    "available": true,
+    "provider": "gnome_libsecret",
+    "storageType": "persisted"
+  },
+  "markerSha256": "66aa3cc303eda83dabfa269bb37f68cfaf19387a58907c73ceff0f746bef296e",
+  "completedAt": "2026-12-02T14:22:11.767Z"
+}

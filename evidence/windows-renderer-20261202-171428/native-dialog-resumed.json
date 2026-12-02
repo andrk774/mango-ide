@@ -1,0 +1,13 @@
+﻿{
+    "harnessSha256":  "c1f129614955df74733f308f27058973dd1e5a8e4ba4a38d476de63969198f90",
+    "processId":  40672,
+    "method":  "Own PID/parent/class/native text/UIA logical button ID validated TDM_CLICK_BUTTON",
+    "dialogHandle":  9308626,
+    "button":  "Reopen",
+    "scope":  "Diagnostic recovery after original harness ControlType failure; original FAIL retained",
+    "automationId":  "CommandButton_100",
+    "observedAt":  "2026-12-02T12:19:27.6848644Z",
+    "status":  "INVOKED",
+    "buttonHandle":  2951254,
+    "invokedAt":  "2026-12-02T12:20:38.8045016Z"
+}

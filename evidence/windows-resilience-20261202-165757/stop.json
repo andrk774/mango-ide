@@ -1,0 +1,26 @@
+{
+  "phase": "stop",
+  "startedAt": "2026-12-02T11:59:21.659Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-165757\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-165757\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": null,
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "real_stop_button_and_container_cleanup",
+      "status": "PASS",
+      "observed": {
+        "uiMs": 33,
+        "cancelToCompletionMs": 303,
+        "containerName": "mango-ide-check-1030a419-c5ff-48fc-85f0-7b48f28477eb",
+        "containerRemoved": true,
+        "syntheticModelCalls": 0,
+        "uiState": "Остановлено"
+      }
+    }
+  ],
+  "status": "PASS",
+  "harnessSha256": "ab29df32bdcbc60f2aa87f2642a1cd47a86347f37808cca8296ae2833a2a1d7e",
+  "completedAt": "2026-12-02T11:59:23.494Z"
+}

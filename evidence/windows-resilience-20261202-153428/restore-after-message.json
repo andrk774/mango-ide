@@ -1,0 +1,22 @@
+{
+  "phase": "restore-after-message",
+  "startedAt": "2026-12-02T10:36:51.052Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
+  "platform": "win32",
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "message_crash_restored_without_retry",
+      "status": "PASS",
+      "observed": {
+        "historyRestored": true,
+        "state": "Предыдущая задача прервана. Автоповтор отключён",
+        "spent": 0.05,
+        "noAutoRetry": true
+      }
+    }
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T10:36:51.462Z"
+}

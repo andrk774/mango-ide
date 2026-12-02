@@ -1,0 +1,25 @@
+
+[main 2026-12-02T12:01:58.319Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-release-0.1.3-20261202-165422\installed\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-release-0.1.3-20261202-165422\installed\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T12:01:58.389Z] StorageMainService: creating application shared storage
+[main 2026-12-02T12:01:58.456Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T12:01:58.457Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T12:01:58.486Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T12:01:58.488Z] update#setState disabled
+[main 2026-12-02T12:01:58.489Z] update#ctor - updates are disabled as there is no update URL
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Started local extension host with pid 5972.
+Loading development extension at c:\dev\mango-ide\.runtime\package-smoke-20261202-170145\probe
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/Y2YyMWRlMzQtMDlhNi00YzBlLWIxNDUtYjgzMWQ5NDNlODA0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[main 2026-12-02T12:02:04.333Z] Extension host with pid 5972 exited with code: 0, signal: unknown.

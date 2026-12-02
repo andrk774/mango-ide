@@ -1,0 +1,39 @@
+{
+  "phase": "restore-inflight",
+  "startedAt": "2026-12-02T12:03:27.023Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": null,
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "inflight_crash_preserves_unknown_budget_no_retry",
+      "status": "PASS",
+      "observed": {
+        "state": "Предыдущая задача прервана. Автоповтор отключён",
+        "budget": {
+          "sessionId": "workspace-da0f817666df450122f136acad6bc35c1904b0f1703a4aa0",
+          "limit": 1,
+          "spent": 0,
+          "reserved": 0.2,
+          "pending": "8c2fbf46-400a-48e1-91cb-e652bde97f19",
+          "unknown": true,
+          "events": [
+            {
+              "type": "model.reserved",
+              "requestId": "8c2fbf46-400a-48e1-91cb-e652bde97f19",
+              "ceilingUsd": 0.2,
+              "time": "2026-12-02T12:03:23.227Z"
+            }
+          ]
+        },
+        "syntheticCalls": 1,
+        "noAutomaticRetry": true
+      }
+    }
+  ],
+  "status": "PASS",
+  "harnessSha256": "ab29df32bdcbc60f2aa87f2642a1cd47a86347f37808cca8296ae2833a2a1d7e",
+  "completedAt": "2026-12-02T12:03:27.670Z"
+}

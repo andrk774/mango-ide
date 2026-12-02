@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-12-02T12:06:20.874Z",
+  "phase": "verify",
+  "expectedMangoVersion": "0.1.3",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\Mango IDE.exe",
+  "profileStorage": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe",
+  "scope": "Native manual package update with synthetic key and budget in dedicated probe namespace; no provider calls or user-profile access",
+  "results": [
+    {
+      "name": "expected_mango_package_version",
+      "status": "PASS"
+    },
+    {
+      "name": "settings_and_keybindings_survive_update",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic_protected_key_survives_update",
+      "status": "PASS"
+    },
+    {
+      "name": "history_and_budget_survive_without_auto_resume",
+      "status": "PASS"
+    },
+    {
+      "name": "unsaved_buffer_restored_after_package_update",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "mangoVersion": "0.1.3",
+  "userDirectory": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User",
+  "syntheticKeySha256": "5e742f307eec71d24f9632ec26b37ce60777323b75ce56ae80ef3ce966aabe0b",
+  "dirtyBufferSha256": "aad256d63835772f20770d80c6370cc6848db5725e3083c1c200151e47096ebd",
+  "diskSha256": "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
+  "preservedPaths": {
+    "history": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe\\history.json",
+    "ledger": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe\\sessions\\update-synthetic.json",
+    "keybindings": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User\\keybindings.json",
+    "settings": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\app\\data\\user-data\\User\\settings.json",
+    "project": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\zip\\project\\sample.py"
+  },
+  "completedAt": "2026-12-02T12:06:20.948Z"
+}

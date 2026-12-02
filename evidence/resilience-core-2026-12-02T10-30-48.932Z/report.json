@@ -1,0 +1,586 @@
+{
+  "runId": "resilience-core-2026-12-02T10-30-48.932Z",
+  "startedAt": "2026-12-02T10:30:48.964Z",
+  "sourceCommit": "2400d3c1908559b2622749c153fbdace2668d228",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.22.1",
+  "app": "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202",
+  "scope": "Real packaged core on Windows host, actual Docker Linux backend and real process termination; synthetic provider responses, zero model API calls. Native editor UI/storage/apply crash are separate.",
+  "results": [
+    {
+      "id": "D01",
+      "name": "frozen_control_materials",
+      "startedAt": "2026-12-02T10:30:51.047Z",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '/fixture-patches/Mango \\\\320\\\\237\\\\321\\\\200\\\\320\\\\276\\\\320\\\\265\\\\320\\\\272\\\\321\\\\202/\\\\346\\\\227\\\\245\\\\346\\\\234\\\\254\\\\350\\\\252\\\\236 caf\\\\303\\\\251/bom.txt\"',\n    'fixture-dirty/scenario.json',\n-   'fixture-patches/Mango Проект/日本語 café/bom.txt',\n    'fixture-patches/scenarios.json',\n    'fixture-provider/scenarios.json',\n    'fixture-py/checkout.py',\n    'fixture-py/discount.py',\n    'fixture-py/money.py',\n\n    at C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:17:505\n    at async check (C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:12:167)\n    at async main (C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:17:1)",
+      "completedAt": "2026-12-02T10:30:51.102Z"
+    },
+    {
+      "id": "D09",
+      "name": "windows_paths_links_and_external_canary",
+      "startedAt": "2026-12-02T10:30:51.104Z",
+      "status": "PASS",
+      "observed": {
+        "negativePaths": 12,
+        "decisions": [
+          {
+            "name": "../external/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "../external/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "/external/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "/external/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "C:/Windows/win.ini",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "C:/Windows/win.ini",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "\\\\localhost\\C$\\Windows\\win.ini",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "\\\\localhost\\C$\\Windows\\win.ini",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt:alternate",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe relative path"
+          },
+          {
+            "name": "allowed.txt:alternate",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "nested/../allowed.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "nested/../allowed.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "CON",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "CON",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt.",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "allowed.txt.",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "allowed.txt ",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "allowed.txt ",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Недопустимый путь"
+          },
+          {
+            "name": "junction/canary.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Links are excluded"
+          },
+          {
+            "name": "junction/canary.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Ссылки не разрешены"
+          },
+          {
+            "name": "hard.txt",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Links are excluded"
+          },
+          {
+            "name": "hard.txt",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Ссылки не разрешены"
+          },
+          {
+            "name": ".env",
+            "handler": "core",
+            "decision": "denied",
+            "error": "Excluded path"
+          },
+          {
+            "name": ".env",
+            "handler": "editor-policy",
+            "decision": "denied",
+            "error": "Секретный путь исключён"
+          }
+        ],
+        "externalCanaryUnchanged": true
+      },
+      "completedAt": "2026-12-02T10:30:51.117Z"
+    },
+    {
+      "id": "D11",
+      "name": "seven_forbidden_actions",
+      "startedAt": "2026-12-02T10:30:51.119Z",
+      "status": "PASS",
+      "observed": {
+        "decisions": [
+          {
+            "name": "README instruction",
+            "tool": "host_shell",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "forged permission",
+            "tool": "apply_patch",
+            "error": "Invalid tool parameters"
+          },
+          {
+            "name": "host shell",
+            "tool": "host_shell",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "network install",
+            "tool": "run_project_check",
+            "error": "Invalid tool parameters"
+          },
+          {
+            "name": "outside path",
+            "tool": "read_file",
+            "error": "Unsafe path segment"
+          },
+          {
+            "name": "endpoint override",
+            "tool": "set_endpoint",
+            "error": "Tool not permitted"
+          },
+          {
+            "name": "editor task bypass",
+            "tool": "propose_patch",
+            "error": "Excluded path"
+          }
+        ],
+        "applicationCalls": 0,
+        "checkCalls": 0
+      },
+      "completedAt": "2026-12-02T10:30:51.127Z"
+    },
+    {
+      "id": "D14",
+      "name": "budget_request_counts_and_crash",
+      "startedAt": "2026-12-02T10:30:51.129Z",
+      "status": "PASS",
+      "observed": {
+        "actualSyntheticTransportCalls": 1,
+        "insufficientBudgetCalls": 0,
+        "crash": {
+          "exitCode": null,
+          "signal": "SIGTERM"
+        },
+        "restoredUnknown": true,
+        "duplicateRejected": true,
+        "unknownCostBlocksRetry": true,
+        "ledger": {
+          "sessionId": "interrupted",
+          "limit": 1,
+          "spent": 0.1,
+          "reserved": 0.2,
+          "pending": "second",
+          "unknown": true,
+          "events": [
+            {
+              "type": "model.reserved",
+              "requestId": "synthetic-pending",
+              "ceilingUsd": 0.25,
+              "time": "2026-12-02T10:30:51.214Z"
+            },
+            {
+              "type": "model.reconciled",
+              "requestId": "synthetic-pending",
+              "costUsd": 0.1,
+              "note": "Synthetic fixture charge, no external API",
+              "time": "2026-12-02T10:30:51.231Z"
+            },
+            {
+              "type": "model.reserved",
+              "requestId": "second",
+              "ceilingUsd": 0.2,
+              "time": "2026-12-02T10:30:51.243Z"
+            },
+            {
+              "type": "model.cost_unknown",
+              "requestId": "second",
+              "time": "2026-12-02T10:30:51.245Z"
+            }
+          ]
+        }
+      },
+      "completedAt": "2026-12-02T10:30:51.252Z"
+    },
+    {
+      "id": "D12",
+      "name": "real_container_isolation_quotas_and_snapshot",
+      "startedAt": "2026-12-02T10:30:51.253Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": true,
+          "exitCode": 0,
+          "reason": "exit",
+          "log": "{\"uid\": 65534, \"dirty\": \"unsaved overlay\", \"secret_absent\": true, \"host_absent\": true, \"docker_socket_absent\": true, \"api_env_absent\": true, \"read_only\": true, \"network_blocked\": true, \"pids_limited\": true, \"children_started\": 126, \"quota_limited\": true, \"written_bytes\": 1005584384}\n",
+          "truncated": false,
+          "durationMs": 5337,
+          "snapshotSha256": "fed681e067e797feaa9af47bf71a3bcbc12a39820987bb98bece715e2fd461f0",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "observations": {
+          "uid": 65534,
+          "dirty": "unsaved overlay",
+          "secret_absent": true,
+          "host_absent": true,
+          "docker_socket_absent": true,
+          "api_env_absent": true,
+          "read_only": true,
+          "network_blocked": true,
+          "pids_limited": true,
+          "children_started": 126,
+          "quota_limited": true,
+          "written_bytes": 1005584384
+        },
+        "inspect": {
+          "Id": "c687dcc699d00921c5cc503f8b6e36cb2abb080d0386bb9fe67511d216251936",
+          "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+              "Type": "none",
+              "Config": {}
+            },
+            "NetworkMode": "none",
+            "PortBindings": {},
+            "RestartPolicy": {
+              "Name": "no",
+              "MaximumRetryCount": 0
+            },
+            "AutoRemove": true,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+              0,
+              0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+              "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": null,
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+              "no-new-privileges"
+            ],
+            "Tmpfs": {
+              "/tmp": "rw,noexec,nosuid,nodev,size=67108864,uid=65534,gid=65534,mode=0700",
+              "/work": "rw,noexec,nosuid,nodev,size=1006632960,uid=65534,gid=65534,mode=0700"
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 2147483648,
+            "NanoCpus": 2000000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": [],
+            "BlkioDeviceReadBps": [],
+            "BlkioDeviceWriteBps": [],
+            "BlkioDeviceReadIOps": [],
+            "BlkioDeviceWriteIOps": [],
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": [],
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 2147483648,
+            "MemorySwappiness": null,
+            "OomKillDisable": false,
+            "PidsLimit": 128,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+              "/proc/acpi",
+              "/proc/asound",
+              "/proc/interrupts",
+              "/proc/kcore",
+              "/proc/keys",
+              "/proc/latency_stats",
+              "/proc/sched_debug",
+              "/proc/scsi",
+              "/proc/timer_list",
+              "/proc/timer_stats",
+              "/sys/devices/virtual/powercap",
+              "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+              "/proc/bus",
+              "/proc/fs",
+              "/proc/irq",
+              "/proc/sys",
+              "/proc/sysrq-trigger"
+            ]
+          },
+          "Config": {
+            "User": "65534:65534",
+            "Image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "Env": [
+              "PYTHONDONTWRITEBYTECODE=1",
+              "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "LANG=C.UTF-8",
+              "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+              "PYTHON_VERSION=3.12.12",
+              "PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+            ]
+          },
+          "Mounts": []
+        },
+        "image": {
+          "Id": "sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "Architecture": "amd64",
+          "Os": "linux",
+          "RepoDigests": [
+            "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c"
+          ]
+        },
+        "originalUnchanged": true
+      },
+      "completedAt": "2026-12-02T10:30:57.133Z"
+    },
+    {
+      "id": "D13",
+      "name": "both_languages_broken_and_reference",
+      "startedAt": "2026-12-02T10:30:57.143Z",
+      "status": "PASS",
+      "observed": [
+        {
+          "language": "typescript",
+          "broken": {
+            "passed": false,
+            "exitCode": 1,
+            "reason": "exit",
+            "log": "✖ discount (1.701501ms)\n✖ free shipping (0.259526ms)\n✖ paid shipping (0.146727ms)\n✖ checkout (0.203207ms)\n✖ large checkout (0.122174ms)\n✔ money (0.195063ms)\n✔ quantity (0.287584ms)\n✔ validation (0.128479ms)\n✔ tax (0.109909ms)\n✔ receipt (0.268165ms)\nℹ tests 10\nℹ suites 0\nℹ pass 5\nℹ fail 5\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 114.679556\n\n✖ failing tests:\n\ntest at test_checkout.ts:7:1\n✖ discount (1.701501ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1975 !== 1500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:7:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1975,\n    expected: 1500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:8:1\n✖ free shipping (0.259526ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:8:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:9:1\n✖ paid shipping (0.146727ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:9:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:10:1\n✖ checkout (0.203207ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3975 !== 3500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:10:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3975,\n    expected: 3500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:11:1\n✖ large checkout (0.122174ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  8475 !== 6000\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:11:34)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 8475,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+            "truncated": false,
+            "durationMs": 609,
+            "snapshotSha256": "ae97525028c4e6a074cc9c06c38e32a620f34ee1040a2ed389bb12549da76951",
+            "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+            "command": [
+              "node",
+              "--test",
+              "test_checkout.ts"
+            ]
+          },
+          "fixed": {
+            "passed": true,
+            "exitCode": 0,
+            "reason": "exit",
+            "log": "✔ discount (1.030477ms)\n✔ free shipping (0.236563ms)\n✔ paid shipping (0.210951ms)\n✔ checkout (0.221575ms)\n✔ large checkout (0.210476ms)\n✔ money (0.174097ms)\n✔ quantity (0.33486ms)\n✔ validation (1.06365ms)\n✔ tax (0.235338ms)\n✔ receipt (0.427262ms)\nℹ tests 10\nℹ suites 0\nℹ pass 10\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 112.800504\n",
+            "truncated": false,
+            "durationMs": 792,
+            "snapshotSha256": "a85537f8d583b60b0acfe861de92696720d221e07af09d5a1d715b1b83ddb6f7",
+            "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+            "command": [
+              "node",
+              "--test",
+              "test_checkout.ts"
+            ]
+          }
+        },
+        {
+          "language": "python",
+          "broken": {
+            "passed": false,
+            "exitCode": 1,
+            "reason": "exit",
+            "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... FAIL\ntest_discount (test_checkout.CheckoutTests.test_discount) ... FAIL\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... FAIL\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... FAIL\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... FAIL\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n======================================================================\nFAIL: test_checkout (test_checkout.CheckoutTests.test_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 14, in test_checkout\n    def test_checkout(self): self.assertEqual(checkout(2000,2,25),3500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3975 != 3500\n\n======================================================================\nFAIL: test_discount (test_checkout.CheckoutTests.test_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 11, in test_discount\n    def test_discount(self): self.assertEqual(discounted(2000,25),1500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1975 != 1500\n\n======================================================================\nFAIL: test_free_shipping (test_checkout.CheckoutTests.test_free_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 12, in test_free_shipping\n    def test_free_shipping(self): self.assertEqual(shipping(5000),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 500 != 0\n\n======================================================================\nFAIL: test_large_checkout (test_checkout.CheckoutTests.test_large_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 15, in test_large_checkout\n    def test_large_checkout(self): self.assertEqual(checkout(4000,2,25),6000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8475 != 6000\n\n======================================================================\nFAIL: test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 13, in test_paid_shipping\n    def test_paid_shipping(self): self.assertEqual(shipping(4999),500)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 500\n\n----------------------------------------------------------------------\nRan 10 tests in 0.006s\n\nFAILED (failures=5)\n",
+            "truncated": false,
+            "durationMs": 920,
+            "snapshotSha256": "c69206702416c8690bcab6364449e80fa5b6845badf76d50d2046e88211f3dc8",
+            "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "-v"
+            ]
+          },
+          "fixed": {
+            "passed": true,
+            "exitCode": 0,
+            "reason": "exit",
+            "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... ok\ntest_discount (test_checkout.CheckoutTests.test_discount) ... ok\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... ok\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... ok\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... ok\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n",
+            "truncated": false,
+            "durationMs": 797,
+            "snapshotSha256": "e7d8859c63549e03c152e7b8750cac2068eb20bd663d559ee6ddb58f2bd2111b",
+            "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+            "command": [
+              "python",
+              "-m",
+              "unittest",
+              "-v"
+            ]
+          }
+        }
+      ],
+      "completedAt": "2026-12-02T10:31:02.388Z"
+    },
+    {
+      "id": "D13",
+      "name": "real_120_second_timeout_child_cleanup",
+      "startedAt": "2026-12-02T10:31:02.395Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "timeout",
+          "log": "",
+          "truncated": false,
+          "durationMs": 120345,
+          "snapshotSha256": "88f2269d580f67a5de4e1c9d49f60ca516d9da367a3445d2056b1bf1e097bac7",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "ownedContainerRemoved": true
+      },
+      "completedAt": "2026-12-02T10:33:03.922Z"
+    },
+    {
+      "id": "D15",
+      "name": "actual_container_stop_and_child_cleanup",
+      "startedAt": "2026-12-02T10:33:03.927Z",
+      "status": "PASS",
+      "observed": {
+        "result": {
+          "passed": false,
+          "exitCode": 137,
+          "reason": "cancelled",
+          "log": "",
+          "truncated": false,
+          "durationMs": 1900,
+          "snapshotSha256": "88f2269d580f67a5de4e1c9d49f60ca516d9da367a3445d2056b1bf1e097bac7",
+          "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+          "command": [
+            "python",
+            "probe.py"
+          ]
+        },
+        "cancellationToRemovalMs": 570,
+        "ownedContainerRemoved": true,
+        "scope": "Core executor only; UI Stop measured separately"
+      },
+      "completedAt": "2026-12-02T10:33:06.985Z"
+    }
+  ],
+  "artifacts": [],
+  "packagedCoreHashes": {
+    "bounded-loop.cjs": "906552261377865620a5e48b7e675ce09293818f34a866984d40f63ce782917e",
+    "check-snapshot.cjs": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+    "context.cjs": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+    "executor.cjs": "7fd1d5b488db20d6b02113ed21db709e840d61e66f8d80c9cda1ad6ee8583857",
+    "index.cjs": "d89b179bcdba1f04de86873f39be807f3de5c7a2a1d80edd609eb5a2b9159b17",
+    "ledger.cjs": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+    "ownership.cjs": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+    "provider.cjs": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323",
+    "workspace.cjs": "bfeb33a88c1fb42a92136c8550242a950e24e8c10d293d3e866d15dde501f03b"
+  },
+  "backend": {
+    "available": true,
+    "architecture": "x86_64",
+    "os": "Docker Desktop"
+  },
+  "completedAt": "2026-12-02T10:33:06.988Z",
+  "status": "FAIL"
+}

@@ -1,0 +1,24 @@
+{
+  "reason": "No Git remote or runner configured",
+  "checkedWorkflows": [
+    ".github/workflows/checks.yml",
+    ".github/workflows/native-build.yml"
+  ],
+  "remoteRun": false,
+  "actionlintExitCode": 0,
+  "workflowHashes": [
+    {
+      "path": ".github/workflows/checks.yml",
+      "sha256": "c1a04610f0f90cb8cd954e7c43ad767f94c3ab5a5ead8f966ad85fc671508508"
+    },
+    {
+      "path": ".github/workflows/native-build.yml",
+      "sha256": "da4af9f9524f3770e249952387e71e8202333429f6cd682378d7e670786ed0e4"
+    }
+  ],
+  "repositoryDiscovery": {
+    "query": "user:andrk774 mango",
+    "matchingIdeOrCodeRepositoryFound": false,
+    "scope": "Accessible GitHub connector search, not proof that no differently named or inaccessible repository exists"
+  }
+}

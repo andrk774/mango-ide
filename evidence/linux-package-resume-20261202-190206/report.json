@@ -1,0 +1,28 @@
+﻿{
+    "image":  "sha256:fe08370853a4c8eac71215a6964ad68316110f9d2819296443df321ec764e182",
+    "runId":  "linux-package-resume-20261202-190206",
+    "container":  "19caf4ccade9e65ded965cb8cdd634a67477be188388bfa4b722ac1d8980cdd3",
+    "compiledCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "startedAt":  "2026-12-02T14:02:14.9325570Z",
+    "signed":  false,
+    "sysrootSha256":  "ac4b6b14b4cec027a22a51bbbb049b3504958a78106c8a8d5cec144206b767d1",
+    "sourceCommit":  "d249b08eb39f31f33539315b90fb4137e3d857fd",
+    "scope":  "Continue packaging the unchanged compiled application with a verified packaging-only source commit; not a second clean full build; original failed build retained",
+    "originalBuild":  "linux-container-build-20261202-182000",
+    "status":  "PASS_BUILD",
+    "sourceDirectory":  "source-014d",
+    "completedAt":  "2026-12-02T14:06:15.986083506Z",
+    "exitCode":  0,
+    "oomKilled":  false,
+    "output":  "C:\\dev\\mango-ide\\artifacts\\linux-x64\\linux-package-resume-20261202-190206",
+    "packages":  [
+                     {
+                         "file":  "Mango-IDE-linux-x64.tar.gz",
+                         "sha256":  "b7fe4ec2a24770c9a11e54c3f397f57b4191815cb3db351e95463a1eb738df1c"
+                     },
+                     {
+                         "file":  "mango-ide_1.148.0-1796220139_amd64.deb",
+                         "sha256":  "05ca4cfd8c606dbf224789b3a3dd89c778ef767f2fdc01b392917f3cda442996"
+                     }
+                 ]
+}

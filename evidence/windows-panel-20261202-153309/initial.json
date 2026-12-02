@@ -1,0 +1,56 @@
+{
+  "phase": "initial",
+  "startedAt": "2026-12-02T10:33:46.689Z",
+  "scope": "Actual packaged workbench and Mango webview via loopback CDP; no model key or paid requests",
+  "contexts": [
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 594,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 2,
+      "sessionId": "DC6CA09264E3F4FD718E2B97A73A237E"
+    },
+    {
+      "title": "project - Mango IDE",
+      "url": "vscode-file:",
+      "bodyLength": 594,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "DC6CA09264E3F4FD718E2B97A73A237E"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 404,
+      "isMango": true,
+      "state": "Провайдер не настроен",
+      "promptVisible": true,
+      "brand": "mango●",
+      "mode": "review",
+      "errorVisible": false,
+      "errorText": "Не удалось загрузить помощникаЗадача остановлена. Повторная загрузка панели не отправляет запрос модели.Повторить загрузку",
+      "contextId": 2,
+      "sessionId": "25C6404049C505B2515073694CA56421"
+    },
+    {
+      "title": "",
+      "url": "vscode-webview:",
+      "bodyLength": 0,
+      "isMango": false,
+      "promptVisible": false,
+      "errorVisible": false,
+      "contextId": 1,
+      "sessionId": "25C6404049C505B2515073694CA56421"
+    }
+  ],
+  "screenshots": [
+    "initial-window.png"
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T10:33:49.845Z"
+}

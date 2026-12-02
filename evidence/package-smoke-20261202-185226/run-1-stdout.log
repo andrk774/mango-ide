@@ -1,0 +1,26 @@
+
+[main 2026-12-02T13:52:30.479Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-184604\installed\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-184604\installed\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T13:52:30.549Z] StorageMainService: creating application shared storage
+[main 2026-12-02T13:52:30.592Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
+[main 2026-12-02T13:52:30.593Z] [shared storage] Initializing fallback application storage (path: in-memory)
+[main 2026-12-02T13:52:30.619Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T13:52:30.620Z] update#setState disabled
+[main 2026-12-02T13:52:30.621Z] update#ctor - updates are disabled as there is no update URL
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey=undefined conversationKey=undefined modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+Started local extension host with pid 40852.
+Started initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/package-smoke-20261202-185226/extensions
+Completed initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/package-smoke-20261202-185226/extensions
+Loading development extension at c:\dev\mango-ide\.runtime\package-smoke-20261202-185226\probe
+[AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[RemoteAgentHost] Reconciling: desired=[], current=[]
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YmQzMTgxYzItNmQ3My00NmQ0LWE5NGYtZWY5NjE1MDVhNTEy" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
+[main 2026-12-02T13:52:34.915Z] Extension host with pid 40852 exited with code: 0, signal: unknown.

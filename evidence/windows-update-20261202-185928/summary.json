@@ -1,0 +1,55 @@
+﻿{
+    "runId":  "windows-update-20261202-185928",
+    "startedAt":  "2026-12-02T13:59:28.6932219Z",
+    "oldVersion":  "0.1.3",
+    "newVersion":  "0.1.4",
+    "oldSourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
+    "newSourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "oldPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "01248ab022a5755a4bfadca9d56c2b83edfcdc4b8b60268b618c9421d149c39f"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "51cc589241e7d39356a603de61940cde6b65cde9708e4132d0b94813124808c2"
+                        }
+                    ],
+    "newPackages":  [
+                        {
+                            "file":  "Mango-IDE-win32-x64.zip",
+                            "sha256":  "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527"
+                        },
+                        {
+                            "file":  "Mango-IDESetup.exe",
+                            "sha256":  "9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a"
+                        }
+                    ],
+    "apiRequests":  0,
+    "signed":  false,
+    "requestedFormats":  [
+                             "ZIP",
+                             "EXE"
+                         ],
+    "formats":  [
+                    {
+                        "portableDataPreserved":  true,
+                        "verifyReport":  "zip-verify.json",
+                        "oldApplicationRetained":  true,
+                        "seedReport":  "zip-seed.json",
+                        "status":  "PASS",
+                        "format":  "ZIP"
+                    },
+                    {
+                        "profileAndProjectPreserved":  true,
+                        "verifyReport":  "exe-verify.json",
+                        "uninstallReport":  "exe-uninstall.json",
+                        "seedReport":  "exe-seed.json",
+                        "status":  "PASS",
+                        "format":  "EXE"
+                    }
+                ],
+    "status":  "PASS",
+    "scope":  "Isolated real EXE in-place update and portable ZIP application replacement with preserved data. Normally installed probe extension; no development/test host flags. Synthetic vault/budget metadata only.",
+    "completedAt":  "2026-12-02T14:03:02.8138013Z"
+}

@@ -1,0 +1,50 @@
+﻿{
+    "containerId":  "8592f17fb298f426eb5cfd3da568841b8de77bd5c49b4579f052d1183dd7b354",
+    "mounts":  [
+                   {
+                       "Type":  "bind",
+                       "Destination":  "/inputs",
+                       "RW":  false
+                   },
+                   {
+                       "Type":  "volume",
+                       "Destination":  "/work",
+                       "RW":  true
+                   }
+               ],
+    "inputHashes":  [
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\build-root.sh",
+                            "Hash":  "EF15B7E0A8DC3179058E8CF0C717127FFD95B9945DFD23D6720D62365769D8DA"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\build-user.sh",
+                            "Hash":  "01E839DB73D0BE5847A88ED9E92FBD7C416AD972BFEF6F1391EA67E67AAAAA25"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\commit.txt",
+                            "Hash":  "7928E7606BFB199C52B75C3EAF920D8A8B946A0F3671EFFA1FF449B564D34446"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\mango.bundle",
+                            "Hash":  "4D65BBB377A0F518D75112AE7729FB80C8D57E98E2D271EB6131549236FE74BF"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\node.tar.xz",
+                            "Hash":  "6C172A9AB6718F7B801FB5A7BD486AF2EE5E32758086A04B84FCCE2AA77095E6"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\ripgrep-linux.tar.gz",
+                            "Hash":  "4499958BFD5252DF3D9E7504127FD448E4A14FBF2805EF4F14BAAA1BCF775188"
+                        },
+                        {
+                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-182000\\inputs\\vscode-source.zip",
+                            "Hash":  "A47F9B00C782DD5A15A9E4F2C0A899BF25160179EDBFE8302C0BF84EB914958C"
+                        }
+                    ],
+    "nanoCpus":  4000000000,
+    "memoryBytes":  10737418240,
+    "sourceCommit":  "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
+    "imageId":  "sha256:cd2327b15db241a926c5be2041b7e59c6cb4d4eb71526cef9af347b6d5a78488",
+    "privileged":  false
+}

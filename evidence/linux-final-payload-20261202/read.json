@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "phase": "read",
+  "platform": "linux",
+  "startedAt": "2026-12-02T14:10:52.898Z",
+  "apiRequests": 0,
+  "checks": [
+    "secret-survives-full-app-restart"
+  ],
+  "appRoot": "/home/mango-acceptance/acceptance/packages014/deb/usr/share/mango-ide/resources/app",
+  "backend": {
+    "version": 1,
+    "platform": "linux",
+    "available": true,
+    "provider": "gnome_libsecret",
+    "storageType": "persisted"
+  },
+  "markerSha256": "9915e6344744aae212cd40d6f91d7408524286455cc5840225d3b466b5d251b4",
+  "completedAt": "2026-12-02T14:10:53.104Z"
+}

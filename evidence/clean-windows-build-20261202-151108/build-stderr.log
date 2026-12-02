@@ -1,0 +1,12 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  9 1994k    9  188k    0     0  50092      0  0:00:40  0:00:03  0:00:37  310k 29 1994k   29  588k    0     0   121k      0  0:00:16  0:00:04  0:00:12  366k 47 1994k   47  940k    0     0   161k      0  0:00:12  0:00:05  0:00:07  362k 67 1994k   67 1356k    0     0   198k      0  0:00:10  0:00:06  0:00:04  377k 91 1994k   91 1820k    0     0   230k      0  0:00:08  0:00:07  0:00:01  391k100 1994k  100 1994k    0     0   230k      0  0:00:08  0:00:08 --:--:--  375k
+Error: ERR_PNPM_EXECUTOR_LIFECYCLE_SCRIPT_FAILED
+
+  × installing dependencies
+  ╰─▶ foundry-local-
+      sdk@2.2.1(patch_hash=144dc233226af4a735d3bbf7e0476ef09c2c7336c8f47d48870
+      3c483b013745e) install: `node script/install-native.cjs` exited with
+      exit code: 1
+

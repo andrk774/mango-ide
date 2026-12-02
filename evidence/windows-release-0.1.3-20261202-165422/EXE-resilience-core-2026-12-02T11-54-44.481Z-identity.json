@@ -1,0 +1,22 @@
+{
+  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
+  "packagedCoreHashes": {
+    "bounded-loop.cjs": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+    "check-snapshot.cjs": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+    "context.cjs": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+    "executor.cjs": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+    "index.cjs": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+    "ledger.cjs": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+    "ownership.cjs": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+    "provider.cjs": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+    "workspace.cjs": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b"
+  },
+  "packagedPolicySha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
+  "sourceComparison": [],
+  "referenceReport": "C:\\dev\\mango-ide\\evidence\\resilience-core-2026-12-02T11-54-44.481Z\\report.json",
+  "referenceReportSha256": "d084495886d43447759d821502a07b704889e6b24814e50953e6cb713ca0f7b9",
+  "referenceRunId": "resilience-core-2026-12-02T11-54-44.481Z",
+  "comparison": "raw-exact; no line-ending normalization between packaged payloads",
+  "status": "PASS",
+  "completedAt": "2026-12-02T12:01:45.102Z"
+}

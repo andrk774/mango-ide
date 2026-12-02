@@ -1,0 +1,45 @@
+{
+  "phase": "verify-storage",
+  "startedAt": "2026-12-02T12:03:05.535Z",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed\\Mango IDE.exe",
+  "platform": "win32",
+  "diagnosticOverlay": null,
+  "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
+  "results": [
+    {
+      "name": "native_secret_survives_restart",
+      "status": "PASS",
+      "observed": {
+        "markerSha256": "ec8c164fb640782c35469a0f8a54bce49eef78dfca7f14c718dcaaa14a1ecab7"
+      }
+    },
+    {
+      "name": "storage_API_failure_is_not_plaintext_fallback",
+      "status": "PASS",
+      "observed": {
+        "injected": true,
+        "storageCalls": 2,
+        "keyLoaded": false,
+        "state": "Хранилище недоступно. Введите ключ на текущий сеанс"
+      }
+    },
+    {
+      "name": "failed_persistent_save_uses_only_session_key",
+      "status": "PASS",
+      "observed": {
+        "storageFailureInjected": true,
+        "dialogAnswers": "Explicit automated choices through actual configure method",
+        "persistentSaveAttempts": 1,
+        "warningCount": 1,
+        "sessionOnlyState": "Готово · ключ только в памяти",
+        "syntheticTransportCalls": 1,
+        "apiRequests": 0,
+        "sessionMarkerSha256": "1b5dcb97e3308246639471691b0e92f16ea7e89bab3c7e825a64eefb6b553a2c"
+      }
+    }
+  ],
+  "status": "PASS",
+  "harnessSha256": "ab29df32bdcbc60f2aa87f2642a1cd47a86347f37808cca8296ae2833a2a1d7e",
+  "completedAt": "2026-12-02T12:03:06.436Z"
+}

@@ -1,0 +1,247 @@
+{
+  "runId": "resilience-limits-2026-12-02T13-41-36.894Z",
+  "startedAt": "2026-12-02T13:41:36.895Z",
+  "platform": "win32",
+  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable",
+  "scope": "Selected packaged core; actual Docker limits; synthetic provider HTTP/stream failures, no external API requests.",
+  "results": [
+    {
+      "id": "D12",
+      "name": "output_cap_and_oversized_input",
+      "status": "PASS",
+      "observed": {
+        "output": {
+          "exitCode": 0,
+          "truncated": true,
+          "bytes": 2097152,
+          "sha256": "6932fd31e5daf4739b9fa78ff777b2831b0995cc1d0b0093cac80601902013bc"
+        },
+        "oversizedInputBytes": 104857601,
+        "oversizedInputRejectedBeforeContainerCreation": true
+      }
+    },
+    {
+      "id": "D14",
+      "name": "provider_failure_unknown_charge_no_retry",
+      "status": "PASS",
+      "observed": [
+        {
+          "kind": "http401",
+          "syntheticTransportCalls": 1,
+          "retryCalls": 0,
+          "unknown": true,
+          "budget": {
+            "sessionId": "fault",
+            "limit": 1,
+            "spent": 0,
+            "reserved": 0.01162,
+            "pending": "e3011d9d-6511-4886-baf2-fe263910a658",
+            "unknown": true,
+            "events": [
+              {
+                "type": "model.reserved",
+                "requestId": "e3011d9d-6511-4886-baf2-fe263910a658",
+                "ceilingUsd": 0.01162,
+                "time": "2026-12-02T13:41:38.169Z"
+              },
+              {
+                "type": "model.cost_unknown",
+                "requestId": "e3011d9d-6511-4886-baf2-fe263910a658",
+                "time": "2026-12-02T13:41:38.185Z"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "http429",
+          "syntheticTransportCalls": 1,
+          "retryCalls": 0,
+          "unknown": true,
+          "budget": {
+            "sessionId": "fault",
+            "limit": 1,
+            "spent": 0,
+            "reserved": 0.01162,
+            "pending": "22419b82-df48-4a37-ab6a-92505be7356e",
+            "unknown": true,
+            "events": [
+              {
+                "type": "model.reserved",
+                "requestId": "22419b82-df48-4a37-ab6a-92505be7356e",
+                "ceilingUsd": 0.01162,
+                "time": "2026-12-02T13:41:38.195Z"
+              },
+              {
+                "type": "model.cost_unknown",
+                "requestId": "22419b82-df48-4a37-ab6a-92505be7356e",
+                "time": "2026-12-02T13:41:38.197Z"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "missing-usage",
+          "syntheticTransportCalls": 1,
+          "retryCalls": 0,
+          "unknown": true,
+          "budget": {
+            "sessionId": "fault",
+            "limit": 1,
+            "spent": 0,
+            "reserved": 0.01162,
+            "pending": "1f4e5a1b-a0de-4835-9cd8-43454482d72f",
+            "unknown": true,
+            "events": [
+              {
+                "type": "model.reserved",
+                "requestId": "1f4e5a1b-a0de-4835-9cd8-43454482d72f",
+                "ceilingUsd": 0.01162,
+                "time": "2026-12-02T13:41:38.206Z"
+              },
+              {
+                "type": "model.cost_unknown",
+                "requestId": "1f4e5a1b-a0de-4835-9cd8-43454482d72f",
+                "time": "2026-12-02T13:41:38.209Z"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "incomplete-stream",
+          "syntheticTransportCalls": 1,
+          "retryCalls": 0,
+          "unknown": true,
+          "budget": {
+            "sessionId": "fault",
+            "limit": 1,
+            "spent": 0,
+            "reserved": 0.01162,
+            "pending": "9c42ff79-11a4-4d71-9114-723803c759dc",
+            "unknown": true,
+            "events": [
+              {
+                "type": "model.reserved",
+                "requestId": "9c42ff79-11a4-4d71-9114-723803c759dc",
+                "ceilingUsd": 0.01162,
+                "time": "2026-12-02T13:41:38.219Z"
+              },
+              {
+                "type": "model.cost_unknown",
+                "requestId": "9c42ff79-11a4-4d71-9114-723803c759dc",
+                "time": "2026-12-02T13:41:38.221Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "name": "late_response_cannot_apply_after_stop",
+      "status": "PASS",
+      "observed": {
+        "syntheticTransportCalls": 1,
+        "proposalCalls": 0,
+        "originalUnchanged": true
+      }
+    }
+  ],
+  "harnessSha256": "531afa6260c2e913e3471053e0a37d002c16d4bc7a5b85d72e834f6c5c352d59",
+  "identityGuardSha256": "28eeaa81857938913dd8f1223a84464f734b27b4e2875cf58d90ccfe913274ca",
+  "packagedCoreHashes": {
+    "bounded-loop.cjs": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+    "check-snapshot.cjs": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+    "context.cjs": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+    "executor.cjs": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+    "index.cjs": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+    "ledger.cjs": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+    "ownership.cjs": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+    "provider.cjs": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+    "workspace.cjs": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b"
+  },
+  "packagedPolicySha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
+  "sourceComparison": [
+    {
+      "path": "core/bounded-loop.cjs",
+      "packagedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "sourceSha256": "906552261377865620a5e48b7e675ce09293818f34a866984d40f63ce782917e",
+      "packagedNormalizedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "sourceNormalizedSha256": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/check-snapshot.cjs",
+      "packagedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "sourceSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "packagedNormalizedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "sourceNormalizedSha256": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/context.cjs",
+      "packagedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "sourceSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "packagedNormalizedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "sourceNormalizedSha256": "30b206481a4fcbe1cc4592ebf82ffbea4ab6b7516245e0c465a3610008603cc3",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/executor.cjs",
+      "packagedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "sourceSha256": "7fd1d5b488db20d6b02113ed21db709e840d61e66f8d80c9cda1ad6ee8583857",
+      "packagedNormalizedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "sourceNormalizedSha256": "454d4e8fe0f6629967263743e9d0038dc0cd1ac10e272044832731f063203e71",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/index.cjs",
+      "packagedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "sourceSha256": "d89b179bcdba1f04de86873f39be807f3de5c7a2a1d80edd609eb5a2b9159b17",
+      "packagedNormalizedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "sourceNormalizedSha256": "9e9defe12c7e2ea4999fb6065bc7f3714d0e493d67644a0f89bfa078944dabbf",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/ledger.cjs",
+      "packagedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "sourceSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "packagedNormalizedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "sourceNormalizedSha256": "65a551361184cb6c37ccefe14aa9c89b488cb70c5f8345251cdf82019a93177a",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/ownership.cjs",
+      "packagedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "sourceSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "packagedNormalizedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "sourceNormalizedSha256": "553545909824f218cd074226fe8a05722715e01d89e8a3e4507b58dff354149d",
+      "comparison": "raw-exact"
+    },
+    {
+      "path": "core/provider.cjs",
+      "packagedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "sourceSha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323",
+      "packagedNormalizedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "sourceNormalizedSha256": "d068514d176bc4e718733b13e2e51ac945a9ab55c1451c2e989ddbfed70969cb",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "core/workspace.cjs",
+      "packagedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "sourceSha256": "bfeb33a88c1fb42a92136c8550242a950e24e8c10d293d3e866d15dde501f03b",
+      "packagedNormalizedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "sourceNormalizedSha256": "5cba8d7127186584a0ce873d928ac4d6e289102afb40ecd99f3576583b76505b",
+      "comparison": "CRLF-to-LF-only"
+    },
+    {
+      "path": "policy.js",
+      "packagedSha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
+      "sourceSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "packagedNormalizedSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "sourceNormalizedSha256": "5de42abc551139675daf7a4f1e36d9ec0e4139ad5e28ae26ad8df89d31fccbe7",
+      "comparison": "CRLF-to-LF-only"
+    }
+  ],
+  "status": "PASS",
+  "completedAt": "2026-12-02T13:41:38.243Z"
+}
