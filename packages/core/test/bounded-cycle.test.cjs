@@ -39,3 +39,9 @@ test('editor rejection does not consume proposal or claim an applied revision',a
 test('a later failed revision invalidates earlier successful checks',async t=>{
  let revision=0;const f=await fixture(t,[[call('propose_patch',change,'p1')],[call('apply_patch',{proposalId:'p'},'a1')],[call('propose_patch',change,'p2')],[call('apply_patch',{proposalId:'p'},'a2')]],{onApply:async()=>{revision++;return {applied:true};},onCheck:async()=>revision===1?good:bad});const result=await f.session.run('fix',['app.py']);assert.equal(result.status,'incomplete');assert.equal(result.steps,4);assert.equal(result.summary.applied.length,2);
 });
+test('combined Auto operation preserves proposal, application, check and read-back evidence',async t=>{
+ const f=await fixture(t,[[call('propose_apply_check',change,'combined')],[]]);const result=await f.session.run('fix',['app.py']);assert.equal(result.status,'verified');assert.equal(result.steps,2);assert.equal(result.summary.proposed.length,1);assert.equal(result.summary.applied.length,1);assert.deepEqual(f.checks,[false,true]);assert(f.requests[1].some(m=>m.role==='tool'&&m.content.includes('answer = 2')));
+});
+test('combined action cannot bypass Review or denied check permission',async t=>{
+ for(const permissions of [{mode:'review'},{allowChecks:false}]){const f=await fixture(t,[],permissions);await assert.rejects(f.session.invoke('propose_apply_check',change,'combined'),/requires Auto/);assert.equal(await fs.readFile(path.join(f.root,'app.py'),'utf8'),'answer = 1\n');assert.equal(f.session.proposals.size,0);}
+});
