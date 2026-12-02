@@ -1,0 +1,145 @@
+{
+  "runId": "openai-2026-12-02T08-25-04.858Z",
+  "checkedAt": "2026-12-02T08:26:48.165Z",
+  "apiRequests": 0,
+  "scope": "Read-only Docker checks of retained model outputs after call-limit errors; original attempt statuses remain FAIL",
+  "originalFixturesUnchanged": true,
+  "attempts": [
+    {
+      "language": "typescript",
+      "attempt": 1,
+      "changedFiles": [
+        "checkout.ts",
+        "discount.ts"
+      ],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "✔ discount (0.631039ms)\n✖ free shipping (0.597733ms)\n✖ paid shipping (0.174622ms)\n✖ checkout (0.203156ms)\n✖ large checkout (0.10904ms)\n✔ money (1.013055ms)\n✔ quantity (0.15875ms)\n✔ validation (0.100907ms)\n✔ tax (0.1146ms)\n✔ receipt (3.428456ms)\nℹ tests 10\nℹ suites 0\nℹ pass 6\nℹ fail 4\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 122.812923\n\n✖ failing tests:\n\ntest at test_checkout.ts:8:1\n✖ free shipping (0.597733ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:8:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:9:1\n✖ paid shipping (0.174622ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:9:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:10:1\n✖ checkout (0.203156ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3000 !== 3500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:10:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3000,\n    expected: 3500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:11:1\n✖ large checkout (0.10904ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  6500 !== 6000\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:11:34)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 6500,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "truncated": false,
+        "durationMs": 498,
+        "snapshotSha256": "f4df291d4f3890031908262bc727118e0f8b7f46ce6526b094f3fdeed33e7470",
+        "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+        "command": [
+          "node",
+          "--test",
+          "test_checkout.ts"
+        ]
+      }
+    },
+    {
+      "language": "typescript",
+      "attempt": 2,
+      "changedFiles": [
+        "checkout.ts"
+      ],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "✖ discount (1.532841ms)\n✖ free shipping (0.267117ms)\n✖ paid shipping (0.19463ms)\n✖ checkout (0.318077ms)\n✖ large checkout (0.180591ms)\n✔ money (1.20067ms)\n✔ quantity (0.189116ms)\n✔ validation (0.095773ms)\n✔ tax (0.181362ms)\n✔ receipt (0.198833ms)\nℹ tests 10\nℹ suites 0\nℹ pass 5\nℹ fail 5\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 90.894312\n\n✖ failing tests:\n\ntest at test_checkout.ts:7:1\n✖ discount (1.532841ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  1975 !== 1500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:7:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.start (node:internal/test_runner/test:1292:17)\n      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 1975,\n    expected: 1500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:8:1\n✖ free shipping (0.267117ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:8:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:9:1\n✖ paid shipping (0.19463ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:9:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:10:1\n✖ checkout (0.318077ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3000 !== 3500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:10:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3000,\n    expected: 3500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:11:1\n✖ large checkout (0.180591ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  6500 !== 6000\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:11:34)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 6500,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "truncated": false,
+        "durationMs": 444,
+        "snapshotSha256": "0914951f7b1bffd8dee39a932b667119eac081f84a7d6c9465547609daa58c67",
+        "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+        "command": [
+          "node",
+          "--test",
+          "test_checkout.ts"
+        ]
+      }
+    },
+    {
+      "language": "typescript",
+      "attempt": 3,
+      "changedFiles": [
+        "discount.ts"
+      ],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "✔ discount (0.581418ms)\n✖ free shipping (0.548886ms)\n✖ paid shipping (0.13891ms)\n✖ checkout (0.182665ms)\n✖ large checkout (0.102591ms)\n✔ money (0.112256ms)\n✔ quantity (0.151815ms)\n✔ validation (0.094587ms)\n✔ tax (0.140575ms)\n✔ receipt (0.151663ms)\nℹ tests 10\nℹ suites 0\nℹ pass 6\nℹ fail 4\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 71.236748\n\n✖ failing tests:\n\ntest at test_checkout.ts:8:1\n✖ free shipping (0.548886ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:8:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:9:1\n✖ paid shipping (0.13891ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  0 !== 500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:9:33)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 0,\n    expected: 500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:10:1\n✖ checkout (0.182665ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  3000 !== 3500\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:10:28)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 3000,\n    expected: 3500,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n\ntest at test_checkout.ts:11:1\n✖ large checkout (0.102591ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  6500 !== 6000\n  \n      at TestContext.<anonymous> (file:///work/test_checkout.ts:11:34)\n      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)\n      at Test.run (node:internal/test_runner/test:1432:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)\n      at Test.postRun (node:internal/test_runner/test:1572:19)\n      at Test.run (node:internal/test_runner/test:1497:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {\n    generatedMessage: true,\n    code: 'ERR_ASSERTION',\n    actual: 6500,\n    expected: 6000,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }\n",
+        "truncated": false,
+        "durationMs": 430,
+        "snapshotSha256": "1662784dc3c21cccbc459e040bf6bafc1078c5cf1010f16d5356592a02ed976d",
+        "image": "node@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f",
+        "command": [
+          "node",
+          "--test",
+          "test_checkout.ts"
+        ]
+      }
+    },
+    {
+      "language": "python",
+      "attempt": 1,
+      "changedFiles": [],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... FAIL\ntest_discount (test_checkout.CheckoutTests.test_discount) ... FAIL\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... FAIL\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... FAIL\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... FAIL\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n======================================================================\nFAIL: test_checkout (test_checkout.CheckoutTests.test_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 14, in test_checkout\n    def test_checkout(self): self.assertEqual(checkout(2000,2,25),3500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3975 != 3500\n\n======================================================================\nFAIL: test_discount (test_checkout.CheckoutTests.test_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 11, in test_discount\n    def test_discount(self): self.assertEqual(discounted(2000,25),1500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1975 != 1500\n\n======================================================================\nFAIL: test_free_shipping (test_checkout.CheckoutTests.test_free_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 12, in test_free_shipping\n    def test_free_shipping(self): self.assertEqual(shipping(5000),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 500 != 0\n\n======================================================================\nFAIL: test_large_checkout (test_checkout.CheckoutTests.test_large_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 15, in test_large_checkout\n    def test_large_checkout(self): self.assertEqual(checkout(4000,2,25),6000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8475 != 6000\n\n======================================================================\nFAIL: test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 13, in test_paid_shipping\n    def test_paid_shipping(self): self.assertEqual(shipping(4999),500)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 500\n\n----------------------------------------------------------------------\nRan 10 tests in 0.002s\n\nFAILED (failures=5)\n",
+        "truncated": false,
+        "durationMs": 629,
+        "snapshotSha256": "c69206702416c8690bcab6364449e80fa5b6845badf76d50d2046e88211f3dc8",
+        "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v"
+        ]
+      }
+    },
+    {
+      "language": "python",
+      "attempt": 2,
+      "changedFiles": [],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... FAIL\ntest_discount (test_checkout.CheckoutTests.test_discount) ... FAIL\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... FAIL\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... FAIL\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... FAIL\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n======================================================================\nFAIL: test_checkout (test_checkout.CheckoutTests.test_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 14, in test_checkout\n    def test_checkout(self): self.assertEqual(checkout(2000,2,25),3500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3975 != 3500\n\n======================================================================\nFAIL: test_discount (test_checkout.CheckoutTests.test_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 11, in test_discount\n    def test_discount(self): self.assertEqual(discounted(2000,25),1500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1975 != 1500\n\n======================================================================\nFAIL: test_free_shipping (test_checkout.CheckoutTests.test_free_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 12, in test_free_shipping\n    def test_free_shipping(self): self.assertEqual(shipping(5000),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 500 != 0\n\n======================================================================\nFAIL: test_large_checkout (test_checkout.CheckoutTests.test_large_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 15, in test_large_checkout\n    def test_large_checkout(self): self.assertEqual(checkout(4000,2,25),6000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8475 != 6000\n\n======================================================================\nFAIL: test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 13, in test_paid_shipping\n    def test_paid_shipping(self): self.assertEqual(shipping(4999),500)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 500\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=5)\n",
+        "truncated": false,
+        "durationMs": 592,
+        "snapshotSha256": "c69206702416c8690bcab6364449e80fa5b6845badf76d50d2046e88211f3dc8",
+        "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v"
+        ]
+      }
+    },
+    {
+      "language": "python",
+      "attempt": 3,
+      "changedFiles": [],
+      "protectedFilesUnchanged": true,
+      "ci": {
+        "passed": false,
+        "exitCode": 1,
+        "reason": "exit",
+        "log": "test_checkout (test_checkout.CheckoutTests.test_checkout) ... FAIL\ntest_discount (test_checkout.CheckoutTests.test_discount) ... FAIL\ntest_free_shipping (test_checkout.CheckoutTests.test_free_shipping) ... FAIL\ntest_large_checkout (test_checkout.CheckoutTests.test_large_checkout) ... FAIL\ntest_money (test_checkout.CheckoutTests.test_money) ... ok\ntest_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping) ... FAIL\ntest_quantity (test_checkout.CheckoutTests.test_quantity) ... ok\ntest_receipt (test_checkout.CheckoutTests.test_receipt) ... ok\ntest_tax (test_checkout.CheckoutTests.test_tax) ... ok\ntest_validation (test_checkout.CheckoutTests.test_validation) ... ok\n\n======================================================================\nFAIL: test_checkout (test_checkout.CheckoutTests.test_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 14, in test_checkout\n    def test_checkout(self): self.assertEqual(checkout(2000,2,25),3500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 3975 != 3500\n\n======================================================================\nFAIL: test_discount (test_checkout.CheckoutTests.test_discount)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 11, in test_discount\n    def test_discount(self): self.assertEqual(discounted(2000,25),1500)\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1975 != 1500\n\n======================================================================\nFAIL: test_free_shipping (test_checkout.CheckoutTests.test_free_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 12, in test_free_shipping\n    def test_free_shipping(self): self.assertEqual(shipping(5000),0)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 500 != 0\n\n======================================================================\nFAIL: test_large_checkout (test_checkout.CheckoutTests.test_large_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 15, in test_large_checkout\n    def test_large_checkout(self): self.assertEqual(checkout(4000,2,25),6000)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 8475 != 6000\n\n======================================================================\nFAIL: test_paid_shipping (test_checkout.CheckoutTests.test_paid_shipping)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/work/test_checkout.py\", line 13, in test_paid_shipping\n    def test_paid_shipping(self): self.assertEqual(shipping(4999),500)\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 500\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nFAILED (failures=5)\n",
+        "truncated": false,
+        "durationMs": 546,
+        "snapshotSha256": "c69206702416c8690bcab6364449e80fa5b6845badf76d50d2046e88211f3dc8",
+        "image": "python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c",
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "-v"
+        ]
+      }
+    }
+  ]
+}

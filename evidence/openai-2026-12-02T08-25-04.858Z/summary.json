@@ -1,0 +1,30 @@
+{
+  "runId": "openai-2026-12-02T08-25-04.858Z",
+  "recordedAt": "2026-12-02T08:28:27.700Z",
+  "sourceCommit": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
+  "model": "gpt-5.4-mini",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "stream": true,
+  "maxCompletionTokens": 4096,
+  "timeoutMs": 90000,
+  "maxCallsPerAttempt": 4,
+  "maxAttemptMs": 300000,
+  "pricing": {
+    "inputUsdPerMillion": 0.75,
+    "outputUsdPerMillion": 4.5
+  },
+  "budgetUsd": 1,
+  "estimatedCostUsd": 0.034233000000000006,
+  "inputTokens": 30452,
+  "outputTokens": 2532,
+  "requests": 24,
+  "requestIdsAndUsageRecorded": true,
+  "excludedMarkerAbsentInAllRequests": true,
+  "unknownCost": false,
+  "passedAttempts": 0,
+  "totalAttempts": 6,
+  "reason": "Maximum four model calls reached in every attempt; post-run Docker checks also failed on every retained result",
+  "postRunApiRequests": 0,
+  "scope": "Windows host core/provider plus isolated Docker checks; final editor dirty-buffer/streaming UI and other native OS integrations untested",
+  "costNote": "Local estimate from API usage at configured standard input/output ceilings; cached-input discounts are not subtracted. Not a billing invoice."
+}

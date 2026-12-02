@@ -533,47 +533,144 @@
     {
       "id": "D06",
       "platform": "windows-x64",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "24 real core/provider calls on TS/Python; request IDs, usage and excluded-marker checks recorded. Final packaged editor UI/selected dirty-buffer scenario remains untested.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No API key; live model scenarios deferred by user",
-      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z"
     },
     {
       "id": "D06",
       "platform": "linux-x64",
       "status": "BLOCKED",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Real Windows core/provider calls now verified; this native OS integration remains untested.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No API key; live model scenarios deferred by user",
-      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z",
+      "blocker": "Required Ubuntu Desktop native test environment unavailable",
+      "unblock": "Provide target native environment and complete packaged editor model/context scenarios"
     },
     {
       "id": "D06",
       "platform": "darwin-arm64",
       "status": "BLOCKED",
       "threshold": "На каждой ОС выполнены два настоящих запроса модели: по TS и Python. Разрешённый контекст передан, исключённый маркер не передан; выбранный dirty buffer учтён.",
-      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "Real Windows core/provider calls now verified; this native OS integration remains untested.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No API key; live model scenarios deferred by user",
-      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z",
+      "blocker": "Native macOS arm64 test environment unavailable",
+      "unblock": "Provide target native environment and complete packaged editor model/context scenarios"
     },
     {
       "id": "D07",
@@ -1383,17 +1480,48 @@
     {
       "id": "D20",
       "platform": "reference-windows-x64",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "threshold": "Качество ИИ: два фиксированных задания, по три запуска на одной заранее выбранной эталонной платформе. Для каждого языка минимум 2/3 успешных исправлений; максимум четыре вызова модели и пять минут на попытку.",
-      "observed": "User explicitly chose to continue without an API key; no real OpenAI calls performed. Opt-in test scripts prepared, not executed with credentials.",
-      "command": null,
-      "evidence": [],
-      "git_sha": "e10bed364b2708757805a4e2231fec47deca8703",
+      "observed": "gpt-5.4-mini: 0/3 TS and 0/3 Python; 24 live calls, four per attempt. All stopped at call limit; independent checks of retained outputs also failed. Estimated total USD 0.034233 of USD 1; unchanged tests/fixtures, excluded marker absent.",
+      "command": "scripts/configure-openai-tests.ps1 -Run; local post-run Docker checks",
+      "evidence": [
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/report.json",
+          "sha256": "f8d0073a9474342eef64001953acdeb39f1f853b343065c72650b028b3d0c482"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/post-run-checks.json",
+          "sha256": "ad705955fe0357ad4bcc3c1e169aab47a94e5c9623c0a4ca35d24a89f36b54ec"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/summary.json",
+          "sha256": "d09f7f44c19e5a490ea43b56cf75cc37386f2c4649a9a4ac749595cc9c1e732f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/bounded-loop.cjs",
+          "sha256": "c617dabd5158657b980604ec1c63dca365f74f4e658e0050ae2d0d5688b4c188"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/check-openai-outcomes.cjs",
+          "sha256": "f1d97fce416811a697c98771a135a8c4449b9b87d0fe7f4ea2a9705b65608574"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/configure-openai-tests.ps1",
+          "sha256": "bbf526fc5e903b3392e62457f98663a41a952179deb490ae2b5d67b9ea22f26f"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/provider.cjs",
+          "sha256": "37ac969753c7c917844d69f0354fa6e01d9b9529810a68744c9265025c558323"
+        },
+        {
+          "path": "evidence/openai-2026-12-02T08-25-04.858Z/sources/test-openai-real.cjs",
+          "sha256": "c483f5edfb16bf299d8c8a4287439ced14403bbfddfa8aeb94148e9bc659fffd"
+        }
+      ],
+      "git_sha": "edeb8b1d9053c92ccb7d30d5ef399317c20d5e64",
       "environment": "docs/ENVIRONMENT.json",
-      "run_id": "assessment-e10bed364b27",
-      "timestamp": "2026-12-01T17:14:38.311Z",
-      "blocker": "No API key; live model scenarios deferred by user",
-      "unblock": "When available, configure a key locally with model, verified prices and budget; explicitly run real scenarios"
+      "run_id": "openai-2026-12-02T08-25-04.858Z",
+      "timestamp": "2026-12-02T08:28:27.700Z"
     },
     {
       "id": "R01",
