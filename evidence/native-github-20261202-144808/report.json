@@ -1,0 +1,18 @@
+{
+  "startedAt": "2026-12-02T09:48:10.489Z",
+  "appName": "Mango IDE",
+  "appRoot": "c:\\dev\\mango-ide\\.runtime\\github-final-0.1.2\\resources\\app",
+  "executable": "C:\\dev\\mango-ide\\.runtime\\github-final-0.1.2\\Mango IDE.exe",
+  "status": "PASS",
+  "scope": "GitHub device authorization and read-only /user request in isolated package profile; no repository writes",
+  "httpStatus": 200,
+  "account": {
+    "login": "andrk774",
+    "id": 125743871
+  },
+  "sessionRestoredWithoutPrompt": true,
+  "scopes": [
+    "read:user"
+  ],
+  "completedAt": "2026-12-02T09:49:06.561Z"
+}
