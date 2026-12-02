@@ -6,6 +6,23 @@ const mock={workspace:{fs:{async rename(from,to){await fs.rename(from.fsPath,to.
 const original=Module._load;Module._load=function(name,...args){return name==='vscode'?mock:original.call(this,name,...args);};const {Assistant}=require('../extension');Module._load=original;
 async function setup(){root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-editor-'));await fs.writeFile(path.join(root,'a.py'),'old');documents.clear();writes=0;fail=false;const assistant=new Assistant({globalStorageUri:{fsPath:path.join(root,'.profile')}});assistant.key='test-key';assistant.requestBuffers={'a.py':{text:'old',version:1}};return {assistant,dir:root};}
 const patch={summary:'repair',changes:[{path:'a.py',operation:'write',content:'new'}]};
+test('user disk edit during checkpoint write is rechecked before editor apply',async()=>{
+ const {assistant:a,dir}=await setup();try{
+  const {proposalId}=await a.prepare(patch),originalJournal=a.writeJournal.bind(a);
+  a.writeJournal=async(...args)=>{await originalJournal(...args);if(args[2]==='prepared')await fs.writeFile(path.join(dir,'a.py'),'late user change');};
+  await assert.rejects(a.apply(proposalId,true),/Конфликт/);assert.equal(writes,0);assert.equal(await fs.readFile(path.join(dir,'a.py'),'utf8'),'late user change');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+test('loading a stored key preserves interrupted-task warning and never resumes work',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mango-restore-warning-'));
+ try{
+  await fs.writeFile(path.join(dir,'history.json'),JSON.stringify({messages:[{role:'user',text:'unfinished task'}],running:true}));
+  const a=new Assistant({globalStorageUri:{fsPath:dir},secrets:{async get(){await new Promise(r=>setTimeout(r,15));return 'synthetic-stored-key';}}});
+  // Model vault latency without claiming a native keyring on the test host.
+  a.vault.load=async()=>{await new Promise(r=>setTimeout(r,15));return 'synthetic-stored-key';};
+  await a.keyLoadPromise;assert.equal(a.key,'synthetic-stored-key');assert.match(a.state,/Предыдущая задача прервана/);assert.match(a.state,/Автоповтор отключён/);assert.equal(a.running,false);assert.equal(a.session,null);assert.equal(a.messages.length,1);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
 test('editor adapter applies proposal then Undo preserves disk and restores buffer',async()=>{const {assistant:a,dir}=await setup();try{const {proposalId}=await a.prepare(patch);await a.apply(proposalId,true);assert.equal(documents.get(path.join(dir,'a.py')).text,'new');assert.equal(await fs.readFile(path.join(dir,'a.py'),'utf8'),'old');await a.undo();assert.equal(documents.get(path.join(dir,'a.py')).text,'old');assert.equal(writes,2);}finally{await fs.rm(dir,{recursive:true,force:true});}});
 test('concurrent user edit after request prevents preparing stale patch',async()=>{const {assistant:a,dir}=await setup();try{const doc=await mock.workspace.openTextDocument(uri(path.join(dir,'a.py')));doc.text='user change';doc.version++;await assert.rejects(a.prepare(patch),/Конфликт/);assert.equal(writes,0);}finally{await fs.rm(dir,{recursive:true,force:true});}});
 test('case-only rename and Undo preserve contents and exact filename',async()=>{const {assistant:a,dir}=await setup();try{const {proposalId}=await a.prepare({changes:[{path:'a.py',operation:'rename',to:'A.py'}]});await a.apply(proposalId,true);assert.ok((await fs.readdir(dir)).includes('A.py'));await a.undo();assert.ok((await fs.readdir(dir)).includes('a.py'));assert.equal(await fs.readFile(path.join(dir,'a.py'),'utf8'),'old');}finally{await fs.rm(dir,{recursive:true,force:true});}});

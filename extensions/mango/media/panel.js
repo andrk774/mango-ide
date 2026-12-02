@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const api=acquireVsCodeApi();let taskId='ui';
+const api=window.mangoBoot.api;let taskId='ui';
 const $=id=>document.getElementById(id);
 const send=(type,extra={})=>api.postMessage({version:1,taskId,requestId:crypto.randomUUID(),type,...extra});
 for(const type of ['configure','stop','undo','clear'])$(type).addEventListener('click',()=>send(type));
@@ -35,4 +35,5 @@ window.addEventListener('message',event=>{
  $('proposals').replaceChildren();for(const p of d.proposals){const card=document.createElement('article');card.className='proposal';const title=document.createElement('h2');title.textContent=p.summary;card.append(title);for(const f of p.files){const line=document.createElement('p');line.textContent=f.operation+' · '+f.path+(f.to?' → '+f.to:'');card.append(line);}const diff=document.createElement('button');diff.textContent='Посмотреть diff';diff.addEventListener('click',()=>send('diff',{id:p.id}));const apply=document.createElement('button');apply.textContent=p.applied?'Применено':'Применить';apply.disabled=p.applied||d.running;apply.addEventListener('click',()=>send('apply',{id:p.id}));card.append(diff,apply);$('proposals').append(card);}
 });
 send('ready');
+window.mangoBoot.ready();
 })();
