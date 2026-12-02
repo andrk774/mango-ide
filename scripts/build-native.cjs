@@ -22,6 +22,15 @@ buildEnv.FOUNDRY_LOCAL_SKIP_INSTALL='1';
 // Editor-host variables can redirect a packaged Electron process to the host's
 // extension-host entrypoint/profile. Build children must start independently.
 for(const key of Object.keys(buildEnv))if(/^VSCODE_/i.test(key)||key.toUpperCase()==='ELECTRON_RUN_AS_NODE')delete buildEnv[key];
+if(process.platform!=='win32'){
+  // Linux/macOS lifecycle scripts also invoke node-gyp by name. Use the same
+  // bundled version as npm_config_node_gyp, without a global installation.
+  const bin=path.join(root,'.runtime/build-tools/bin');
+  fs.mkdirSync(bin,{recursive:true});
+  const quote=value=>"'"+value.replaceAll("'","'\\''")+"'";
+  fs.writeFileSync(path.join(bin,'node-gyp'),'#!/bin/sh\nexec '+quote(process.execPath)+' '+quote(buildEnv.npm_config_node_gyp)+' "$@"\n',{mode:0o755});
+  buildEnv.PATH=bin+path.delimiter+(buildEnv.PATH||'');
+}
 if(process.platform==='win32'){
   // Some native dependencies invoke node-gyp by name rather than honoring
   // npm_config_node_gyp. Expose the same pinned bundled tool in the local PATH.
