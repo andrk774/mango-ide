@@ -1,0 +1,2820 @@
+{
+  "timestamp": "2026-12-02T07:30:36.122Z",
+  "application": "C:\\dev\\mango-ide\\.runtime\\portable-final-20261202",
+  "app": "C:\\dev\\mango-ide\\.runtime\\portable-final-20261202\\resources\\app",
+  "scope": "Packaged loose files, ASAR inventory, final dependency declarations, and distribution bin/tools when passed an application root; excludes data/profiles. Not proof that every upstream Copilot symbol is removed or a runtime network audit",
+  "policy": {
+    "requiredExtensions": [
+      "github",
+      "github-authentication",
+      "git",
+      "mango"
+    ],
+    "removedExtensions": [
+      "microsoft-authentication",
+      "copilot"
+    ],
+    "removedPackageFamilies": [
+      "@microsoft/copilot-sdk*",
+      "@github/copilot*",
+      "@vscode/copilot-api",
+      "@azure/msal*",
+      "@microsoft/dev-tunnels*",
+      "@vscode/dev-tunnels-ssh"
+    ],
+    "retained": [
+      "Code-OSS foundation and licensing",
+      "GitHub and Git",
+      "inno_updater.exe and Microsoft C++ runtime support"
+    ]
+  },
+  "status": "FAIL",
+  "preservedExtensions": [
+    "github",
+    "github-authentication",
+    "git",
+    "mango"
+  ],
+  "missingExtensions": [],
+  "forbidden": [
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "extensions/microsoft-authentication/dist/msal-node-runtime.node"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "extensions/microsoft-authentication/dist/msalruntime.dll"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/copilot-runtime.exe"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/msal-node-runtime.node"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/msalruntime.dll"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/OneAuthInterop.dll"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/copilot-runtime.exe"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/msal-node-runtime.node"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/msalruntime.dll"
+    },
+    {
+      "rule": "copilot-or-microsoft-auth-native-payload",
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/prebuilds/win32-x64/OneAuthInterop.dll"
+    },
+    {
+      "rule": "copilot-package",
+      "path": "@microsoft/copilot-sdk"
+    },
+    {
+      "rule": "copilot-package",
+      "path": "@microsoft/copilot-sdk-win32-x64"
+    },
+    {
+      "rule": "copilot-package",
+      "path": "@vscode/copilot-api"
+    },
+    {
+      "rule": "copilot-package-manifest",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/package.json"
+    },
+    {
+      "rule": "copilot-package-manifest",
+      "path": "node_modules.asar!/@microsoft/copilot-sdk/package.json"
+    },
+    {
+      "rule": "copilot-package-manifest",
+      "path": "node_modules.asar!/@vscode/copilot-api/package.json"
+    },
+    {
+      "rule": "copilot-package-manifest",
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/package.json"
+    },
+    {
+      "rule": "copilot-product-metadata",
+      "path": "package.json#copilotRuntimeVersion"
+    },
+    {
+      "rule": "copilot-product-metadata",
+      "path": "product.json#copilotVersions"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package",
+      "path": "@microsoft/dev-tunnels-connections"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package",
+      "path": "@microsoft/dev-tunnels-contracts"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package",
+      "path": "@microsoft/dev-tunnels-management"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package",
+      "path": "@microsoft/dev-tunnels-ssh"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package",
+      "path": "@microsoft/dev-tunnels-ssh-tcp"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package-manifest",
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-connections/package.json"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package-manifest",
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-contracts/package.json"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package-manifest",
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-management/package.json"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package-manifest",
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-ssh-tcp/package.json"
+    },
+    {
+      "rule": "microsoft-dev-tunnels-package-manifest",
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-ssh/package.json"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/copilot-sdk"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/dev-tunnels-connections"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/dev-tunnels-contracts"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/dev-tunnels-management"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/dev-tunnels-ssh"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@microsoft/dev-tunnels-ssh-tcp"
+    },
+    {
+      "rule": "removed-dependency-declaration",
+      "path": "package.json#dependencies/@vscode/copilot-api"
+    },
+    {
+      "rule": "removed-extension",
+      "path": "extensions/microsoft-authentication"
+    }
+  ],
+  "errors": [],
+  "extensions": [
+    "bat",
+    "clojure",
+    "coffeescript",
+    "configuration-editing",
+    "cpp",
+    "csharp",
+    "css",
+    "css-language-features",
+    "dart",
+    "debug-auto-launch",
+    "debug-server-ready",
+    "diff",
+    "docker",
+    "dotenv",
+    "emmet",
+    "extension-editing",
+    "fsharp",
+    "git",
+    "git-base",
+    "github",
+    "github-authentication",
+    "go",
+    "groovy",
+    "grunt",
+    "gulp",
+    "handlebars",
+    "hlsl",
+    "html",
+    "html-language-features",
+    "ini",
+    "ipynb",
+    "jake",
+    "java",
+    "javascript",
+    "json",
+    "json-language-features",
+    "julia",
+    "latex",
+    "less",
+    "log",
+    "lua",
+    "make",
+    "mango",
+    "markdown-basics",
+    "markdown-language-features",
+    "markdown-math",
+    "merge-conflict",
+    "mermaid-markdown-features",
+    "microsoft-authentication",
+    "node_modules",
+    "notebook-renderers",
+    "npm",
+    "objective-c",
+    "perl",
+    "php",
+    "php-language-features",
+    "powershell",
+    "prompt-basics",
+    "pug",
+    "python",
+    "r",
+    "razor",
+    "references-view",
+    "restructuredtext",
+    "ruby",
+    "rust",
+    "scss",
+    "search-result",
+    "shaderlab",
+    "shellscript",
+    "simple-browser",
+    "sql",
+    "swift",
+    "terminal-suggest",
+    "theme-abyss",
+    "theme-defaults",
+    "theme-kimbie-dark",
+    "theme-modern-icons",
+    "theme-monokai",
+    "theme-monokai-dimmed",
+    "theme-quietlight",
+    "theme-red",
+    "theme-seti",
+    "theme-solarized-dark",
+    "theme-solarized-light",
+    "theme-tomorrow-night-blue",
+    "tunnel-forwarding",
+    "typescript-basics",
+    "typescript-language-features",
+    "vb",
+    "xml",
+    "yaml"
+  ],
+  "inspectedPaths": 10782,
+  "outerDirectories": [
+    "bin",
+    "tools"
+  ],
+  "archives": [
+    {
+      "path": "node_modules.asar",
+      "sha256": "db2ac57fa7a194864c7aead7698fb7d439857653fddbad0bf1a79768749aeea5"
+    }
+  ],
+  "product": {
+    "nameLong": "Mango IDE",
+    "enableTelemetry": false,
+    "hasDefaultChatAgent": false
+  },
+  "manifests": [
+    {
+      "path": "extensions/bat/package.json",
+      "name": "bat",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/clojure/package.json",
+      "name": "clojure",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/coffeescript/package.json",
+      "name": "coffeescript",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/configuration-editing/package.json",
+      "name": "configuration-editing",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/cpp/package.json",
+      "name": "cpp",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/csharp/package.json",
+      "name": "csharp",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/css-language-features/package.json",
+      "name": "css-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/css-language-features/server/package.json",
+      "name": "vscode-css-languageserver",
+      "version": "10.0.0"
+    },
+    {
+      "path": "extensions/css/package.json",
+      "name": "css",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/dart/package.json",
+      "name": "dart",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/debug-auto-launch/package.json",
+      "name": "debug-auto-launch",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/debug-server-ready/package.json",
+      "name": "debug-server-ready",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/diff/package.json",
+      "name": "diff",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/docker/package.json",
+      "name": "docker",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/dotenv/package.json",
+      "name": "dotenv",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/emmet/package.json",
+      "name": "emmet",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/extension-editing/package.json",
+      "name": "extension-editing",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/fsharp/package.json",
+      "name": "fsharp",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/git-base/package.json",
+      "name": "git-base",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/git/node_modules/@vscode/fs-copyfile/package.json",
+      "name": "@vscode/fs-copyfile",
+      "version": "2.0.0"
+    },
+    {
+      "path": "extensions/git/package.json",
+      "name": "git",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/github-authentication/package.json",
+      "name": "github-authentication",
+      "version": "0.0.2",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/github/package.json",
+      "name": "github",
+      "version": "0.0.1",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/go/package.json",
+      "name": "go",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/groovy/package.json",
+      "name": "groovy",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/grunt/package.json",
+      "name": "grunt",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/gulp/package.json",
+      "name": "gulp",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/handlebars/package.json",
+      "name": "handlebars",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/hlsl/package.json",
+      "name": "hlsl",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/html-language-features/package.json",
+      "name": "html-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/html-language-features/server/package.json",
+      "name": "vscode-html-languageserver",
+      "version": "10.0.0"
+    },
+    {
+      "path": "extensions/html/package.json",
+      "name": "html",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/ini/package.json",
+      "name": "ini",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/ipynb/package.json",
+      "name": "ipynb",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/jake/package.json",
+      "name": "jake",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/java/package.json",
+      "name": "java",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/javascript/package.json",
+      "name": "javascript",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/json-language-features/package.json",
+      "name": "json-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/json-language-features/server/package.json",
+      "name": "vscode-json-languageserver",
+      "version": "1.3.4"
+    },
+    {
+      "path": "extensions/json/package.json",
+      "name": "json",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/julia/package.json",
+      "name": "julia",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/latex/package.json",
+      "name": "latex",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/less/package.json",
+      "name": "less",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/log/package.json",
+      "name": "log",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/lua/package.json",
+      "name": "lua",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/make/package.json",
+      "name": "make",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/mango/core/package.json",
+      "name": "@mango/agent-core",
+      "version": "0.1.0"
+    },
+    {
+      "path": "extensions/mango/package.json",
+      "name": "mango-assistant",
+      "version": "0.1.0",
+      "publisher": "mango"
+    },
+    {
+      "path": "extensions/markdown-basics/package.json",
+      "name": "markdown",
+      "version": "30.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/markdown-language-features/package.json",
+      "name": "markdown-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/markdown-math/package.json",
+      "name": "markdown-math",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/merge-conflict/package.json",
+      "name": "merge-conflict",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/mermaid-markdown-features/package.json",
+      "name": "mermaid-markdown-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/microsoft-authentication/package.json",
+      "name": "microsoft-authentication",
+      "version": "0.0.1",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/node_modules/typescript/package.json",
+      "name": "typescript",
+      "version": "6.0.3"
+    },
+    {
+      "path": "extensions/notebook-renderers/package.json",
+      "name": "builtin-notebook-renderers",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/npm/package.json",
+      "name": "npm",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/objective-c/package.json",
+      "name": "objective-c",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/perl/package.json",
+      "name": "perl",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/php-language-features/package.json",
+      "name": "php-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/php/package.json",
+      "name": "php",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/powershell/package.json",
+      "name": "powershell",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/prompt-basics/package.json",
+      "name": "prompt",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/pug/package.json",
+      "name": "pug",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/python/package.json",
+      "name": "python",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/r/package.json",
+      "name": "r",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/razor/package.json",
+      "name": "razor",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/references-view/package.json",
+      "name": "references-view",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/restructuredtext/package.json",
+      "name": "restructuredtext",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/ruby/package.json",
+      "name": "ruby",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/rust/package.json",
+      "name": "rust",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/scss/package.json",
+      "name": "scss",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/search-result/package.json",
+      "name": "search-result",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/shaderlab/package.json",
+      "name": "shaderlab",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/shellscript/package.json",
+      "name": "shellscript",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/simple-browser/package.json",
+      "name": "simple-browser",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/sql/package.json",
+      "name": "sql",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/swift/package.json",
+      "name": "swift",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/terminal-suggest/package.json",
+      "name": "terminal-suggest",
+      "version": "1.0.1",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-abyss/package.json",
+      "name": "theme-abyss",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-defaults/package.json",
+      "name": "theme-defaults",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-kimbie-dark/package.json",
+      "name": "theme-kimbie-dark",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-modern-icons/package.json",
+      "name": "vscode-modern-icons",
+      "version": "1.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-monokai-dimmed/package.json",
+      "name": "theme-monokai-dimmed",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-monokai/package.json",
+      "name": "theme-monokai",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-quietlight/package.json",
+      "name": "theme-quietlight",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-red/package.json",
+      "name": "theme-red",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-seti/package.json",
+      "name": "vscode-theme-seti",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-solarized-dark/package.json",
+      "name": "theme-solarized-dark",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-solarized-light/package.json",
+      "name": "theme-solarized-light",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/theme-tomorrow-night-blue/package.json",
+      "name": "theme-tomorrow-night-blue",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/tunnel-forwarding/package.json",
+      "name": "tunnel-forwarding",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/typescript-basics/package.json",
+      "name": "typescript",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/typescript-language-features/package.json",
+      "name": "typescript-language-features",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/vb/package.json",
+      "name": "vb",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/xml/package.json",
+      "name": "xml",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "extensions/yaml/package.json",
+      "name": "yaml",
+      "version": "10.0.0",
+      "publisher": "vscode"
+    },
+    {
+      "path": "node_modules.asar!/@anthropic-ai/sdk/package.json",
+      "name": "@anthropic-ai/sdk",
+      "version": "0.82.0"
+    },
+    {
+      "path": "node_modules.asar!/@babel/runtime/package.json",
+      "name": "@babel/runtime",
+      "version": "7.29.2"
+    },
+    {
+      "path": "node_modules.asar!/@devcontainers/cli/package.json",
+      "name": "@devcontainers/cli",
+      "version": "0.88.0"
+    },
+    {
+      "path": "node_modules.asar!/@hpke/common/package.json",
+      "name": "@hpke/common",
+      "version": "1.10.1"
+    },
+    {
+      "path": "node_modules.asar!/@hpke/core/package.json",
+      "name": "@hpke/core",
+      "version": "1.9.0"
+    },
+    {
+      "path": "node_modules.asar!/@isaacs/fs-minipass/package.json",
+      "name": "@isaacs/fs-minipass",
+      "version": "4.0.1"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/1ds-core-js/package.json",
+      "name": "@microsoft/1ds-core-js",
+      "version": "3.2.13"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/1ds-post-js/package.json",
+      "name": "@microsoft/1ds-post-js",
+      "version": "3.2.13"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/applicationinsights-core-js/package.json",
+      "name": "@microsoft/applicationinsights-core-js",
+      "version": "2.8.15"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/applicationinsights-shims/package.json",
+      "name": "@microsoft/applicationinsights-shims",
+      "version": "2.0.2"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/copilot-sdk-win32-x64/package.json",
+      "name": "@microsoft/copilot-sdk-win32-x64",
+      "version": "2.0.2-unstable.45286541461.g05667ac"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/copilot-sdk/node_modules/vscode-jsonrpc/package.json",
+      "name": "vscode-jsonrpc",
+      "version": "10.0.0"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/copilot-sdk/node_modules/zod/package.json",
+      "name": "zod",
+      "version": "4.6.7"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/copilot-sdk/package.json",
+      "name": "@microsoft/copilot-sdk",
+      "version": "2.0.2-unstable.45286541461.g05667ac"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-connections/package.json",
+      "name": "@microsoft/dev-tunnels-connections",
+      "version": "1.3.61"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-contracts/package.json",
+      "name": "@microsoft/dev-tunnels-contracts",
+      "version": "1.3.61"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-management/package.json",
+      "name": "@microsoft/dev-tunnels-management",
+      "version": "1.3.61"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-ssh-tcp/package.json",
+      "name": "@microsoft/dev-tunnels-ssh-tcp",
+      "version": "3.12.22"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dev-tunnels-ssh/package.json",
+      "name": "@microsoft/dev-tunnels-ssh",
+      "version": "3.12.22"
+    },
+    {
+      "path": "node_modules.asar!/@microsoft/dynamicproto-js/package.json",
+      "name": "@microsoft/dynamicproto-js",
+      "version": "1.1.9"
+    },
+    {
+      "path": "node_modules.asar!/@parcel/watcher/package.json",
+      "name": "@parcel/watcher",
+      "version": "2.5.6"
+    },
+    {
+      "path": "node_modules.asar!/@pondwader/socks5-server/package.json",
+      "name": "@pondwader/socks5-server",
+      "version": "1.0.10"
+    },
+    {
+      "path": "node_modules.asar!/@tootallnate/once/package.json",
+      "name": "@tootallnate/once",
+      "version": "3.0.1"
+    },
+    {
+      "path": "node_modules.asar!/@types/semver/package.json",
+      "name": "@types/semver",
+      "version": "7.5.8"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/codicons/package.json",
+      "name": "@vscode/codicons",
+      "version": "0.0.46-51"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/copilot-api/package.json",
+      "name": "@vscode/copilot-api",
+      "version": "0.5.2"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/copilot-api/scripts/package.json",
+      "name": "vscode-capi-scripts",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/deviceid/node_modules/uuid/package.json",
+      "name": "uuid",
+      "version": "14.0.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/deviceid/package.json",
+      "name": "@vscode/deviceid",
+      "version": "0.1.5"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/diff/package.json",
+      "name": "@vscode/diff",
+      "version": "0.0.2-154"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/fs-copyfile/package.json",
+      "name": "@vscode/fs-copyfile",
+      "version": "2.0.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/iconv-lite-umd/package.json",
+      "name": "@vscode/iconv-lite-umd",
+      "version": "0.7.1"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/native-watchdog/package.json",
+      "name": "@vscode/native-watchdog",
+      "version": "1.4.6"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/os-proxy-resolver-win32-x64-msvc/package.json",
+      "name": "@vscode/os-proxy-resolver-win32-x64-msvc",
+      "version": "0.4.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/os-proxy-resolver/package.json",
+      "name": "@vscode/os-proxy-resolver",
+      "version": "0.4.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/policy-watcher/package.json",
+      "name": "@vscode/policy-watcher",
+      "version": "1.7.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/proxy-agent/package.json",
+      "name": "@vscode/proxy-agent",
+      "version": "0.46.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/ripgrep-universal/package.json",
+      "name": "@vscode/ripgrep-universal",
+      "version": "1.18.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/sandbox-runtime/node_modules/commander/package.json",
+      "name": "commander",
+      "version": "12.1.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/sandbox-runtime/node_modules/zod/package.json",
+      "name": "zod",
+      "version": "3.25.76"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/sandbox-runtime/package.json",
+      "name": "@vscode/sandbox-runtime",
+      "version": "0.0.1"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/spdlog/node_modules/mkdirp/package.json",
+      "name": "mkdirp",
+      "version": "1.0.4"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/spdlog/package.json",
+      "name": "@vscode/spdlog",
+      "version": "0.15.8"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/sqlite3/package.json",
+      "name": "@vscode/sqlite3",
+      "version": "5.1.12-vscode"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/sudo-prompt/package.json",
+      "name": "@vscode/sudo-prompt",
+      "version": "9.3.2"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/tree-sitter-wasm/package.json",
+      "name": "@vscode/tree-sitter-wasm",
+      "version": "0.3.1"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/vscode-languagedetection/package.json",
+      "name": "@vscode/vscode-languagedetection",
+      "version": "1.0.23"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/windows-ca-certs/package.json",
+      "name": "@vscode/windows-ca-certs",
+      "version": "0.3.4"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/windows-mutex/package.json",
+      "name": "@vscode/windows-mutex",
+      "version": "0.5.3"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/windows-process-tree/package.json",
+      "name": "@vscode/windows-process-tree",
+      "version": "0.8.0"
+    },
+    {
+      "path": "node_modules.asar!/@vscode/windows-registry/package.json",
+      "name": "@vscode/windows-registry",
+      "version": "1.3.0"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-clipboard/package.json",
+      "name": "@xterm/addon-clipboard",
+      "version": "0.3.0-beta.335"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-image/package.json",
+      "name": "@xterm/addon-image",
+      "version": "0.10.0-beta.332"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-ligatures/node_modules/lru-cache/package.json",
+      "name": "lru-cache",
+      "version": "11.5.1"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-ligatures/package.json",
+      "name": "@xterm/addon-ligatures",
+      "version": "0.11.0-beta.331"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-progress/package.json",
+      "name": "@xterm/addon-progress",
+      "version": "0.3.0-beta.331"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-search/package.json",
+      "name": "@xterm/addon-search",
+      "version": "0.17.0-beta.331"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-serialize/package.json",
+      "name": "@xterm/addon-serialize",
+      "version": "0.15.0-beta.331"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-unicode11/package.json",
+      "name": "@xterm/addon-unicode11",
+      "version": "0.10.0-beta.331"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/addon-webgl/package.json",
+      "name": "@xterm/addon-webgl",
+      "version": "0.20.0-beta.330"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/headless/package.json",
+      "name": "@xterm/headless",
+      "version": "6.1.0-beta.335"
+    },
+    {
+      "path": "node_modules.asar!/@xterm/xterm/package.json",
+      "name": "@xterm/xterm",
+      "version": "6.1.0-beta.337"
+    },
+    {
+      "path": "node_modules.asar!/adm-zip/package.json",
+      "name": "adm-zip",
+      "version": "0.6.1"
+    },
+    {
+      "path": "node_modules.asar!/agent-base/package.json",
+      "name": "agent-base",
+      "version": "7.1.4"
+    },
+    {
+      "path": "node_modules.asar!/asn1/package.json",
+      "name": "asn1",
+      "version": "0.2.6"
+    },
+    {
+      "path": "node_modules.asar!/asynckit/package.json",
+      "name": "asynckit",
+      "version": "0.4.0"
+    },
+    {
+      "path": "node_modules.asar!/await-semaphore/package.json",
+      "name": "await-semaphore",
+      "version": "0.1.3"
+    },
+    {
+      "path": "node_modules.asar!/axios/node_modules/agent-base/package.json",
+      "name": "agent-base",
+      "version": "6.0.2"
+    },
+    {
+      "path": "node_modules.asar!/axios/node_modules/https-proxy-agent/package.json",
+      "name": "https-proxy-agent",
+      "version": "5.0.1"
+    },
+    {
+      "path": "node_modules.asar!/axios/package.json",
+      "name": "axios",
+      "version": "1.20.0"
+    },
+    {
+      "path": "node_modules.asar!/base64-js/package.json",
+      "name": "base64-js",
+      "version": "1.5.1"
+    },
+    {
+      "path": "node_modules.asar!/bcrypt-pbkdf/package.json",
+      "name": "bcrypt-pbkdf",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/bindings/package.json",
+      "name": "bindings",
+      "version": "1.5.0"
+    },
+    {
+      "path": "node_modules.asar!/bn.js/package.json",
+      "name": "bn.js",
+      "version": "4.12.3"
+    },
+    {
+      "path": "node_modules.asar!/brorand/package.json",
+      "name": "brorand",
+      "version": "1.1.0"
+    },
+    {
+      "path": "node_modules.asar!/buffer-crc32/package.json",
+      "name": "buffer-crc32",
+      "version": "0.2.13"
+    },
+    {
+      "path": "node_modules.asar!/buffer/package.json",
+      "name": "buffer",
+      "version": "5.7.1"
+    },
+    {
+      "path": "node_modules.asar!/bufferutil/package.json",
+      "name": "bufferutil",
+      "version": "4.1.0"
+    },
+    {
+      "path": "node_modules.asar!/buildcheck/package.json",
+      "name": "buildcheck",
+      "version": "0.0.7"
+    },
+    {
+      "path": "node_modules.asar!/bundle-name/package.json",
+      "name": "bundle-name",
+      "version": "4.1.0"
+    },
+    {
+      "path": "node_modules.asar!/call-bind-apply-helpers/package.json",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/chownr/package.json",
+      "name": "chownr",
+      "version": "3.0.0"
+    },
+    {
+      "path": "node_modules.asar!/chrome-remote-interface/node_modules/commander/package.json",
+      "name": "commander",
+      "version": "2.11.0"
+    },
+    {
+      "path": "node_modules.asar!/chrome-remote-interface/node_modules/ws/package.json",
+      "name": "ws",
+      "version": "7.5.11"
+    },
+    {
+      "path": "node_modules.asar!/chrome-remote-interface/package.json",
+      "name": "chrome-remote-interface",
+      "version": "0.33.0"
+    },
+    {
+      "path": "node_modules.asar!/combined-stream/package.json",
+      "name": "combined-stream",
+      "version": "1.0.8"
+    },
+    {
+      "path": "node_modules.asar!/d/node_modules/type/package.json",
+      "name": "type",
+      "version": "1.2.0"
+    },
+    {
+      "path": "node_modules.asar!/d/package.json",
+      "name": "d",
+      "version": "1.0.1"
+    },
+    {
+      "path": "node_modules.asar!/debug/package.json",
+      "name": "debug",
+      "version": "4.4.3"
+    },
+    {
+      "path": "node_modules.asar!/deep-extend/package.json",
+      "name": "deep-extend",
+      "version": "0.6.0"
+    },
+    {
+      "path": "node_modules.asar!/default-browser-id/package.json",
+      "name": "default-browser-id",
+      "version": "5.0.0"
+    },
+    {
+      "path": "node_modules.asar!/default-browser/package.json",
+      "name": "default-browser",
+      "version": "5.2.1"
+    },
+    {
+      "path": "node_modules.asar!/define-lazy-prop/package.json",
+      "name": "define-lazy-prop",
+      "version": "3.0.0"
+    },
+    {
+      "path": "node_modules.asar!/delayed-stream/package.json",
+      "name": "delayed-stream",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/detect-libc/package.json",
+      "name": "detect-libc",
+      "version": "2.1.2"
+    },
+    {
+      "path": "node_modules.asar!/diffie-hellman/package.json",
+      "name": "diffie-hellman",
+      "version": "5.0.3"
+    },
+    {
+      "path": "node_modules.asar!/dunder-proto/package.json",
+      "name": "dunder-proto",
+      "version": "1.0.1"
+    },
+    {
+      "path": "node_modules.asar!/end-of-stream/package.json",
+      "name": "end-of-stream",
+      "version": "1.4.4"
+    },
+    {
+      "path": "node_modules.asar!/es-define-property/package.json",
+      "name": "es-define-property",
+      "version": "1.0.1"
+    },
+    {
+      "path": "node_modules.asar!/es-errors/package.json",
+      "name": "es-errors",
+      "version": "1.3.0"
+    },
+    {
+      "path": "node_modules.asar!/es-object-atoms/package.json",
+      "name": "es-object-atoms",
+      "version": "1.1.1"
+    },
+    {
+      "path": "node_modules.asar!/es-set-tostringtag/package.json",
+      "name": "es-set-tostringtag",
+      "version": "2.1.0"
+    },
+    {
+      "path": "node_modules.asar!/es6-iterator/package.json",
+      "name": "es6-iterator",
+      "version": "2.0.3"
+    },
+    {
+      "path": "node_modules.asar!/es6-symbol/package.json",
+      "name": "es6-symbol",
+      "version": "3.1.3"
+    },
+    {
+      "path": "node_modules.asar!/esniff/package.json",
+      "name": "esniff",
+      "version": "2.0.1"
+    },
+    {
+      "path": "node_modules.asar!/event-emitter/package.json",
+      "name": "event-emitter",
+      "version": "0.3.5"
+    },
+    {
+      "path": "node_modules.asar!/expand-template/package.json",
+      "name": "expand-template",
+      "version": "2.0.3"
+    },
+    {
+      "path": "node_modules.asar!/ext/package.json",
+      "name": "ext",
+      "version": "1.4.0"
+    },
+    {
+      "path": "node_modules.asar!/file-uri-to-path/package.json",
+      "name": "file-uri-to-path",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/follow-redirects/package.json",
+      "name": "follow-redirects",
+      "version": "1.16.1"
+    },
+    {
+      "path": "node_modules.asar!/form-data/node_modules/mime-types/package.json",
+      "name": "mime-types",
+      "version": "2.1.35"
+    },
+    {
+      "path": "node_modules.asar!/form-data/package.json",
+      "name": "form-data",
+      "version": "4.0.6"
+    },
+    {
+      "path": "node_modules.asar!/foundry-local-sdk/package.json",
+      "name": "foundry-local-sdk",
+      "version": "2.2.1"
+    },
+    {
+      "path": "node_modules.asar!/fs-constants/package.json",
+      "name": "fs-constants",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/fs-extra/package.json",
+      "name": "fs-extra",
+      "version": "11.2.0"
+    },
+    {
+      "path": "node_modules.asar!/function-bind/package.json",
+      "name": "function-bind",
+      "version": "1.1.2"
+    },
+    {
+      "path": "node_modules.asar!/get-intrinsic/package.json",
+      "name": "get-intrinsic",
+      "version": "1.3.0"
+    },
+    {
+      "path": "node_modules.asar!/get-proto/package.json",
+      "name": "get-proto",
+      "version": "1.0.1"
+    },
+    {
+      "path": "node_modules.asar!/github-from-package/package.json",
+      "name": "github-from-package",
+      "version": "0.0.0"
+    },
+    {
+      "path": "node_modules.asar!/gopd/package.json",
+      "name": "gopd",
+      "version": "1.2.0"
+    },
+    {
+      "path": "node_modules.asar!/graceful-fs/package.json",
+      "name": "graceful-fs",
+      "version": "4.2.11"
+    },
+    {
+      "path": "node_modules.asar!/has-symbols/package.json",
+      "name": "has-symbols",
+      "version": "1.1.0"
+    },
+    {
+      "path": "node_modules.asar!/has-tostringtag/package.json",
+      "name": "has-tostringtag",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/hasown/package.json",
+      "name": "hasown",
+      "version": "2.0.4"
+    },
+    {
+      "path": "node_modules.asar!/http-proxy-agent/package.json",
+      "name": "http-proxy-agent",
+      "version": "7.0.2"
+    },
+    {
+      "path": "node_modules.asar!/https-proxy-agent/package.json",
+      "name": "https-proxy-agent",
+      "version": "7.0.6"
+    },
+    {
+      "path": "node_modules.asar!/ieee754/package.json",
+      "name": "ieee754",
+      "version": "1.2.1"
+    },
+    {
+      "path": "node_modules.asar!/inherits/package.json",
+      "name": "inherits",
+      "version": "2.0.4"
+    },
+    {
+      "path": "node_modules.asar!/ini/package.json",
+      "name": "ini",
+      "version": "1.3.8"
+    },
+    {
+      "path": "node_modules.asar!/ip-address/package.json",
+      "name": "ip-address",
+      "version": "10.7.2"
+    },
+    {
+      "path": "node_modules.asar!/is-extglob/package.json",
+      "name": "is-extglob",
+      "version": "2.1.1"
+    },
+    {
+      "path": "node_modules.asar!/is-glob/package.json",
+      "name": "is-glob",
+      "version": "4.0.3"
+    },
+    {
+      "path": "node_modules.asar!/is-inside-container/node_modules/is-docker/package.json",
+      "name": "is-docker",
+      "version": "3.0.0"
+    },
+    {
+      "path": "node_modules.asar!/is-inside-container/package.json",
+      "name": "is-inside-container",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/is-typedarray/package.json",
+      "name": "is-typedarray",
+      "version": "1.0.0"
+    },
+    {
+      "path": "node_modules.asar!/jschardet/package.json",
+      "name": "jschardet",
+      "version": "3.1.4"
+    },
+    {
+      "path": "node_modules.asar!/json-schema-to-ts/package.json",
+      "name": "json-schema-to-ts",
+      "version": "3.1.1"
+    },
+    {
+      "path": "node_modules.asar!/jsonfile/package.json",
+      "name": "jsonfile",
+      "version": "6.1.0"
+    },
+    {
+      "path": "node_modules.asar!/katex/node_modules/commander/package.json",
+      "name": "commander",
+      "version": "8.3.0"
+    },
+    {
+      "path": "node_modules.asar!/katex/package.json",
+      "name": "katex",
+      "version": "0.16.22"
+    },
+    {
+      "path": "node_modules.asar!/kerberos/package.json",
+      "name": "kerberos",
+      "version": "2.1.1"
+    },
+    {
+      "path": "node_modules.asar!/libsodium-wrappers/package.json",
+      "name": "libsodium-wrappers",
+      "version": "0.8.4"
+    },
+    {
+      "path": "node_modules.asar!/libsodium/package.json",
+      "name": "libsodium",
+      "version": "0.8.4"
+    },
+    {
+      "path": "node_modules.asar!/lossless-json/package.json",
+      "name": "lossless-json",
+      "version": "4.3.3"
+    },
+    {
+      "path": "node_modules.asar!/math-intrinsics/package.json",
+      "name": "math-intrinsics",
+      "version": "1.1.0"
+    },
+    {
+      "path": "node_modules.asar!/miller-rabin/package.json",
+      "name": "miller-rabin",
+      "version": "4.0.1"
+    },
+    {
+      "path": "node_modules.asar!/mime-db/package.json",
+      "name": "mime-db",
+      "version": "1.52.0"
+    },
+    {
+      "path": "node_modules.asar!/minimist/package.json",
+      "name": "minimist",
+      "version": "1.2.8"
+    },
+    {
+      "path": "node_modules.asar!/minipass/package.json",
+      "name": "minipass",
+      "version": "7.1.3"
+    },
+    {
+      "path": "node_modules.asar!/minizlib/package.json",
+      "name": "minizlib",
+      "version": "3.1.0"
+    },
+    {
+      "path": "node_modules.asar!/mkdirp-classic/package.json",
+      "name": "mkdirp-classic",
+      "version": "0.5.3"
+    },
+    {
+      "path": "node_modules.asar!/ms/package.json",
+      "name": "ms",
+      "version": "2.1.3"
+    },
+    {
+      "path": "node_modules.asar!/napi-build-utils/package.json",
+      "name": "napi-build-utils",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/native-is-elevated/package.json",
+      "name": "native-is-elevated",
+      "version": "0.9.0"
+    },
+    {
+      "path": "node_modules.asar!/native-keymap/package.json",
+      "name": "native-keymap",
+      "version": "3.3.9"
+    },
+    {
+      "path": "node_modules.asar!/next-tick/package.json",
+      "name": "next-tick",
+      "version": "1.1.0"
+    },
+    {
+      "path": "node_modules.asar!/node-abi/package.json",
+      "name": "node-abi",
+      "version": "3.8.0"
+    },
+    {
+      "path": "node_modules.asar!/node-gyp-build/package.json",
+      "name": "node-gyp-build",
+      "version": "4.8.1"
+    },
+    {
+      "path": "node_modules.asar!/node-pty/package.json",
+      "name": "node-pty",
+      "version": "1.2.0-beta.18"
+    },
+    {
+      "path": "node_modules.asar!/once/package.json",
+      "name": "once",
+      "version": "1.4.0"
+    },
+    {
+      "path": "node_modules.asar!/open/node_modules/is-wsl/package.json",
+      "name": "is-wsl",
+      "version": "3.1.0"
+    },
+    {
+      "path": "node_modules.asar!/open/package.json",
+      "name": "open",
+      "version": "10.1.2"
+    },
+    {
+      "path": "node_modules.asar!/opentype.js/package.json",
+      "name": "opentype.js",
+      "version": "2.0.0"
+    },
+    {
+      "path": "node_modules.asar!/pend/package.json",
+      "name": "pend",
+      "version": "1.2.0"
+    },
+    {
+      "path": "node_modules.asar!/picomatch/package.json",
+      "name": "picomatch",
+      "version": "4.0.5"
+    },
+    {
+      "path": "node_modules.asar!/playwright-core/package.json",
+      "name": "playwright-core",
+      "version": "1.61.0-alpha-2026-06-04"
+    },
+    {
+      "path": "node_modules.asar!/proxy-from-env/package.json",
+      "name": "proxy-from-env",
+      "version": "2.1.0"
+    },
+    {
+      "path": "node_modules.asar!/pump/package.json",
+      "name": "pump",
+      "version": "3.0.4"
+    },
+    {
+      "path": "node_modules.asar!/randombytes/package.json",
+      "name": "randombytes",
+      "version": "2.1.0"
+    },
+    {
+      "path": "node_modules.asar!/rc/node_modules/strip-json-comments/package.json",
+      "name": "strip-json-comments",
+      "version": "2.0.1"
+    },
+    {
+      "path": "node_modules.asar!/rc/package.json",
+      "name": "rc",
+      "version": "1.2.8"
+    },
+    {
+      "path": "node_modules.asar!/readable-stream/package.json",
+      "name": "readable-stream",
+      "version": "3.6.0"
+    },
+    {
+      "path": "node_modules.asar!/run-applescript/package.json",
+      "name": "run-applescript",
+      "version": "7.0.0"
+    },
+    {
+      "path": "node_modules.asar!/safe-buffer/package.json",
+      "name": "safe-buffer",
+      "version": "5.1.2"
+    },
+    {
+      "path": "node_modules.asar!/safer-buffer/package.json",
+      "name": "safer-buffer",
+      "version": "2.1.2"
+    },
+    {
+      "path": "node_modules.asar!/semver/package.json",
+      "name": "semver",
+      "version": "7.8.5"
+    },
+    {
+      "path": "node_modules.asar!/shell-quote/package.json",
+      "name": "shell-quote",
+      "version": "1.12.0"
+    },
+    {
+      "path": "node_modules.asar!/simple-concat/package.json",
+      "name": "simple-concat",
+      "version": "1.0.1"
+    },
+    {
+      "path": "node_modules.asar!/simple-get/node_modules/decompress-response/package.json",
+      "name": "decompress-response",
+      "version": "6.0.0"
+    },
+    {
+      "path": "node_modules.asar!/simple-get/node_modules/mimic-response/package.json",
+      "name": "mimic-response",
+      "version": "3.1.0"
+    },
+    {
+      "path": "node_modules.asar!/simple-get/package.json",
+      "name": "simple-get",
+      "version": "4.0.1"
+    },
+    {
+      "path": "node_modules.asar!/smart-buffer/package.json",
+      "name": "smart-buffer",
+      "version": "4.2.0"
+    },
+    {
+      "path": "node_modules.asar!/socks-proxy-agent/package.json",
+      "name": "socks-proxy-agent",
+      "version": "8.0.5"
+    },
+    {
+      "path": "node_modules.asar!/socks/package.json",
+      "name": "socks",
+      "version": "2.8.8"
+    },
+    {
+      "path": "node_modules.asar!/ssh2/package.json",
+      "name": "ssh2",
+      "version": "1.17.0"
+    },
+    {
+      "path": "node_modules.asar!/string_decoder/package.json",
+      "name": "string_decoder",
+      "version": "1.1.1"
+    },
+    {
+      "path": "node_modules.asar!/tar/node_modules/yallist/package.json",
+      "name": "yallist",
+      "version": "5.0.0"
+    },
+    {
+      "path": "node_modules.asar!/tar/package.json",
+      "name": "tar",
+      "version": "7.5.22"
+    },
+    {
+      "path": "node_modules.asar!/tas-client/package.json",
+      "name": "tas-client",
+      "version": "0.4.6"
+    },
+    {
+      "path": "node_modules.asar!/ts-algebra/package.json",
+      "name": "ts-algebra",
+      "version": "2.0.0"
+    },
+    {
+      "path": "node_modules.asar!/tslib/package.json",
+      "name": "tslib",
+      "version": "2.8.1"
+    },
+    {
+      "path": "node_modules.asar!/tunnel-agent/package.json",
+      "name": "tunnel-agent",
+      "version": "0.6.0"
+    },
+    {
+      "path": "node_modules.asar!/tweetnacl/package.json",
+      "name": "tweetnacl",
+      "version": "0.14.5"
+    },
+    {
+      "path": "node_modules.asar!/type/package.json",
+      "name": "type",
+      "version": "2.7.2"
+    },
+    {
+      "path": "node_modules.asar!/typedarray-to-buffer/package.json",
+      "name": "typedarray-to-buffer",
+      "version": "3.1.5"
+    },
+    {
+      "path": "node_modules.asar!/undici/package.json",
+      "name": "undici",
+      "version": "7.29.1"
+    },
+    {
+      "path": "node_modules.asar!/universalify/package.json",
+      "name": "universalify",
+      "version": "2.0.1"
+    },
+    {
+      "path": "node_modules.asar!/utf-8-validate/package.json",
+      "name": "utf-8-validate",
+      "version": "5.0.10"
+    },
+    {
+      "path": "node_modules.asar!/util-deprecate/package.json",
+      "name": "util-deprecate",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/uuid/package.json",
+      "name": "uuid",
+      "version": "3.4.0"
+    },
+    {
+      "path": "node_modules.asar!/vscode-jsonrpc/package.json",
+      "name": "vscode-jsonrpc",
+      "version": "4.0.0"
+    },
+    {
+      "path": "node_modules.asar!/vscode-oniguruma/package.json",
+      "name": "vscode-oniguruma",
+      "version": "1.7.0"
+    },
+    {
+      "path": "node_modules.asar!/vscode-regexpp/package.json",
+      "name": "vscode-regexpp",
+      "version": "3.1.0"
+    },
+    {
+      "path": "node_modules.asar!/vscode-textmate/package.json",
+      "name": "vscode-textmate",
+      "version": "9.3.2"
+    },
+    {
+      "path": "node_modules.asar!/websocket/node_modules/debug/package.json",
+      "name": "debug",
+      "version": "2.6.9"
+    },
+    {
+      "path": "node_modules.asar!/websocket/node_modules/ms/package.json",
+      "name": "ms",
+      "version": "2.0.0"
+    },
+    {
+      "path": "node_modules.asar!/websocket/package.json",
+      "name": "websocket",
+      "version": "1.0.35"
+    },
+    {
+      "path": "node_modules.asar!/windows-foreground-love/package.json",
+      "name": "windows-foreground-love",
+      "version": "0.6.1"
+    },
+    {
+      "path": "node_modules.asar!/wrappy/package.json",
+      "name": "wrappy",
+      "version": "1.0.2"
+    },
+    {
+      "path": "node_modules.asar!/ws/package.json",
+      "name": "ws",
+      "version": "8.21.0"
+    },
+    {
+      "path": "node_modules.asar!/yaeti/package.json",
+      "name": "yaeti",
+      "version": "0.0.6"
+    },
+    {
+      "path": "node_modules.asar!/yauzl/package.json",
+      "name": "yauzl",
+      "version": "3.3.1"
+    },
+    {
+      "path": "node_modules.asar!/yazl/package.json",
+      "name": "yazl",
+      "version": "2.4.3"
+    },
+    {
+      "path": "node_modules.asar!/zod/package.json",
+      "name": "zod",
+      "version": "4.4.3"
+    },
+    {
+      "path": "node_modules.asar.unpacked/@devcontainers/cli/package.json",
+      "name": "@devcontainers/cli",
+      "version": "0.88.0"
+    },
+    {
+      "path": "node_modules.asar.unpacked/@microsoft/copilot-sdk-win32-x64/package.json",
+      "name": "@microsoft/copilot-sdk-win32-x64",
+      "version": "2.0.2-unstable.45286541461.g05667ac"
+    },
+    {
+      "path": "node_modules.asar.unpacked/node-pty/package.json",
+      "name": "node-pty",
+      "version": "1.2.0-beta.18"
+    },
+    {
+      "path": "node_modules/@pondwader/socks5-server/package.json",
+      "name": "@pondwader/socks5-server",
+      "version": "1.0.10"
+    },
+    {
+      "path": "node_modules/@vscode/sandbox-runtime/node_modules/commander/package.json",
+      "name": "commander",
+      "version": "12.1.0"
+    },
+    {
+      "path": "node_modules/@vscode/sandbox-runtime/node_modules/zod/package.json",
+      "name": "zod",
+      "version": "3.25.76"
+    },
+    {
+      "path": "node_modules/@vscode/sandbox-runtime/package.json",
+      "name": "@vscode/sandbox-runtime",
+      "version": "0.0.1"
+    },
+    {
+      "path": "node_modules/shell-quote/package.json",
+      "name": "shell-quote",
+      "version": "1.12.0"
+    },
+    {
+      "path": "node_modules/zod/package.json",
+      "name": "zod",
+      "version": "4.4.3"
+    },
+    {
+      "path": "package.json",
+      "name": "Mango IDE",
+      "version": "1.148.0-dev"
+    }
+  ],
+  "audit": {
+    "path": "C:\\dev\\mango-ide\\.runtime\\audit-20261202-upstream.json",
+    "sha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45",
+    "workspaceMetadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 9,
+        "moderate": 25,
+        "high": 33,
+        "critical": 2
+      },
+      "dependencies": 885,
+      "devDependencies": 0,
+      "optionalDependencies": 77,
+      "totalDependencies": 962
+    },
+    "scope": "Upstream workspace production audit includes excluded extensions and test workspaces. Exact manifest name/version presence does not establish exploitability; bundled candidates need source-map/code-path analysis.",
+    "highCritical": [
+      {
+        "id": 1239766,
+        "module": "image-size",
+        "severity": "high",
+        "title": "image-size: ICNS parser allows denial of service through an infinite loop",
+        "url": "https://github.com/advisories/GHSA-w3rx-r6r6-pgpr",
+        "versions": [
+          "1.0.2"
+        ],
+        "patchedVersions": ">=2.0.3",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [
+          "emmet"
+        ],
+        "excludedSourcePaths": [],
+        "assessment": "Candidate in a shipped extension bundle; inspect bundle before claiming installed finding"
+      },
+      {
+        "id": 1241210,
+        "module": "proxy-addr",
+        "severity": "critical",
+        "title": "proxy-addr vulnerable to IP spoofing via IPv4-mapped IPv6 trust subnet",
+        "url": "https://github.com/advisories/GHSA-jqcg-44mw-7w3h",
+        "versions": [
+          "2.0.7"
+        ],
+        "patchedVersions": ">=2.0.8",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk>express>proxy-addr",
+          "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>proxy-addr",
+          "extensions__copilot>express>proxy-addr"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1242628,
+        "module": "@modelcontextprotocol/sdk",
+        "severity": "high",
+        "title": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+        "url": "https://github.com/advisories/GHSA-22jm-h49p-29qw",
+        "versions": [
+          "1.30.0"
+        ],
+        "patchedVersions": ">=1.32.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1242649,
+        "module": "@modelcontextprotocol/sdk",
+        "severity": "high",
+        "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+        "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453",
+        "versions": [
+          "1.30.0"
+        ],
+        "patchedVersions": ">=1.32.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1242672,
+        "module": "markdown-it",
+        "severity": "high",
+        "title": "markdown-it: Quadratic-time rendering of a single multi-line link reference definition with default options (regression since 14.0)",
+        "url": "https://github.com/advisories/GHSA-gfr2-rv44-r23c",
+        "versions": [
+          "14.3.2"
+        ],
+        "patchedVersions": ">=14.3.3",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [
+          "markdown-language-features"
+        ],
+        "excludedSourcePaths": [
+          "extensions__copilot>markdown-it"
+        ],
+        "assessment": "Candidate in a shipped extension bundle; inspect bundle before claiming installed finding"
+      },
+      {
+        "id": 1243066,
+        "module": "zod",
+        "severity": "high",
+        "title": "Zod can exhaust memory while validating oversized constrained collections",
+        "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5",
+        "versions": [
+          "3.25.76",
+          "4.4.3"
+        ],
+        "patchedVersions": ">=4.6.6",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/@vscode/sandbox-runtime/node_modules/zod/package.json",
+            "name": "zod",
+            "version": "3.25.76"
+          },
+          {
+            "path": "node_modules.asar!/zod/package.json",
+            "name": "zod",
+            "version": "4.4.3"
+          },
+          {
+            "path": "node_modules/@vscode/sandbox-runtime/node_modules/zod/package.json",
+            "name": "zod",
+            "version": "3.25.76"
+          },
+          {
+            "path": "node_modules/zod/package.json",
+            "name": "zod",
+            "version": "4.4.3"
+          }
+        ],
+        "bundledExtensionCandidates": [
+          "mermaid-markdown-features",
+          "markdown-language-features"
+        ],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk>zod",
+          "extensions__copilot>@modelcontextprotocol/sdk>zod-to-json-schema>zod",
+          "extensions__copilot__chat-lib>openai>zod"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1243074,
+        "module": "body-parser",
+        "severity": "high",
+        "title": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+        "url": "https://github.com/advisories/GHSA-27r3-jxmh-p828",
+        "versions": [
+          "2.3.0"
+        ],
+        "patchedVersions": ">=2.4.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk>express>body-parser",
+          "extensions__copilot>@modelcontextprotocol/sdk>express-rate-limit>express>body-parser",
+          "extensions__copilot>express>body-parser"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1243111,
+        "module": "@azure/msal-node",
+        "severity": "high",
+        "title": "MSAL Node authorization code flow may disclose parameters to an attacker-controlled endpoint",
+        "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5",
+        "versions": [
+          "5.4.0"
+        ],
+        "patchedVersions": ">=7.1.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [
+          "microsoft-authentication"
+        ],
+        "excludedSourcePaths": [],
+        "assessment": "Candidate in a shipped extension bundle; inspect bundle before claiming installed finding"
+      },
+      {
+        "id": 1243113,
+        "module": "undici",
+        "severity": "high",
+        "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+        "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c",
+        "versions": [
+          "7.29.1"
+        ],
+        "patchedVersions": ">=7.30.1",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/undici/package.json",
+            "name": "undici",
+            "version": "7.29.1"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot__chat-lib>undici",
+          "extensions__copilot>undici"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1243473,
+        "module": "undici",
+        "severity": "high",
+        "title": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+        "url": "https://github.com/advisories/GHSA-4w7w-5xrc-9h26",
+        "versions": [
+          "7.29.1"
+        ],
+        "patchedVersions": ">=7.30.1",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/undici/package.json",
+            "name": "undici",
+            "version": "7.29.1"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot__chat-lib>undici",
+          "extensions__copilot>undici"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1243475,
+        "module": "undici",
+        "severity": "high",
+        "title": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+        "url": "https://github.com/advisories/GHSA-2m5v-pch6-74hx",
+        "versions": [
+          "7.29.1"
+        ],
+        "patchedVersions": ">=7.30.1",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/undici/package.json",
+            "name": "undici",
+            "version": "7.29.1"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot__chat-lib>undici",
+          "extensions__copilot>undici"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1243478,
+        "module": "undici",
+        "severity": "high",
+        "title": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+        "url": "https://github.com/advisories/GHSA-qrxm-fqhp-jwvm",
+        "versions": [
+          "7.29.1"
+        ],
+        "patchedVersions": ">=7.30.1",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/undici/package.json",
+            "name": "undici",
+            "version": "7.29.1"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot__chat-lib>undici",
+          "extensions__copilot>undici"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1243488,
+        "module": "@modelcontextprotocol/sdk",
+        "severity": "high",
+        "title": "MCP TypeScript SDK: HTTP server transports and handlers did not limit request body size or JSON-RPC batch length",
+        "url": "https://github.com/advisories/GHSA-f897-62hf-6gxq",
+        "versions": [
+          "1.30.0"
+        ],
+        "patchedVersions": ">=1.30.1",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1244003,
+        "module": "follow-redirects",
+        "severity": "high",
+        "title": "follow-redirects: Cross-realm sensitiveHeaders arrays are discarded and custom credentials can follow redirects",
+        "url": "https://github.com/advisories/GHSA-mrwp-f3q8-3g9p",
+        "versions": [
+          "1.16.1"
+        ],
+        "patchedVersions": ">=1.16.2",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/follow-redirects/package.json",
+            "name": "follow-redirects",
+            "version": "1.16.1"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__smoke>@microsoft/dev-tunnels-management>axios>follow-redirects",
+          "test__smoke>axios>follow-redirects"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1250728,
+        "module": "@modelcontextprotocol/sdk",
+        "severity": "high",
+        "title": "MCP TypeScript SDK: OAuth client could send credentials to an authorization server chosen by the MCP server",
+        "url": "https://github.com/advisories/GHSA-6qxp-vccf-f47h",
+        "versions": [
+          "1.30.0"
+        ],
+        "patchedVersions": ">=1.31.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1250823,
+        "module": "cross-spawn",
+        "severity": "critical",
+        "title": "cross-spawn: Command injection on Windows when spawning batch files",
+        "url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+        "versions": [
+          "7.0.6"
+        ],
+        "patchedVersions": ">=7.1.0",
+        "exactManifestMatches": [],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "extensions__copilot>@modelcontextprotocol/sdk>cross-spawn",
+          "test__sanity>mocha-junit-reporter>mocha>glob>foreground-child>cross-spawn",
+          "test__sanity>mocha>glob>foreground-child>cross-spawn"
+        ],
+        "assessment": "All reported paths are excluded extension or test workspaces"
+      },
+      {
+        "id": 1251030,
+        "module": "ws",
+        "severity": "high",
+        "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+        "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+        "versions": [
+          "8.21.0",
+          "8.21.3",
+          "8.22.0"
+        ],
+        "patchedVersions": ">=8.23.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/ws/package.json",
+            "name": "ws",
+            "version": "8.21.0"
+          }
+        ],
+        "bundledExtensionCandidates": [
+          "markdown-language-features",
+          "mermaid-markdown-features"
+        ],
+        "excludedSourcePaths": [
+          "extensions__copilot__chat-lib>openai>ws",
+          "extensions__copilot>@google/genai>ws",
+          "test__smoke>ws"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251031,
+        "module": "ws",
+        "severity": "high",
+        "title": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+        "url": "https://github.com/advisories/GHSA-37g9-w4hg-h9qr",
+        "versions": [
+          "7.5.11"
+        ],
+        "patchedVersions": ">=7.5.14",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/chrome-remote-interface/node_modules/ws/package.json",
+            "name": "ws",
+            "version": "7.5.11"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251052,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+        "url": "https://github.com/advisories/GHSA-25mm-r35j-6hgm",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251100,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+        "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251101,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+        "url": "https://github.com/advisories/GHSA-jmj2-9c5q-vw73",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251102,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+        "url": "https://github.com/advisories/GHSA-hqgx-p3r3-2cfg",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251103,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+        "url": "https://github.com/advisories/GHSA-gvrf-jx37-rjv5",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251104,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Nested symlink target can escape node-tar extraction root",
+        "url": "https://github.com/advisories/GHSA-6wwr-g865-f46r",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251105,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+        "url": "https://github.com/advisories/GHSA-4pf9-5fpx-xmr6",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251106,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+        "url": "https://github.com/advisories/GHSA-3wwj-8j6r-q339",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251107,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+        "url": "https://github.com/advisories/GHSA-98v3-7xjr-fg83",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251110,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+        "url": "https://github.com/advisories/GHSA-wpwg-r92p-fjjh",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251111,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+        "url": "https://github.com/advisories/GHSA-rgjp-p5j7-w36x",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251112,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+        "url": "https://github.com/advisories/GHSA-qv2w-fc3h-pm27",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251114,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+        "url": "https://github.com/advisories/GHSA-mpg7-vg3p-wc3m",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251115,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+        "url": "https://github.com/advisories/GHSA-ffhw-4r4q-5cwv",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251116,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+        "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.2",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251117,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+        "url": "https://github.com/advisories/GHSA-72fp-85cc-g945",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=8.0.0",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      },
+      {
+        "id": 1251118,
+        "module": "tar",
+        "severity": "high",
+        "title": "node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing",
+        "url": "https://github.com/advisories/GHSA-ph3c-p786-j4rp",
+        "versions": [
+          "7.5.22"
+        ],
+        "patchedVersions": ">=7.5.24",
+        "exactManifestMatches": [
+          {
+            "path": "node_modules.asar!/tar/package.json",
+            "name": "tar",
+            "version": "7.5.22"
+          }
+        ],
+        "bundledExtensionCandidates": [],
+        "excludedSourcePaths": [
+          "test__scenario>@vscode/sqlite3>tar",
+          "test__smoke>@vscode/sqlite3>tar"
+        ],
+        "assessment": "Affected version present in final package manifest; exploitability untested"
+      }
+    ]
+  },
+  "expectedFailureSnapshot": true
+}

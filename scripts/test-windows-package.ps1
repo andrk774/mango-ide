@@ -44,7 +44,7 @@ for ($iteration=1; $iteration -le $Runs; $iteration++) {
     }
     Copy-Item -LiteralPath $reportPath -Destination (Join-Path $evidenceRoot ('run-' + $iteration + '.json'))
     $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    $outcome = @{run=$iteration;exitCode=$process.ExitCode;readyMs=($report.readyAt-$startedAt);passed=($process.ExitCode -eq 0 -and -not $report.error -and $report.results.Count -eq 6)}
+    $outcome = @{run=$iteration;exitCode=$process.ExitCode;readyMs=($report.readyAt-$startedAt);passed=($process.ExitCode -eq 0 -and -not $report.error -and $report.results.Count -eq 7)}
     $outcomes += $outcome
     @{binary=$binaryPath;binarySha256=(Get-FileHash -LiteralPath $binaryPath -Algorithm SHA256).Hash.ToLower();hostNodeRemovedFromPath=[bool]$WithoutHostNode;runs=$outcomes} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidenceRoot 'summary.json') -Encoding UTF8
     if (-not $outcome.passed) { throw ('Native smoke failed; inspect ' + $evidenceRoot) }

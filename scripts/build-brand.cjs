@@ -22,7 +22,7 @@ const product={nameShort:'Mango IDE',nameLong:'Mango IDE',applicationName:'mango
  nodejsArtifactFeed:'',electronArtifactFeed:'',builtInExtensions:[],builtInExtensionsEnabledWithAutoUpdates:[],
  // Upstream stable installers include Microsoft's Explorer AppX payloads.
  // Our unsigned pilot uses dev packaging until Mango-owned shell packages exist.
- enableTelemetry:false,enableCrashReporter:false,quality:'dev',mangoVersion:'0.1.0'};
+ enableTelemetry:false,enableCrashReporter:false,quality:'dev',mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version};
 fs.writeFileSync(path.join(source,'product.json'),JSON.stringify(product,null,2)+'\n');
 if(process.argv.includes('--product-only')){console.log('Applied Mango product identity');process.exit(0);}
 const target=path.join(source,'extensions/mango');

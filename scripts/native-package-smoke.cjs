@@ -14,6 +14,7 @@ exports.run=async function(){
    assert(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'Mango was loaded outside packaged extensions');
    await extension.activate();assert(extension.isActive);assert.match(vscode.env.appName,/Mango/);
    assert(!vscode.extensions.all.some(e=>/\.copilot(?:-chat)?$/i.test(e.id)),'Unexpected bundled Copilot extension');
+   assert(!vscode.extensions.getExtension('vscode.microsoft-authentication'),'Microsoft sign-in extension must not be bundled');
    assert.equal(vscode.workspace.getConfiguration('chat').get('disableAIFeatures'),true,'Upstream AI must be disabled by default');
    assert.equal(vscode.workspace.getConfiguration('chat').get('copilotCliCommand.enabled'),false,'Upstream Copilot CLI must be disabled by default');
    await vscode.commands.executeCommand('mango.open');
@@ -45,6 +46,14 @@ exports.run=async function(){
    const git=vscode.extensions.getExtension('vscode.git');assert(git);await git.activate();
    const api=git.exports.getAPI(1),repository=await api.openRepository(vscode.Uri.file(root));assert(repository);
    await repository.status();assert([...repository.state.untrackedChanges,...repository.state.workingTreeChanges].some(c=>c.uri.fsPath===file));
+  });
+  await check('github_integration_preserved',async()=>{
+   for(const id of ['vscode.github','vscode.github-authentication']){
+    const github=vscode.extensions.getExtension(id);assert(github,'GitHub integration missing: '+id);
+    await github.activate();assert(github.isActive);
+   }
+   // Silent lookup verifies provider registration without requesting sign-in or creating a session.
+   await vscode.authentication.getSession('github',['repo'],{silent:true});
   });
   await check('native_terminal_exit',async()=>{
    await new Promise((resolve,reject)=>{

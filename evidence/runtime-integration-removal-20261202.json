@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-02T07:42:12.356Z",
+  "manifestSha256": "c8bb8db95420b76007b745edbda1df1a7fd965ae5c668899fe84f25b9d41ba2e",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "strict patch reverse/reapply contexts and TypeScript syntax",
+      "status": "passed",
+      "files": 21,
+      "replacements": 55
+    },
+    {
+      "name": "runtime imports exclude removed SDKs",
+      "status": "passed",
+      "entrypoint": "src/vs/platform/agentHost/node/tunnelAgentHostService.ts"
+    },
+    {
+      "name": "runtime imports exclude removed SDKs",
+      "status": "passed",
+      "entrypoint": "src/vs/platform/agentHost/node/agentHostMain.ts"
+    },
+    {
+      "name": "runtime imports exclude removed SDKs",
+      "status": "passed",
+      "entrypoint": "src/vs/platform/agentHost/node/agentHostServerMain.ts"
+    },
+    {
+      "name": "GitHub survives absent Microsoft provider",
+      "status": "passed",
+      "authenticationCalls": 0
+    },
+    {
+      "name": "CAPI preserves constructor and rejects unavailable requests",
+      "status": "passed",
+      "fetchCalls": 0
+    },
+    {
+      "name": "Azure browser tunnel loader is unavailable",
+      "status": "passed"
+    },
+    {
+      "name": "GitHub PAT input masks entered token",
+      "status": "passed"
+    }
+  ],
+  "limitations": [
+    "No external GitHub/OpenAI authentication or API requests performed",
+    "Final packaged ASAR inventory and semantic TypeScript checks run separately by root"
+  ]
+}

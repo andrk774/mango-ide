@@ -204,6 +204,20 @@ test/user history from entering the archive.
 The Mango extension includes its own MIT `LICENSE.txt`; the application's
 upstream license and third-party notices are retained separately.
 
+Mango 0.1.1 retains Code-OSS, Git, `github` and `github-authentication`.
+The distribution excludes Microsoft sign-in, Copilot SDK/API/runtime/launchers,
+MSAL and Azure Dev Tunnels. Pinned source/build dependencies remain available
+for upstream type checking; they are filtered before ASAR packaging. Copilot
+and Dev Tunnels runtime entrypoints use explicit unavailable adapters, while
+Mango's assistant and ordinary SSH remain separate. GitHub uses its upstream
+Device Code/PAT flow for this product; PAT input is masked.
+
+After the full desktop build, `scripts/check-package-components.cjs` checks
+loose files, ASAR members, dependency declarations and required extensions.
+Any forbidden component or inventory error stops the build before creating
+an installer. The same check should run against extracted ZIP and installed
+EXE payloads. This inventory is not a complete dependency vulnerability audit.
+
 Build child processes clear inherited `VSCODE_*` and `ELECTRON_RUN_AS_NODE`
 variables. When building from an editor-hosted terminal/tool, an inherited
 `VSCODE_ESM_ENTRYPOINT` can incorrectly start the host's extension-host entrypoint
