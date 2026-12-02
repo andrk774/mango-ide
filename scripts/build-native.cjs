@@ -12,6 +12,13 @@ const pnpm=path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs')
 if(!fs.existsSync(pnpm))throw Error('Install isolated build tools as described in BUILD.md');
 const buildEnv={...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit};
 if(process.platform==='win32'){
+  // Some native dependencies invoke node-gyp by name rather than honoring
+  // npm_config_node_gyp. Expose the same pinned bundled tool in the local PATH.
+  const bin=path.join(root,'.runtime/build-tools/bin');
+  fs.mkdirSync(bin,{recursive:true});
+  fs.writeFileSync(path.join(bin,'node-gyp.cmd'),'@"'+process.execPath+'" "%~dp0..\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\bin\\node-gyp.js" %*\r\n');
+  const pathKey=Object.keys(buildEnv).find(key=>key.toLowerCase()==='path')||'Path';
+  buildEnv[pathKey]=bin+path.delimiter+(buildEnv[pathKey]||'');
   const vswhere=path.join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft Visual Studio/Installer/vswhere.exe');
   if(fs.existsSync(vswhere)){
     const found=cp.spawnSync(vswhere,['-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-format','json'],{encoding:'utf8'});
@@ -35,7 +42,9 @@ if(process.platform==='win32'){
 }
 function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit'});if(identity.status)process.exit(identity.status);
+if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 run(['install','--frozen-lockfile']);
+if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep/bin/rg.exe'));
 const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit'});if(brand.status)process.exit(brand.status);
 const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit'});if(icons.status)process.exit(icons.status);
 run(['run','gulp','vscode-'+target]);

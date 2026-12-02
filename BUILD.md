@@ -108,6 +108,31 @@ missing node-gyp environment injection; the wrapper now explicitly passes the
 bundled pinned pnpm node-gyp path, and the corrected attempt reached the compiler
 check. Neither failure is a successful native build.
 
+On 2026-12-01 the official Microsoft Build Tools 2026 installer completed with
+exit code 0 at `C:\BuildTools\MangoIDE`: version18.12.12412.261, MSVC14.52.37025,
+Windows SDK26100 and the upstream Spectre components. No reboot was requested.
+See `evidence/windows-toolchain-install.json` and
+`evidence/windows-toolchain-bootstrapper.log`; `windows-toolchain-discovery.json`
+records the completed instance. A first interrupted installation produced no
+completion result; the resumed official installer completed successfully.
+The frozen dependency prefetch also completed with exit0 (2172packages),
+`evidence/native-windows-fetch.json`. The subsequent native build passed the
+previous compiler prerequisite check and started Electron headers preparation.
+That stage alone does not establish a built executable.
+
+The next build compiled native modules but failed downloading `@vscode/ripgrep`
+1.17.1 because GitHub's release API returned HTTP403. Failure logs remain in
+`evidence/native-windows-build-20261201-2333*`. On 2026-12-02 the official
+release metadata and direct Microsoft release archive were available.
+`build-ripgrep.cjs` verifies the release archive SHA-256, populates the upstream
+cache and repairs an interrupted empty `bin` directory. The wrapper also checks
+the final binary hash and version: upstream's **v15.0.1 release tag contains a
+binary reporting ripgrep15.0.0 (rev3a612f88b8)**. Both identities are recorded in
+`evidence/windows-ripgrep-artifact.json`; no different release was substituted.
+No authentication token is passed to the dependency downloader, which prints
+its request options. The same pinned node-gyp is exposed through a local PATH
+shim for dependencies that invoke it by name; system PATH remains unchanged.
+
 WSL Ubuntu26.04.1 dependency installation failed with
 `sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.
 A user-scoped Node24.22.1 Linux runtime was downloaded and verified against the
@@ -128,9 +153,9 @@ node_modules and environment files. The final extension list must be inspected
 and installation tested in an isolated editor profile. Do not represent this
 artifact as completion of D02 or any three-platform final-package criterion.
 
-Final development VSIX was inspected (19 entries; no evaluation/node_modules,
+Final development VSIX was inspected (21 entries; no evaluation/node_modules,
 tests or environment files) and installed with VS Code CLI into isolated
 `.runtime/package-smoke/profile` and `extensions` directories. CLI listing
 reported `mango.mango-assistant@0.1.0`; the installed core loaded successfully.
-Evidence and exact artifact SHA-256: `evidence/development-vsix.json`.
+Evidence and exact artifact SHA-256: `evidence/development-vsix-current.json`.
 This installation check is not native GUI acceptance of standalone Mango IDE.
