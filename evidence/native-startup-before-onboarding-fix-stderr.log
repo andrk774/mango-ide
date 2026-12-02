@@ -1,0 +1,5 @@
+[30700:1202/112328.138:INFO:CONSOLE:530] "[uncaught exception]: Error: Onboarding requires a default chat agent product configuration.", source: vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-app-20261202-1113/resources/app/out/vs/code/electron-browser/workbench/workbench.js (530)
+[30700:1202/112328.566:INFO:CONSOLE:532] "Error: Onboarding requires a default chat agent product configuration.
+    at assertDefined (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-app-20261202-1113/resources/app/out/vs/workbench/workbench.desktop.main.js:2079:54)
+    at vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-app-20261202-1113/resources/app/out/vs/workbench/workbench.desktop.main.js:1130637:1", source: vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-app-20261202-1113/resources/app/out/vs/code/electron-browser/workbench/workbench.js (532)
+[30700:1202/112328.688:INFO:CONSOLE:610] "Uncaught (in promise) Error: Onboarding requires a default chat agent product configuration.", source: vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-app-20261202-1113/resources/app/out/vs/code/electron-browser/workbench/workbench.js (610)

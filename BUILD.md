@@ -163,6 +163,13 @@ test/user history from entering the archive.
 The Mango extension includes its own MIT `LICENSE.txt`; the application's
 upstream license and third-party notices are retained separately.
 
+Build child processes clear inherited `VSCODE_*` and `ELECTRON_RUN_AS_NODE`
+variables. When building from an editor-hosted terminal/tool, an inherited
+`VSCODE_ESM_ENTRYPOINT` can incorrectly start the host's extension-host entrypoint
+instead of the new application, and reuse the host's cache configuration.
+The parent environment is unchanged. Native smoke launchers apply the same
+isolation; upstream compile-cache generation remains enabled for this build.
+
 WSL Ubuntu26.04.1 dependency installation failed with
 `sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.
 A user-scoped Node24.22.1 Linux runtime was downloaded and verified against the

@@ -11,6 +11,9 @@ if(pkg.packageManager!=='pnpm@12.16.0')throw Error('Unexpected package manager p
 const pnpm=path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs');
 if(!fs.existsSync(pnpm))throw Error('Install isolated build tools as described in BUILD.md');
 const buildEnv={...process.env,npm_config_node_gyp:path.join(root,'.runtime/build-tools/node_modules/pnpm/dist/node_modules/node-gyp/bin/node-gyp.js'),BUILD_SOURCEVERSION:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))).commit};
+// Editor-host variables can redirect a packaged Electron process to the host's
+// extension-host entrypoint/profile. Build children must start independently.
+for(const key of Object.keys(buildEnv))if(/^VSCODE_/i.test(key)||key.toUpperCase()==='ELECTRON_RUN_AS_NODE')delete buildEnv[key];
 if(process.platform==='win32'){
   // Some native dependencies invoke node-gyp by name rather than honoring
   // npm_config_node_gyp. Expose the same pinned bundled tool in the local PATH.
@@ -46,15 +49,15 @@ if(process.platform==='win32'){
   }
 }
 function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
-const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit'});if(identity.status)process.exit(identity.status);
+const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status)process.exit(identity.status);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 run(['install','--frozen-lockfile']);
 // This upstream uses ripgrep-universal for editor search; legacy ripgrep is transitive.
 if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/win32-x64/rg.exe'));
-const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit'});if(brand.status)process.exit(brand.status);
-const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit'});if(icons.status)process.exit(icons.status);
+const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit',env:buildEnv});if(brand.status)process.exit(brand.status);
+const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status)process.exit(icons.status);
 run(['run','gulp','vscode-'+target]);
 if(process.platform==='win32')run(['run','gulp','vscode-win32-x64-user-setup']);
 if(process.platform==='linux'){run(['run','gulp','vscode-linux-x64-prepare-deb']);run(['run','gulp','vscode-linux-x64-build-deb']);}
-const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit'});if(pack.status)process.exit(pack.status);
+const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit',env:buildEnv});if(pack.status)process.exit(pack.status);
 console.log('Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');

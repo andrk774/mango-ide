@@ -1,0 +1,299 @@
+
+[main 2026-12-02T06:23:27.082Z] PolicyConfiguration#initialize
+[main 2026-12-02T06:23:27.084Z] PolicyConfiguration#updatePolicyDefinitions [
+  'update.mode',
+  'update.channel',
+  'update.enableWindowsBackgroundUpdates',
+  'update.restartWhenIdle',
+  'update.showReleaseNotes',
+  'update.showReleaseHighlightsVideo',
+  'update.showPostInstallInfo',
+  'update.showOutdatedBuildReminder',
+  'update.titleBar',
+  'http.useLocalProxyConfiguration',
+  'http.electronFetch',
+  'http.proxy',
+  'http.proxyStrictSSL',
+  'http.proxyKerberosServicePrincipal',
+  'http.noProxy',
+  'http.proxyAuthorization',
+  'http.proxySupport',
+  'http.systemCertificates',
+  'http.systemCertificatesNode',
+  'http.experimental.systemCertificatesV2',
+  'http.fetchAdditionalSupport',
+  'http.webSocketAdditionalSupport',
+  'http.experimental.networkInterfaceCheckInterval',
+  'telemetry.telemetryLevel',
+  'telemetry.feedback.enabled',
+  'telemetry.enableTelemetry',
+  'extensions.allowed',
+  'chat.agentHost.ahpJsonlLoggingEnabled',
+  'chat.agentMerge.enabled',
+  'chat.agentMerge.addressReviews',
+  'chat.agentMerge.fixCI',
+  'chat.agentMerge.resolveConflicts',
+  'chat.agentMerge.mergePullRequest',
+  'chat.agentMerge.mergeMethod',
+  'chat.agentMerge.replyAttribution',
+  'chat.agentHost.multipleChatProviders.enabled',
+  'chat.agentHost.moveChats.enabled',
+  'chat.agentHost.experimental.titleGeneration',
+  'sessions.keepAwakeWhileWorking',
+  'chat.artifactIntegrations.enabled',
+  'chat.artifactTools.enabled',
+  'chat.artifactIntegrations.githubPullRequests.autoMarkReadyIgnoredChecks',
+  'chat.canvases.enabled',
+  'chat.agentHost.experimental.autoAttachPullRequests',
+  'chat.agentHost.experimental.markdownPlanRichLinks',
+  'chat.copilot.modelRouter.enabled',
+  'chat.agentHost.experimental.overlapProviderPreparation',
+  'chat.agentHost.experimental.prewarmSessions',
+  'chat.agentHost.mcpSkills.enabled',
+  'chat.experimental.workspaceSnapshot',
+  'chat.agentHost.agentOrchestrationLimits',
+  'chat.agentHost.sessionModelOptions',
+  'chat.agentHost.systemProxy.enabled',
+  'chat.agentHost.githubMcpServer.enabled',
+  'chat.agentHost.computerUse.enabled',
+  'chat.agentHost.browserUse.enabled',
+  'chat.agentHost.experimental.mcpToolRouting',
+  'chat.agentHost.claudeAgent.enabled',
+  'chat.agentHost.byokModels.enabled',
+  'chat.agentHost.codexAgent.enabled',
+  'chat.agentHost.codexAgent.sdkRoot',
+  'chat.agentHost.codexAgent.codexHome',
+  'chat.agentHost.codexAgent.binaryArgs',
+  'chat.agentHost.otel.enabled',
+  'chat.agentHost.otel.exporterType',
+  'chat.agentHost.otel.otlpEndpoint',
+  'chat.agentHost.otel.captureContent',
+  'chat.agentHost.otel.outfile',
+  'chat.agentHost.otel.dbSpanExporter.enabled',
+  'update.enableEarlyStaging',
+  'update.enableEarlyStaging',
+  'chat.agentHost.otel.otlpProtocol',
+  'chat.agentHost.otel.captureIdentity',
+  'chat.agentHost.otel.serviceName',
+  'chat.agentHost.otel.resourceAttributes',
+  'chat.agentHost.otel.headers'
+]
+[main 2026-12-02T06:23:27.085Z] NativePolicyService#_updatePolicyDefinitions - Found 18 policy definitions
+[main 2026-12-02T06:23:27.103Z] Creating watcher for productName MangoIDE
+[main 2026-12-02T06:23:27.106Z] NativePolicyService#_onDidPolicyChange - Updated policy values: {}
+[main 2026-12-02T06:23:27.106Z] PolicyConfiguration#update [
+  'update.mode',
+  'update.restartWhenIdle',
+  'telemetry.telemetryLevel',
+  'telemetry.feedback.enabled',
+  'extensions.allowed',
+  'chat.canvases.enabled',
+  'chat.agentHost.claudeAgent.enabled',
+  'chat.agentHost.codexAgent.enabled',
+  'chat.agentHost.otel.enabled',
+  'chat.agentHost.otel.exporterType',
+  'chat.agentHost.otel.otlpEndpoint',
+  'chat.agentHost.otel.captureContent',
+  'chat.agentHost.otel.outfile',
+  'chat.agentHost.otel.otlpProtocol',
+  'chat.agentHost.otel.captureIdentity',
+  'chat.agentHost.otel.serviceName',
+  'chat.agentHost.otel.resourceAttributes',
+  'chat.agentHost.otel.headers'
+]
+[main 2026-12-02T06:23:27.107Z] [File Watcher (node.js)] Request to start watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[main 2026-12-02T06:23:27.108Z] [File Watcher (node.js)] ignoring a path for watching who's stat info failed to resolve: c:\Program Files\GitHubCopilot\managed-settings.json (error: Error: ENOENT: no such file or directory, stat 'c:\Program Files\GitHubCopilot\managed-settings.json')
+[main 2026-12-02T06:23:27.109Z] [File Watcher (node.js)] starting fs.watchFile() on c:\Program Files\GitHubCopilot\managed-settings.json (correlationId: undefined)
+[main 2026-12-02T06:23:27.109Z] [File Watcher (node.js)] ignoring a path for watching who's stat info failed to resolve: c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (error: Error: ENOENT: no such file or directory, stat 'c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json')
+[main 2026-12-02T06:23:27.110Z] [File Watcher (node.js)] starting fs.watchFile() on c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (correlationId: undefined)
+[main 2026-12-02T06:23:27.116Z] Starting VS Code
+[main 2026-12-02T06:23:27.117Z] from: c:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app
+[main 2026-12-02T06:23:27.117Z] args: {
+  _: [
+    'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\project'
+  ],
+  diff: false,
+  merge: false,
+  add: false,
+  remove: false,
+  goto: false,
+  'new-window': true,
+  'reuse-window': false,
+  agents: false,
+  wait: false,
+  'user-data-dir': 'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile',
+  help: false,
+  'list-extensions': false,
+  'show-versions': false,
+  'pre-release': false,
+  'update-extensions': false,
+  version: false,
+  verbose: true,
+  log: [ 'trace' ],
+  status: false,
+  'prof-startup': false,
+  'no-cached-data': false,
+  'prof-v8-extensions': false,
+  'disable-extensions': false,
+  'disable-lcd-text': false,
+  'disable-gpu': false,
+  'disable-chromium-sandbox': false,
+  sandbox: false,
+  telemetry: false,
+  'hidden-window': false,
+  debugRenderer: false,
+  'enable-smoke-test-driver': false,
+  'skip-sessions-welcome': false,
+  logExtensionHostCommunication: false,
+  'skip-release-notes': true,
+  'skip-welcome': true,
+  'disable-telemetry': false,
+  'disable-updates': false,
+  'share-secrets-with-agents-app': false,
+  transient: false,
+  'use-inmemory-secretstorage': false,
+  'disable-workspace-trust': true,
+  'disable-crash-reporter': false,
+  'skip-add-to-recently-opened': false,
+  'open-url': false,
+  'file-write': false,
+  'file-chmod': false,
+  force: false,
+  'do-not-sync': false,
+  'do-not-include-pack-dependencies': false,
+  trace: false,
+  'trace-memory-infra': false,
+  'preserve-env': false,
+  'force-user-env': false,
+  'force-disable-user-env': false,
+  'open-devtools': false,
+  'disable-gpu-sandbox': false,
+  '__enable-file-policy': false,
+  'enable-coi': false,
+  'enable-rdp-display-tracking': false,
+  'disable-layout-restore': false,
+  'disable-experiments': false,
+  'no-proxy-server': false,
+  'no-sandbox': false,
+  nolazy: false,
+  'force-renderer-accessibility': false,
+  'ignore-certificate-errors': false,
+  'allow-insecure-localhost': false,
+  'disable-dev-shm-usage': false,
+  'profile-temp': false,
+  logsPath: 'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile\\logs\\20261202T112327'
+}
+[main 2026-12-02T06:23:27.118Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:23:27.118Z] Resolving machine identifier...
+[main 2026-12-02T06:23:27.119Z] Resolving SQM identifier...
+[main 2026-12-02T06:23:27.121Z] Resolving devDevice identifier...
+[main 2026-12-02T06:23:27.154Z] Resolved machine identifier: 4fd368a50cab7edf1f493950ad5427e90b9ac12fca180ac55f52481aaf7b6541
+[main 2026-12-02T06:23:27.156Z] Resolved SQM identifier: {BB9D51A1-D676-4DE2-B1DF-0E62DE74850C}
+[main 2026-12-02T06:23:27.156Z] Resolved devDevice identifier: 8ee5ee70-117c-4813-9ecc-c1a0bb942a07
+[main 2026-12-02T06:23:27.156Z] Main->SharedProcess#connect
+[main 2026-12-02T06:23:27.157Z] PolicyConfiguration#updatePolicyDefinitions [
+  'terminal.integrated.automationProfile.linux',
+  'terminal.integrated.automationProfile.osx',
+  'terminal.integrated.automationProfile.windows',
+  'terminal.integrated.agentHostProfile.linux',
+  'terminal.integrated.agentHostProfile.osx',
+  'terminal.integrated.agentHostProfile.windows',
+  'terminal.integrated.profiles.windows',
+  'terminal.integrated.profiles.osx',
+  'terminal.integrated.profiles.linux',
+  'terminal.integrated.useWslProfiles',
+  'terminal.integrated.inheritEnv',
+  'terminal.integrated.persistentSessionScrollback',
+  'terminal.integrated.showLinkHover',
+  'terminal.integrated.ignoreProcessNames'
+]
+[main 2026-12-02T06:23:27.157Z] PolicyConfiguration#updatePolicyDefinitions [
+  'terminal.integrated.defaultProfile.linux',
+  'terminal.integrated.defaultProfile.osx',
+  'terminal.integrated.defaultProfile.windows'
+]
+[main 2026-12-02T06:23:27.158Z] PolicyConfiguration#update []
+[main 2026-12-02T06:23:27.158Z] PolicyConfiguration#update []
+[main 2026-12-02T06:23:27.160Z] StorageMainService: creating application storage
+[main 2026-12-02T06:23:27.160Z] StorageMainService: creating application shared storage
+[main 2026-12-02T06:23:27.164Z] ElectronURLListener: waiting for window to be ready to handle URLs...
+[main 2026-12-02T06:23:27.164Z] lifecycle (main): phase changed (value: 2)
+[main 2026-12-02T06:23:27.165Z] windowsManager#open
+[main 2026-12-02T06:23:27.166Z] windowsManager#open pathsToOpen [
+  {
+    workspace: { id: 'a2be59feb5680e9372ff407e30c609d9', uri: [Uri] },
+    type: 2,
+    exists: true
+  }
+]
+[main 2026-12-02T06:23:27.167Z] windowsManager#doOpenFolderOrWorkspace {
+  folderOrWorkspace: {
+    workspace: { id: 'a2be59feb5680e9372ff407e30c609d9', uri: [Uri] },
+    type: 2,
+    exists: true
+  },
+  filesToOpen: undefined
+}
+[main 2026-12-02T06:23:27.169Z] IPC Object URL: Registered new channel vscode:b3e155ba-231a-4ae2-b4cd-855b93156ba1.
+[main 2026-12-02T06:23:27.170Z] window#validateWindowState: validating window state on 1 display(s) {
+  width: 1440,
+  height: 900,
+  mode: 1,
+  x: 48,
+  y: 30,
+  hasDefaultState: true
+}
+[main 2026-12-02T06:23:27.170Z] window#validateWindowState: single monitor working area { x: 0, y: 0, width: 1536, height: 912 }
+[main 2026-12-02T06:23:27.170Z] window#ctor: using window state {
+  width: 1440,
+  height: 900,
+  mode: 1,
+  x: 48,
+  y: 30,
+  hasDefaultState: true,
+  alwaysOnTop: undefined
+}
+[main 2026-12-02T06:23:27.195Z] window#load: attempt to load window (id: 1)
+[main 2026-12-02T06:23:27.203Z] StorageMainService: creating workspace storage (a2be59feb5680e9372ff407e30c609d9)
+[main 2026-12-02T06:23:27.204Z] windowsManager#open used window count 1 (workspacesToOpen: 0, foldersToOpen: 1, emptyToRestore: 0, maybeOpenEmptyWindow: false)
+[main 2026-12-02T06:23:27.206Z] lifecycle (main): phase changed (value: 3)
+[main 2026-12-02T06:23:27.206Z] resolveShellEnv(): skipped (Windows)
+[main 2026-12-02T06:23:27.214Z] [File Watcher (node.js)] Started watching: 'c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User'
+[main 2026-12-02T06:23:27.221Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.222Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.225Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.225Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.226Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.226Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.229Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.229Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.230Z] [shared storage] Creating shared storage database at 'c:\Users\andrk\.mango-ide-shared\sharedStorage\state.vscdb' (wasCreated: true)
+[main 2026-12-02T06:23:27.230Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage\state.vscdb)
+[main 2026-12-02T06:23:27.232Z] [shared storage] Fallback application storage initialized with 3 items
+[main 2026-12-02T06:23:27.232Z] update#setState disabled
+[main 2026-12-02T06:23:27.233Z] update#ctor - updates are disabled as there is no update URL
+[main 2026-12-02T06:23:27.240Z] resolveShellEnv(): skipped (Windows)
+[main 2026-12-02T06:23:27.297Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.299Z] User data changed
+[main 2026-12-02T06:23:27.304Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.305Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.305Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:27.306Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.381Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.384Z] User data changed
+[main 2026-12-02T06:23:27.924Z] [File Watcher (node.js)] Request to stop watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[main 2026-12-02T06:23:27.928Z] [File Watcher (node.js)] stopping file watcher (c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>))
+[main 2026-12-02T06:23:27.928Z] [File Watcher (node.js)] stopping file watcher (c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>))
+[main 2026-12-02T06:23:29.726Z] lifecycle (main): phase changed (value: 4)
+[main 2026-12-02T06:23:33.685Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:33.687Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.688Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:33.689Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.696Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
+[main 2026-12-02T06:23:33.696Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.778Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.782Z] User data changed
+[main 2026-12-02T06:24:40.259Z] [File Watcher (node.js)] [raw] ["change"] workspaceStorage
+[main 2026-12-02T06:24:40.260Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
+[main 2026-12-02T06:24:40.346Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
+[main 2026-12-02T06:24:40.347Z] User data changed
