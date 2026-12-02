@@ -1,6 +1,6 @@
 > Linux 0.1.4 clean native build d249b08 PASS, DEB/TAR.GZ in artifacts/linux-x64. See [Linux proof and limitations](docs/LINUX_READINESS_2026-12-02.md). This supersedes earlier failed versioned attempts below.
 
-> Current Windows packages: 0.1.4, source f3cfee7, clean build and EXE/ZIP/update checks PASS. See [current evidence](docs/READINESS_0.1.4_2026-12-02.md). Versioned runs below are historical. Prepared CI workflows passed actionlint; no remote job has run.
+> Current Windows packages: 0.1.4, source f3cfee7, clean build and EXE/ZIP/update checks PASS. See [current evidence](docs/READINESS_0.1.4_2026-12-02.md). Versioned runs below are historical. Remote source CI passed on Windows/Ubuntu/macOS: [publication results](docs/PUBLICATION_2026-12-02.md). Native build runners remain unconfigured.
 
 # Building Mango IDE
 
