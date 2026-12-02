@@ -5,6 +5,15 @@ const target={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'}[process
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native target mismatch');
 const application=path.join(root,'vendor','VSCode-'+target),out=path.join(root,'artifacts',target);
 const sourcePatches=require('./build-patches.cjs').patchManifest();
+const linuxCompileCacheMetadata={};
+if(process.platform==='linux'){
+ const product=JSON.parse(fs.readFileSync(path.join(source,'product.json')));
+ if(product.quality)throw Error('Linux packaging expects upstream OSS quality configuration');
+ const cache=path.join(application,'resources/app/node-compile-cache');
+ if(fs.existsSync(cache)&&fs.readdirSync(cache).length)throw Error('Unexpected Linux pre-generated Node compile cache');
+ linuxCompileCacheMetadata.compileCacheGenerated=false;
+ linuxCompileCacheMetadata.compileCachePolicy='upstream-oss-no-precompile';
+}
 fs.mkdirSync(out,{recursive:true});
 if(!fs.existsSync(application))throw Error('Build native application first');
 function run(cmd,args){const r=cp.spawnSync(cmd,args,{stdio:'inherit'});if(r.status!==0)throw Error(cmd+' packaging failed');}
@@ -27,4 +36,4 @@ const entries=files(out).filter(x=>!x.endsWith('SHA256SUMS')&&!x.endsWith('manif
 if(!entries.length)throw Error('No packages produced');
 for(const extension of (process.platform==='win32'?['.exe','.zip']:process.platform==='linux'?['.deb','.tar.gz']:['.dmg']))if(!entries.some(e=>e.file.endsWith(extension)))throw Error('Missing required package '+extension);
 fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(e=>e.sha256+'  '+e.file).join('\n')+'\n');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,platform:process.platform,arch:process.arch,node:process.version,signed:false,packages:entries},null,2)+'\n');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,...linuxCompileCacheMetadata,platform:process.platform,arch:process.arch,node:process.version,signed:false,packages:entries},null,2)+'\n');

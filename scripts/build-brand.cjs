@@ -23,6 +23,10 @@ const product={nameShort:'Mango IDE',nameLong:'Mango IDE',applicationName:'mango
  // Upstream stable installers include Microsoft's Explorer AppX payloads.
  // Our unsigned pilot uses dev packaging until Mango-owned shell packages exist.
  enableTelemetry:false,enableCrashReporter:false,quality:'dev',mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version};
+// Use upstream's ordinary OSS Linux configuration. Without quality, upstream
+// omits optional pre-generated Node compile caches; runtime sandbox stays on.
+// Windows retains dev quality to avoid Microsoft's Explorer AppX payloads.
+if(process.platform==='linux')delete product.quality;
 fs.writeFileSync(path.join(source,'product.json'),JSON.stringify(product,null,2)+'\n');
 if(process.argv.includes('--product-only')){console.log('Applied Mango product identity');process.exit(0);}
 const target=path.join(source,'extensions/mango');
