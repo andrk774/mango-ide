@@ -1,0 +1,2 @@
+90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527  Mango-IDE-win32-x64.zip
+9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a  Mango-IDESetup.exe

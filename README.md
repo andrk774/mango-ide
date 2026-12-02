@@ -1,18 +1,22 @@
 # Mango IDE
 
+[Скачать 0.1.4](https://github.com/andrk774/mango-ide/releases/tag/v0.1.4) · [Подробная инструкция со скриншотами](docs/GUIDE_RU.md) · [Mango Code](https://github.com/andrk774/mango-code)
+
+![Mango IDE — панель помощника](docs/screenshots/01-assistant.png)
+
 Самостоятельный редактор на Code-OSS с локальным помощником Mango. Это отдельный проект от Mango Code и Cloudbox.
 
 **Windows x64 0.1.4 собран и проверен. Полная трёхплатформенная приёмка ещё не завершена.** Пакеты без подписи, согласно решению пользователя. [Текущий статус](STATUS.md), [результаты проверок](ACCEPTANCE_REPORT.md), [подробный отчёт 0.1.4](docs/READINESS_2026-12-02.md).
 
-## Скачать и запустить локальную сборку
+## Скачать и запустить
 
-В каталоге [artifacts/win32-x64](artifacts/win32-x64):
+Готовые неподписанные пакеты размещены в [GitHub Releases v0.1.4](https://github.com/andrk774/mango-ide/releases/tag/v0.1.4). Локальная сборка сохраняет их в `artifacts/win32-x64`; этот каталог не входит в Git.
 
-- [Mango-IDESetup.exe](artifacts/win32-x64/Mango-IDESetup.exe) — установщик для текущего пользователя, 236 175 922 байта.
-- [Mango-IDE-win32-x64.zip](artifacts/win32-x64/Mango-IDE-win32-x64.zip) — переносимая версия, 339 148 743 байта. Распакуйте целиком в доступный для записи каталог и запустите `Mango IDE.exe`; профиль хранится в соседнем `data/`.
-- [SHA256SUMS](artifacts/win32-x64/SHA256SUMS) и [manifest.json](artifacts/win32-x64/manifest.json) — проверка целостности и происхождение сборки.
+- [Mango-IDESetup.exe](https://github.com/andrk774/mango-ide/releases/download/v0.1.4/Mango-IDESetup.exe) — установщик для текущего пользователя, 236 175 922 байта.
+- [Mango-IDE-win32-x64.zip](https://github.com/andrk774/mango-ide/releases/download/v0.1.4/Mango-IDE-win32-x64.zip) — переносимая версия, 339 148 743 байта. Распакуйте целиком в доступный для записи каталог и запустите `Mango IDE.exe`; профиль хранится в соседнем `data/`.
+- [SHA256SUMS](docs/releases/v0.1.4/SHA256SUMS-win32-x64.txt) и [manifest](docs/releases/v0.1.4/manifest-win32-x64.json) — проверка целостности и происхождение сборки.
 
-Linux x64: [TAR.GZ](artifacts/linux-x64/Mango-IDE-linux-x64.tar.gz), [DEB](artifacts/linux-x64/mango-ide_1.148.0-1796220905_amd64.deb). Чистая сборка, CLI и защищённое хранение в WSL2 прошли; полная приёмка Ubuntu 24.04 GNOME/Wayland остаётся открытой. [Подробности Linux](docs/LINUX_READINESS_2026-12-02.md).
+Linux x64: [TAR.GZ](https://github.com/andrk774/mango-ide/releases/download/v0.1.4/Mango-IDE-linux-x64.tar.gz), [DEB](https://github.com/andrk774/mango-ide/releases/download/v0.1.4/mango-ide_1.148.0-1796220905_amd64.deb). Чистая сборка, CLI и защищённое хранение в WSL2 прошли; полная приёмка Ubuntu 24.04 GNOME/Wayland остаётся открытой. [Подробности Linux](docs/LINUX_READINESS_2026-12-02.md).
 
 Откройте проект через File → Open Folder. Панель Mango открывается сочетанием `Ctrl+Alt+M` или командой «Mango: открыть помощника». VS Code/Cursor и системный Node.js для запуска не требуются. Проверки выполнены с удалённым из PATH Node.js, хотя он установлен на стенде. Git и Docker устанавливаются отдельно для соответствующих функций. Без ключа работает редактор; настоящие AI-запросы требуют настройки провайдера.
 
