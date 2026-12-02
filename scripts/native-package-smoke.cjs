@@ -4,7 +4,7 @@
 const vscode=require('vscode'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),cp=require('node:child_process');
 exports.run=async function(){
  const root=vscode.workspace.workspaceFolders[0].uri.fsPath,results=[];
- const report={scope:'Standalone package smoke; not full D03-D19 acceptance',readyAt:Date.now(),version:vscode.version,appRoot:vscode.env.appRoot,appName:vscode.env.appName,platform:process.platform,arch:process.arch,results};
+ const report={scope:'Standalone package smoke; not full D03-D19 acceptance',readyAt:Date.now(),version:vscode.version,appRoot:vscode.env.appRoot,appName:vscode.env.appName,runtimeExecutable:process.execPath,platform:process.platform,arch:process.arch,results};
  const check=async(name,fn)=>{await fn();results.push({name,status:'PASS'});};
  try{
   const extension=vscode.extensions.getExtension('mango.mango-assistant');

@@ -19,6 +19,11 @@ if(process.platform==='win32'){
   fs.writeFileSync(path.join(bin,'node-gyp.cmd'),'@"'+process.execPath+'" "%~dp0..\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\bin\\node-gyp.js" %*\r\n');
   const pathKey=Object.keys(buildEnv).find(key=>key.toLowerCase()==='path')||'Path';
   buildEnv[pathKey]=bin+path.delimiter+(buildEnv[pathKey]||'');
+  const sdkBin=path.join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Windows Kits/10/bin');
+  const sdkTools=fs.existsSync(sdkBin)?fs.readdirSync(sdkBin).filter(name=>/^\d+\.\d+\.\d+\.\d+$/.test(name)).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true})).map(name=>path.join(sdkBin,name,'x64')).find(dir=>fs.existsSync(path.join(dir,'signtool.exe'))):null;
+  if(!sdkTools)throw Error('Windows SDK x64 signtool.exe is required by upstream package resource preparation');
+  buildEnv[pathKey]=sdkTools+path.delimiter+buildEnv[pathKey];
+  console.log('Using Windows SDK package tools at '+sdkTools);
   const vswhere=path.join(process.env['ProgramFiles(x86)']||'C:\\Program Files (x86)','Microsoft Visual Studio/Installer/vswhere.exe');
   if(fs.existsSync(vswhere)){
     const found=cp.spawnSync(vswhere,['-latest','-products','*','-requires','Microsoft.VisualStudio.Component.VC.Tools.x86.x64','-format','json'],{encoding:'utf8'});

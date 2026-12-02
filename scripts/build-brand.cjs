@@ -31,6 +31,7 @@ if(fs.existsSync(target)){
  fs.rmSync(target,{recursive:true});
 }
 fs.cpSync(path.join(root,'extensions/mango'),target,{recursive:true});
+fs.copyFileSync(path.join(root,'LICENSE'),path.join(target,'LICENSE.txt'));
 const tests=path.join(target,'test');if(fs.existsSync(tests))fs.rmSync(tests,{recursive:true});
 fs.mkdirSync(path.join(target,'core'),{recursive:true});
 for(const file of fs.readdirSync(path.join(root,'packages/core')))if(file.endsWith('.cjs'))fs.copyFileSync(path.join(root,'packages/core',file),path.join(target,'core',file));

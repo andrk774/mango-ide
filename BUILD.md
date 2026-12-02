@@ -132,6 +132,9 @@ binary reporting ripgrep15.0.0 (rev3a612f88b8)**. Both identities are recorded i
 No authentication token is passed to the dependency downloader, which prints
 its request options. The same pinned node-gyp is exposed through a local PATH
 shim for dependencies that invoke it by name; system PATH remains unchanged.
+The SDK x64 tool directory is also exposed only to the build process: upstream
+package preparation invokes `signtool.exe` to remove signatures before changing
+resource metadata. This is not package signing and uses no publisher certificate.
 The editor's actual search dependency is `@vscode/ripgrep-universal`1.18.0;
 legacy `@vscode/ripgrep`1.17.1 is a transitive dependency. The Windows executables
 in both packages have the same verified SHA-256. The final install guard checks
@@ -157,6 +160,8 @@ desktop rebundle. No package-only shortcut is provided by the wrapper.
 Windows ZIP contains application files at its root and an empty `data/` for
 portable mode. A nonempty staging profile causes packaging to fail, preventing
 test/user history from entering the archive.
+The Mango extension includes its own MIT `LICENSE.txt`; the application's
+upstream license and third-party notices are retained separately.
 
 WSL Ubuntu26.04.1 dependency installation failed with
 `sudo: interactive authentication is required`; see `evidence/linux-build-blocker.txt`.

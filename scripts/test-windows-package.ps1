@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$Binary, [ValidateRange(1,3)][int]$Runs=3)
+param([Parameter(Mandatory=$true)][string]$Binary, [ValidateRange(1,3)][int]$Runs=3, [switch]$WithoutHostNode)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path $PSScriptRoot -Parent
 $binaryPath = (Resolve-Path -LiteralPath $Binary).Path
@@ -20,7 +20,15 @@ for ($iteration=1; $iteration -le $Runs; $iteration++) {
         ('--extensionTestsPath="' + (Join-Path $PSScriptRoot 'native-package-smoke.cjs') + '"'),
         ('"' + $workspace + '"'))
     $startedAt = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-    $process = Start-Process -FilePath $binaryPath -ArgumentList $arguments -WindowStyle Hidden -PassThru
+    $savedPath = $env:PATH
+    try {
+        if ($WithoutHostNode) {
+            $env:PATH = (($savedPath -split ';' | Where-Object { $_ -and -not (Test-Path -LiteralPath (Join-Path $_.Trim('"') 'node.exe')) }) -join ';')
+            $nodeProbeProcess = Start-Process -FilePath (Join-Path $env:SystemRoot 'System32\where.exe') -ArgumentList 'node' -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput (Join-Path $workRoot ('node-path-' + $iteration + '.txt')) -RedirectStandardError (Join-Path $workRoot ('node-path-' + $iteration + '-stderr.txt'))
+            if ($nodeProbeProcess.ExitCode -ne 1) { throw 'Host Node was found or its absence could not be verified' }
+        }
+        $process = Start-Process -FilePath $binaryPath -ArgumentList $arguments -WindowStyle Hidden -PassThru
+    } finally { $env:PATH = $savedPath }
     if (-not $process.WaitForExit(60000)) { throw ('Package smoke exceeded 60s; inspect isolated process ' + $process.Id + ' and ' + $workspace) }
     $process.Refresh()
     $reportPath = Join-Path $workspace 'package-smoke.json'
@@ -29,7 +37,7 @@ for ($iteration=1; $iteration -le $Runs; $iteration++) {
     $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $outcome = @{run=$iteration;exitCode=$process.ExitCode;readyMs=($report.readyAt-$startedAt);passed=($process.ExitCode -eq 0 -and -not $report.error -and $report.results.Count -eq 6)}
     $outcomes += $outcome
-    @{binary=$binaryPath;binarySha256=(Get-FileHash -LiteralPath $binaryPath -Algorithm SHA256).Hash.ToLower();runs=$outcomes} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidenceRoot 'summary.json') -Encoding UTF8
+    @{binary=$binaryPath;binarySha256=(Get-FileHash -LiteralPath $binaryPath -Algorithm SHA256).Hash.ToLower();hostNodeRemovedFromPath=[bool]$WithoutHostNode;runs=$outcomes} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $evidenceRoot 'summary.json') -Encoding UTF8
     if (-not $outcome.passed) { throw ('Native smoke failed; inspect ' + $evidenceRoot) }
 }
 Write-Output ('PASS: ' + $evidenceRoot)
