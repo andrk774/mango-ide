@@ -7,8 +7,9 @@ $workRoot = Join-Path $projectRoot ('.runtime\' + $runId)
 $evidenceRoot = Join-Path $projectRoot ('evidence\' + $runId)
 $probe = Join-Path $workRoot 'probe'
 New-Item -ItemType Directory -Path $probe,$evidenceRoot -Force | Out-Null
-@{name='mango-package-probe';publisher='mango-test';version='0.0.1';engines=@{vscode='^1.100.0'};main='extension.js'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $probe 'package.json') -Encoding UTF8
-'exports.activate=()=>{};' | Set-Content -LiteralPath (Join-Path $probe 'extension.js') -Encoding UTF8
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[IO.File]::WriteAllText((Join-Path $probe 'package.json'),(@{name='mango-package-probe';publisher='mango-test';version='0.0.1';engines=@{vscode='^1.100.0'};main='extension.js'} | ConvertTo-Json),$utf8NoBom)
+[IO.File]::WriteAllText((Join-Path $probe 'extension.js'),'exports.activate=()=>{};',$utf8NoBom)
 $outcomes = @()
 for ($iteration=1; $iteration -le $Runs; $iteration++) {
     $workspace = Join-Path $workRoot ('project-' + $iteration)
@@ -32,9 +33,10 @@ for ($iteration=1; $iteration -le $Runs; $iteration++) {
             if ($nodeProbeProcess.ExitCode -ne 1) { throw 'Host Node was found or its absence could not be verified' }
         }
         $process = Start-Process -FilePath $binaryPath -ArgumentList $arguments -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $evidenceRoot ('run-' + $iteration + '-stdout.log')) -RedirectStandardError (Join-Path $evidenceRoot ('run-' + $iteration + '-stderr.log'))
+        # Retain the native handle before exit; Windows PowerShell can otherwise lose ExitCode.
+        $null = $process.Handle
     } finally { $env:PATH = $savedPath; foreach ($entry in $toolingEnvironment.GetEnumerator()) { [Environment]::SetEnvironmentVariable($entry.Key,$entry.Value,'Process') } }
     if (-not $process.WaitForExit(60000)) { throw ('Package smoke exceeded 60s; inspect isolated process ' + $process.Id + ' and ' + $workspace) }
-    $process.Refresh()
     $reportPath = Join-Path $workspace 'package-smoke.json'
     if (-not (Test-Path -LiteralPath $reportPath)) {
         @{binary=$binaryPath;run=$iteration;pid=$process.Id;exitCode=$process.ExitCode;missingReport=$true} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $evidenceRoot 'launch-failure.json') -Encoding UTF8
