@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-12-02T18:40:01.853Z",
+  "passed": true,
+  "counts": {
+    "info": 0,
+    "low": 16,
+    "moderate": 43,
+    "high": 21,
+    "critical": 0
+  },
+  "critical": [],
+  "scope": "Entire upstream workspace, all dependencies; CRITICAL blocks. HIGH remains visible. Not native release acceptance."
+}

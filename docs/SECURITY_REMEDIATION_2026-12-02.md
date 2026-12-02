@@ -45,7 +45,12 @@ The patch overlay can be reapplied to the pinned upstream commit.
 
 Evidence: [checks/2026-12-02-remediation](checks/2026-12-02-remediation).
 The [original audit](SECURITY_REVIEW_2026-12-02.md) and earlier acceptance evidence
-are preserved. Remote workflow results are recorded separately after push.
+are preserved. Remote checks on commit `501c4e9ed36ddcdae91401a7cab9e8bbf06bc5d6` passed:
+[security audit](https://github.com/andrk774/mango-ide/actions/runs/46942710831)
+and [source checks on Windows/Linux/macOS](https://github.com/andrk774/mango-ide/actions/runs/46942718013).
+These source checks are not native application acceptance. The downloaded security
+artifact matched its GitHub SHA-256 and independently confirmed the same counts;
+see remote-upstream-gate.json and remote-secrets.json in the evidence directory.
 
 ## Remaining work
 
