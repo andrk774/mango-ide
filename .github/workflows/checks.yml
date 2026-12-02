@@ -28,6 +28,9 @@ jobs:
       - name: Frozen fixtures
         run: npm run fixtures:verify
       - name: Source regressions
+        # The native ACL helper uses Windows PowerShell 5.1. Avoid inheriting
+        # PowerShell 7's incompatible module paths from the runner's default shell.
+        shell: ${{ runner.os == 'Windows' && 'powershell' || 'bash' }}
         run: npm test
       - name: Network report regressions
         run: node --test scripts/summarize-network.test.cjs
