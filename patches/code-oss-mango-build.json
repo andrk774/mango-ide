@@ -96,8 +96,8 @@
           "after": "\t\t\t...(this.defaultAccountConfig?.authenticationProvider.default ?? { id: '', name: '' }),\n\t\t\tenterprise: false\n\t\t};\n\t}\n\n\tsetDefaultAccountProvider"
         },
         {
-          "before": "\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));",
-          "after": "\t\tif (!productService.defaultChatAgent) {\n\t\t\treturn; // Mango does not configure or start the upstream account provider.\n\t\t}\n\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));"
+          "before": "\t\tsuper();\n\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));",
+          "after": "\t\tsuper();\n\t\tif (!productService.defaultChatAgent) {\n\t\t\treturn; // Mango does not configure or start the upstream account provider.\n\t\t}\n\t\tconst defaultAccountProvider = this._register(instantiationService.createInstance(DefaultAccountProvider, toDefaultAccountConfig(productService.defaultChatAgent)));"
         }
       ]
     }
