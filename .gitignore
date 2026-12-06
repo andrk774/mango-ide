@@ -11,3 +11,12 @@ artifacts/
 .env
 __pycache__/
 *.pyc
+
+# Local publication artifacts and credentials
+/artifacts/
+/output/
+**/*.private.json
+**/*.private.env
+*.dpapi
+*.p12
+*.pfx

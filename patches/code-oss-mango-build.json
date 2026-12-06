@@ -200,6 +200,14 @@
         {
           "before": "const excludedExtensions = [\n\t'copilot',",
           "after": "const excludedExtensions = [\n\t// Mango keeps GitHub authentication, but does not ship Microsoft authentication.\n\t'microsoft-authentication',\n\t'copilot',"
+        },
+        {
+          "before": "\tif (dependencies.length > 0) {",
+          "after": "\t// Mango packages its locked npm runtime, including the platform CLI.\n\tconst mangoRuntime = path.basename(extensionPath) === 'mango' && packageJson.publisher === 'mango' && packageJson.name === 'mango-assistant';\n\tif (dependencies.length > 0 && !mangoRuntime) {"
+        },
+        {
+          "before": "\tvsce.listFiles({ cwd: extensionPath, packageManager: vsce.PackageManager.None })",
+          "after": "\tvsce.listFiles({ cwd: extensionPath, packageManager: mangoRuntime ? vsce.PackageManager.Npm : vsce.PackageManager.None })"
         }
       ]
     },
