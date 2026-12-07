@@ -7,7 +7,7 @@
     "apiRequests":  0,
     "scope":  "Mango regression, not a Codex fix: normal isolated portable app, 20 actual editor-tab/sidebar cycles, no global keyboard/mouse input; draft persistence observed separately",
     "pid":  4208,
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-tab-cycles-20261202-174058\\app\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-tab-cycles-20261202-174058\\app\\Mango IDE.exe",
     "visiblePanel":  {
                          "status":  "PASS",
                          "passed":  20,

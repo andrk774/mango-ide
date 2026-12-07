@@ -23,7 +23,7 @@
                       "completedAt":  "2026-12-02T13:39:24.5814212Z",
                       "name":  "ZIP components and audit",
                       "startedAt":  "2026-12-02T13:39:23.3148263Z",
-                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                      "reusedFrom":  "<workspace>\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
                   },
                   {
                       "reports":  [
@@ -35,7 +35,7 @@
                       "completedAt":  "2026-12-02T13:41:38.2705113Z",
                       "name":  "ZIP packaged core and limits",
                       "startedAt":  "2026-12-02T13:39:24.5892603Z",
-                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                      "reusedFrom":  "<workspace>\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
                   },
                   {
                       "reports":  [
@@ -45,7 +45,7 @@
                       "completedAt":  "2026-12-02T13:41:56.4746324Z",
                       "name":  "ZIP startup",
                       "startedAt":  "2026-12-02T13:41:38.3295412Z",
-                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                      "reusedFrom":  "<workspace>\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
                   },
                   {
                       "reports":  [
@@ -55,7 +55,7 @@
                       "completedAt":  "2026-12-02T13:42:17.9602068Z",
                       "name":  "ZIP files",
                       "startedAt":  "2026-12-02T13:41:56.4787990Z",
-                      "reusedFrom":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
+                      "reusedFrom":  "<workspace>\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json"
                   },
                   {
                       "reports":  [
@@ -188,7 +188,7 @@
               ],
     "resume":  {
                    "scope":  "Reuse only completed PASS steps for byte-identical packages; failed and missing steps execute again",
-                   "path":  "C:\\dev\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json",
+                   "path":  "<workspace>\\mango-ide\\evidence\\windows-release-0.1.4-20261202-183910\\summary.json",
                    "sha256":  "3fb8876973747ffc28d8f1388704364294e89c4d407a0847d754d5c12b2cdaf7"
                },
     "uninstall":  {

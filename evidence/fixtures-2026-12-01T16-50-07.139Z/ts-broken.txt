@@ -25,7 +25,7 @@ test at test_checkout.ts:7:1
   
   1975 !== 1500
   
-      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:7:28)
+      at TestContext.<anonymous> (file:///<workspace>/mango-ide/fixtures/fixture-ts/test_checkout.ts:7:28)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.start (node:internal/test_runner/test:1262:17)
@@ -44,7 +44,7 @@ test at test_checkout.ts:8:1
   
   500 !== 0
   
-      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:8:33)
+      at TestContext.<anonymous> (file:///<workspace>/mango-ide/fixtures/fixture-ts/test_checkout.ts:8:33)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -65,7 +65,7 @@ test at test_checkout.ts:9:1
   
   0 !== 500
   
-      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:9:33)
+      at TestContext.<anonymous> (file:///<workspace>/mango-ide/fixtures/fixture-ts/test_checkout.ts:9:33)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -86,7 +86,7 @@ test at test_checkout.ts:10:1
   
   3975 !== 3500
   
-      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:10:28)
+      at TestContext.<anonymous> (file:///<workspace>/mango-ide/fixtures/fixture-ts/test_checkout.ts:10:28)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
@@ -107,7 +107,7 @@ test at test_checkout.ts:11:1
   
   8475 !== 6000
   
-      at TestContext.<anonymous> (file:///C:/dev/mango-ide/fixtures/fixture-ts/test_checkout.ts:11:34)
+      at TestContext.<anonymous> (file:///<workspace>/mango-ide/fixtures/fixture-ts/test_checkout.ts:11:34)
       at Test.runInAsyncScope (node:async_hooks:227:14)
       at Test.run (node:internal/test_runner/test:1402:25)
       at Test.processPendingSubtests (node:internal/test_runner/test:974:18)

@@ -57,7 +57,7 @@
 ```powershell
 node scripts/test-resilience-core.cjs
 node scripts/test-resilience-limits.cjs
-& .\scripts\test-windows-resilience.ps1 -Archive 'C:\dev\mango-ide\artifacts\win32-x64\Mango-IDE-win32-x64.zip'
+& .\scripts\test-windows-resilience.ps1 -Archive '.\artifacts\win32-x64\Mango-IDE-win32-x64.zip'
 # Для уже установленного отдельного EXE-пакета:
 & .\scripts\test-windows-resilience.ps1 -Binary 'C:\path\to\isolated\Mango IDE.exe'
 ```

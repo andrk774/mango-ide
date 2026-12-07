@@ -5,7 +5,7 @@
   "platform": "win32",
   "arch": "x64",
   "node": "v24.22.1",
-  "app": "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202",
+  "app": "<workspace>\\mango-ide\\.runtime\\portable-agent-cycle-20261202",
   "scope": "Real packaged core on Windows host, actual Docker Linux backend and real process termination; synthetic provider responses, zero model API calls. Native editor UI/storage/apply crash are separate.",
   "results": [
     {
@@ -13,7 +13,7 @@
       "name": "frozen_control_materials",
       "startedAt": "2026-12-02T10:30:51.047Z",
       "status": "FAIL",
-      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '/fixture-patches/Mango \\\\320\\\\237\\\\321\\\\200\\\\320\\\\276\\\\320\\\\265\\\\320\\\\272\\\\321\\\\202/\\\\346\\\\227\\\\245\\\\346\\\\234\\\\254\\\\350\\\\252\\\\236 caf\\\\303\\\\251/bom.txt\"',\n    'fixture-dirty/scenario.json',\n-   'fixture-patches/Mango Проект/日本語 café/bom.txt',\n    'fixture-patches/scenarios.json',\n    'fixture-provider/scenarios.json',\n    'fixture-py/checkout.py',\n    'fixture-py/discount.py',\n    'fixture-py/money.py',\n\n    at C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:17:505\n    at async check (C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:12:167)\n    at async main (C:\\dev\\mango-ide\\scripts\\test-resilience-core.cjs:17:1)",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   '/fixture-patches/Mango \\\\320\\\\237\\\\321\\\\200\\\\320\\\\276\\\\320\\\\265\\\\320\\\\272\\\\321\\\\202/\\\\346\\\\227\\\\245\\\\346\\\\234\\\\254\\\\350\\\\252\\\\236 caf\\\\303\\\\251/bom.txt\"',\n    'fixture-dirty/scenario.json',\n-   'fixture-patches/Mango Проект/日本語 café/bom.txt',\n    'fixture-patches/scenarios.json',\n    'fixture-provider/scenarios.json',\n    'fixture-py/checkout.py',\n    'fixture-py/discount.py',\n    'fixture-py/money.py',\n\n    at <workspace>\\mango-ide\\scripts\\test-resilience-core.cjs:17:505\n    at async check (<workspace>\\mango-ide\\scripts\\test-resilience-core.cjs:12:167)\n    at async main (<workspace>\\mango-ide\\scripts\\test-resilience-core.cjs:17:1)",
       "completedAt": "2026-12-02T10:30:51.102Z"
     },
     {

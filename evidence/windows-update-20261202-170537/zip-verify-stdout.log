@@ -1,8 +1,8 @@
 
-[main 2026-12-02T12:06:18.444Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-update-20261202-170537\zip\app\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-update-20261202-170537\zip\app\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T12:06:18.444Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\windows-update-20261202-170537\zip\app\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\windows-update-20261202-170537\zip\app\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T12:06:18.491Z] StorageMainService: creating application shared storage
-[main 2026-12-02T12:06:18.641Z] [shared storage] Creating shared storage database at 'c:\dev\mango-ide\.runtime\windows-update-20261202-170537\zip\app\data\shared-data\sharedStorage\state.vscdb' (wasCreated: false)
-[main 2026-12-02T12:06:18.648Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\windows-update-20261202-170537\zip\app\data\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T12:06:18.641Z] [shared storage] Creating shared storage database at '<workspace>\mango-ide\.runtime\windows-update-20261202-170537\zip\app\data\shared-data\sharedStorage\state.vscdb' (wasCreated: false)
+[main 2026-12-02T12:06:18.648Z] [shared storage] Initializing fallback application storage (path: <workspace>\mango-ide\.runtime\windows-update-20261202-170537\zip\app\data\user-data\User\globalStorage\state.vscdb)
 [main 2026-12-02T12:06:18.658Z] [shared storage] Fallback application storage initialized with 53 items
 [main 2026-12-02T12:06:18.659Z] update#setState disabled
 [main 2026-12-02T12:06:18.660Z] update#ctor - updates are disabled as there is no update URL

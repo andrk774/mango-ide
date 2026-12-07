@@ -1,9 +1,9 @@
 Repackage input checks PASS
-[11:05:29] Using gulpfile C:\dev\mango-ide\vendor\code-oss\gulpfile.mjs
+[11:05:29] Using gulpfile <workspace>\mango-ide\vendor\code-oss\gulpfile.mjs
 [11:05:29] Starting 'vscode-win32-x64-ci'...
 [11:05:29] Starting [36mcompile-native-extensions-build[39m ...
-[11:05:29] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\git\tsconfig.json with 0 errors.
-[11:05:29] Finished [32mtypechecking extension (tsgo)[39m C:\dev\mango-ide\vendor\code-oss\extensions\microsoft-authentication\tsconfig.json with 0 errors.
+[11:05:29] Finished [32mtypechecking extension (tsgo)[39m <workspace>\mango-ide\vendor\code-oss\extensions\git\tsconfig.json with 0 errors.
+[11:05:29] Finished [32mtypechecking extension (tsgo)[39m <workspace>\mango-ide\vendor\code-oss\extensions\microsoft-authentication\tsconfig.json with 0 errors.
 [11:05:29] Bundled extension: [33mgit\esbuild.mts[39m with 0 errors.
 [11:05:30] Bundled extension: [33mmicrosoft-authentication\esbuild.mts[39m with 0 errors.
 [11:05:31] Finished [36mcompile-native-extensions-build[39m after [35m2650 ms[39m

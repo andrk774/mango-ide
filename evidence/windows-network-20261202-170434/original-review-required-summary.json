@@ -163,7 +163,7 @@
     }
   ],
   "netlogSha256": "81367ddfeb8e609535567a5b4f7a7abcce522576ed20b9e207fd2730ccaa33bc",
-  "rawNetlog": "C:\\dev\\mango-ide\\.runtime\\windows-network-20261202-170434\\netlog.json",
+  "rawNetlog": "<workspace>\\mango-ide\\.runtime\\windows-network-20261202-170434\\netlog.json",
   "scope": "Fresh profile startup, idle and Mango panel; Chromium netlog plus extension-host undici diagnostics. Local loopback controls only, no credentials or paid API requests.",
   "limitations": [
     "Chromium netlog does not capture all native or Node socket APIs. Undici diagnostics begin at observer activation.",

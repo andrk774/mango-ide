@@ -7,7 +7,7 @@
     "apiRequests":  0,
     "scope":  "Normal isolated portable application; explicit workbench renderer crash; native dialog scoped to exact main PID; no global keyboard/mouse injection or GPU setting changes",
     "pid":  39168,
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170737\\app\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-renderer-20261202-170737\\app\\Mango IDE.exe",
     "error":  "Initial render/crash targeting failed",
     "remainingIsolatedPid":  39168,
     "completedAt":  "2026-12-02T12:07:55.2490987Z"

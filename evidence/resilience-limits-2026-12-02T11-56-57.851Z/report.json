@@ -2,7 +2,7 @@
   "runId": "resilience-limits-2026-12-02T11-56-57.851Z",
   "startedAt": "2026-12-02T11:56:57.851Z",
   "platform": "win32",
-  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable",
+  "app": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable",
   "scope": "Selected packaged core; actual Docker limits; synthetic provider HTTP/stream failures, no external API requests.",
   "results": [
     {

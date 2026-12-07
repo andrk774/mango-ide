@@ -1,7 +1,7 @@
 ﻿{
     "runId":  "windows-file-crash-20261202-185310",
     "format":  "EXE",
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
     "binarySha256":  "66991410eb7ca3c5a9e806db2eead123330d153db23edb14f09b8471706babec",
     "status":  "PASS",
     "apiRequests":  0,

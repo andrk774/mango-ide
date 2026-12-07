@@ -2,7 +2,7 @@
     "sourceCommit":  "13b29af4a15a4e10deab0abad0c4c41520d61f77",
     "completedAt":  "2026-12-02T10:00:43.4768182Z",
     "error":  "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current",
-    "checkout":  "C:\\dev\\mango-ide\\.runtime\\clean-windows-build-20261202-145929",
+    "checkout":  "<workspace>\\mango-ide\\.runtime\\clean-windows-build-20261202-145929",
     "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
     "startedAt":  "2026-12-02T09:59:29.3492606Z",
     "status":  "FAIL",

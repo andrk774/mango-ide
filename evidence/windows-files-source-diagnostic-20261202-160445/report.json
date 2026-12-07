@@ -2,8 +2,8 @@
   "startedAt": "2026-12-02T11:04:49.684Z",
   "platform": "win32",
   "arch": "x64",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-source-diagnostic-20261202\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\file-source-diagnostic-20261202\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\file-source-diagnostic-20261202\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\file-source-diagnostic-20261202\\Mango IDE.exe",
   "harnessSha256": "9c468dbe7c682ad05cc689737dbe922d6de0775014073eb5dbf4547f3e02fa59",
   "scope": "Packaged editor and actual Mango controller; no provider calls. Dialog answers are explicitly automated for confirmation/recovery; hardware keyboard input is not claimed.",
   "results": [

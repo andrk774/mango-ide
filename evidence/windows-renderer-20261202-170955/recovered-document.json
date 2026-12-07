@@ -4,8 +4,8 @@
   "startedAt": "2026-12-02T12:10:31.895Z",
   "status": "PASS",
   "workspace": {
-    "actual": "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
-    "expected": "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
+    "actual": "<workspace>\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
+    "expected": "<workspace>\\mango-ide\\.runtime\\windows-renderer-20261202-170955\\project",
     "comparison": "realpath plus platform-aware path.relative equality"
   },
   "document": {

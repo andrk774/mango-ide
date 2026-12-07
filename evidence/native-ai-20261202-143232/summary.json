@@ -7,7 +7,7 @@
                        "passed":  true,
                        "exitCode":  0,
                        "checks":  14,
-                       "report":  "C:\\dev\\mango-ide\\evidence\\native-ai-20261202-143232\\live.json",
+                       "report":  "<workspace>\\mango-ide\\evidence\\native-ai-20261202-143232\\live.json",
                        "phase":  "live",
                        "requests":  7
                    },
@@ -15,10 +15,10 @@
                        "passed":  true,
                        "exitCode":  0,
                        "checks":  2,
-                       "report":  "C:\\dev\\mango-ide\\evidence\\native-ai-20261202-143232\\restore.json",
+                       "report":  "<workspace>\\mango-ide\\evidence\\native-ai-20261202-143232\\restore.json",
                        "phase":  "restore",
                        "requests":  0
                    }
                ],
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202\\Mango IDE.exe"
+    "binary":  "<workspace>\\mango-ide\\.runtime\\portable-agent-cycle-20261202\\Mango IDE.exe"
 }

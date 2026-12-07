@@ -2,8 +2,8 @@
   "startedAt": "2026-12-02T10:39:08.494Z",
   "platform": "win32",
   "arch": "x64",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
   "scope": "Packaged editor and actual Mango controller; no provider calls. Dialog answers are explicitly automated for confirmation/recovery; hardware keyboard input is not claimed.",
   "results": [
     {
@@ -128,7 +128,7 @@
       "name": "windows_explicit_acl_survives_delete_undo",
       "status": "FAIL",
       "durationMs": 567,
-      "error": "AssertionError [ERR_ASSERTION]: Windows explicit ACL changed after delete/Undo\n+ actual - expected\n\n+ 'O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)'\n- 'O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:PAI(A;;0x1301bf;;;AU)(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1200a9;;;BU)'\n\n\tat c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:70:156\n\tat async check (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:66:3)"
+      "error": "AssertionError [ERR_ASSERTION]: Windows explicit ACL changed after delete/Undo\n+ actual - expected\n\n+ 'O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:AI(A;ID;FA;;;BA)(A;ID;FA;;;SY)(A;ID;0x1200a9;;;BU)(A;ID;0x1301bf;;;AU)'\n- 'O:S-1-5-21-3442790017-3518955621-1787381639-1001G:S-1-5-21-3442790017-3518955621-1787381639-1001D:PAI(A;;0x1301bf;;;AU)(A;;FA;;;SY)(A;;FA;;;BA)(A;;0x1200a9;;;BU)'\n\n\tat <workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:70:156\n\tat async check (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:66:3)"
     },
     {
       "id": "D08",

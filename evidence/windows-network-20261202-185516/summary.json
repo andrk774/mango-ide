@@ -213,7 +213,7 @@
   ],
   "zipSha256": "90fe7893ae0fa9e48fa4ce3c2e945aed9be9650ddaa1dafd0537f1ae54136527",
   "netlogSha256": "b20eb9372b74598d74ddab82d95bebbbe75266060ffc30c30ed754fc46584497",
-  "rawNetlog": "C:\\dev\\mango-ide\\.runtime\\windows-network-20261202-185516\\netlog.json",
+  "rawNetlog": "<workspace>\\mango-ide\\.runtime\\windows-network-20261202-185516\\netlog.json",
   "analysis": {
     "analyzerSha256": "31d1dc3ec1be02126b1657d5051691db1c21961b468acfa74be09f15f87d681a",
     "analyzedAt": "2026-12-02T13:56:16.309Z"

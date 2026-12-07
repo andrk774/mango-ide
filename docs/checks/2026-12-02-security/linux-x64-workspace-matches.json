@@ -1,9 +1,9 @@
 {
   "timestamp": "2026-12-02T17:44:46.384Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\security-package-inventory\\linux-x64",
+  "application": "<workspace>\\mango-ide\\.runtime\\security-package-inventory\\linux-x64",
   "status": "FAIL",
   "componentStatus": "PASS",
-  "auditFile": "C:\\dev\\mango-ide\\docs\\checks\\2026-12-02-security\\ide-workspace-all.json",
+  "auditFile": "<workspace>\\mango-ide\\docs\\checks\\2026-12-02-security\\ide-workspace-all.json",
   "auditSha256": "742ccf71b6a7532c38472a9427e32a514bfa1fac6d6dcc39b4c77a34a3edffa0",
   "workspaceAuditMetadata": {
     "vulnerabilities": {

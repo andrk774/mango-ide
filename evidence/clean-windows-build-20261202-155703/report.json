@@ -2,7 +2,7 @@
     "sourceCommit":  "8cadeb8bf85e53d1044835e2f1743f63422686b3",
     "completedAt":  "2026-12-02T10:58:58.3453758Z",
     "error":  "full-native-wrapper failed with exit 1",
-    "checkout":  "C:\\dev\\mango-ide\\.runtime\\c155703",
+    "checkout":  "<workspace>\\mango-ide\\.runtime\\c155703",
     "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
     "startedAt":  "2026-12-02T10:57:03.7272198Z",
     "status":  "FAIL",

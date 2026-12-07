@@ -1,10 +1,10 @@
-C:\dev\mango-ide\.runtime\c181009\scripts\build-patches.cjs:30
+<workspace>\mango-ide\.runtime\c181009\scripts\build-patches.cjs:30
       else if(oldCount!==0||newCount!==1)throw Error('Unexpected upstream patch context in '+entry.path);
                                          ^
 
 Error: Unexpected upstream patch context in src/vs/platform/encryption/electron-main/encryptionMainService.ts
-    at Object.applyPatches (C:\dev\mango-ide\.runtime\c181009\scripts\build-patches.cjs:30:48)
-    at Object.<anonymous> (C:\dev\mango-ide\.runtime\c181009\scripts\build-brand.cjs:9:32)
+    at Object.applyPatches (<workspace>\mango-ide\.runtime\c181009\scripts\build-patches.cjs:30:48)
+    at Object.<anonymous> (<workspace>\mango-ide\.runtime\c181009\scripts\build-brand.cjs:9:32)
     at Module._compile (node:internal/modules/cjs/loader:1929:14)
     at Object..js (node:internal/modules/cjs/loader:2060:10)
     at Module.load (node:internal/modules/cjs/loader:1651:32)

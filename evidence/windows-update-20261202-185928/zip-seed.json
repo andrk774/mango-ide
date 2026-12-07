@@ -3,9 +3,9 @@
   "phase": "seed",
   "expectedMangoVersion": "0.1.3",
   "appName": "Mango IDE",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\Mango IDE.exe",
-  "profileStorage": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\Mango IDE.exe",
+  "profileStorage": "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\data\\user-data\\User\\globalStorage\\mango-test.mango-update-probe",
   "scope": "Native manual package update with synthetic key and budget in dedicated probe namespace; no provider calls or user-profile access",
   "results": [
     {
@@ -27,7 +27,7 @@
   ],
   "status": "PASS",
   "mangoVersion": "0.1.3",
-  "userDirectory": "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\data\\user-data\\User",
+  "userDirectory": "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-185928\\zip\\app\\data\\user-data\\User",
   "syntheticKeySha256": "a15b7c9e17f4ec03fd7e3bc8f80f2e5bb3f0e8137a147c975c30cdc54c20b78c",
   "historySha256": "bb1aef828d1bf310e7f9533854c542e9f68a8ca9fd07aeaab56f8f9dcee8c49e",
   "ledgerSha256": "00ff4d05c876c69e4886a7e2bcbdfd73848289c3ac495ea61b29490c81cd43d2",

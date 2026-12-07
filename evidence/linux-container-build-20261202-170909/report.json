@@ -14,7 +14,7 @@
     "preparedBuilder":  true,
     "startedAt":  "2026-12-02T12:09:10.2916089Z",
     "sourceDirectory":  "source-013e",
-    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-170909\\inputs",
+    "inputs":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-170909\\inputs",
     "status":  "FAIL",
     "memoryBytes":  10737418240,
     "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",

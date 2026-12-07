@@ -23,7 +23,7 @@
       "id": "D14",
       "name": "provider_failure_unknown_charge_no_retry",
       "status": "FAIL",
-      "error": "AssertionError [ERR_ASSERTION]: Missing expected rejection.\n    at async C:\\dev\\mango-ide\\scripts\\test-resilience-limits.cjs:11:892\n    at async test (C:\\dev\\mango-ide\\scripts\\test-resilience-limits.cjs:8:119)\n    at async C:\\dev\\mango-ide\\scripts\\test-resilience-limits.cjs:11:1"
+      "error": "AssertionError [ERR_ASSERTION]: Missing expected rejection.\n    at async <workspace>\\mango-ide\\scripts\\test-resilience-limits.cjs:11:892\n    at async test (<workspace>\\mango-ide\\scripts\\test-resilience-limits.cjs:8:119)\n    at async <workspace>\\mango-ide\\scripts\\test-resilience-limits.cjs:11:1"
     },
     {
       "id": "D15",

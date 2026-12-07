@@ -2,8 +2,8 @@
   "startedAt": "2026-12-02T10:31:03.990Z",
   "platform": "win32",
   "arch": "x64",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
   "scope": "Packaged editor and actual Mango controller; no provider calls. Dialog answers are explicitly automated for confirmation/recovery; hardware keyboard input is not claimed.",
   "results": [
     {
@@ -96,21 +96,21 @@
       "name": "second_file_denied_real_windows_lock_and_recovery",
       "status": "FAIL",
       "durationMs": 12622,
-      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'first.txt',\n    'locked.txt'\n  ]\n\n\tat c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:69:12\n\tat async check (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:57:3)"
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'first.txt',\n    'locked.txt'\n  ]\n\n\tat <workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:69:12\n\tat async check (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:57:3)"
     },
     {
       "id": "D04",
       "name": "git_diff_search_terminal_commands",
       "status": "FAIL",
       "durationMs": 412,
-      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(diff.includes('index changed'))\n\n\tat c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:73:302\n\tat process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\tat async check (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:72:3)"
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(diff.includes('index changed'))\n\n\tat <workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:73:302\n\tat process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n\tat async check (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:72:3)"
     },
     {
       "id": "D17",
       "name": "typescript_python_builtin_language_features",
       "status": "FAIL",
       "durationMs": 0,
-      "error": "AssertionError [ERR_ASSERTION]: Missing vscode.typescript-basics\n\tat c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:77:220\n\tat async check (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (c:\\dev\\mango-ide\\scripts\\native-file-acceptance.cjs:76:3)"
+      "error": "AssertionError [ERR_ASSERTION]: Missing vscode.typescript-basics\n\tat <workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:77:220\n\tat async check (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:9:76)\n\tat async exports.run (<workspace>\\mango-ide\\scripts\\native-file-acceptance.cjs:76:3)"
     }
   ],
   "completedAt": "2026-12-02T10:31:34.638Z",

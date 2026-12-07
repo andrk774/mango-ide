@@ -2,9 +2,9 @@
   "scope": "Standalone package smoke; not full D03-D19 acceptance",
   "readyAt": 1796219559054,
   "version": "1.148.0-dev",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\resources\\app",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\resources\\app",
   "appName": "Mango IDE",
-  "runtimeExecutable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
+  "runtimeExecutable": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
   "platform": "win32",
   "arch": "x64",
   "results": [
@@ -37,5 +37,5 @@
       "status": "PASS"
     }
   ],
-  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\resources\\app\\extensions\\mango"
+  "extensionPath": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\resources\\app\\extensions\\mango"
 }

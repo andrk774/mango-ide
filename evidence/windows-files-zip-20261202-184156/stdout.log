@@ -1,5 +1,5 @@
 
-[main 2026-12-02T13:41:56.750Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-183910\portable\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\windows-release-0.1.4-20261202-183910\portable\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T13:41:56.750Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\windows-release-0.1.4-20261202-183910\portable\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\windows-release-0.1.4-20261202-183910\portable\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T13:41:56.759Z] StorageMainService: creating application shared storage
 [main 2026-12-02T13:41:56.803Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
 [main 2026-12-02T13:41:56.803Z] [shared storage] Initializing fallback application storage (path: in-memory)
@@ -13,7 +13,7 @@
 Started local extension host with pid 44664.
 Started initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/windows-files-zip-20261202-184156/extensions
 Completed initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/windows-files-zip-20261202-184156/extensions
-Loading development extension at c:\dev\mango-ide\.runtime\windows-files-zip-20261202-184156\probe
+Loading development extension at <workspace>\mango-ide\.runtime\windows-files-zip-20261202-184156\probe
 [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
 [RemoteAgentHost] Reconciling: desired=[], current=[]
 [RemoteAgentHost] Reconciling: desired=[], current=[]

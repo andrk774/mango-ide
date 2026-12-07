@@ -14,31 +14,31 @@
                ],
     "inputHashes":  [
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\build-root.sh",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\build-root.sh",
                             "Hash":  "EF15B7E0A8DC3179058E8CF0C717127FFD95B9945DFD23D6720D62365769D8DA"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\build-user.sh",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\build-user.sh",
                             "Hash":  "01E839DB73D0BE5847A88ED9E92FBD7C416AD972BFEF6F1391EA67E67AAAAA25"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\commit.txt",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\commit.txt",
                             "Hash":  "328E7E94FDEB32999382FBDD9437E7B5CDF08CDAEECFADAF474CDD5D1D9B81BE"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\mango.bundle",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\mango.bundle",
                             "Hash":  "8F7ECC9C12551B90FDE8992BDA09367409F451186DCDCDC7E001C73DFC1DA913"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\node.tar.xz",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\node.tar.xz",
                             "Hash":  "6C172A9AB6718F7B801FB5A7BD486AF2EE5E32758086A04B84FCCE2AA77095E6"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\ripgrep-linux.tar.gz",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\ripgrep-linux.tar.gz",
                             "Hash":  "4499958BFD5252DF3D9E7504127FD448E4A14FBF2805EF4F14BAAA1BCF775188"
                         },
                         {
-                            "Path":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\vscode-source.zip",
+                            "Path":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs\\vscode-source.zip",
                             "Hash":  "A47F9B00C782DD5A15A9E4F2C0A899BF25160179EDBFE8302C0BF84EB914958C"
                         }
                     ],

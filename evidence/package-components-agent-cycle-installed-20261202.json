@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-12-02T09:33:23.790Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\installed-agent-cycle-20261202",
-  "app": "C:\\dev\\mango-ide\\.runtime\\installed-agent-cycle-20261202\\resources\\app",
+  "application": "<workspace>\\mango-ide\\.runtime\\installed-agent-cycle-20261202",
+  "app": "<workspace>\\mango-ide\\.runtime\\installed-agent-cycle-20261202\\resources\\app",
   "scope": "Packaged loose files, ASAR inventory, final dependency declarations, and distribution bin/tools when passed an application root; excludes data/profiles. Not proof that every upstream Copilot symbol is removed or a runtime network audit",
   "policy": {
     "requiredExtensions": [

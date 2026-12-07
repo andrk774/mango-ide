@@ -7,7 +7,7 @@ Via 'product.json#extensionEnabledApiProposals' extension 'github.remotehub' wan
 (Use `Code --trace-deprecation ...` to show where the warning was created)
 (node:2536) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
 (Use `Code --trace-deprecation ...` to show where the warning was created)
-Unable to move/copy 'c:\dev\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target 'c:\dev\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.: Error: Unable to move/copy 'c:\dev\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target 'c:\dev\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.
+Unable to move/copy '<workspace>\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target '<workspace>\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.: Error: Unable to move/copy '<workspace>\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target '<workspace>\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.
     at uNe.doValidateMoveCopy (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:6027:103546)
     at async uNe.doCanMoveCopy (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:6027:100892)
     at async _2t.doMoveOrCopy (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:929:9211)
@@ -16,10 +16,10 @@ Unable to move/copy 'c:\dev\mango-ide\.runtime\native-workspace\.mango-rename-7c
     at async Jci._performFileEdits (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:4285:21415)
     at async Jci.perform (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:4285:20783)
     at async Zci.apply (vscode-file://vscode-app/c:/Users/andrk/AppData/Local/Programs/Microsoft%20VS%20Code/661626d0e7/resources/app/out/vs/workbench/workbench.desktop.main.js:4285:23551)
-IGNORING workspace edit: Error: Unable to move/copy 'c:\dev\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target 'c:\dev\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.
+IGNORING workspace edit: Error: Unable to move/copy '<workspace>\mango-ide\.runtime\native-workspace\.mango-rename-7c658b80-a18a-4d7b-a269-85386a4d1311' because target '<workspace>\mango-ide\.runtime\native-workspace\sample.py' already exists at destination.
 Error: Редактор отклонил изменение. Проверьте журнал восстановления; не повторяйте автоматически
-	at Assistant.apply (c:\dev\mango-ide\extensions\mango\extension.js:61:214)
-	at async exports.run (c:\dev\mango-ide\extensions\mango\test\native-host.js:16:288)
+	at Assistant.apply (<workspace>\mango-ide\extensions\mango\extension.js:61:214)
+	at async exports.run (<workspace>\mango-ide\extensions\mango\test\native-host.js:16:288)
 [main 2026-12-01T17:10:18.957Z] [AgentHost:stderr] (node:33912) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
 (Use `Code --trace-deprecation ...` to show where the warning was created)
 

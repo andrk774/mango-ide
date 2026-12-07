@@ -1,9 +1,9 @@
 {
   "timestamp": "2026-12-02T09:19:10.889Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\portable-integrations-20261202",
+  "application": "<workspace>\\mango-ide\\.runtime\\portable-integrations-20261202",
   "status": "FAIL",
   "componentStatus": "PASS",
-  "auditFile": "C:\\dev\\mango-ide\\evidence\\upstream-production-audit-20261202.json",
+  "auditFile": "<workspace>\\mango-ide\\evidence\\upstream-production-audit-20261202.json",
   "auditSha256": "4ab7a7da6c163dc30c2fbb9adc5885bfb5a68255f78c418fbabed3ae5a67cc45",
   "workspaceAuditMetadata": {
     "vulnerabilities": {

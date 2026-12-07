@@ -2,15 +2,15 @@ $ node --experimental-strip-types --max-old-space-size=8192 ./node_modules/gulp/
 (node:13748) [DEP0180] DeprecationWarning: fs.Stats constructor is deprecated.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 [10:50:01] 'vscode-win32-x64' errored after 7.82 min
-[10:50:01] Error: [prepareBuiltInCopilotRipgrepShim] Copilot SDK directory not found at C:\dev\mango-ide\vendor\VSCode-win32-x64\resources\app\extensions\copilot\node_modules\@github\copilot\sdk
-    at prepareBuiltInCopilotRipgrepShim (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/copilot.ts:280:9)
-    at file:///C:/dev/mango-ide/vendor/code-oss/build/gulpfile.vscode.ts:570:3
-    at file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:121:22
+[10:50:01] Error: [prepareBuiltInCopilotRipgrepShim] Copilot SDK directory not found at <workspace>\mango-ide\vendor\VSCode-win32-x64\resources\app\extensions\copilot\node_modules\@github\copilot\sdk
+    at prepareBuiltInCopilotRipgrepShim (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/copilot.ts:280:9)
+    at file:///<workspace>/mango-ide/vendor/code-oss/build/gulpfile.vscode.ts:570:3
+    at file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:121:22
     at new Promise (<anonymous>)
-    at _doExecute (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:109:9)
-    at _execute (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:99:8)
-    at result (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:55:10)
+    at _doExecute (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:109:9)
+    at _execute (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:99:8)
+    at result (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:55:10)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async _execute (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:99:2)
-    at async result (file:///C:/dev/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:55:4)
+    at async _execute (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:99:2)
+    at async result (file:///<workspace>/mango-ide/vendor/code-oss/build/lib/gulp/task.ts:55:4)
 [ELIFECYCLE] Command failed with exit code 1.

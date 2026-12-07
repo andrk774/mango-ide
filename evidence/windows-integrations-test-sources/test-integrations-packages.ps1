@@ -1,5 +1,5 @@
 $ErrorActionPreference='Stop'
-Set-Location -LiteralPath 'C:\dev\mango-ide'
+Set-Location -LiteralPath '<workspace>\mango-ide'
 $root=(Get-Location).Path
 $node='C:\Program Files\nodejs\node.exe'
 $receipt=Get-Content -LiteralPath evidence/native-windows-integrations-build-result.json -Raw -Encoding UTF8 | ConvertFrom-Json

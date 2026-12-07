@@ -3,7 +3,7 @@
     "container":  "linux-container-build-20261202-153131",
     "containerId":  "4ae7ca1ddab87e83a42a141f582000556e5a28c96cec0df0ccb5243346f8068f",
     "startedAt":  "2026-12-02T10:31:32.1289130Z",
-    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-153131\\inputs",
+    "inputs":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-153131\\inputs",
     "signed":  false,
     "sourceCommit":  "2400d3c1908559b2622749c153fbdace2668d228",
     "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",

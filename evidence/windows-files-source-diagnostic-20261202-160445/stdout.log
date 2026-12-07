@@ -1,5 +1,5 @@
 
-[main 2026-12-02T11:04:45.806Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\file-source-diagnostic-20261202\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\file-source-diagnostic-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T11:04:45.806Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\file-source-diagnostic-20261202\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\file-source-diagnostic-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T11:04:45.974Z] StorageMainService: creating application shared storage
 [main 2026-12-02T11:04:46.051Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
 [main 2026-12-02T11:04:46.052Z] [shared storage] Initializing fallback application storage (path: in-memory)
@@ -13,7 +13,7 @@
 Started local extension host with pid 21892.
 Started initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/windows-files-source-diagnostic-20261202-160445/extensions
 Completed initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/windows-files-source-diagnostic-20261202-160445/extensions
-Loading development extension at c:\dev\mango-ide\.runtime\windows-files-source-diagnostic-20261202-160445\probe
+Loading development extension at <workspace>\mango-ide\.runtime\windows-files-source-diagnostic-20261202-160445\probe
 [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
 [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/YzhlNzNjZGMtMzNjNC00Y2UyLWE2NWMtZjQ4YmEwODZiZjBk" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
 [RemoteAgentHost] Reconciling: desired=[], current=[]

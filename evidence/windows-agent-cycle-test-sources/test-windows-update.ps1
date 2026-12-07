@@ -1,6 +1,6 @@
 param(
-    [string]$OldPackages='C:\dev\mango-ide\artifacts\archive\windows-0.1.1-before-agent-cycle',
-    [string]$NewPackages='C:\dev\mango-ide\artifacts\win32-x64',
+    [string]$OldPackages='<workspace>\mango-ide\artifacts\archive\windows-0.1.1-before-agent-cycle',
+    [string]$NewPackages='<workspace>\mango-ide\artifacts\win32-x64',
     [ValidateSet('ZIP','EXE')][string[]]$Formats=@('ZIP','EXE')
 )
 $ErrorActionPreference='Stop'

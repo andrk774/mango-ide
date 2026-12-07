@@ -14,7 +14,7 @@
                          "sha256":  "9c3d74ac9bffd6106049edd5f8dfc60bbea2dea0b7ba13e37a36522e3c58b01a"
                      }
                  ],
-    "checkout":  "C:\\dev\\mango-ide\\.runtime\\c182001",
+    "checkout":  "<workspace>\\mango-ide\\.runtime\\c182001",
     "verifiedSearchDownloadCache":  "bd28761f4918ea8fcb7a95f636b4422a915d55af268d9805be82d8ce0fdfc823",
     "upstreamArchiveSha256":  "a47f9b00c782dd5a15a9e4f2c0a899bf25160179edbfe8302c0bf84eb914958c",
     "startedAt":  "2026-12-02T13:20:01.7976706Z",

@@ -14,7 +14,7 @@
     "completedAt":  "2026-12-02T14:06:15.986083506Z",
     "exitCode":  0,
     "oomKilled":  false,
-    "output":  "C:\\dev\\mango-ide\\artifacts\\linux-x64\\linux-package-resume-20261202-190206",
+    "output":  "<workspace>\\mango-ide\\artifacts\\linux-x64\\linux-package-resume-20261202-190206",
     "packages":  [
                      {
                          "file":  "Mango-IDE-linux-x64.tar.gz",

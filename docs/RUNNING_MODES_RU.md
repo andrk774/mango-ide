@@ -17,7 +17,7 @@
 
 ## Сборка из исходников
 
-Нужны Node.js 24, Python, Git и нативный toolchain из `BUILD.md`. Windows checkout держите коротким, например `C:\dev\mango-ide`.
+Нужны Node.js 24, Python, Git и нативный toolchain из `BUILD.md`. Для рабочей копии Windows выбирайте короткий путь рядом с корнем диска.
 
 ```powershell
 git clone https://github.com/andrk774/mango-ide.git

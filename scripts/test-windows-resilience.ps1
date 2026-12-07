@@ -1,4 +1,4 @@
-param([string]$Archive='C:\dev\mango-ide\artifacts\win32-x64\Mango-IDE-win32-x64.zip',[string]$Binary)
+param([string]$Archive=(Join-Path $PSScriptRoot '..\artifacts\win32-x64\Mango-IDE-win32-x64.zip'),[string]$Binary)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $runId='windows-resilience-'+(Get-Date -Format 'yyyyMMdd-HHmmss')

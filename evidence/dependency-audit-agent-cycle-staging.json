@@ -1,9 +1,9 @@
 {
   "timestamp": "2026-12-02T09:26:40.031Z",
-  "application": "C:\\dev\\mango-ide\\vendor\\VSCode-win32-x64",
+  "application": "<workspace>\\mango-ide\\vendor\\VSCode-win32-x64",
   "status": "PASS",
   "componentStatus": "PASS",
-  "auditFile": "C:\\dev\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
+  "auditFile": "<workspace>\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
   "auditSha256": "44433e7d1b194a0cb46e465db551b0526c05d4eefd42bcd578578cf8eec28bdc",
   "workspaceAuditMetadata": {
     "vulnerabilities": {

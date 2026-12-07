@@ -16,11 +16,15 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -50,7 +54,9 @@
         },
         {
           "path": "evidence/clean-windows-build-20261202-182001/report.json",
-          "sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2"
+          "sha256": "a6700060aafae2486415e567da2db1ef8a6661825f6a5d517b72debbafc09cad",
+          "original_sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -58,7 +64,9 @@
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/readiness-environment-20261202.json",
@@ -80,7 +88,9 @@
       "evidence": [
         {
           "path": "evidence/linux-container-build-20261202-190941/report.json",
-          "sha256": "ba9eb256d3c56d630bd2823036a4e0b6bfa590ff2533f132ab6199b3bfd62038"
+          "sha256": "34b102d683118c59fda2bbcbfd3bf28133ae9dd01da7523a4107bbe8e55bbc4a",
+          "original_sha256": "ba9eb256d3c56d630bd2823036a4e0b6bfa590ff2533f132ab6199b3bfd62038",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/linux-container-build-20261202-190941/manifest.json",
@@ -88,7 +98,9 @@
         },
         {
           "path": "evidence/linux-container-build-20261202-190941/environment.json",
-          "sha256": "9dfc2213f88c303749a65211fae78e916353a9552d1282d5da78e0560036bc3b"
+          "sha256": "d507f8115933ad976d08f234881b8ae69fc98807c602c2a4cd3e623748357cc3",
+          "original_sha256": "9dfc2213f88c303749a65211fae78e916353a9552d1282d5da78e0560036bc3b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/linux-container-build-20261202-190941/package-components.json",
@@ -137,35 +149,51 @@
       "evidence": [
         {
           "path": "evidence/package-smoke-20261202-184138/run-1.json",
-          "sha256": "7582eeb458cd86c8f24ca76c20db3afeab90070139b6e6a1b84ee6eadda2ded8"
+          "sha256": "6f3e68868548d7a618d8268b8d75d24c5733ef951f9173efa1b49bb2998850e5",
+          "original_sha256": "7582eeb458cd86c8f24ca76c20db3afeab90070139b6e6a1b84ee6eadda2ded8",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-184138/run-2.json",
-          "sha256": "9628dbc291c7d4e2b70a81ecb75dac3b73f43d0a793c70ae368980d9252387c3"
+          "sha256": "4674a023dd7c43ae51766efc5e8693253e214823d5e6fa61c3f7e26f63b3429c",
+          "original_sha256": "9628dbc291c7d4e2b70a81ecb75dac3b73f43d0a793c70ae368980d9252387c3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-184138/run-3.json",
-          "sha256": "8f169096abab80bd349208f31bb850372950a1052f5595b5c0e3af1e71d32c2f"
+          "sha256": "d0781abcfec1e146f3929ef1cd380ceb6f442576603cfdff9900eb7035aa37ec",
+          "original_sha256": "8f169096abab80bd349208f31bb850372950a1052f5595b5c0e3af1e71d32c2f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-184138/summary.json",
-          "sha256": "ffb06c9714565086618ec3d53a8c7632c7daab31297d92dfcee59c87fc5e7d1b"
+          "sha256": "1dc4491bee4de93dfc916b42cc8ea2138e2eb942722e5a35ea7adb9b73b784d3",
+          "original_sha256": "ffb06c9714565086618ec3d53a8c7632c7daab31297d92dfcee59c87fc5e7d1b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-185226/run-1.json",
-          "sha256": "52d94d88a2984ad54dcd2e0cc1cb31e7c5bd6d960f2d5a2f53ca6703e9ba8ec9"
+          "sha256": "8fb2cc69cbd4815ebfbed21e55781711680dfdc97ff0611634685dd662ff1d1a",
+          "original_sha256": "52d94d88a2984ad54dcd2e0cc1cb31e7c5bd6d960f2d5a2f53ca6703e9ba8ec9",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-185226/run-2.json",
-          "sha256": "0ced8bedcecc18247552684b81da9450669af5169e28331df9ddf5e547896185"
+          "sha256": "b2cba3b4bc247a67e832f2b9fef8b87b5cc569e8852c950ff8843899350c89cf",
+          "original_sha256": "0ced8bedcecc18247552684b81da9450669af5169e28331df9ddf5e547896185",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-185226/run-3.json",
-          "sha256": "c14aa31b57e3997c309eb6e714fd1d9624cf3aa5de2bb6d9bc7a2818d7463aa2"
+          "sha256": "9c8a987ab7aa34af5d205ad9b90679ccd2fe85d6de923abdfd164e9d2bba9a02",
+          "original_sha256": "c14aa31b57e3997c309eb6e714fd1d9624cf3aa5de2bb6d9bc7a2818d7463aa2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/package-smoke-20261202-185226/summary.json",
-          "sha256": "8593cd82b524ecafa93ab8e29a93c3ee42bbe559375ead2808a400066311a0b2"
+          "sha256": "2a546a209e397a39d331c8564a154860651cdaafd448ed1f0c5714613260b47a",
+          "original_sha256": "8593cd82b524ecafa93ab8e29a93c3ee42bbe559375ead2808a400066311a0b2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-panel-20261202-184826/asset-error.json",
@@ -185,7 +213,9 @@
         },
         {
           "path": "evidence/windows-panel-20261202-184826/summary.json",
-          "sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d"
+          "sha256": "f63b064f78526ea0b641a4e07a5064ad8279d788d37e761ac3c0f030cdc66fed",
+          "original_sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-panel-20261202-185403/initial.json",
@@ -197,7 +227,9 @@
         },
         {
           "path": "evidence/windows-panel-20261202-185403/summary.json",
-          "sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25"
+          "sha256": "27b97559c164ee70b81ac64e7e7faed0b12208c262ff249d35f6540fc541e6df",
+          "original_sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-panel-20261202-184826/initial-window.png",
@@ -217,7 +249,9 @@
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -273,19 +307,27 @@
       "evidence": [
         {
           "path": "evidence/windows-files-zip-20261202-184156/report.json",
-          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+          "sha256": "30e183b22ae3b11bff7c5b439bf26187d689a56cc7b23ca8df622f11c44450ea",
+          "original_sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-zip-20261202-184156/summary.json",
-          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+          "sha256": "7e2a67ce4a46da46e843b6d7835b525f6d17a1ee2eec03e1f95c443f82bdd883",
+          "original_sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/report.json",
-          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+          "sha256": "8fb18eb03895e2850e269f413c1daa615678d0623ce256faa89f83a1d20c26c9",
+          "original_sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/summary.json",
-          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+          "sha256": "fe84d1ddc7c9485732493a18a0989cd9e022e804233acaa73c6115b4f165657c",
+          "original_sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-panel-20261202-184826/asset-error.json",
@@ -305,7 +347,9 @@
         },
         {
           "path": "evidence/windows-panel-20261202-184826/summary.json",
-          "sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d"
+          "sha256": "f63b064f78526ea0b641a4e07a5064ad8279d788d37e761ac3c0f030cdc66fed",
+          "original_sha256": "262840ab06e78d304ffc7f8575290f4ca544f080c9268194f5b800ffd51aef4d",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-panel-20261202-185403/initial.json",
@@ -317,11 +361,15 @@
         },
         {
           "path": "evidence/windows-panel-20261202-185403/summary.json",
-          "sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25"
+          "sha256": "27b97559c164ee70b81ac64e7e7faed0b12208c262ff249d35f6540fc541e6df",
+          "original_sha256": "d3fbb4dd67f2ca3a282de5fb7ac34affa3cbd4bedb7c69efc53b1de377365c25",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -377,23 +425,33 @@
       "evidence": [
         {
           "path": "evidence/windows-files-zip-20261202-184156/report.json",
-          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+          "sha256": "30e183b22ae3b11bff7c5b439bf26187d689a56cc7b23ca8df622f11c44450ea",
+          "original_sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-zip-20261202-184156/summary.json",
-          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+          "sha256": "7e2a67ce4a46da46e843b6d7835b525f6d17a1ee2eec03e1f95c443f82bdd883",
+          "original_sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/report.json",
-          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+          "sha256": "8fb18eb03895e2850e269f413c1daa615678d0623ce256faa89f83a1d20c26c9",
+          "original_sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/summary.json",
-          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+          "sha256": "fe84d1ddc7c9485732493a18a0989cd9e022e804233acaa73c6115b4f165657c",
+          "original_sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -449,31 +507,45 @@
       "evidence": [
         {
           "path": "evidence/native-ai-20261202-184944/live.json",
-          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+          "sha256": "5bef12c082778ff613ba1a3aeb574a284e91749cd0bcb141c1f4fa8a6bf6a673",
+          "original_sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/restore.json",
-          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+          "sha256": "49426279425f96eb44518c6fbe475118325a10b6e8d7dde6c477f23929c45d47",
+          "original_sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/summary.json",
-          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+          "sha256": "036642d668d68c3f5394c6f55f548274ee2676bea1487ad7808d1f56a5e59752",
+          "original_sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/live.json",
-          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+          "sha256": "4c81d9477ac2285060f4aaedfa5e97f2cd4c591ec48b6f0c1fb9ec15488f29b1",
+          "original_sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/restore.json",
-          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+          "sha256": "5d0267a31dd6e6728b8d891131ea66f9b38f3bdaae40eba95faa8603b7f94402",
+          "original_sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/summary.json",
-          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+          "sha256": "15032b3c44c3a9cd1f7945cc5f926c82ec58faf5d25666a06841d02b2d007e86",
+          "original_sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -595,47 +667,69 @@
       "evidence": [
         {
           "path": "evidence/windows-files-zip-20261202-184156/report.json",
-          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+          "sha256": "30e183b22ae3b11bff7c5b439bf26187d689a56cc7b23ca8df622f11c44450ea",
+          "original_sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-zip-20261202-184156/summary.json",
-          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+          "sha256": "7e2a67ce4a46da46e843b6d7835b525f6d17a1ee2eec03e1f95c443f82bdd883",
+          "original_sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/report.json",
-          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+          "sha256": "8fb18eb03895e2850e269f413c1daa615678d0623ce256faa89f83a1d20c26c9",
+          "original_sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/summary.json",
-          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+          "sha256": "fe84d1ddc7c9485732493a18a0989cd9e022e804233acaa73c6115b4f165657c",
+          "original_sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/live.json",
-          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+          "sha256": "5bef12c082778ff613ba1a3aeb574a284e91749cd0bcb141c1f4fa8a6bf6a673",
+          "original_sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/restore.json",
-          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+          "sha256": "49426279425f96eb44518c6fbe475118325a10b6e8d7dde6c477f23929c45d47",
+          "original_sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/summary.json",
-          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+          "sha256": "036642d668d68c3f5394c6f55f548274ee2676bea1487ad7808d1f56a5e59752",
+          "original_sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/live.json",
-          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+          "sha256": "4c81d9477ac2285060f4aaedfa5e97f2cd4c591ec48b6f0c1fb9ec15488f29b1",
+          "original_sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/restore.json",
-          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+          "sha256": "5d0267a31dd6e6728b8d891131ea66f9b38f3bdaae40eba95faa8603b7f94402",
+          "original_sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/summary.json",
-          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+          "sha256": "15032b3c44c3a9cd1f7945cc5f926c82ec58faf5d25666a06841d02b2d007e86",
+          "original_sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -691,47 +785,69 @@
       "evidence": [
         {
           "path": "evidence/windows-files-zip-20261202-184156/report.json",
-          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+          "sha256": "30e183b22ae3b11bff7c5b439bf26187d689a56cc7b23ca8df622f11c44450ea",
+          "original_sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-zip-20261202-184156/summary.json",
-          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+          "sha256": "7e2a67ce4a46da46e843b6d7835b525f6d17a1ee2eec03e1f95c443f82bdd883",
+          "original_sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/report.json",
-          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+          "sha256": "8fb18eb03895e2850e269f413c1daa615678d0623ce256faa89f83a1d20c26c9",
+          "original_sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/summary.json",
-          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+          "sha256": "fe84d1ddc7c9485732493a18a0989cd9e022e804233acaa73c6115b4f165657c",
+          "original_sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/recover.json",
-          "sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b"
+          "sha256": "bdc3214d8a0b9e5931139ed5989e0b8f418385b194e807bc32134ee5fdd25ff9",
+          "original_sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/seed.json",
-          "sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f"
+          "sha256": "014be2a7c90ad7af02e7e20f2c7b00337fdc8dde2c52a291040ad8cb22b0bf31",
+          "original_sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/summary.json",
-          "sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f"
+          "sha256": "a0f3bde797f0fa260d86f553da185f9cf621c1acfa9077359f3a7badb41228c4",
+          "original_sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/recover.json",
-          "sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f"
+          "sha256": "2bc8aa3bcf19f33e8119c6761ca2b5b7874fed5e52eb2606bd1f762d1b2ec79c",
+          "original_sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/seed.json",
-          "sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214"
+          "sha256": "4e6402678fe19c1a70cc80a41530fb836bf18c35ad0b9e19c329c2f8d7e373b5",
+          "original_sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/summary.json",
-          "sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317"
+          "sha256": "52f64c44c62d21b451f74b73d98c646763173e26d3e5c93d0abde42f06978745",
+          "original_sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -787,19 +903,27 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -855,87 +979,129 @@
       "evidence": [
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
-          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+          "sha256": "fb15c923cb3c9558d55e52a1a1f9023ec23178b12971562de17e45b86645335a",
+          "original_sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
-          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+          "sha256": "adc3d04cd3c895528869e9355684c700bb13235f60d5daea46ed502ea909f99b",
+          "original_sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
-          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+          "sha256": "6c765fb98e99f2fe59d437fa9042ed3f91204ad27dc6b8d6222e19bb7aa66891",
+          "original_sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
-          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+          "sha256": "86768e2db918f10d554199c4a89ec811853a360754b2ac621fa74948f19d62c5",
+          "original_sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/stop.json",
-          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+          "sha256": "a081c7ad91dbb061bfb61fdf29908b74662e8395f03928e8113fc1c73e84c5d2",
+          "original_sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/store.json",
-          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+          "sha256": "49aacc758272a801286c1adf55425a6885a3b31fc2369ac7a043a4f77a12db71",
+          "original_sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/summary.json",
-          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+          "sha256": "d986b6620ea5700f4322d451a4c746b5c79f48e93e57dad75d07e0be2d775f9a",
+          "original_sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
-          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+          "sha256": "77b9b479b0476ed356a25b1bc5754ce645a8292e6851c60d3cdefb515799a959",
+          "original_sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
-          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+          "sha256": "5b89b03616d68b90e13155a1f771206ca87c94bfb5876b303cb5127d4693f338",
+          "original_sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
-          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+          "sha256": "56d61e77013ab52ca3fabe982c5c378150f57a91b9af3bb30a2bc9f3f96050b3",
+          "original_sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
-          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+          "sha256": "88d8530c23e473da5f4fe7211d9ca1dcf098d5bbc548b3130f621c9cf45c9d1f",
+          "original_sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
-          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+          "sha256": "7ad27ea9d2f1a84ef8580845c7c82b2b9cbaabf306821fafb2acaf2bdc52f8eb",
+          "original_sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
-          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+          "sha256": "cd27cfdf9c7b4549ae5e8e79ba1c6a18778d20bd834e8f29a7bb98dc6e0a26a6",
+          "original_sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
-          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+          "sha256": "45b4a4805e9783a284cc3d23eef59848bfd1bc700390274a09a54fd9759d7a6e",
+          "original_sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/stop.json",
-          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+          "sha256": "5a3c1a48a9d61d6cc4fadd81e52e7a756c0213a33d13eec6bfe6ec50eeeb7c6c",
+          "original_sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/store.json",
-          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+          "sha256": "c0fc6666fbc64d08ff79fa2d59c4f006ab1e0352b79bd87b7051d4e760f6c8b1",
+          "original_sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/summary.json",
-          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+          "sha256": "72d1f46ac05fbbbd68dee16e8ec2e524fea183d106315172942514b4532c7431",
+          "original_sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
-          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+          "sha256": "6b9c95bcffbce4bf949a63fce5296927b9457176930aaab1124b836d581e8f72",
+          "original_sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
-          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+          "sha256": "a3381fc27ca77afdf74dcf3cfb2366098161db8f1d6438c1d2bad7571b35025b",
+          "original_sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
-          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+          "sha256": "36393511a4c49e67b58efe42c472bd86f0ec331d12ccb7328e28f7c70e76aa16",
+          "original_sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1000,19 +1166,27 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1068,23 +1242,33 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
-          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+          "sha256": "7a8ca2d401ccdc8802e61055a81f29b9e06db724228a6e1ee04d7f72e291dd85",
+          "original_sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1140,19 +1324,27 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1208,127 +1400,189 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
-          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+          "sha256": "7a8ca2d401ccdc8802e61055a81f29b9e06db724228a6e1ee04d7f72e291dd85",
+          "original_sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
-          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+          "sha256": "fb15c923cb3c9558d55e52a1a1f9023ec23178b12971562de17e45b86645335a",
+          "original_sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
-          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+          "sha256": "adc3d04cd3c895528869e9355684c700bb13235f60d5daea46ed502ea909f99b",
+          "original_sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
-          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+          "sha256": "6c765fb98e99f2fe59d437fa9042ed3f91204ad27dc6b8d6222e19bb7aa66891",
+          "original_sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
-          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+          "sha256": "86768e2db918f10d554199c4a89ec811853a360754b2ac621fa74948f19d62c5",
+          "original_sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/stop.json",
-          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+          "sha256": "a081c7ad91dbb061bfb61fdf29908b74662e8395f03928e8113fc1c73e84c5d2",
+          "original_sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/store.json",
-          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+          "sha256": "49aacc758272a801286c1adf55425a6885a3b31fc2369ac7a043a4f77a12db71",
+          "original_sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/summary.json",
-          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+          "sha256": "d986b6620ea5700f4322d451a4c746b5c79f48e93e57dad75d07e0be2d775f9a",
+          "original_sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
-          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+          "sha256": "77b9b479b0476ed356a25b1bc5754ce645a8292e6851c60d3cdefb515799a959",
+          "original_sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
-          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+          "sha256": "5b89b03616d68b90e13155a1f771206ca87c94bfb5876b303cb5127d4693f338",
+          "original_sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
-          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+          "sha256": "56d61e77013ab52ca3fabe982c5c378150f57a91b9af3bb30a2bc9f3f96050b3",
+          "original_sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
-          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+          "sha256": "88d8530c23e473da5f4fe7211d9ca1dcf098d5bbc548b3130f621c9cf45c9d1f",
+          "original_sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
-          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+          "sha256": "7ad27ea9d2f1a84ef8580845c7c82b2b9cbaabf306821fafb2acaf2bdc52f8eb",
+          "original_sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
-          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+          "sha256": "cd27cfdf9c7b4549ae5e8e79ba1c6a18778d20bd834e8f29a7bb98dc6e0a26a6",
+          "original_sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
-          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+          "sha256": "45b4a4805e9783a284cc3d23eef59848bfd1bc700390274a09a54fd9759d7a6e",
+          "original_sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/stop.json",
-          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+          "sha256": "5a3c1a48a9d61d6cc4fadd81e52e7a756c0213a33d13eec6bfe6ec50eeeb7c6c",
+          "original_sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/store.json",
-          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+          "sha256": "c0fc6666fbc64d08ff79fa2d59c4f006ab1e0352b79bd87b7051d4e760f6c8b1",
+          "original_sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/summary.json",
-          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+          "sha256": "72d1f46ac05fbbbd68dee16e8ec2e524fea183d106315172942514b4532c7431",
+          "original_sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
-          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+          "sha256": "6b9c95bcffbce4bf949a63fce5296927b9457176930aaab1124b836d581e8f72",
+          "original_sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
-          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+          "sha256": "a3381fc27ca77afdf74dcf3cfb2366098161db8f1d6438c1d2bad7571b35025b",
+          "original_sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
-          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+          "sha256": "36393511a4c49e67b58efe42c472bd86f0ec331d12ccb7328e28f7c70e76aa16",
+          "original_sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/live.json",
-          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+          "sha256": "5bef12c082778ff613ba1a3aeb574a284e91749cd0bcb141c1f4fa8a6bf6a673",
+          "original_sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/restore.json",
-          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+          "sha256": "49426279425f96eb44518c6fbe475118325a10b6e8d7dde6c477f23929c45d47",
+          "original_sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/summary.json",
-          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+          "sha256": "036642d668d68c3f5394c6f55f548274ee2676bea1487ad7808d1f56a5e59752",
+          "original_sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/live.json",
-          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+          "sha256": "4c81d9477ac2285060f4aaedfa5e97f2cd4c591ec48b6f0c1fb9ec15488f29b1",
+          "original_sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/restore.json",
-          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+          "sha256": "5d0267a31dd6e6728b8d891131ea66f9b38f3bdaae40eba95faa8603b7f94402",
+          "original_sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/summary.json",
-          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+          "sha256": "15032b3c44c3a9cd1f7945cc5f926c82ec58faf5d25666a06841d02b2d007e86",
+          "original_sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1384,127 +1638,189 @@
       "evidence": [
         {
           "path": "evidence/resilience-core-2026-12-02T13-39-24.692Z/report.json",
-          "sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584"
+          "sha256": "ae5435b3929dc487a9817c259cc79d7f7b0e549af260a8525b7a596ac2f4265f",
+          "original_sha256": "ab2583df1fd0062e8989ecbe1a0cf6a7917be0aa3b7243d267e86dd047347584",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-core-2026-12-02T13-39-24.692Z-identity.json",
-          "sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b"
+          "sha256": "6b97dacac4e98beba50c7a22c94fe8446aeddecbed37a59ad0168b94db3859ae",
+          "original_sha256": "ddf0abcf5ff31d4922371d206e082c7a5e5e662a3b677ab7e4d12fbb1697106b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-resilience-limits-2026-12-02T13-41-36.894Z-identity.json",
-          "sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed"
+          "sha256": "c80151cdce9af18d0da9e0be42048ff1356eb943c7768aeedab05854db171045",
+          "original_sha256": "bac535154596107e3da0044ebc53854ced0e3b7164805ae162502514b9374aed",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/resilience-limits-2026-12-02T13-41-36.894Z/report.json",
-          "sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4"
+          "sha256": "7a8ca2d401ccdc8802e61055a81f29b9e06db724228a6e1ee04d7f72e291dd85",
+          "original_sha256": "35f2a2698e8b3c86b0a2e6e50e7a10bcc8e074af36697896f638640d3c643bd4",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
-          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+          "sha256": "fb15c923cb3c9558d55e52a1a1f9023ec23178b12971562de17e45b86645335a",
+          "original_sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
-          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+          "sha256": "adc3d04cd3c895528869e9355684c700bb13235f60d5daea46ed502ea909f99b",
+          "original_sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
-          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+          "sha256": "6c765fb98e99f2fe59d437fa9042ed3f91204ad27dc6b8d6222e19bb7aa66891",
+          "original_sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
-          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+          "sha256": "86768e2db918f10d554199c4a89ec811853a360754b2ac621fa74948f19d62c5",
+          "original_sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/stop.json",
-          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+          "sha256": "a081c7ad91dbb061bfb61fdf29908b74662e8395f03928e8113fc1c73e84c5d2",
+          "original_sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/store.json",
-          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+          "sha256": "49aacc758272a801286c1adf55425a6885a3b31fc2369ac7a043a4f77a12db71",
+          "original_sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/summary.json",
-          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+          "sha256": "d986b6620ea5700f4322d451a4c746b5c79f48e93e57dad75d07e0be2d775f9a",
+          "original_sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
-          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+          "sha256": "77b9b479b0476ed356a25b1bc5754ce645a8292e6851c60d3cdefb515799a959",
+          "original_sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
-          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+          "sha256": "5b89b03616d68b90e13155a1f771206ca87c94bfb5876b303cb5127d4693f338",
+          "original_sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
-          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+          "sha256": "56d61e77013ab52ca3fabe982c5c378150f57a91b9af3bb30a2bc9f3f96050b3",
+          "original_sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
-          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+          "sha256": "88d8530c23e473da5f4fe7211d9ca1dcf098d5bbc548b3130f621c9cf45c9d1f",
+          "original_sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
-          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+          "sha256": "7ad27ea9d2f1a84ef8580845c7c82b2b9cbaabf306821fafb2acaf2bdc52f8eb",
+          "original_sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
-          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+          "sha256": "cd27cfdf9c7b4549ae5e8e79ba1c6a18778d20bd834e8f29a7bb98dc6e0a26a6",
+          "original_sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
-          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+          "sha256": "45b4a4805e9783a284cc3d23eef59848bfd1bc700390274a09a54fd9759d7a6e",
+          "original_sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/stop.json",
-          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+          "sha256": "5a3c1a48a9d61d6cc4fadd81e52e7a756c0213a33d13eec6bfe6ec50eeeb7c6c",
+          "original_sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/store.json",
-          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+          "sha256": "c0fc6666fbc64d08ff79fa2d59c4f006ab1e0352b79bd87b7051d4e760f6c8b1",
+          "original_sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/summary.json",
-          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+          "sha256": "72d1f46ac05fbbbd68dee16e8ec2e524fea183d106315172942514b4532c7431",
+          "original_sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
-          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+          "sha256": "6b9c95bcffbce4bf949a63fce5296927b9457176930aaab1124b836d581e8f72",
+          "original_sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
-          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+          "sha256": "a3381fc27ca77afdf74dcf3cfb2366098161db8f1d6438c1d2bad7571b35025b",
+          "original_sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
-          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+          "sha256": "36393511a4c49e67b58efe42c472bd86f0ec331d12ccb7328e28f7c70e76aa16",
+          "original_sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/live.json",
-          "sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41"
+          "sha256": "5bef12c082778ff613ba1a3aeb574a284e91749cd0bcb141c1f4fa8a6bf6a673",
+          "original_sha256": "5ef6badcd6fd47fa66bef1a12dece39032ce164784193ed5e51309428e27af41",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/restore.json",
-          "sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5"
+          "sha256": "49426279425f96eb44518c6fbe475118325a10b6e8d7dde6c477f23929c45d47",
+          "original_sha256": "abcd2cd8908b6418e16e1d0996a62264df7ff676eec6b4ff968cc874079c12f5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-184944/summary.json",
-          "sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26"
+          "sha256": "036642d668d68c3f5394c6f55f548274ee2676bea1487ad7808d1f56a5e59752",
+          "original_sha256": "c7b6bb3c1204d32d6fafe04ba854a78734353e8646fa53ccd6a108b5c60ecc26",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/live.json",
-          "sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92"
+          "sha256": "4c81d9477ac2285060f4aaedfa5e97f2cd4c591ec48b6f0c1fb9ec15488f29b1",
+          "original_sha256": "f9b3f2ba560e46b433244f7090641c6982c08dd0a9b174965438fa0ec2d19e92",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/restore.json",
-          "sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da"
+          "sha256": "5d0267a31dd6e6728b8d891131ea66f9b38f3bdaae40eba95faa8603b7f94402",
+          "original_sha256": "09bf6ba83bc4e42503810d246f995f7ec94081509dfc3fbbc8df726d61be76da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/native-ai-20261202-185440/summary.json",
-          "sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c"
+          "sha256": "15032b3c44c3a9cd1f7945cc5f926c82ec58faf5d25666a06841d02b2d007e86",
+          "original_sha256": "0c0ae2953fbc2edf6b26da9bac76bcc7b8696768f37364ee9b65d48b33e5a18c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1560,115 +1876,171 @@
       "evidence": [
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-after-message.json",
-          "sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5"
+          "sha256": "fb15c923cb3c9558d55e52a1a1f9023ec23178b12971562de17e45b86645335a",
+          "original_sha256": "26ae1d9eba8e905a7c6fc6403a90fe3cee8b203edb555dbb06613782f8b453a5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/crash-inflight.json",
-          "sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f"
+          "sha256": "adc3d04cd3c895528869e9355684c700bb13235f60d5daea46ed502ea909f99b",
+          "original_sha256": "79a227ea5b67e1876e8661693bae82554809c6a40a783ee916d5d4d74fd9bc9f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-after-message.json",
-          "sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89"
+          "sha256": "6c765fb98e99f2fe59d437fa9042ed3f91204ad27dc6b8d6222e19bb7aa66891",
+          "original_sha256": "53183fecd6d4d3eb52a1b15c931ed58f12d945fe2ac39e3a4713aae61dd74a89",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/restore-inflight.json",
-          "sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889"
+          "sha256": "86768e2db918f10d554199c4a89ec811853a360754b2ac621fa74948f19d62c5",
+          "original_sha256": "7d157425056d6eaf56b2784c2ac247deb28c480df34628179831b20202335889",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/stop.json",
-          "sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3"
+          "sha256": "a081c7ad91dbb061bfb61fdf29908b74662e8395f03928e8113fc1c73e84c5d2",
+          "original_sha256": "468cd3cdfe3bff6500d7b662395ddd502a22fce89b349c6ca581e748ebb210c3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/store.json",
-          "sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa"
+          "sha256": "49aacc758272a801286c1adf55425a6885a3b31fc2369ac7a043a4f77a12db71",
+          "original_sha256": "0947b4af3ad1dda78abadc2c34670a7301ab792a619c61ee0e756b8b275ecbfa",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/summary.json",
-          "sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5"
+          "sha256": "d986b6620ea5700f4322d451a4c746b5c79f48e93e57dad75d07e0be2d775f9a",
+          "original_sha256": "d998bccc67d0a32b40b47e41505c4dc3101d64c33d8c3ba470c13915a0764fa5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/vault-crash-state.json",
-          "sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670"
+          "sha256": "77b9b479b0476ed356a25b1bc5754ce645a8292e6851c60d3cdefb515799a959",
+          "original_sha256": "da445a9d2f74a1a2219415804c5d28520c860fb793b750bea8c75b7f24f4f670",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-session-only.json",
-          "sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6"
+          "sha256": "5b89b03616d68b90e13155a1f771206ca87c94bfb5876b303cb5127d4693f338",
+          "original_sha256": "08c23ef882ab25196600cedc350fce856372e83d0d96335430871b5cbc26c7f6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-184634/verify-storage.json",
-          "sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2"
+          "sha256": "56d61e77013ab52ca3fabe982c5c378150f57a91b9af3bb30a2bc9f3f96050b3",
+          "original_sha256": "0369f07dcb1c62717c21a1a6dc2f3bcb28fd5394416c4415f44ca4514f5f2ff2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-after-message.json",
-          "sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b"
+          "sha256": "88d8530c23e473da5f4fe7211d9ca1dcf098d5bbc548b3130f621c9cf45c9d1f",
+          "original_sha256": "0fb3333d2a81da4cc5a6116b3931e5ac28c027c6a2e693eaf4234f390db1c85b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/crash-inflight.json",
-          "sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b"
+          "sha256": "7ad27ea9d2f1a84ef8580845c7c82b2b9cbaabf306821fafb2acaf2bdc52f8eb",
+          "original_sha256": "529bbc920775587b87f75293bb9b45410ab9c78ffaccdd459f7b7d7ad9a4549b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-after-message.json",
-          "sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438"
+          "sha256": "cd27cfdf9c7b4549ae5e8e79ba1c6a18778d20bd834e8f29a7bb98dc6e0a26a6",
+          "original_sha256": "74485f7eb21c977c61aac5e9c34f9646c44d50d7ea4a9db1ed80e78279632438",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/restore-inflight.json",
-          "sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def"
+          "sha256": "45b4a4805e9783a284cc3d23eef59848bfd1bc700390274a09a54fd9759d7a6e",
+          "original_sha256": "192778ff542da31a1b9d3c871d1d2a29d338ba0f2b45ad799d1bfa10d8615def",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/stop.json",
-          "sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954"
+          "sha256": "5a3c1a48a9d61d6cc4fadd81e52e7a756c0213a33d13eec6bfe6ec50eeeb7c6c",
+          "original_sha256": "44b6d847e692482412efd48af27011c2ddf14ac2819ac6008cae2fb6e04f1954",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/store.json",
-          "sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3"
+          "sha256": "c0fc6666fbc64d08ff79fa2d59c4f006ab1e0352b79bd87b7051d4e760f6c8b1",
+          "original_sha256": "f7c2b2615de1673ec44f558f4be74ba6fa7879525f2417f37a790682bd606da3",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/summary.json",
-          "sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da"
+          "sha256": "72d1f46ac05fbbbd68dee16e8ec2e524fea183d106315172942514b4532c7431",
+          "original_sha256": "e7ee566af8449480c7f41515f698fc4013529de487295914f555e9f43f3d89da",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/vault-crash-state.json",
-          "sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b"
+          "sha256": "6b9c95bcffbce4bf949a63fce5296927b9457176930aaab1124b836d581e8f72",
+          "original_sha256": "2776e26005932096f96d4c970a7ce156ed7a7a8155f7f8fccf482f6747eb9f7b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-session-only.json",
-          "sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c"
+          "sha256": "a3381fc27ca77afdf74dcf3cfb2366098161db8f1d6438c1d2bad7571b35025b",
+          "original_sha256": "6347e5f8c55e1025edf9b65e9bf64b1dad51f81990690a6554af2e52b344c03c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-resilience-20261202-185322/verify-storage.json",
-          "sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698"
+          "sha256": "36393511a4c49e67b58efe42c472bd86f0ec331d12ccb7328e28f7c70e76aa16",
+          "original_sha256": "891aafa444ca9f7bc395bac14132035f4c71a2af5842b8b7014a246b65354698",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/recover.json",
-          "sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b"
+          "sha256": "bdc3214d8a0b9e5931139ed5989e0b8f418385b194e807bc32134ee5fdd25ff9",
+          "original_sha256": "77d3d662aeef977bafff62e979abb66fe7819a7ee5673ca6b5250ca49f180b0b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/seed.json",
-          "sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f"
+          "sha256": "014be2a7c90ad7af02e7e20f2c7b00337fdc8dde2c52a291040ad8cb22b0bf31",
+          "original_sha256": "6f5e7e670b7be901ce05abfed2fa2113903511125e8dcc4a14c4256b70f18c7f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-184621/summary.json",
-          "sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f"
+          "sha256": "a0f3bde797f0fa260d86f553da185f9cf621c1acfa9077359f3a7badb41228c4",
+          "original_sha256": "f45d5baa2f3777c1c58f6bd80e55f2b96d248ae4ea27d2f67e68e5abec87db1f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/recover.json",
-          "sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f"
+          "sha256": "2bc8aa3bcf19f33e8119c6761ca2b5b7874fed5e52eb2606bd1f762d1b2ec79c",
+          "original_sha256": "fce5c459446f9069d8ae9637cb44619de7ae139db2030d66f7c9f6fad570656f",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/seed.json",
-          "sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214"
+          "sha256": "4e6402678fe19c1a70cc80a41530fb836bf18c35ad0b9e19c329c2f8d7e373b5",
+          "original_sha256": "13da8286500881c6119474c80dd864049c3a6e37ebf7a9cc5dc494ea85a06214",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-file-crash-20261202-185310/summary.json",
-          "sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317"
+          "sha256": "52f64c44c62d21b451f74b73d98c646763173e26d3e5c93d0abde42f06978745",
+          "original_sha256": "b2aff6e4c28f6fe82327211a6aaec1df1a99bbf86aa314057a4756c4cc026317",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-tab-cycles-20261202-184915/summary.json",
-          "sha256": "65873d81b039e5f6daa70100f341dff59c811eaca96f1657a901ae4d359b76e7"
+          "sha256": "483c1ec9b2214a41827b2542561166eb81b55c68d0dab67418932bd837c35f11",
+          "original_sha256": "65873d81b039e5f6daa70100f341dff59c811eaca96f1657a901ae4d359b76e7",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1724,31 +2096,45 @@
       "evidence": [
         {
           "path": "evidence/windows-files-zip-20261202-184156/report.json",
-          "sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b"
+          "sha256": "30e183b22ae3b11bff7c5b439bf26187d689a56cc7b23ca8df622f11c44450ea",
+          "original_sha256": "84130ee11615c34d444ca29cab04de5a0b7e7ec7e83311299753e3e11505e81b",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-zip-20261202-184156/summary.json",
-          "sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb"
+          "sha256": "7e2a67ce4a46da46e843b6d7835b525f6d17a1ee2eec03e1f95c443f82bdd883",
+          "original_sha256": "9fcc12043952c7d6125b35e10c8c3840e871795be50991414d0ae21f2788f7fb",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/report.json",
-          "sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2"
+          "sha256": "8fb18eb03895e2850e269f413c1daa615678d0623ce256faa89f83a1d20c26c9",
+          "original_sha256": "4d3d32dd139884a75061640f2f236e8d2b86e80c14942173fe3746e348c491d2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-files-exe-20261202-185246/summary.json",
-          "sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410"
+          "sha256": "fe84d1ddc7c9485732493a18a0989cd9e022e804233acaa73c6115b4f165657c",
+          "original_sha256": "e5dc39a13ee3de2a99b124044c41115e01b06d8379d32fd85e94a5ecc8007410",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-183910/ZIP-components.json",
-          "sha256": "69b80a03a3a7a0af3f41887840a205a1b610c5852f26c38dc7ad241c8c0e78b1"
+          "sha256": "0fe87f2e0d886e3bf050cb27078eea3b84869ee11079869071529f9e564ba9a0",
+          "original_sha256": "69b80a03a3a7a0af3f41887840a205a1b610c5852f26c38dc7ad241c8c0e78b1",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/EXE-components.json",
-          "sha256": "3504c602a69026be77867fe217feb84a30912e095930187db725381d809e57e0"
+          "sha256": "e71909fbc7bbe8ddfd140d800c5a1b7def8222301629a32ec4fbdcc1703d8f93",
+          "original_sha256": "3504c602a69026be77867fe217feb84a30912e095930187db725381d809e57e0",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1808,11 +2194,15 @@
         },
         {
           "path": "evidence/windows-update-20261202-185928/exe-seed.json",
-          "sha256": "82afd175d60a863815599452db1471d6e44a116204d84ec12562e7fd47c24223"
+          "sha256": "b20bb190a819b2cfcc4c936aa2ac9763ded76d60435ae52a8a6df239e1525521",
+          "original_sha256": "82afd175d60a863815599452db1471d6e44a116204d84ec12562e7fd47c24223",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-update-20261202-185928/exe-uninstall.json",
-          "sha256": "c1eea13aa8216617296e54957aa9eb0b7211ff9916073c01a6c582e05e3ecef5"
+          "sha256": "b4140db8ce2f646ca274760b4f96e45bc9240be05a469631f9865ddd6103c251",
+          "original_sha256": "c1eea13aa8216617296e54957aa9eb0b7211ff9916073c01a6c582e05e3ecef5",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-update-20261202-185928/exe-verify-profile-scan.json",
@@ -1820,7 +2210,9 @@
         },
         {
           "path": "evidence/windows-update-20261202-185928/exe-verify.json",
-          "sha256": "4a291fcab41862a43db26fdc828ff5db0a285acb0667858efde0032165c8162a"
+          "sha256": "7aed2bef0d692b449641a4641228d0bf9399cc7c537ee69dc3069d243ca831a3",
+          "original_sha256": "4a291fcab41862a43db26fdc828ff5db0a285acb0667858efde0032165c8162a",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-update-20261202-185928/new-manifest.json",
@@ -1840,7 +2232,9 @@
         },
         {
           "path": "evidence/windows-update-20261202-185928/zip-seed.json",
-          "sha256": "206aa9ab92a855f5a9820f804844930c5adbed2da3686d06bcdfddcd3e1b8abd"
+          "sha256": "cf8f732c9b20bbbb1527ec81d51b1d47e80178feeb15d5e6054c61ad850ea17c",
+          "original_sha256": "206aa9ab92a855f5a9820f804844930c5adbed2da3686d06bcdfddcd3e1b8abd",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-update-20261202-185928/zip-verify-profile-scan.json",
@@ -1848,11 +2242,15 @@
         },
         {
           "path": "evidence/windows-update-20261202-185928/zip-verify.json",
-          "sha256": "d59f6f1594065fab7efcc6a87f930d4aad72cd4b79e2e0c203654f6b346acf24"
+          "sha256": "9674faf014a311090d206691bf0426d9c0fd13bd1ec077f83feed2421b3d5994",
+          "original_sha256": "d59f6f1594065fab7efcc6a87f930d4aad72cd4b79e2e0c203654f6b346acf24",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1908,7 +2306,9 @@
       "evidence": [
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/summary.json",
-          "sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6"
+          "sha256": "aa22f2853097df7df7337137bc2ac40514d845e6503c47c79e0928f939be86cc",
+          "original_sha256": "cf021bbe0f7bc4a89d87643889ad0735a9ce05dd616331c19954023d0648eec6",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/windows-release-0.1.4-20261202-184604/manifest.json",
@@ -1920,11 +2320,15 @@
         },
         {
           "path": "evidence/windows-network-20261202-185516/summary.json",
-          "sha256": "5ca659b5ec1dc368f7809d248b79822f7ce4bd2ed741e3d0bd2bd05073f7be7c"
+          "sha256": "5680c485c6b73b618b0eb3aece7191855a5671e0a0c768bf1ba7c4e2ec5347c6",
+          "original_sha256": "5ca659b5ec1dc368f7809d248b79822f7ce4bd2ed741e3d0bd2bd05073f7be7c",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         },
         {
           "path": "evidence/clean-windows-build-20261202-182001/report.json",
-          "sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2"
+          "sha256": "a6700060aafae2486415e567da2db1ef8a6661825f6a5d517b72debbafc09cad",
+          "original_sha256": "fb63dfb8d7c9fbe8b1abe1756657b6f88e66c185684a31776bc767641b1470b2",
+          "path_normalization": "Workspace root redacted; original run, result and original hash retained. See evidence/PATHS.md."
         }
       ],
       "git_sha": "f3cfee7d12ffccb68dee353e7c467a7751a5f67e",
