@@ -85,27 +85,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@parcel/watcher install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args [
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'binding.gyp',
 .../node_modules/bufferutil install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/utf-8-validate install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/utf-8-validate install: gyp info spawn args [
-.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/utf-8-validate install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/utf-8-validate install: gyp info spawn args 'binding.gyp',
 .../node_modules/utf-8-validate install: gyp info spawn args '-f',
 .../node_modules/utf-8-validate install: gyp info spawn args 'msvs',
 .../node_modules/utf-8-validate install: gyp info spawn args '-I',
-.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build\\config.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build\\config.gypi',
 .../node_modules/utf-8-validate install: gyp info spawn args '-I',
-.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/utf-8-validate install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/utf-8-validate install: gyp info spawn args '-I',
 .../node_modules/utf-8-validate install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/utf-8-validate install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate',
+.../node_modules/utf-8-validate install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/utf-8-validate install: gyp info spawn args '--depth=.',
 .../node_modules/utf-8-validate install: gyp info spawn args '--no-parallel',
@@ -113,99 +113,99 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-f',
 .../node_modules/@parcel/watcher install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/bufferutil install: gyp info spawn args [
-.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/bufferutil install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/bufferutil install: gyp info spawn args 'binding.gyp',
 .../node_modules/bufferutil install: gyp info spawn args '-f',
 .../node_modules/bufferutil install: gyp info spawn args 'msvs',
 .../node_modules/bufferutil install: gyp info spawn args '-I',
-.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build\\config.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build\\config.gypi',
 .../node_modules/bufferutil install: gyp info spawn args '-I',
 .../node_modules/@parcel/watcher install: gyp info spawn args [
-.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@parcel/watcher install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/deviceid install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/deviceid install: gyp info spawn args [
-.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/deviceid install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-f',
 .../node_modules/@vscode/deviceid install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
-.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build\\config.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build\\config.gypi',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
-.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-I',
 .../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/deviceid install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build',
+.../node_modules/@vscode/deviceid install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+deviceid@0.1.5\\node_modules\\@vscode\\deviceid\\build',
 .../node_modules/@vscode/deviceid install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/deviceid install: gyp info spawn args ]
 .../node_modules/@parcel/watcher install: gyp info spawn args 'binding.gyp',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-f',
 .../node_modules/@parcel/watcher install: gyp info spawn args 'msvs',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-I',
-.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build\\config.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build\\config.gypi',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-I',
-.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@parcel/watcher install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-I',
 .../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
-.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/bufferutil install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/bufferutil install: gyp info spawn args '-I',
 .../node_modules/bufferutil install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/bufferutil install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/bufferutil install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/bufferutil install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/bufferutil install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/bufferutil install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/bufferutil install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/bufferutil install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil',
+.../node_modules/bufferutil install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil',
 .../node_modules/bufferutil install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/bufferutil install: gyp info spawn args '--depth=.',
 .../node_modules/bufferutil install: gyp info spawn args '--no-parallel',
 .../node_modules/bufferutil install: gyp info spawn args '--generator-output',
-.../node_modules/bufferutil install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build',
+.../node_modules/bufferutil install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\bufferutil@4.1.0\\node_modules\\bufferutil\\build',
 .../node_modules/bufferutil install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@parcel/watcher install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher',
+.../node_modules/@parcel/watcher install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@parcel/watcher install: gyp info spawn args '--depth=.',
 .../node_modules/@parcel/watcher install: gyp info spawn args '--no-parallel',
 .../node_modules/@parcel/watcher install: gyp info spawn args '--generator-output',
-.../node_modules/@parcel/watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build',
+.../node_modules/@parcel/watcher install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@parcel+watcher@2.5.6\\node_modules\\@parcel\\watcher\\build',
 .../node_modules/@parcel/watcher install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@parcel/watcher install: gyp info spawn args ]
-.../node_modules/utf-8-validate install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build',
+.../node_modules/utf-8-validate install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\utf-8-validate@5.0.10\\node_modules\\utf-8-validate\\build',
 .../node_modules/utf-8-validate install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/utf-8-validate install: gyp info spawn args ]
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'msvs',
 .../node_modules/bufferutil install: gyp info spawn args ]
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build\\config.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build\\config.gypi',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-I',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/fs-copyfile install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build',
+.../node_modules/@vscode/fs-copyfile install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+fs-copyfile@2.0.0\\node_modules\\@vscode\\fs-copyfile\\build',
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn args ]
 .../node_modules/@vscode/fs-copyfile install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
@@ -255,9 +255,9 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@parcel/watcher install: 
 .../node_modules/bufferutil install:   bufferutil.c
 .../node_modules/utf-8-validate install:   validation.c
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   binding.cc
-.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
+.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
 .../node_modules/@vscode/deviceid install:   windows.cc
 .../node_modules/@vscode/fs-copyfile install: gyp info ok 
 .../node_modules/@vscode/fs-copyfile install: Done
@@ -276,27 +276,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/native-watchdog install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/native-watchdog install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args [
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-f',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build\\config.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build\\config.gypi',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-I',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/native-watchdog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build',
+.../node_modules/@vscode/native-watchdog install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+native-watchdog@1.4.6\\node_modules\\@vscode\\native-watchdog\\build',
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args ]
 .../node_modules/@vscode/native-watchdog install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
@@ -308,8 +308,8 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
 .../node_modules/@vscode/native-watchdog install: gyp info spawn args ]
 .../node_modules/@vscode/native-watchdog install: 
-.../node_modules/utf-8-validate install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.exp
-.../node_modules/bufferutil install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.exp
+.../node_modules/utf-8-validate install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\validation.exp
+.../node_modules/bufferutil install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\bufferutil.exp
 .../node_modules/utf-8-validate install:   Создание кода
 .../node_modules/utf-8-validate install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/bufferutil install:   Создание кода
@@ -318,10 +318,10 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/utf-8-validate install:   Создание кода завершено
 .../node_modules/bufferutil install:   All 6 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/bufferutil install:   Создание кода завершено
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   Watcher.cc
-.../node_modules/bufferutil install:   bufferutil.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\\bufferutil.node
-.../node_modules/utf-8-validate install:   validation.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\\validation.node
+.../node_modules/bufferutil install:   bufferutil.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\bufferutil@4.1.0\node_modules\bufferutil\build\Release\\bufferutil.node
+.../node_modules/utf-8-validate install:   validation.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\utf-8-validate@5.0.10\node_modules\utf-8-validate\build\Release\\validation.node
 .../node_modules/bufferutil install: gyp info ok 
 .../node_modules/bufferutil install: Done
 .../node_modules/@vscode/policy-watcher install$ node-gyp rebuild
@@ -340,27 +340,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-ca-certs install: (node:1392) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 .../@vscode/windows-ca-certs install: (Use `node --trace-deprecation ...` to show where the warning was created)
 .../node_modules/@vscode/policy-watcher install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
-.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
+.../node_modules/@vscode/deviceid install: cl : командная строка  warning D9002: пропуск неизвестного параметра "/ZH:SHA_256/Zi" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\windows.vcxproj]
 .../node_modules/@vscode/deviceid install:   win_delay_load_hook.cc
 .../@vscode/windows-ca-certs install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
 .../node_modules/@vscode/policy-watcher install: 
 .../@vscode/windows-ca-certs install: 
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   Backend.cc
-.../node_modules/@vscode/deviceid install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.exp
+.../node_modules/@vscode/deviceid install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\windows.exp
 .../node_modules/@vscode/deviceid install:   Создание кода
 .../node_modules/@vscode/deviceid install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/deviceid install:   All 97 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/@vscode/deviceid install:   Создание кода завершено
 .../node_modules/@vscode/native-watchdog install:   win_delay_load_hook.cc
-.../node_modules/@vscode/deviceid install:   windows.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\\windows.node
+.../node_modules/@vscode/deviceid install:   windows.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+deviceid@0.1.5\node_modules\@vscode\deviceid\build\Release\\windows.node
 .../node_modules/@vscode/deviceid install: gyp info ok 
 .../node_modules/@vscode/deviceid install: Done
 .../node_modules/@vscode/spdlog install$ node-gyp rebuild
 .../node_modules/@vscode/spdlog install: gyp info it worked if it ends with ok
 .../node_modules/@vscode/spdlog install: gyp info using node-gyp@12.3.0
 .../node_modules/@vscode/spdlog install: gyp info using node@24.22.1 | win32 | x64
-.../node_modules/@vscode/native-watchdog install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.exp
+.../node_modules/@vscode/native-watchdog install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\watchdog.exp
 .../node_modules/@vscode/native-watchdog install:   Создание кода
 .../node_modules/@vscode/native-watchdog install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/native-watchdog install:   All 9 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
@@ -373,27 +373,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-ca-certs install: gyp info find VS run with --verbose for detailed information
 .../@vscode/windows-ca-certs install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../@vscode/windows-ca-certs install: gyp info spawn args [
-.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-ca-certs install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../@vscode/windows-ca-certs install: gyp info spawn args 'binding.gyp',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-f',
 .../@vscode/windows-ca-certs install: gyp info spawn args 'msvs',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-I',
-.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build\\config.gypi',
+.../@vscode/windows-ca-certs install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build\\config.gypi',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-I',
-.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-ca-certs install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-I',
 .../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Dlibrary=shared_library',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Dvisibility=default',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../@vscode/windows-ca-certs install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs',
+.../@vscode/windows-ca-certs install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Dnode_engine=v8',
 .../@vscode/windows-ca-certs install: gyp info spawn args '--depth=.',
 .../@vscode/windows-ca-certs install: gyp info spawn args '--no-parallel',
 .../@vscode/windows-ca-certs install: gyp info spawn args '--generator-output',
-.../@vscode/windows-ca-certs install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build',
+.../@vscode/windows-ca-certs install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-ca-certs@0.3.4\\node_modules\\@vscode\\windows-ca-certs\\build',
 .../@vscode/windows-ca-certs install: gyp info spawn args '-Goutput_dir=.'
 .../@vscode/windows-ca-certs install: gyp info spawn args ]
 .../node_modules/@vscode/policy-watcher install: gyp info find VS using VS2026 (18.12.12412.261) found at:
@@ -401,31 +401,31 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/policy-watcher install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/policy-watcher install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args [
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-f',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build\\config.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build\\config.gypi',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-I',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/policy-watcher install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build',
+.../node_modules/@vscode/policy-watcher install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+policy-watcher@1.7.0\\node_modules\\@vscode\\policy-watcher\\build',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args ]
 .../node_modules/@vscode/spdlog install: 
-.../node_modules/@vscode/native-watchdog install:   watchdog.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\\watchdog.node
+.../node_modules/@vscode/native-watchdog install:   watchdog.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+native-watchdog@1.4.6\node_modules\@vscode\native-watchdog\build\Release\\watchdog.node
 .../node_modules/@vscode/native-watchdog install: gyp info ok 
 .../node_modules/@vscode/native-watchdog install: Done
 .../node_modules/@vscode/sqlite3 install$ node-gyp rebuild
@@ -451,7 +451,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '/nodeReuse:false',
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
 .../node_modules/@vscode/policy-watcher install: gyp info spawn args ]
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   DirTree.cc
 .../node_modules/@vscode/sqlite3 install: 
 .../@vscode/windows-ca-certs install: 
@@ -461,30 +461,30 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/spdlog install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/spdlog install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/spdlog install: gyp info spawn args [
-.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/spdlog install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-f',
 .../node_modules/@vscode/spdlog install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
-.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build\\config.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build\\config.gypi',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
-.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-I',
 .../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/spdlog install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build',
+.../node_modules/@vscode/spdlog install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+spdlog@0.15.8\\node_modules\\@vscode\\spdlog\\build',
 .../node_modules/@vscode/spdlog install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/spdlog install: gyp info spawn args ]
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   Glob.cc
 .../node_modules/@vscode/spdlog install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
 .../node_modules/@vscode/spdlog install: gyp info spawn args [
@@ -501,31 +501,31 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/sqlite3 install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/sqlite3 install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args [
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-f',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build\\config.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build\\config.gypi',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-I',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/sqlite3 install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build',
+.../node_modules/@vscode/sqlite3 install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+sqlite3@5.1.12-vscode\\node_modules\\@vscode\\sqlite3\\build',
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args ]
 .../node_modules/@vscode/spdlog install: 
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   Debounce.cc
 .../node_modules/@vscode/sqlite3 install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args [
@@ -536,48 +536,48 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
 .../node_modules/@vscode/sqlite3 install: gyp info spawn args ]
 .../node_modules/@vscode/sqlite3 install: 
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   BSER.cc
 .../node_modules/@vscode/spdlog install:   main.cc
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   WatchmanBackend.cc
 .../node_modules/@vscode/sqlite3 install:   nothing.c
 .../node_modules/@vscode/sqlite3 install:   win_delay_load_hook.cc
-.../node_modules/@vscode/sqlite3 install:   nothing.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\nothing.lib
+.../node_modules/@vscode/sqlite3 install:   nothing.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\nothing.lib
 .../node_modules/@vscode/sqlite3 install:   unpack_sqlite_dep
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   BruteForceBackend.cc
 .../node_modules/@vscode/sqlite3 install:   sqlite3.c
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   WindowsBackend.cc
 .../node_modules/@vscode/sqlite3 install:   win_delay_load_hook.cc
 .../@vscode/windows-ca-certs install:   win_delay_load_hook.cc
-.../node_modules/@vscode/sqlite3 install:   sqlite3.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\sqlite3.lib
+.../node_modules/@vscode/sqlite3 install:   sqlite3.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\sqlite3.lib
 .../node_modules/@vscode/sqlite3 install:   backup.cc
 .../node_modules/@vscode/policy-watcher install:   PolicyWatcher.cc
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   win_utils.cc
-.../@vscode/windows-ca-certs install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.exp
+.../@vscode/windows-ca-certs install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\crypt32.exp
 .../@vscode/windows-ca-certs install:   Создание кода
 .../@vscode/windows-ca-certs install:   Previous IPDB not found, fall back to full compilation.
 .../@vscode/windows-ca-certs install:   All 332 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../@vscode/windows-ca-certs install:   Создание кода завершено
-.../node_modules/@vscode/spdlog install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
-.../@vscode/windows-ca-certs install:   crypt32.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\\crypt32.node
+.../node_modules/@vscode/spdlog install: <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
+.../@vscode/windows-ca-certs install:   crypt32.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-ca-certs@0.3.4\node_modules\@vscode\windows-ca-certs\build\Release\\crypt32.node
 .../@vscode/windows-ca-certs install: gyp info ok 
 .../@vscode/windows-ca-certs install: Done
 .../node_modules/@vscode/ripgrep postinstall$ node ./lib/postinstall.js
-.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
+.../node_modules/@parcel/watcher install: cl : командная строка  warning D9025: переопределение "/std:c++20" на "/std:c++17" [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\watcher.vcxproj]
 .../node_modules/@parcel/watcher install:   win_delay_load_hook.cc
 .../node_modules/@vscode/ripgrep postinstall: Finding release for v15.0.1
 .../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
-.../node_modules/@parcel/watcher install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.exp
+.../node_modules/@parcel/watcher install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\watcher.exp
 .../node_modules/@parcel/watcher install:   Создание кода
 .../node_modules/@parcel/watcher install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/ripgrep postinstall: Deleting invalid download cache
 .../node_modules/@vscode/ripgrep postinstall: Error: Request failed: 403
 .../node_modules/@vscode/ripgrep postinstall: Download attempt 1 failed, retrying in 2 seconds...
-.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
+.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.wrapper (node:events:639:12)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.emit (node:events:514:28)
 .../node_modules/@vscode/ripgrep postinstall:     at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)
@@ -589,7 +589,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/ripgrep postinstall:     at Readable.push (node:internal/streams/readable:400:5)
 .../node_modules/@parcel/watcher install:   All 4382 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/@parcel/watcher install:   Создание кода завершено
-.../node_modules/@parcel/watcher install:   watcher.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\\watcher.node
+.../node_modules/@parcel/watcher install:   watcher.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@parcel+watcher@2.5.6\node_modules\@parcel\watcher\build\Release\\watcher.node
 .../node_modules/@parcel/watcher install: gyp info ok 
 .../node_modules/@parcel/watcher install: Done
 .../@playwright/browser-chromium install$ node install.js
@@ -597,7 +597,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
 .../node_modules/@vscode/ripgrep postinstall: Deleting invalid download cache
 .../node_modules/@vscode/ripgrep postinstall: Error: Request failed: 403
-.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
+.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.wrapper (node:events:639:12)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.emit (node:events:514:28)
 .../node_modules/@vscode/ripgrep postinstall:     at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)
@@ -609,18 +609,18 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/ripgrep postinstall:     at Readable.push (node:internal/streams/readable:400:5)
 .../node_modules/@vscode/ripgrep postinstall: Download attempt 2 failed, retrying in 4 seconds...
 .../@playwright/browser-chromium install: Downloading Chrome for Testing 149.0.7827.55 (playwright chromium v1228) from https://cdn.playwright.dev/builds/cft/149.0.7827.55/win64/chrome-win64.zip
-.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
 .../node_modules/@vscode/sqlite3 install:   database.cc
 .../node_modules/@vscode/policy-watcher install:   StringPolicy.cc
 .../node_modules/@vscode/spdlog install:   logger.cc
 .../@playwright/browser-chromium install: |                                                                                |   0% of 183.6 MiB
 .../node_modules/@vscode/ripgrep postinstall: Finding release for v15.0.1
 .../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
-.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
-.../node_modules/@vscode/spdlog install: C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../node_modules/@vscode/spdlog install: <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\deps\spdlog\include\spdlog\fmt\bundled\core.h(418): warning C6285: (<ненулевая константа> || <ненулевая константа>) всегда равно ненулевой константе.  Планировалось использование оператора "побитовое и"? [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\spdlog.vcxproj]
 .../node_modules/@vscode/ripgrep postinstall: Deleting invalid download cache
 .../node_modules/@vscode/ripgrep postinstall: Error: Request failed: 403
-.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
+.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.wrapper (node:events:639:12)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.emit (node:events:514:28)
 .../node_modules/@vscode/ripgrep postinstall:     at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)
@@ -634,23 +634,23 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/policy-watcher install:   NumberPolicy.cc
 .../node_modules/@vscode/sqlite3 install:   node_sqlite3.cc
 .../@playwright/browser-chromium install: |■■■■■■■■                                                                        |  10% of 183.6 MiB
-.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
 .../node_modules/@vscode/policy-watcher install:   BooleanPolicy.cc
 .../node_modules/@vscode/spdlog install:   win_delay_load_hook.cc
 .../node_modules/@vscode/sqlite3 install:   statement.cc
-.../node_modules/@vscode/spdlog install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.exp
+.../node_modules/@vscode/spdlog install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\spdlog.exp
 .../node_modules/@vscode/spdlog install:   Создание кода
 .../node_modules/@vscode/spdlog install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/spdlog install:   All 5589 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/@vscode/spdlog install:   Создание кода завершено
 .../node_modules/@vscode/ripgrep postinstall: Finding release for v15.0.1
 .../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
-.../node_modules/@vscode/spdlog install:   spdlog.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\\spdlog.node
+.../node_modules/@vscode/spdlog install:   spdlog.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+spdlog@0.15.8\node_modules\@vscode\spdlog\build\Release\\spdlog.node
 .../node_modules/@vscode/spdlog install: gyp info ok 
 .../node_modules/@vscode/spdlog install: Done
 .../kerberos@2.1.1/node_modules/kerberos install$ prebuild-install --runtime napi || node-gyp rebuild
 .../node_modules/@vscode/policy-watcher install:   UnionPolicy.cc
-.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
+.../node_modules/@vscode/sqlite3 install: C:\Users\andrk\AppData\Local\node-gyp\Cache\43.8.10\include\node\uv\win.h(198): warning C28251: Несогласованная аннотация для "NTSTATUS": данный экземпляр содержит нет аннотаций. См. c:\program files (x86)\windows kits\10\include\10.0.26100.0\shared\bcrypt.h(39). [<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\vscode-sqlite3.vcxproj]
 .../kerberos@2.1.1/node_modules/kerberos install: prebuild-install warn This package does not support N-API version 43.8.10
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info it worked if it ends with ok
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info using node-gyp@12.3.0
@@ -663,7 +663,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/sqlite3 install:   win_delay_load_hook.cc
 .../node_modules/@vscode/ripgrep postinstall: Deleting invalid download cache
 .../node_modules/@vscode/ripgrep postinstall: Error: Request failed: 403
-.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
+.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.wrapper (node:events:639:12)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.emit (node:events:514:28)
 .../node_modules/@vscode/ripgrep postinstall:     at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)
@@ -679,27 +679,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info find VS run with --verbose for detailed information
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args [
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'binding.gyp',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-f',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'msvs',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build\\config.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build\\config.gypi',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-I',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dlibrary=shared_library',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dvisibility=default',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Dnode_engine=v8',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--depth=.',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--no-parallel',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '--generator-output',
-.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build',
+.../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\kerberos@2.1.1\\node_modules\\kerberos\\build',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '-Goutput_dir=.'
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args ]
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
@@ -710,7 +710,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/nodeReuse:false',
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args '/p:Configuration=Release;Platform=x64'
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info spawn args ]
-.../node_modules/@vscode/sqlite3 install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.exp
+.../node_modules/@vscode/sqlite3 install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\vscode-sqlite3.exp
 .../node_modules/@vscode/sqlite3 install:   Создание кода
 .../node_modules/@vscode/sqlite3 install:   Previous IPDB not found, fall back to full compilation.
 .../kerberos@2.1.1/node_modules/kerberos install: 
@@ -718,14 +718,14 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/policy-watcher install:   win_delay_load_hook.cc
 .../kerberos@2.1.1/node_modules/kerberos install:   kerberos_sspi.cc
 .../node_modules/@vscode/sqlite3 install:   All 5071 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
-.../node_modules/@vscode/policy-watcher install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.exp
+.../node_modules/@vscode/policy-watcher install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\vscode-policy-watcher.exp
 .../node_modules/@vscode/policy-watcher install:   Создание кода
 .../node_modules/@vscode/sqlite3 install:   Создание кода завершено
 .../node_modules/@vscode/policy-watcher install:   Previous IPDB not found, fall back to full compilation.
 .../kerberos@2.1.1/node_modules/kerberos install:   kerberos_win32.cc
 .../node_modules/@vscode/policy-watcher install:   All 1054 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/@vscode/policy-watcher install:   Создание кода завершено
-.../node_modules/@vscode/sqlite3 install:   vscode-sqlite3.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\vscode-sqlite3.node
+.../node_modules/@vscode/sqlite3 install:   vscode-sqlite3.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+sqlite3@5.1.12-vscode\node_modules\@vscode\sqlite3\build\Release\\vscode-sqlite3.node
 .../node_modules/@vscode/sqlite3 install: gyp info ok 
 .../node_modules/@vscode/sqlite3 install: Done
 .../node_modules/@vscode/windows-mutex install$ node-gyp rebuild
@@ -735,7 +735,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/windows-mutex install: (node:19964) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
 .../node_modules/@vscode/windows-mutex install: (Use `node --trace-deprecation ...` to show where the warning was created)
 .../node_modules/@vscode/windows-mutex install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
-.../node_modules/@vscode/policy-watcher install:   vscode-policy-watcher.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\\vscode-policy-watcher.node
+.../node_modules/@vscode/policy-watcher install:   vscode-policy-watcher.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+policy-watcher@1.7.0\node_modules\@vscode\policy-watcher\build\Release\\vscode-policy-watcher.node
 .../node_modules/@vscode/windows-mutex install: 
 .../node_modules/@vscode/policy-watcher install: gyp info ok 
 .../node_modules/@vscode/policy-watcher install: Done
@@ -748,7 +748,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-process-tree install: gyp info find Python using Python version 3.12.10 found at "C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe"
 .../@vscode/windows-process-tree install: 
 .../kerberos@2.1.1/node_modules/kerberos install:   win_delay_load_hook.cc
-.../kerberos@2.1.1/node_modules/kerberos install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.exp
+.../kerberos@2.1.1/node_modules/kerberos install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\kerberos.exp
 .../kerberos@2.1.1/node_modules/kerberos install:   Создание кода
 .../kerberos@2.1.1/node_modules/kerberos install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/windows-mutex install: gyp info find VS using VS2026 (18.12.12412.261) found at:
@@ -756,27 +756,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/@vscode/windows-mutex install: gyp info find VS run with --verbose for detailed information
 .../node_modules/@vscode/windows-mutex install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args [
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args 'binding.gyp',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-f',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args 'msvs',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build\\config.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build\\config.gypi',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-I',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '--depth=.',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '--no-parallel',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '--generator-output',
-.../node_modules/@vscode/windows-mutex install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build',
+.../node_modules/@vscode/windows-mutex install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-mutex@0.5.3\\node_modules\\@vscode\\windows-mutex\\build',
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/@vscode/windows-mutex install: gyp info spawn args ]
 .../kerberos@2.1.1/node_modules/kerberos install:   All 1092 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
@@ -794,30 +794,30 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-process-tree install: gyp info find VS run with --verbose for detailed information
 .../@vscode/windows-process-tree install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../@vscode/windows-process-tree install: gyp info spawn args [
-.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-process-tree install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../@vscode/windows-process-tree install: gyp info spawn args 'binding.gyp',
 .../@vscode/windows-process-tree install: gyp info spawn args '-f',
 .../@vscode/windows-process-tree install: gyp info spawn args 'msvs',
 .../@vscode/windows-process-tree install: gyp info spawn args '-I',
-.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build\\config.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build\\config.gypi',
 .../@vscode/windows-process-tree install: gyp info spawn args '-I',
-.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-process-tree install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../@vscode/windows-process-tree install: gyp info spawn args '-I',
 .../@vscode/windows-process-tree install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Dlibrary=shared_library',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Dvisibility=default',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../@vscode/windows-process-tree install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree',
+.../@vscode/windows-process-tree install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Dnode_engine=v8',
 .../@vscode/windows-process-tree install: gyp info spawn args '--depth=.',
 .../@vscode/windows-process-tree install: gyp info spawn args '--no-parallel',
 .../@vscode/windows-process-tree install: gyp info spawn args '--generator-output',
-.../@vscode/windows-process-tree install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build',
+.../@vscode/windows-process-tree install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-process-tree@0.8.0\\node_modules\\@vscode\\windows-process-tree\\build',
 .../@vscode/windows-process-tree install: gyp info spawn args '-Goutput_dir=.'
 .../@vscode/windows-process-tree install: gyp info spawn args ]
-.../kerberos@2.1.1/node_modules/kerberos install:   kerberos.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\\kerberos.node
+.../kerberos@2.1.1/node_modules/kerberos install:   kerberos.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\kerberos@2.1.1\node_modules\kerberos\build\Release\\kerberos.node
 .../node_modules/@vscode/windows-mutex install: 
 .../kerberos@2.1.1/node_modules/kerberos install: gyp info ok 
 .../kerberos@2.1.1/node_modules/kerberos install: Done
@@ -845,27 +845,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-registry install: gyp info find VS run with --verbose for detailed information
 .../@vscode/windows-registry install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../@vscode/windows-registry install: gyp info spawn args [
-.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../@vscode/windows-registry install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../@vscode/windows-registry install: gyp info spawn args 'binding.gyp',
 .../@vscode/windows-registry install: gyp info spawn args '-f',
 .../@vscode/windows-registry install: gyp info spawn args 'msvs',
 .../@vscode/windows-registry install: gyp info spawn args '-I',
-.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build\\config.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build\\config.gypi',
 .../@vscode/windows-registry install: gyp info spawn args '-I',
-.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../@vscode/windows-registry install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../@vscode/windows-registry install: gyp info spawn args '-I',
 .../@vscode/windows-registry install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../@vscode/windows-registry install: gyp info spawn args '-Dlibrary=shared_library',
 .../@vscode/windows-registry install: gyp info spawn args '-Dvisibility=default',
 .../@vscode/windows-registry install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../@vscode/windows-registry install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../@vscode/windows-registry install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../@vscode/windows-registry install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../@vscode/windows-registry install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry',
+.../@vscode/windows-registry install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry',
 .../@vscode/windows-registry install: gyp info spawn args '-Dnode_engine=v8',
 .../@vscode/windows-registry install: gyp info spawn args '--depth=.',
 .../@vscode/windows-registry install: gyp info spawn args '--no-parallel',
 .../@vscode/windows-registry install: gyp info spawn args '--generator-output',
-.../@vscode/windows-registry install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build',
+.../@vscode/windows-registry install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\@vscode+windows-registry@1.3.0\\node_modules\\@vscode\\windows-registry\\build',
 .../@vscode/windows-registry install: gyp info spawn args '-Goutput_dir=.'
 .../@vscode/windows-registry install: gyp info spawn args ]
 .../@vscode/windows-registry install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
@@ -881,13 +881,13 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../@vscode/windows-registry install:   winregistry.cc
 .../@vscode/windows-registry install:   win_delay_load_hook.cc
 .../node_modules/@vscode/windows-mutex install:   mutex.cc
-.../@vscode/windows-registry install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.exp
+.../@vscode/windows-registry install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\winregistry.exp
 .../@vscode/windows-registry install:   Создание кода
 .../@vscode/windows-registry install:   Previous IPDB not found, fall back to full compilation.
 .../@vscode/windows-registry install:   All 107 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../@vscode/windows-registry install:   Создание кода завершено
 .../@vscode/windows-process-tree install:   cpu_worker.cc
-.../@vscode/windows-registry install:   winregistry.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\\winregistry.node
+.../@vscode/windows-registry install:   winregistry.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-registry@1.3.0\node_modules\@vscode\windows-registry\build\Release\\winregistry.node
 .../@vscode/windows-registry install: gyp info ok 
 .../@vscode/windows-registry install: Done
 .../esbuild@0.27.2/node_modules/esbuild postinstall$ node install.js
@@ -895,18 +895,18 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../esbuild@0.28.1/node_modules/esbuild postinstall$ node install.js
 .../esbuild@0.28.1/node_modules/esbuild postinstall: Done
 .../node_modules/foundry-local-sdk install$ node script/install-native.cjs
-.../node_modules/foundry-local-sdk install: [foundry-local] Installing native runtime libraries for win-x64 into C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\foundry-local-sdk@2.2.1_pat_a58d3162cc37cccdeaad5e196f0fad2b\node_modules\foundry-local-sdk\prebuilds\win32-x64 (mode: http)...
+.../node_modules/foundry-local-sdk install: [foundry-local] Installing native runtime libraries for win-x64 into <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\foundry-local-sdk@2.2.1_pat_a58d3162cc37cccdeaad5e196f0fad2b\node_modules\foundry-local-sdk\prebuilds\win32-x64 (mode: http)...
 .../node_modules/@vscode/ripgrep postinstall: Finding release for v15.0.1
 .../node_modules/@vscode/ripgrep postinstall: GET https://api.github.com/repos/microsoft/ripgrep-prebuilt/releases/tags/v15.0.1
 .../node_modules/@vscode/windows-mutex install:   win_delay_load_hook.cc
 .../@vscode/windows-process-tree install:   process.cc
 .../@playwright/browser-chromium install: |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 183.6 MiB
-.../node_modules/@vscode/windows-mutex install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.exp
+.../node_modules/@vscode/windows-mutex install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\CreateMutex.exp
 .../node_modules/@vscode/windows-mutex install:   Создание кода
 .../node_modules/@vscode/windows-mutex install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/@vscode/windows-mutex install:   All 329 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/@vscode/windows-mutex install:   Создание кода завершено
-.../node_modules/@vscode/windows-mutex install:   CreateMutex.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\\CreateMutex.node
+.../node_modules/@vscode/windows-mutex install:   CreateMutex.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-mutex@0.5.3\node_modules\@vscode\windows-mutex\build\Release\\CreateMutex.node
 .../node_modules/@vscode/windows-mutex install: gyp info ok 
 .../node_modules/@vscode/windows-mutex install: Done
 .../node_modules/native-is-elevated install$ node-gyp rebuild
@@ -922,27 +922,27 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/native-is-elevated install: gyp info find VS run with --verbose for detailed information
 .../node_modules/native-is-elevated install: gyp info spawn C:\Users\andrk\AppData\Local\Programs\Python\Python312\python.exe
 .../node_modules/native-is-elevated install: gyp info spawn args [
-.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
+.../node_modules/native-is-elevated install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\gyp\\gyp_main.py',
 .../node_modules/native-is-elevated install: gyp info spawn args 'binding.gyp',
 .../node_modules/native-is-elevated install: gyp info spawn args '-f',
 .../node_modules/native-is-elevated install: gyp info spawn args 'msvs',
 .../node_modules/native-is-elevated install: gyp info spawn args '-I',
-.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build\\config.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build\\config.gypi',
 .../node_modules/native-is-elevated install: gyp info spawn args '-I',
-.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
+.../node_modules/native-is-elevated install: gyp info spawn args '<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\addon.gypi',
 .../node_modules/native-is-elevated install: gyp info spawn args '-I',
 .../node_modules/native-is-elevated install: gyp info spawn args 'C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10\\include\\node\\common.gypi',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Dlibrary=shared_library',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Dvisibility=default',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_root_dir=C:\\Users\\andrk\\AppData\\Local\\node-gyp\\Cache\\43.8.10',
-.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_gyp_dir=C:\\dev\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_gyp_dir=<workspace>\\mango-ide\\.runtime\\build-tools\\node_modules\\pnpm\\dist\\node_modules\\node-gyp',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_lib_file=C:\\\\Users\\\\andrk\\\\AppData\\\\Local\\\\node-gyp\\\\Cache\\\\43.8.10\\\\<(target_arch)\\\\node.lib',
-.../node_modules/native-is-elevated install: gyp info spawn args '-Dmodule_root_dir=C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated',
+.../node_modules/native-is-elevated install: gyp info spawn args '-Dmodule_root_dir=<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Dnode_engine=v8',
 .../node_modules/native-is-elevated install: gyp info spawn args '--depth=.',
 .../node_modules/native-is-elevated install: gyp info spawn args '--no-parallel',
 .../node_modules/native-is-elevated install: gyp info spawn args '--generator-output',
-.../node_modules/native-is-elevated install: gyp info spawn args 'C:\\dev\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build',
+.../node_modules/native-is-elevated install: gyp info spawn args '<workspace>\\mango-ide\\vendor\\code-oss\\node_modules\\.pnpm\\native-is-elevated@0.9.0\\node_modules\\native-is-elevated\\build',
 .../node_modules/native-is-elevated install: gyp info spawn args '-Goutput_dir=.'
 .../node_modules/native-is-elevated install: gyp info spawn args ]
 .../node_modules/native-is-elevated install: gyp info spawn C:\BuildTools\MangoIDE\MSBuild\Current\Bin\MSBuild.exe
@@ -957,7 +957,7 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/native-is-elevated install: 
 .../node_modules/@vscode/ripgrep postinstall: Deleting invalid download cache
 .../node_modules/@vscode/ripgrep postinstall: Downloading ripgrep failed after multiple retries: Error: Request failed: 403
-.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
+.../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.<anonymous> (<workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+ripgrep@1.17.1\node_modules\@vscode\ripgrep\lib\download.js:110:24)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.wrapper (node:events:639:12)
 .../node_modules/@vscode/ripgrep postinstall:     at ClientRequest.emit (node:events:514:28)
 .../node_modules/@vscode/ripgrep postinstall:     at HTTPParser.parserOnIncomingClient (node:_http_client:979:27)
@@ -971,23 +971,23 @@ Progress: resolved 1, reused 0, downloaded 0, added 1, done
 .../node_modules/native-is-elevated install:   iselevated.cc
 .../node_modules/foundry-local-sdk install:   Downloading Microsoft.ML.OnnxRuntime 1.31.0 from api.nuget.org...
 .../node_modules/native-is-elevated install:   win_delay_load_hook.cc
-.../node_modules/native-is-elevated install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.exp
+.../node_modules/native-is-elevated install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\iselevated.exp
 .../node_modules/native-is-elevated install:   Создание кода
 .../node_modules/native-is-elevated install:   Previous IPDB not found, fall back to full compilation.
 .../node_modules/native-is-elevated install:   All 5 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../node_modules/native-is-elevated install:   Создание кода завершено
-.../node_modules/native-is-elevated install:   iselevated.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\\iselevated.node
+.../node_modules/native-is-elevated install:   iselevated.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\native-is-elevated@0.9.0\node_modules\native-is-elevated\build\Release\\iselevated.node
 .../node_modules/native-is-elevated install: gyp info ok 
 .../node_modules/native-is-elevated install: Done
 .../@playwright/browser-chromium install: |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 183.6 MiB
 .../@vscode/windows-process-tree install:   process_commandline.cc
 .../@vscode/windows-process-tree install:   win_delay_load_hook.cc
-.../@vscode/windows-process-tree install:      Создается библиотека C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.lib и объект C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.exp
+.../@vscode/windows-process-tree install:      Создается библиотека <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.lib и объект <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\windows_process_tree.exp
 .../@vscode/windows-process-tree install:   Создание кода
 .../@vscode/windows-process-tree install:   Previous IPDB not found, fall back to full compilation.
 .../@vscode/windows-process-tree install:   All 472 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
 .../@vscode/windows-process-tree install:   Создание кода завершено
-.../@vscode/windows-process-tree install:   windows_process_tree.vcxproj -> C:\dev\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\\windows_process_tree.node
+.../@vscode/windows-process-tree install:   windows_process_tree.vcxproj -> <workspace>\mango-ide\vendor\code-oss\node_modules\.pnpm\@vscode+windows-process-tree@0.8.0\node_modules\@vscode\windows-process-tree\build\Release\\windows_process_tree.node
 .../@vscode/windows-process-tree install: gyp info ok 
 .../@vscode/windows-process-tree install: Done
 .../@playwright/browser-chromium install: |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 183.6 MiB

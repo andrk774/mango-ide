@@ -8,7 +8,7 @@
     "finalSourceChanges":  [
 
                            ],
-    "checkout":  "C:\\dev\\mango-ide\\.runtime\\c152923",
+    "checkout":  "<workspace>\\mango-ide\\.runtime\\c152923",
     "packages":  [
                      {
                          "file":  "Mango-IDE-win32-x64.zip",

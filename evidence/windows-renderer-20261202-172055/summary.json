@@ -7,7 +7,7 @@
     "apiRequests":  0,
     "scope":  "Normal isolated portable application; explicit workbench renderer crash; native dialog scoped to exact main PID; no global keyboard/mouse injection or GPU setting changes",
     "pid":  9552,
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-172055\\app\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-renderer-20261202-172055\\app\\Mango IDE.exe",
     "capturePid":  39448,
     "nativeDialogObserved":  true,
     "exitCode":  0,

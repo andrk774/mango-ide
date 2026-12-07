@@ -1,5 +1,5 @@
 {
-  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
+  "app": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
   "packagedCoreHashes": {
     "bounded-loop.cjs": "eb2589c2dbec71399ab88cceebef6f16d1711307dde044182f525909df238d79",
     "check-snapshot.cjs": "ca3f5e14f557f503cdde6fd2c442e651ad1ba1c9551e09196eb36ab724ce4233",
@@ -13,7 +13,7 @@
   },
   "packagedPolicySha256": "9b099aca2691c9c04156ce7dee18432d95d36ec520181ebc78e357613d13d580",
   "sourceComparison": [],
-  "referenceReport": "C:\\dev\\mango-ide\\evidence\\resilience-limits-2026-12-02T11-56-57.851Z\\report.json",
+  "referenceReport": "<workspace>\\mango-ide\\evidence\\resilience-limits-2026-12-02T11-56-57.851Z\\report.json",
   "referenceReportSha256": "74201d193a12c653935f66dc8571381655d4aa101f465adf08cc2fc3b83ec395",
   "referenceRunId": "resilience-limits-2026-12-02T11-56-57.851Z",
   "comparison": "raw-exact; no line-ending normalization between packaged payloads",

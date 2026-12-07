@@ -1,8 +1,8 @@
 {
   "phase": "vault-crash-state",
   "startedAt": "2026-12-02T10:38:55.587Z",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\Mango IDE.exe",
   "platform": "win32",
   "scope": "Real packaged Assistant and OS storage in isolated normal app; synthetic provider, controlled real process termination. Vault failure is explicitly injected at the storage API boundary.",
   "results": [],
@@ -13,6 +13,6 @@
     "historyContainsInterruptedMessage": true,
     "running": false
   },
-  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /прервана/. Input:\n\n'Готово · ключ из защищённого хранилища'\n\n\tat C:\\dev\\mango-ide\\scripts\\native-resilience-smoke.cjs:33:119\n\tat check (C:\\dev\\mango-ide\\scripts\\native-resilience-smoke.cjs:8:52)\n\tat exports.run (C:\\dev\\mango-ide\\scripts\\native-resilience-smoke.cjs:33:9)\n\tat async exports.activate (c:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\data\\extensions\\mango-test.resilience-0.0.1\\extension.js:1:67)\n\tat async ActivationOperation._activate (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///c:/dev/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)",
+  "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /прервана/. Input:\n\n'Готово · ключ из защищённого хранилища'\n\n\tat <workspace>\\mango-ide\\scripts\\native-resilience-smoke.cjs:33:119\n\tat check (<workspace>\\mango-ide\\scripts\\native-resilience-smoke.cjs:8:52)\n\tat exports.run (<workspace>\\mango-ide\\scripts\\native-resilience-smoke.cjs:33:9)\n\tat async exports.activate (<workspace>\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\data\\extensions\\mango-test.resilience-0.0.1\\extension.js:1:67)\n\tat async ActivationOperation._activate (file:///<workspace>/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64977:21)\n\tat async ActivationOperation._waitForDepsThenActivate (file:///<workspace>/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64973:5)\n\tat async ActivationOperation._initialize (file:///<workspace>/mango-ide/.runtime/windows-resilience-20261202-153428/app/resources/app/out/vs/workbench/api/node/extensionHostProcess.js:64946:5)",
   "completedAt": "2026-12-02T10:39:02.534Z"
 }

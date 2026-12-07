@@ -3,7 +3,7 @@
   "version": "0.1.4",
   "sourceCommit": "d249b08eb39f31f33539315b90fb4137e3d857fd",
   "signed": false,
-  "output": "C:\\dev\\mango-ide\\artifacts\\linux-x64",
+  "output": "<workspace>\\mango-ide\\artifacts\\linux-x64",
   "packages": [
     {
       "file": "Mango-IDE-linux-x64.tar.gz",

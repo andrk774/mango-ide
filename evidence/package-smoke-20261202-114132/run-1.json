@@ -2,9 +2,9 @@
   "scope": "Diagnostic preflight of smoke harness using manually patched copy; NOT final package acceptance",
   "readyAt": 1796193696604,
   "version": "1.148.0-dev",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\resources\\app",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\resources\\app",
   "appName": "Mango IDE",
-  "runtimeExecutable": "C:\\dev\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\Mango IDE.exe",
+  "runtimeExecutable": "<workspace>\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\Mango IDE.exe",
   "platform": "win32",
   "arch": "x64",
   "results": [
@@ -33,5 +33,5 @@
       "status": "PASS"
     }
   ],
-  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\resources\\app\\extensions\\mango"
+  "extensionPath": "<workspace>\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\resources\\app\\extensions\\mango"
 }

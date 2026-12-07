@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-12-02T13:39:23.818Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable",
-  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
+  "application": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable",
+  "app": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
   "scope": "Packaged loose files, ASAR inventory, final dependency declarations, and distribution bin/tools when passed an application root; excludes data/profiles. Not proof that every upstream Copilot symbol is removed or a runtime network audit",
   "policy": {
     "requiredExtensions": [

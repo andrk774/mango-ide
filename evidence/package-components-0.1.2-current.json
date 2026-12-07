@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-12-02T09:25:02.224Z",
-  "application": "C:\\dev\\mango-ide\\vendor\\VSCode-win32-x64",
-  "app": "C:\\dev\\mango-ide\\vendor\\VSCode-win32-x64\\resources\\app",
+  "application": "<workspace>\\mango-ide\\vendor\\VSCode-win32-x64",
+  "app": "<workspace>\\mango-ide\\vendor\\VSCode-win32-x64\\resources\\app",
   "scope": "Packaged loose files, ASAR inventory, final dependency declarations, and distribution bin/tools when passed an application root; excludes data/profiles. Not proof that every upstream Copilot symbol is removed or a runtime network audit",
   "policy": {
     "requiredExtensions": [

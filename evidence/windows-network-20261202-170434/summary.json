@@ -218,9 +218,9 @@
     "analyzerSha256": "31d1dc3ec1be02126b1657d5051691db1c21961b468acfa74be09f15f87d681a",
     "analyzedAt": "2026-12-02T12:12:22.096Z",
     "review": {
-      "previousSummary": "C:\\dev\\mango-ide\\evidence\\windows-network-20261202-170434\\original-review-required-summary.json",
+      "previousSummary": "<workspace>\\mango-ide\\evidence\\windows-network-20261202-170434\\original-review-required-summary.json",
       "previousSummarySha256": "9a67150fffb151df0981d206b27c2651b284175bb9a6a4194016921e8decefb6",
-      "previousAnalyzer": "C:\\dev\\mango-ide\\evidence\\windows-network-20261202-170434\\original-summarize-network.cjs",
+      "previousAnalyzer": "<workspace>\\mango-ide\\evidence\\windows-network-20261202-170434\\original-summarize-network.cjs",
       "previousAnalyzerSha256": "49994bddae387ba8522cb7f94cd793c54040beb373125a3d602a5ece15491702",
       "previousStatus": "REVIEW_REQUIRED",
       "applicationRerun": false,

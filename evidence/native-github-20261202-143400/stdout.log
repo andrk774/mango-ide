@@ -1,8 +1,8 @@
 
-[main 2026-12-02T09:34:00.981Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T09:34:00.981Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\github-final-0.1.2\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T09:34:00.992Z] StorageMainService: creating application shared storage
-[main 2026-12-02T09:34:01.086Z] [shared storage] Creating shared storage database at 'c:\dev\mango-ide\.runtime\github-final-0.1.2\data\shared-data\sharedStorage\state.vscdb' (wasCreated: true)
-[main 2026-12-02T09:34:01.087Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\github-final-0.1.2\data\user-data\User\globalStorage\state.vscdb)
+[main 2026-12-02T09:34:01.086Z] [shared storage] Creating shared storage database at '<workspace>\mango-ide\.runtime\github-final-0.1.2\data\shared-data\sharedStorage\state.vscdb' (wasCreated: true)
+[main 2026-12-02T09:34:01.087Z] [shared storage] Initializing fallback application storage (path: <workspace>\mango-ide\.runtime\github-final-0.1.2\data\user-data\User\globalStorage\state.vscdb)
 [main 2026-12-02T09:34:01.089Z] [shared storage] Fallback application storage initialized with 3 items
 [main 2026-12-02T09:34:01.090Z] update#setState disabled
 [main 2026-12-02T09:34:01.091Z] update#ctor - updates are disabled as there is no update URL

@@ -1,5 +1,5 @@
 ﻿{
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-184604\\installed\\Mango IDE.exe",
     "faultInjection":  false,
     "phases":  [
                    "initial",

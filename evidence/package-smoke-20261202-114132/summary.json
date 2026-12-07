@@ -9,7 +9,7 @@
       "passed": true
     }
   ],
-  "binary": "C:\\dev\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\Mango IDE.exe",
+  "binary": "<workspace>\\mango-ide\\.runtime\\debug-startup-20261202-1138\\app\\Mango IDE.exe",
   "diagnosticOnly": true,
   "notFinalPackage": true
 }

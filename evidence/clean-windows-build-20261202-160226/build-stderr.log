@@ -1,6 +1,6 @@
 Error: ERR_PNPM_EXECUTOR_LIFECYCLE_SCRIPT_FAILED
 
   × installing dependencies
-  ╰─▶ C:\dev\mango-ide\.runtime\c160226\vendor\code-oss postinstall: `node
+  ╰─▶ <workspace>\mango-ide\.runtime\c160226\vendor\code-oss postinstall: `node
       build/npm/postinstall.ts` exited with exit code: 1
 

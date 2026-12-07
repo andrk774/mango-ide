@@ -1,7 +1,7 @@
 ﻿{
     "exitCode":  0,
     "timestamp":  "2026-12-02T08:00:18.3042613Z",
-    "directory":  "C:\\dev\\mango-ide\\.runtime\\installed-integrations-20261202",
+    "directory":  "<workspace>\\mango-ide\\.runtime\\installed-integrations-20261202",
     "installerSha256":  "347f1834cb101128caa85c95fc14e278ea891a8624cddfa87678ce0dc8970a2b",
     "signature":  "NotSigned"
 }

@@ -1,5 +1,5 @@
 
-[main 2026-12-02T06:58:19.472Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\portable-final-20261202\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\portable-final-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:58:19.472Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\portable-final-20261202\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\portable-final-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T06:58:19.568Z] StorageMainService: creating application shared storage
 [main 2026-12-02T06:58:19.649Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
 [main 2026-12-02T06:58:19.651Z] [shared storage] Initializing fallback application storage (path: in-memory)
@@ -13,7 +13,7 @@
 Started initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/package-smoke-20261202-115817/extensions
 Started local extension host with pid 12944.
 Completed initializing default profile extensions in extensions installation folder. file:///c%3A/dev/mango-ide/.runtime/package-smoke-20261202-115817/extensions
-Loading development extension at c:\dev\mango-ide\.runtime\package-smoke-20261202-115817\probe
+Loading development extension at <workspace>\mango-ide\.runtime\package-smoke-20261202-115817\probe
 [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
 [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/MTBmYzA4NzUtMzk1ZC00M2FiLTg5ZmMtOTYyNjIzM2UyOTE0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
 [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/MTBmYzA4NzUtMzk1ZC00M2FiLTg5ZmMtOTYyNjIzM2UyOTE0" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"

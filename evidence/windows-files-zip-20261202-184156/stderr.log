@@ -1,8 +1,8 @@
 No default agent contributed: CodeExpectedError: No default agent contributed
-    at ChatService.activateDefaultAgent (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683698:13)
-    at async ChatService.initializeSession (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683691:7)
+    at ChatService.activateDefaultAgent (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683698:13)
+    at async ChatService.initializeSession (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/vs/workbench/workbench.desktop.main.js:683691:7)
 Failed to move 'locked.txt' to the recycle bin (Operation was aborted): Unknown (FileSystemError): Failed to move 'locked.txt' to the recycle bin (Operation was aborted)
-    at _FileSystemProviderError.create (file:///C:/dev/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:20598:31)
-    at createFileSystemProviderError (file:///C:/dev/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:20491:34)
-    at DiskFileSystemProviderChannel.delete (file:///C:/dev/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:44651:17)
+    at _FileSystemProviderError.create (file:///<workspace>/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:20598:31)
+    at createFileSystemProviderError (file:///<workspace>/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:20491:34)
+    at DiskFileSystemProviderChannel.delete (file:///<workspace>/mango-ide/.runtime/windows-release-0.1.4-20261202-183910/portable/resources/app/out/mainImpl.js:44651:17)
 IGNORING workspace edit: Unknown (FileSystemError): Failed to move 'locked.txt' to the recycle bin (Operation was aborted)

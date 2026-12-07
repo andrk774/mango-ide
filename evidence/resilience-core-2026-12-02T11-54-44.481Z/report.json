@@ -5,7 +5,7 @@
   "platform": "win32",
   "arch": "x64",
   "node": "v24.22.1",
-  "app": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable",
+  "app": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable",
   "scope": "Real packaged core on Windows host, actual Docker Linux backend and real process termination; synthetic provider responses, zero model API calls. Native editor UI/storage/apply crash are separate.",
   "results": [
     {

@@ -1,9 +1,9 @@
 {
   "timestamp": "2026-12-02T12:01:44.920Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
+  "application": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\installed",
   "status": "PASS",
   "componentStatus": "PASS",
-  "auditFile": "C:\\dev\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
+  "auditFile": "<workspace>\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
   "auditSha256": "44433e7d1b194a0cb46e465db551b0526c05d4eefd42bcd578578cf8eec28bdc",
   "workspaceAuditMetadata": {
     "vulnerabilities": {

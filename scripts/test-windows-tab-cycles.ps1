@@ -1,4 +1,4 @@
-param([string]$Archive='C:\dev\mango-ide\artifacts\win32-x64\Mango-IDE-win32-x64.zip')
+param([string]$Archive=(Join-Path $PSScriptRoot '..\artifacts\win32-x64\Mango-IDE-win32-x64.zip'))
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $archivePath=(Resolve-Path -LiteralPath $Archive).Path

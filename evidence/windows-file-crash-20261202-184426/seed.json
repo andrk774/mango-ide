@@ -1,8 +1,8 @@
 {
   "startedAt": "2026-12-02T13:44:28.266Z",
   "phase": "seed",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\Mango IDE.exe",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.4-20261202-183910\\portable\\resources\\app",
   "harnessSha256": "24c9949fc951c629e00ea7bc930c72ab6503d5a4a52b7278589a3b5f30851caf",
   "results": [
     {

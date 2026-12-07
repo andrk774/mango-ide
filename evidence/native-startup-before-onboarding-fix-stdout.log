@@ -101,16 +101,16 @@
   'chat.agentHost.otel.resourceAttributes',
   'chat.agentHost.otel.headers'
 ]
-[main 2026-12-02T06:23:27.107Z] [File Watcher (node.js)] Request to start watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[main 2026-12-02T06:23:27.107Z] [File Watcher (node.js)] Request to start watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
 [main 2026-12-02T06:23:27.108Z] [File Watcher (node.js)] ignoring a path for watching who's stat info failed to resolve: c:\Program Files\GitHubCopilot\managed-settings.json (error: Error: ENOENT: no such file or directory, stat 'c:\Program Files\GitHubCopilot\managed-settings.json')
 [main 2026-12-02T06:23:27.109Z] [File Watcher (node.js)] starting fs.watchFile() on c:\Program Files\GitHubCopilot\managed-settings.json (correlationId: undefined)
-[main 2026-12-02T06:23:27.109Z] [File Watcher (node.js)] ignoring a path for watching who's stat info failed to resolve: c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (error: Error: ENOENT: no such file or directory, stat 'c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json')
-[main 2026-12-02T06:23:27.110Z] [File Watcher (node.js)] starting fs.watchFile() on c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (correlationId: undefined)
+[main 2026-12-02T06:23:27.109Z] [File Watcher (node.js)] ignoring a path for watching who's stat info failed to resolve: <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (error: Error: ENOENT: no such file or directory, stat '<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json')
+[main 2026-12-02T06:23:27.110Z] [File Watcher (node.js)] starting fs.watchFile() on <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (correlationId: undefined)
 [main 2026-12-02T06:23:27.116Z] Starting VS Code
-[main 2026-12-02T06:23:27.117Z] from: c:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app
+[main 2026-12-02T06:23:27.117Z] from: <workspace>\mango-ide\.runtime\debug-app-20261202-1113\resources\app
 [main 2026-12-02T06:23:27.117Z] args: {
   _: [
-    'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\project'
+    '<workspace>\\mango-ide\\.runtime\\manual-startup-20261202-112326\\project'
   ],
   diff: false,
   merge: false,
@@ -121,7 +121,7 @@
   'reuse-window': false,
   agents: false,
   wait: false,
-  'user-data-dir': 'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile',
+  'user-data-dir': '<workspace>\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile',
   help: false,
   'list-extensions': false,
   'show-versions': false,
@@ -181,9 +181,9 @@
   'allow-insecure-localhost': false,
   'disable-dev-shm-usage': false,
   'profile-temp': false,
-  logsPath: 'C:\\dev\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile\\logs\\20261202T112327'
+  logsPath: '<workspace>\\mango-ide\\.runtime\\manual-startup-20261202-112326\\profile\\logs\\20261202T112327'
 }
-[main 2026-12-02T06:23:27.118Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T06:23:27.118Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\debug-app-20261202-1113\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T06:23:27.118Z] Resolving machine identifier...
 [main 2026-12-02T06:23:27.119Z] Resolving SQM identifier...
 [main 2026-12-02T06:23:27.121Z] Resolving devDevice identifier...
@@ -258,42 +258,42 @@
 [main 2026-12-02T06:23:27.204Z] windowsManager#open used window count 1 (workspacesToOpen: 0, foldersToOpen: 1, emptyToRestore: 0, maybeOpenEmptyWindow: false)
 [main 2026-12-02T06:23:27.206Z] lifecycle (main): phase changed (value: 3)
 [main 2026-12-02T06:23:27.206Z] resolveShellEnv(): skipped (Windows)
-[main 2026-12-02T06:23:27.214Z] [File Watcher (node.js)] Started watching: 'c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User'
+[main 2026-12-02T06:23:27.214Z] [File Watcher (node.js)] Started watching: '<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User'
 [main 2026-12-02T06:23:27.221Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.222Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.222Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.225Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.225Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.225Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.226Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.226Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.226Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.229Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.229Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.229Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.230Z] [shared storage] Creating shared storage database at 'c:\Users\andrk\.mango-ide-shared\sharedStorage\state.vscdb' (wasCreated: true)
-[main 2026-12-02T06:23:27.230Z] [shared storage] Initializing fallback application storage (path: c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage\state.vscdb)
+[main 2026-12-02T06:23:27.230Z] [shared storage] Initializing fallback application storage (path: <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage\state.vscdb)
 [main 2026-12-02T06:23:27.232Z] [shared storage] Fallback application storage initialized with 3 items
 [main 2026-12-02T06:23:27.232Z] update#setState disabled
 [main 2026-12-02T06:23:27.233Z] update#ctor - updates are disabled as there is no update URL
 [main 2026-12-02T06:23:27.240Z] resolveShellEnv(): skipped (Windows)
-[main 2026-12-02T06:23:27.297Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.297Z] [File Watcher (node.js)]  >> normalized [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.299Z] User data changed
 [main 2026-12-02T06:23:27.304Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.305Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.305Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.305Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:27.306Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
-[main 2026-12-02T06:23:27.381Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.306Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:27.381Z] [File Watcher (node.js)]  >> normalized [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:27.384Z] User data changed
-[main 2026-12-02T06:23:27.924Z] [File Watcher (node.js)] Request to stop watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[main 2026-12-02T06:23:27.924Z] [File Watcher (node.js)] Request to stop watching: c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
 [main 2026-12-02T06:23:27.928Z] [File Watcher (node.js)] stopping file watcher (c:\Program Files\GitHubCopilot\managed-settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>))
-[main 2026-12-02T06:23:27.928Z] [File Watcher (node.js)] stopping file watcher (c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>))
+[main 2026-12-02T06:23:27.928Z] [File Watcher (node.js)] stopping file watcher (<workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>))
 [main 2026-12-02T06:23:29.726Z] lifecycle (main): phase changed (value: 4)
 [main 2026-12-02T06:23:33.685Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:33.687Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.687Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:33.688Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:33.689Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.689Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:33.696Z] [File Watcher (node.js)] [raw] ["change"] globalStorage
-[main 2026-12-02T06:23:33.696Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
-[main 2026-12-02T06:23:33.778Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.696Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
+[main 2026-12-02T06:23:33.778Z] [File Watcher (node.js)]  >> normalized [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\globalStorage
 [main 2026-12-02T06:23:33.782Z] User data changed
 [main 2026-12-02T06:24:40.259Z] [File Watcher (node.js)] [raw] ["change"] workspaceStorage
-[main 2026-12-02T06:24:40.260Z] [File Watcher (node.js)] [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
-[main 2026-12-02T06:24:40.346Z] [File Watcher (node.js)]  >> normalized [CHANGED] c:\dev\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
+[main 2026-12-02T06:24:40.260Z] [File Watcher (node.js)] [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
+[main 2026-12-02T06:24:40.346Z] [File Watcher (node.js)]  >> normalized [CHANGED] <workspace>\mango-ide\.runtime\manual-startup-20261202-112326\profile\User\workspaceStorage
 [main 2026-12-02T06:24:40.347Z] User data changed

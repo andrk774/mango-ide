@@ -19,7 +19,7 @@
   "target": {
     "id": "8819B27C7CA11B5942002E25B8D0FA60",
     "type": "page",
-    "url": "vscode-file://vscode-app/c:/dev/mango-ide/.runtime/windows-renderer-20261202-170955/app/resources/app/out/vs/code/electron-browser/workbench/workbench.html"
+    "url": "vscode-file://vscode-app/<workspace>/mango-ide/.runtime/windows-renderer-20261202-170955/app/resources/app/out/vs/code/electron-browser/workbench/workbench.html"
   },
   "screenshot": "recovered-window.png",
   "completedAt": "2026-12-02T12:12:26.967Z"

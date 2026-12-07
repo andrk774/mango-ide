@@ -2,17 +2,17 @@ Unexpected token '﻿', "﻿{
     "p"... is not valid JSON: SyntaxError: Unexpected token '﻿', "﻿{
     "p"... is not valid JSON
     at JSON.parse (<anonymous>)
-    at ExtensionsScanner.scanExtensionManifest (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180278:23)
-    at async ExtensionsScanner.scanExtension (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180184:18)
-    at async ExtensionsScanner.scanOneOrMultipleExtensions (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180169:27)
-    at async vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1179824:29
+    at ExtensionsScanner.scanExtensionManifest (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180278:23)
+    at async ExtensionsScanner.scanExtension (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180184:18)
+    at async ExtensionsScanner.scanOneOrMultipleExtensions (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1180169:27)
+    at async vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1179824:29
     at async Promise.all (index 0)
-    at async ExtensionsScannerService.scanExtensionsUnderDevelopment (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1179822:27)
-    at async CachedExtensionScanner._scanInstalledExtensions (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1192066:47)
-    at async CachedExtensionScanner.startScanningExtensions (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1192028:26)
+    at async ExtensionsScannerService.scanExtensionsUnderDevelopment (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1179822:27)
+    at async CachedExtensionScanner._scanInstalledExtensions (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1192066:47)
+    at async CachedExtensionScanner.startScanningExtensions (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:1192028:26)
 No default agent contributed: CodeExpectedError: No default agent contributed
-    at ChatService.activateDefaultAgent (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:683692:13)
-    at async ChatService.initializeSession (vscode-file://vscode-app/c:/dev/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:683685:7)
+    at ChatService.activateDefaultAgent (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:683692:13)
+    at async ChatService.initializeSession (vscode-file://vscode-app/<workspace>/mango-ide/.runtime/debug-startup-20261202-1138/app/resources/app/out/vs/workbench/workbench.desktop.main.js:683685:7)
 [CloudSandboxApi] No 'github' session with scopes [read:user, user:email, repo, workflow]
 
 

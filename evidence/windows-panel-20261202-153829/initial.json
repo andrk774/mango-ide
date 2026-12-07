@@ -50,6 +50,6 @@
   ],
   "screenshots": [],
   "status": "FAIL",
-  "error": "ENOENT: no such file or directory, open 'C:\\dev\\mango-ide\\.runtime\\windows-panel-20261202-153829\\project\\keyboard-Юникод.txt'",
+  "error": "ENOENT: no such file or directory, open '<workspace>\\mango-ide\\.runtime\\windows-panel-20261202-153829\\project\\keyboard-Юникод.txt'",
   "completedAt": "2026-12-02T10:38:58.623Z"
 }

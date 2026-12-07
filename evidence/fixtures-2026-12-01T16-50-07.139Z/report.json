@@ -20,7 +20,7 @@
     {
       "language": "py",
       "command": [
-        "C:\\dev\\mango-code\\.venv\\Scripts\\python.exe",
+        "<workspace>\\mango-code\\.venv\\Scripts\\python.exe",
         "-m",
         "unittest",
         "-v"

@@ -1,8 +1,8 @@
 {
   "startedAt": "2026-12-02T09:32:19.743Z",
   "appName": "Mango IDE",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\github-final-0.1.2\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\github-final-0.1.2\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\github-final-0.1.2\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\github-final-0.1.2\\Mango IDE.exe",
   "status": "FAIL",
   "scope": "GitHub device authorization and read-only /user request in isolated package profile; no repository writes",
   "error": "DialogService: refused to show dialog in tests. Contents: The extension 'Null Extension Description' wants to sign in using GitHub.",

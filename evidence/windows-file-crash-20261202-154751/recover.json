@@ -1,8 +1,8 @@
 {
   "startedAt": "2026-12-02T10:47:57.761Z",
   "phase": "recover",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
   "results": [
     {
       "name": "restart_preserves_partial_files_history_budget_without_auto_retry",

@@ -7,7 +7,7 @@
     "apiRequests":  0,
     "scope":  "Normal isolated portable application; explicit workbench renderer crash; native dialog scoped to exact main PID; no global keyboard/mouse injection or GPU setting changes",
     "pid":  40672,
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\windows-renderer-20261202-171428\\app\\Mango IDE.exe",
+    "binary":  "<workspace>\\mango-ide\\.runtime\\windows-renderer-20261202-171428\\app\\Mango IDE.exe",
     "capturePid":  7332,
     "error":  "Exact isolated renderer failure dialog/Reopen button not found; no global input attempted",
     "remainingIsolatedPid":  40672,

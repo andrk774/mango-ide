@@ -4,23 +4,23 @@
     "preserved":  {
                       "history":  {
                                       "sha256":  "05683098b9a7edf2a9481e59ec4cfd3aa6bf00e40bad3318599e5760beed1a0e",
-                                      "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\history.json"
+                                      "path":  "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\history.json"
                                   },
                       "project":  {
                                       "sha256":  "585c93666fcb046b7b264d3fa73202aa2a38254ae82a4b3ba19e873c2d5a9886",
-                                      "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\project\\sample.py"
+                                      "path":  "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\project\\sample.py"
                                   },
                       "ledger":  {
                                      "sha256":  "b1867418a5dbf2655f8418249b772304bb28301f2931b22c7584620e78bd4406",
-                                     "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\sessions\\update-synthetic.json"
+                                     "path":  "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\globalStorage\\mango-test.mango-update-probe\\sessions\\update-synthetic.json"
                                  },
                       "keybindings":  {
                                           "sha256":  "0a669bc2976de69cba7f83391ca00956b3925318277d171829ef87597a1be2aa",
-                                          "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\keybindings.json"
+                                          "path":  "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\keybindings.json"
                                       },
                       "settings":  {
                                        "sha256":  "df2e165e35f65306927908537e21fb57cc01e1ab4048168c917704c8b5a2a939",
-                                       "path":  "c:\\dev\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\settings.json"
+                                       "path":  "<workspace>\\mango-ide\\.runtime\\windows-update-20261202-170537\\exe\\profile\\User\\settings.json"
                                    }
                   },
     "registrationRemoved":  true

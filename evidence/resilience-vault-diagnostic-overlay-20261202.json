@@ -1,7 +1,7 @@
 ﻿{
     "timestamp":  "2026-12-02T10:45:31.8853775Z",
     "scope":  "Diagnostic isolated source overlay only, not final package validation",
-    "target":  "C:\\dev\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app\\extensions\\mango\\extension.js",
+    "target":  "<workspace>\\mango-ide\\.runtime\\windows-resilience-20261202-153428\\app\\resources\\app\\extensions\\mango\\extension.js",
     "oldSha256":  "b3fc96f7d504a748ef7a759f5c5ce5e8e5ff6ce2924f769da7688d8b52e7413c",
     "newSha256":  "7da891e0634fbfb137ae9a2830456a97a8f1484a831d693d60cca1bcc82a7ade"
 }

@@ -9,5 +9,5 @@
                      "passed":  true
                  }
              ],
-    "binary":  "C:\\dev\\mango-ide\\.runtime\\portable-final-20261202\\Mango IDE.exe"
+    "binary":  "<workspace>\\mango-ide\\.runtime\\portable-final-20261202\\Mango IDE.exe"
 }

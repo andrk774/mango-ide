@@ -11,7 +11,7 @@ AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
 
   assert.ok((await fs.readdir(root)).includes('Sample.py'))
 
-	at exports.run (c:\dev\mango-ide\extensions\mango\test\native-host.js:16:343)
+	at exports.run (<workspace>\mango-ide\extensions\mango\test\native-host.js:16:343)
 [main 2026-12-01T17:09:21.554Z] [AgentHost:stderr] (node:18980) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
 (Use `Code --trace-deprecation ...` to show where the warning was created)
 

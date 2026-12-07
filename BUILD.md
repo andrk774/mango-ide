@@ -8,7 +8,7 @@ Mango uses Code-OSS 1.148.0 at commit `661626d0e72f97806550790a98fb87116c9db825`
 
 ## Source and tools
 
-Use a short Windows checkout path, such as `C:\dev\mango-ide`. The pinned MSBuild FileTracker has MAX_PATH-sensitive native-module outputs; the wrapper rejects paths that exceed the limit without changing system-wide settings.
+Use a short Windows checkout path near the drive root. The pinned MSBuild FileTracker has MAX_PATH-sensitive native-module outputs; the wrapper rejects paths that exceed the limit without changing system-wide settings.
 
 Stage the exact upstream source in the ignored `vendor/code-oss` directory:
 

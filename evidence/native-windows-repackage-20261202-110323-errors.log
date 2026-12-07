@@ -6,20 +6,20 @@ Error: EISDIR: illegal operation on a directory, read
     at Object.readSync (node:fs:797:18)
     at tryReadSync (node:fs:426:20)
     at Object.readFileSync (node:fs:529:19)
-    at hash (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:3:56)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:242)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
-    at walk (C:\dev\mango-ide\.runtime\record-repackage-provenance.cjs:4:157) {
+    at hash (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:3:56)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:242)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:157)
+    at walk (<workspace>\mango-ide\.runtime\record-repackage-provenance.cjs:4:157) {
   errno: -4068,
   code: 'EISDIR',
   syscall: 'read'
 }
 
 Node.js v24.22.1
-C:\dev\mango-ide\.runtime\repackage-native-run.ps1 : Build command exited 1
+<workspace>\mango-ide\.runtime\repackage-native-run.ps1 : Build command exited 1
     + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
     + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,repackage-native-run.ps1
  

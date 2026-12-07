@@ -1,7 +1,7 @@
 {
   "timestamp": "2026-12-02T09:31:59.241Z",
-  "application": "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202",
-  "app": "C:\\dev\\mango-ide\\.runtime\\portable-agent-cycle-20261202\\resources\\app",
+  "application": "<workspace>\\mango-ide\\.runtime\\portable-agent-cycle-20261202",
+  "app": "<workspace>\\mango-ide\\.runtime\\portable-agent-cycle-20261202\\resources\\app",
   "scope": "Packaged loose files, ASAR inventory, final dependency declarations, and distribution bin/tools when passed an application root; excludes data/profiles. Not proof that every upstream Copilot symbol is removed or a runtime network audit",
   "policy": {
     "requiredExtensions": [
@@ -1745,7 +1745,7 @@
     }
   ],
   "audit": {
-    "path": "C:\\dev\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
+    "path": "<workspace>\\mango-ide\\evidence\\upstream-production-audit-remediated-20261202.json",
     "sha256": "44433e7d1b194a0cb46e465db551b0526c05d4eefd42bcd578578cf8eec28bdc",
     "workspaceMetadata": {
       "vulnerabilities": {

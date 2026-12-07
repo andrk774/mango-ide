@@ -3,7 +3,7 @@ docker: error getting credentials - err: exec: "docker-credential-desktop": exec
 
 Run 'docker run --help' for more information
 Docker builder did not start
-C:\dev\mango-ide\scripts\test-linux-container-build.ps1:23 знак:156
+<workspace>\mango-ide\scripts\test-linux-container-build.ps1:23 знак:156
 + ... e 'report.json') -Encoding UTF8;throw 'Docker builder did not start'}
 +                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : OperationStopped: (Docker builder did not start:String) [], RuntimeException

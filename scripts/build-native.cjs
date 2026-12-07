@@ -6,7 +6,7 @@ const target=targets[process.platform];
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native x64 Windows/Linux or arm64 macOS required');
 if(process.platform==='win32'){
   const trackedOutput=path.join(source,'node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build/Release/obj/windows_process_tree/windows_.00000000.tlog/link-cvtres.write.1.tlog');
-  if(trackedOutput.length>=260)throw Error('Checkout path is too long for the pinned MSBuild FileTracker output ('+trackedOutput.length+' characters). Use a shorter isolated checkout, for example C:\\dev\\mango-ide. No system-wide long-path setting is changed.');
+  if(trackedOutput.length>=260)throw Error('Checkout path is too long for the pinned MSBuild FileTracker output ('+trackedOutput.length+' characters). Use a shorter isolated checkout near the drive root. No system-wide long-path setting is changed.');
 }
 const pkg=JSON.parse(fs.readFileSync(path.join(source,'package.json')));
 const requiredNode=fs.readFileSync(path.join(source,'.nvmrc'),'utf8').trim();

@@ -2,8 +2,8 @@
   "startedAt": "2026-12-02T10:32:48.598Z",
   "platform": "win32",
   "arch": "x64",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\file-acceptance-zip-complete-20261202\\Mango IDE.exe",
   "scope": "Packaged editor and actual Mango controller; no provider calls. Dialog answers are explicitly automated for confirmation/recovery; hardware keyboard input is not claimed.",
   "results": [
     {

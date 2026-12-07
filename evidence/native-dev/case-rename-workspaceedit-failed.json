@@ -21,5 +21,5 @@
       "status": "PASS"
     }
   ],
-  "error": "Error: Rename source spelling changed\n\tat check (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:6:99)\n\tat async step (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:14:2)\n\tat async stagedRename (c:\\dev\\mango-ide\\extensions\\mango\\rename.js:20:2)\n\tat async Assistant.apply (c:\\dev\\mango-ide\\extensions\\mango\\extension.js:62:512)\n\tat async exports.run (c:\\dev\\mango-ide\\extensions\\mango\\test\\native-host.js:16:288)"
+  "error": "Error: Rename source spelling changed\n\tat check (<workspace>\\mango-ide\\extensions\\mango\\rename.js:6:99)\n\tat async step (<workspace>\\mango-ide\\extensions\\mango\\rename.js:14:2)\n\tat async stagedRename (<workspace>\\mango-ide\\extensions\\mango\\rename.js:20:2)\n\tat async Assistant.apply (<workspace>\\mango-ide\\extensions\\mango\\extension.js:62:512)\n\tat async exports.run (<workspace>\\mango-ide\\extensions\\mango\\test\\native-host.js:16:288)"
 }

@@ -1,5 +1,5 @@
 
-[main 2026-12-02T08:00:29.434Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: C:\dev\mango-ide\.runtime\installed-integrations-20261202\resources\app\node-compile-cache\main, active: C:\dev\mango-ide\.runtime\installed-integrations-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
+[main 2026-12-02T08:00:29.434Z] [node-compile-cache] main: packaged cache enabled (status: enabled, configured: <workspace>\mango-ide\.runtime\installed-integrations-20261202\resources\app\node-compile-cache\main, active: <workspace>\mango-ide\.runtime\installed-integrations-20261202\resources\app\node-compile-cache\main\v24.22.1-x64-f7f3bcf2)
 [main 2026-12-02T08:00:29.480Z] StorageMainService: creating application shared storage
 [main 2026-12-02T08:00:29.536Z] [shared storage] Creating shared storage database at ':memory:' (wasCreated: true)
 [main 2026-12-02T08:00:29.537Z] [shared storage] Initializing fallback application storage (path: in-memory)
@@ -11,7 +11,7 @@
 [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/NzY0ZTJiOGYtYTE2YS00YTI2LTg3YjItNWRmODU3ZWI4YTBm" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
 [ChatModelSelection] event=no-model-at-toolbar-build surface="workbench" sessionKey="local" conversationKey="vscode-chat-session://local/NzY0ZTJiOGYtYTE2YS00YTI2LTg3YjItNWRmODU3ZWI4YTBm" modelTarget=undefined storageKey="chat.currentLanguageModel.panel" widgetViewKind="view"
 Started local extension host with pid 25608.
-Loading development extension at c:\dev\mango-ide\.runtime\package-smoke-20261202-130019\probe
+Loading development extension at <workspace>\mango-ide\.runtime\package-smoke-20261202-130019\probe
 [AccountPolicyGate] apply: state=inactive, reason=undefined, isRestricted=false
 [RemoteAgentHost] Reconciling: desired=[], current=[]
 [RemoteAgentHost] Reconciling: desired=[], current=[]

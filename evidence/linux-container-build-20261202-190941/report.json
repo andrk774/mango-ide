@@ -14,7 +14,7 @@
     "preparedBuilder":  true,
     "startedAt":  "2026-12-02T14:09:42.7487217Z",
     "sourceDirectory":  "source-014final",
-    "inputs":  "C:\\dev\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs",
+    "inputs":  "<workspace>\\mango-ide\\.runtime\\linux-container-build-20261202-190941\\inputs",
     "status":  "PASS_BUILD",
     "memoryBytes":  10737418240,
     "scope":  "Linux package build in isolated Ubuntu24.04 container; not native GNOME/Wayland acceptance",
@@ -23,7 +23,7 @@
     "completedAt":  "2026-12-02T14:19:02.27972568Z",
     "exitCode":  0,
     "oomKilled":  false,
-    "output":  "C:\\dev\\mango-ide\\artifacts\\linux-x64\\linux-container-build-20261202-190941",
+    "output":  "<workspace>\\mango-ide\\artifacts\\linux-x64\\linux-container-build-20261202-190941",
     "packages":  [
                      {
                          "file":  "Mango-IDE-linux-x64.tar.gz",

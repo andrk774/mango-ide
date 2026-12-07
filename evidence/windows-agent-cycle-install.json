@@ -1,7 +1,7 @@
 ﻿{
     "exitCode":  0,
     "timestamp":  "2026-12-02T09:33:22.5789712Z",
-    "directory":  "C:\\dev\\mango-ide\\.runtime\\installed-agent-cycle-20261202",
+    "directory":  "<workspace>\\mango-ide\\.runtime\\installed-agent-cycle-20261202",
     "installerSha256":  "bdb80cefd4371689b411d51336ccf1c6f11282796aacb3644d5d2fe557ed9ae5",
     "signature":  "NotSigned"
 }

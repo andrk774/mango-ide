@@ -2,8 +2,8 @@
   "startedAt": "2026-12-02T12:00:21.193Z",
   "phase": "live",
   "appName": "Mango IDE",
-  "appRoot": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\resources\\app",
-  "executable": "C:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\Mango IDE.exe",
+  "appRoot": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\resources\\app",
+  "executable": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\Mango IDE.exe",
   "version": "1.148.0-dev",
   "results": [
     {
@@ -2312,7 +2312,7 @@
     }
   ],
   "scope": "Actual packaged Assistant, real documents and webview DOM; live provider for TS/Python Auto, Python Review, and Stop immediately after a real response with known usage. In-flight Stop and interruption recovery are explicitly synthetic; no unknown-charge paid interruption is induced.",
-  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\resources\\app\\extensions\\mango",
+  "extensionPath": "<workspace>\\mango-ide\\.runtime\\windows-release-0.1.3-20261202-165422\\portable\\resources\\app\\extensions\\mango",
   "webview": {
     "actualPackagedRenderer": true,
     "observedDomSnapshots": 205,

@@ -26,7 +26,7 @@
       "status": "PASS"
     }
   ],
-  "extensionPath": "c:\\dev\\mango-ide\\.runtime\\windows-network-20261202-150400\\app\\resources\\app\\extensions\\mango",
+  "extensionPath": "<workspace>\\mango-ide\\.runtime\\windows-network-20261202-150400\\app\\resources\\app\\extensions\\mango",
   "status": "PASS",
   "completedAt": "2026-12-02T10:04:59.901Z"
 }
