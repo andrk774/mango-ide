@@ -1,0 +1,6 @@
+test/**
+**/test/**
+**/evaluation/**
+**/node_modules/.bin/**
+**/*.log
+**/.env*

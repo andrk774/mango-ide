@@ -11,6 +11,7 @@ const {bootScript}=require('./panel-bootstrap');
 let active;
 function activate(context){
   const controller=new Assistant(context);active=controller;
+  require('./codex-review').register(vscode,context,controller);
   void controller.recoverChecks().catch(e=>{controller.state=controller.clean(e.message);controller.publish();});
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('mango.assistant',controller),
     vscode.commands.registerCommand('mango.open',()=>vscode.commands.executeCommand('mango.assistant.focus')),

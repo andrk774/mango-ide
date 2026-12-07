@@ -18,6 +18,15 @@ exports.run=async function(){
    assert.equal(vscode.workspace.getConfiguration('chat').get('disableAIFeatures'),true,'Upstream AI must be disabled by default');
    assert.equal(vscode.workspace.getConfiguration('chat').get('copilotCliCommand.enabled'),false,'Upstream Copilot CLI must be disabled by default');
    await vscode.commands.executeCommand('mango.open');
+   assert((await vscode.commands.getCommands()).includes('mango.codexReview'),'Codex review command missing');
+   const sdk=await import(require('node:url').pathToFileURL(path.join(extension.extensionPath,'node_modules/@openai/codex-sdk/dist/index.js')).href);
+   assert.equal(typeof sdk.Codex,'function','Packaged Codex SDK cannot be imported');
+   const platformFolder={win32:'x86_64-pc-windows-msvc',linux:'x86_64-unknown-linux-musl'}[process.platform];
+   if(platformFolder){
+    const cli=path.join(extension.extensionPath,'node_modules/@openai','codex-'+process.platform+'-'+process.arch,'vendor',platformFolder,'bin',process.platform==='win32'?'codex.exe':'codex');
+    const version=cp.execFileSync(cli,['--version'],{encoding:'utf8',timeout:15000,windowsHide:true}).trim();
+    assert.match(version,/codex.*0\.174\.0/);report.codexRuntime=version;
+   }
    report.extensionPath=extension.extensionPath;
   });
   const {Assistant}=require(path.join(extension.extensionPath,'extension.js'));
