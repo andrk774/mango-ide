@@ -36,7 +36,7 @@ const sensitive=name=>/^(?:\.vscode|\.github|\.gitea)\/|(?:^|\/)(?:package\.json
 async function assertRenameTarget(root,from,to){await safePath(root,to,true);if(from!==to&&from.toLowerCase()===to.toLowerCase()){if(path.dirname(from)!==path.dirname(to))throw Error('Parent directory case rename is unsupported');const names=await fs.readdir(path.dirname(path.join(root,from)));if(!names.includes(path.basename(from))||names.includes(path.basename(to)))throw Error('Case rename collision');return;}try{await fs.stat(path.join(root,to));throw new Error('Целевой файл уже существует');}catch(e){if(e.code!=='ENOENT')throw e;}}
 function parseMessage(value){
   if(!value||value.version!==1||typeof value.taskId!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(value.taskId)||typeof value.requestId!=='string'||! /^[a-zA-Z0-9-]{1,80}$/.test(value.requestId))throw new Error('Некорректный протокол');
-  if(!['ready','reload','configure','send','stop','mode','diff','apply','undo','clear'].includes(value.type))throw new Error('Неизвестное действие');
+  if(!['ready','reload','configure','workbench','selectChanges','send','stop','mode','diff','apply','undo','clear'].includes(value.type))throw new Error('Неизвестное действие');
   if(value.type==='send'&&(typeof value.prompt!=='string'||value.prompt.length>8000||!value.prompt.trim()))throw new Error('Пустой или слишком длинный запрос');
   return value;
 }

@@ -1,0 +1,87 @@
+name: Native Windows and Linux candidate
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'extensions/**'
+      - 'packages/core/**'
+      - 'scripts/build-*.cjs'
+      - '.github/workflows/native-hosted.yml'
+permissions:
+  contents: read
+concurrency:
+  group: native-candidate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    env:
+      MANGO_BUILD_DIR: ${{ matrix.os == 'windows-2025' && 'D:/mango' || '/tmp/mango' }}
+      NODE_OPTIONS: --max-old-space-size=4096
+      GOMEMLIMIT: 2048MiB
+      GOMAXPROCS: '2'
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.1'
+      - name: Isolated short checkout
+        run: git clone --config core.autocrlf=false --config core.eol=lf --no-hardlinks "$GITHUB_WORKSPACE" "$MANGO_BUILD_DIR"
+      - name: Linux prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential g++ pkg-config libx11-dev libxkbfile-dev libsecret-1-dev libkrb5-dev python3 python-is-python3 python3-setuptools fakeroot rpm libasound2t64 libatk-bridge2.0-0 libgtk-3-0 libnss3 libgbm1 xvfb xauth dbus-x11
+      - name: Windows C++ and SDK prerequisites
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: '& "$env:MANGO_BUILD_DIR/scripts/build-prerequisites.ps1"'
+      - name: Locked upstream and runtime dependencies
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: |
+          git init vendor/code-oss
+          git -C vendor/code-oss config core.autocrlf false
+          git -C vendor/code-oss config core.eol lf
+          git -C vendor/code-oss remote add origin https://github.com/microsoft/vscode.git
+          git -C vendor/code-oss fetch --depth=1 origin 661626d0e72f97806550790a98fb87116c9db825
+          git -C vendor/code-oss checkout --detach FETCH_HEAD
+          npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
+          npm ci --prefix packages/core --ignore-scripts
+          npm ci --prefix extensions/mango --ignore-scripts
+      - name: Build candidate and packages
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: node scripts/build-native.cjs
+      - name: Linux packaged CLI
+        if: runner.os == 'Linux'
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: |
+          vendor/VSCode-linux-x64/bin/mango-ide --version
+          cd artifacts/linux-x64
+          sha256sum --check SHA256SUMS
+      - name: Windows packaged smoke
+        if: runner.os == 'Windows'
+        shell: powershell
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: '& ./scripts/test-windows-package.ps1 -Binary "./vendor/VSCode-win32-x64/Mango IDE.exe" -Runs 1'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-candidate-${{ matrix.os }}
+          path: ${{ env.MANGO_BUILD_DIR }}/artifacts/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-candidate-evidence-${{ matrix.os }}
+          path: ${{ env.MANGO_BUILD_DIR }}/evidence/
+          if-no-files-found: warn
