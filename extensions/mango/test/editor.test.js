@@ -22,7 +22,7 @@ test('loading a stored key preserves interrupted-task warning and never resumes 
   const a=new Assistant({globalStorageUri:{fsPath:dir},secrets:{async get(){await new Promise(r=>setTimeout(r,15));return 'synthetic-stored-key';}}});
   // Model vault latency without claiming a native keyring on the test host.
   a.vault.load=async()=>{await new Promise(r=>setTimeout(r,15));return 'synthetic-stored-key';};
-  await a.keyLoadPromise;assert.equal(a.key,'synthetic-stored-key');assert.match(a.state,/Предыдущая задача прервана/);assert.match(a.state,/Автоповтор отключён/);assert.equal(a.running,false);assert.equal(a.session,null);assert.equal(a.messages.length,0); // Legacy history has no workspace identity; never expose it to another project.
+  await a.keyLoadPromise;assert.equal(a.key,'synthetic-stored-key');assert.match(a.state,/Предыдущая задача прервана/);assert.match(a.state,/Автоповтор отключён/);assert.equal(a.running,false);assert.equal(a.session,null);assert.equal(a.messages.length,0);assert((await fs.readdir(dir)).some(name=>name.startsWith('history-legacy-'))); // Legacy history has no workspace identity; never expose it to another project.
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 test('editor adapter applies proposal then Undo preserves disk and restores buffer',async()=>{const {assistant:a,dir}=await setup();try{const {proposalId}=await a.prepare(patch);await a.apply(proposalId,true);assert.equal(documents.get(path.join(dir,'a.py')).text,'new');assert.equal(await fs.readFile(path.join(dir,'a.py'),'utf8'),'old');await a.undo();assert.equal(documents.get(path.join(dir,'a.py')).text,'old');assert.equal(writes,2);}finally{await fs.rm(dir,{recursive:true,force:true});}});

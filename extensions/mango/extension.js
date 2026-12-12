@@ -32,8 +32,21 @@ function deactivate(){active?.stop();}
 class Assistant{
   constructor(context){this.context=context;this.vault=new SecretStore(context.secrets,process.platform,()=>vscode.commands.executeCommand('_mango.secretStorageStatus'));this.key='';this.mode='review';this.state='Провайдер не настроен';this.messages=[];this.proposals=new Map();this.previews=new Map();this.seen=new Set();this.taskId='ui';this.session=null;this.running=false;this.cancelled=false;this.lastOperation=null;this.chain=Promise.resolve();this.lastOutcome=null;this.progress=null;this.restorePromise=this.restore();this.keyLoadPromise=context.secrets?this.restorePromise.then(()=>this.vault.load()).then(key=>{if(key){this.key=key;if(!this.restoredInterrupted)this.state='Готово · ключ из защищённого хранилища';this.publish();}}).catch(()=>{this.state=(this.restoredInterrupted?'Предыдущая задача прервана. Автоповтор отключён. ':'')+'Хранилище недоступно. Введите ключ на текущий сеанс';this.publish();}):Promise.resolve();}
   root(){const folders=vscode.workspace.workspaceFolders;if(!vscode.workspace.isTrusted)throw new Error('Сначала подтвердите доверие проекту');if(!folders||folders.length!==1||folders[0].uri.scheme!=='file')throw new Error('Откройте одну локальную папку проекта');return folders[0].uri.fsPath;}
-  async restore(){try{const data=JSON.parse(await fs.readFile(path.join(this.context.globalStorageUri.fsPath,'history.json'),'utf8'));let same=false;try{same=data.root===this.root();}catch{}this.messages=same?(data.messages||[]):[];this.lastOutcome=same?(data.lastOutcome||null):null;this.restoredInterrupted=!!data.running;this.state=data.running?'Предыдущая задача прервана. Автоповтор отключён':'Провайдер не настроен';this.publish();}catch{} }
-  async save(){await fs.mkdir(this.context.globalStorageUri.fsPath,{recursive:true});await fs.writeFile(path.join(this.context.globalStorageUri.fsPath,'history.json'),JSON.stringify({version:1,root:(()=>{try{return this.root();}catch{return null;}})(),messages:this.messages.slice(-100),running:this.running,lastOutcome:this.lastOutcome}),{mode:0o600});}
+  async restore(){
+    try{
+      const data=JSON.parse(await fs.readFile(path.join(this.context.globalStorageUri.fsPath,'history.json'),'utf8'));
+      if(!data.root&&Array.isArray(data.messages)&&data.messages.length){
+        this.legacyHistoryUnarchived=true;
+        const encoded=JSON.stringify(data),archive=path.join(this.context.globalStorageUri.fsPath,'history-legacy-'+hash(encoded).slice(0,24)+'.json');
+        await fs.writeFile(archive,encoded,{mode:0o600,flag:'wx'}).catch(e=>{if(e.code!=='EEXIST')throw e;});
+        this.legacyHistoryUnarchived=false;
+      }
+      let same=false;try{same=data.root===this.root();}catch{}
+      this.messages=same?(data.messages||[]):[];this.lastOutcome=same?(data.lastOutcome||null):null;
+      this.restoredInterrupted=!!data.running;this.state=data.running?'Предыдущая задача прервана. Автоповтор отключён':'Провайдер не настроен';this.publish();
+    }catch(e){if(this.legacyHistoryUnarchived){this.state='Старая история не архивирована; запись новой истории остановлена';this.publish();}}
+  }
+  async save(){if(this.legacyHistoryUnarchived)throw Error('Сначала сохраните старую историю; перезапись заблокирована');await fs.mkdir(this.context.globalStorageUri.fsPath,{recursive:true});await fs.writeFile(path.join(this.context.globalStorageUri.fsPath,'history.json'),JSON.stringify({version:1,root:(()=>{try{return this.root();}catch{return null;}})(),messages:this.messages.slice(-100),running:this.running,lastOutcome:this.lastOutcome}),{mode:0o600});}
   clean(value){return String(value).split(this.key||'\u0000').join('[REDACTED]').replace(/\bsk-[a-zA-Z0-9_-]{12,}\b/g,'[REDACTED]');}
   async configure(){return require('./model-settings').configure(vscode,this);}
   resolveWebviewView(view){this.viewListener?.dispose();this.view=view;view.webview.options={enableScripts:true,localResourceRoots:[vscode.Uri.joinPath(this.context.extensionUri,'media')]};
