@@ -37,7 +37,7 @@ jobs:
         with:
           node-version: '24.22.1'
       - name: Isolated short checkout
-        run: git clone --config core.autocrlf=false --no-hardlinks "$GITHUB_WORKSPACE" "$MANGO_BUILD_DIR"
+        run: git clone --config core.autocrlf=false --config core.eol=lf --no-hardlinks "$GITHUB_WORKSPACE" "$MANGO_BUILD_DIR"
       - name: Linux prerequisites
         if: runner.os == 'Linux'
         run: |
@@ -52,6 +52,7 @@ jobs:
         run: |
           git init vendor/code-oss
           git -C vendor/code-oss config core.autocrlf false
+          git -C vendor/code-oss config core.eol lf
           git -C vendor/code-oss remote add origin https://github.com/microsoft/vscode.git
           git -C vendor/code-oss fetch --depth=1 origin 661626d0e72f97806550790a98fb87116c9db825
           git -C vendor/code-oss checkout --detach FETCH_HEAD
