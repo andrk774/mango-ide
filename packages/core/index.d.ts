@@ -5,6 +5,7 @@ export interface Proposal { summary:string; changes:Change[]; bases:Record<strin
 export interface AgentEvent { v:1; taskId:string; requestId:string; type:'state'|'text'|'tool'|'context'|'budget'|'error'; data:unknown }
 export interface SessionConfig {
  root:string; apiKey:string; model:string; endpoint?:string; budgetUsd:number;
+ taskBudgetUsd?:number; local?:boolean; providerKind?:'openai'|'anthropic'; readOnly?:boolean;
  inputUsdPerMillion:number; outputUsdPerMillion:number; maxOutputTokens?:number;
  historyDirectory?:string; sessionId?:string; trusted:boolean; isTrusted?:()=>boolean;
  mode?:Mode; allowApply?:boolean; allowChecks?:boolean;
