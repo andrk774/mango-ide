@@ -18,9 +18,9 @@ async function main(){
       await page.locator('#title').fill('Добавить поиск');await page.locator('#steps').fill('Проверить API\nДобавить тест');await page.getByRole('button',{name:'Сохранить план'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'createPlan');
       await page.getByRole('button',{name:'Mango / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
       await page.locator('#query').fill('function');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).query,'function');
-      await page.evaluate(()=>window.postMessage({type:'error',message:'<img src=x onerror=alert(1)>'}));assert.equal(await page.locator('#status img').count(),0);assert.match(await page.locator('#status').textContent(),/<img/);
+      await page.evaluate(()=>window.postMessage({type:'error',message:'<img src=x onerror=alert(1)>'}));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('<img'));assert.equal(await page.locator('#status img').count(),0);assert.match(await page.locator('#status').textContent(),/<img/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow at '+width);assert.deepEqual(errors,[]);
-      await page.evaluate(()=>window.postMessage({type:'error',message:'Локальные инструменты готовы · план сохранён'}));
+      await page.evaluate(()=>window.postMessage({type:'error',message:'Локальные инструменты готовы · план сохранён'}));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Локальные инструменты готовы'));
       if(process.env.MANGO_SCREENSHOT_DIR){await fs.mkdir(process.env.MANGO_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.MANGO_SCREENSHOT_DIR,'workbench-'+width+'.png'),fullPage:true});}
       await page.close();
     }
