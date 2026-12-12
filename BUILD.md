@@ -57,6 +57,13 @@ Mango has distinct profile, bundle, protocol, installer and mutex identifiers. P
 
 The supported `FOUNDRY_LOCAL_SKIP_INSTALL=1` flag skips unused ONNX downloads: upstream excludes Foundry prebuilds from packaging and Mango has no dictation feed. Windows ripgrep downloads are hash-verified. The pinned upstream release tag v15.0.1 contains a binary reporting 15.0.0 (rev3a612f88b8); see [artifact provenance](evidence/windows-ripgrep-artifact.json).
 
+The hosted Linux workflow prepares the pinned `v20260212-405735` sysroot from
+the official direct release asset. It checks SHA256 against the pinned upstream
+checksum file before extraction and populates upstream's ordinary `.stamp`
+cache, as in `scripts/resume-linux-package.sh`. This avoids a GitHub release API
+lookup that returned HTTP 403 twice on 2026-12-12. An existing sysroot directory
+is not overwritten, and checksum/network errors still stop the build.
+
 ## Clean checkout replay and verification
 
 ```powershell

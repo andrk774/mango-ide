@@ -74,34 +74,45 @@ CLI также не включён. Полный аудит отдельного
 - `npm audit --prefix extensions/mango --omit=dev`: 0 известных замечаний на дату
   проверки; этот результат не распространяется на Code-OSS/Electron и Cline.
 - `npm audit` для инструментов сборки: 0 замечаний после исправления `minimatch` в упаковщике; совместимость проверена сборкой и содержимым VSIX.
+- Полный upstream audit: 0 critical, 24 high, 49 moderate, 18 low.
+  Это отдельный срез всего Code-OSS workspace; существующий gate блокирует
+  critical. [Незакрытые зависимости и границы отчёта](UPSTREAM_AUDIT_REMAINING_2026-12-12.md).
 - Создан Linux x64 VSIX кандидата. Упаковка не означает успешного запуска
   в самостоятельном Mango IDE. SHA256 и commit находятся рядом с пакетом.
 
-Для исходников `5ae5243` в GitHub Actions также подтверждены:
+Для runtime `0f0bade59142315b4a4884175c5ef96f3e42f74e` в GitHub Actions подтверждены:
 
-- [Source checks](https://github.com/andrk774/mango-ide/actions/runs/49015973235):
-  Windows/Linux/macOS — success.
-- [Workbench и VSIX](https://github.com/andrk774/mango-ide/actions/runs/49015973314): success.
-- [Dependency and secret gates](https://github.com/andrk774/mango-ide/actions/runs/49015973259): success.
-- [Native candidate](https://github.com/andrk774/mango-ide/actions/runs/49015973356):
-  Linux — success, включая запуск CLI и проверку SHA256; Windows на момент
-  записи ещё собирается. Для Windows исправлены LF-окончания при checkout
-  закреплённого Code-OSS (`core.autocrlf=false`, `core.eol=lf`).
+- [Source checks](https://github.com/andrk774/mango-ide/actions/runs/49018367215):
+  Windows — 104 pass, без ошибок/пропусков; Linux/macOS также success.
+- [Workbench и VSIX](https://github.com/andrk774/mango-ide/actions/runs/49018367187):
+  браузерный тест и упаковка Windows/Linux — success.
+- [Dependency and secret gates](https://github.com/andrk774/mango-ide/actions/runs/49018367203): success
+  с описанным выше порогом upstream critical, не закрытием high.
+- [Native candidate](https://github.com/andrk774/mango-ide/actions/runs/49018367188):
+  Windows EXE/ZIP собраны; 7 проверок запуска готового пакета прошли — активация
+  Mango/рабочей панели, Apply/Undo, переименование/Undo, поиск, Git, GitHub,
+  терминал. Это smoke, не полная приёмка D03–D19.
+- Linux в этом run дважды скомпилирован и прошёл проверку компонентов,
+  но упаковка DEB остановлена HTTP 403 от GitHub release API при загрузке
+  sysroot. Эти попытки не считаются успешной полной сборкой.
 
-Это результаты указанного коммита, до добавления Responses/правил; результаты
-следующего CI необходимо учитывать отдельно.
+Для hosted Linux добавлена подготовка официального sysroot по прямой ссылке
+выпуска с проверкой SHA256 из закреплённого upstream. Реальная загрузка архива
+в Cloud и его контрольная сумма проверены; успешность полного нового CI ещё
+должна быть подтверждена. Результаты предыдущего runtime `5ae5243`, для которого
+прошли Windows/Linux native builds, не заменяют эту проверку.
 
 ## Сборка и установка: открытые проверки
 
-Полная локальная нативная сборка не выполнена: загрузка Code-OSS упиралась
-в тайм-аут/HTTP 429. Linux-пакеты успешно собраны на GitHub-hosted runner;
-запуск CLI не является проверкой интерфейса всех новых функций.
+Самостоятельный редактор локально в Cloud не установлен. VSIX собран из
+чистого `0f0bade`; manifest рядом с ним содержит commit и SHA256. Это пакет
+расширения, отдельный от Windows EXE/ZIP и Linux DEB/TAR.GZ.
 
-Не подтверждены: новый Windows EXE/ZIP, нативный запуск новых функций,
-обновление/откат с профилем, реальная совместная сессия IDE → Mango Code,
-живые OpenAI/Claude/локальная LLM и отдельный Cline. macOS-приёмка остаётся
-отдельной задачей. На рабочий сервер, Galaxy или пользовательский ПК ничего
-не устанавливалось.
+Не подтверждены: исправленная полная Linux-упаковка, полная нативная приёмка
+новых функций, обновление/откат с профилем, реальная совместная сессия
+IDE → Mango Code, живые OpenAI/Claude/локальная LLM и отдельный Cline.
+macOS-приёмка остаётся отдельной задачей. На рабочий сервер, Galaxy или
+пользовательский ПК ничего не устанавливалось.
 
 ## Воспроизведение
 

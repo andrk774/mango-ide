@@ -59,6 +59,21 @@ jobs:
           npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
           npm ci --prefix packages/core --ignore-scripts
           npm ci --prefix extensions/mango --ignore-scripts
+      - name: Verified Linux sysroot cache
+        if: runner.os == 'Linux'
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: |
+          set -euo pipefail
+          sysroot_file=x86_64-linux-gnu-glibc-2.28-gcc-10.5.0.tar.gz
+          sysroot_sha=ac4b6b14b4cec027a22a51bbbb049b3504958a78106c8a8d5cec144206b767d1
+          grep -Fx "$sysroot_sha  $sysroot_file" vendor/code-oss/build/checksums/vscode-sysroot.txt
+          curl --fail --location --retry 2 --max-time 180 --output ".runtime/$sysroot_file" "https://github.com/microsoft/vscode-linux-build-agent/releases/download/v20260212-405735/$sysroot_file"
+          printf '%s  %s\n' "$sysroot_sha" ".runtime/$sysroot_file" | sha256sum --check
+          test ! -e /tmp/vscode-amd64-sysroot
+          sysroot_stage=$(mktemp -d "$RUNNER_TEMP/mango-sysroot.XXXXXX")
+          tar -xzf ".runtime/$sysroot_file" -C "$sysroot_stage"
+          printf '%s' "$sysroot_file" > "$sysroot_stage/.stamp"
+          mv "$sysroot_stage" /tmp/vscode-amd64-sysroot
       - name: Build candidate and packages
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: node scripts/build-native.cjs
