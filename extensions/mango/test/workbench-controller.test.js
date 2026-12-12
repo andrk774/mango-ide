@@ -16,7 +16,13 @@ test('controller connects project map, documentation snapshots and persisted use
 });
 test('AI planning is read-only and never marks generated steps complete',async t=>{
   const {workbench:w}=await fixture(t);let asked;w.chooseFiles=async()=>['app.js'];w.ask=async(...args)=>{asked=args;return {status:'completed',text:JSON.stringify({title:'Plan',steps:['Inspect','Test'],files:['app.js'],checks:['npm test']})};};
-  await w.dispatch({action:'aiPlan',title:'Add search'});assert.equal(asked[3],true);assert.equal((await w.store().read()).plans[0].steps[0].status,'todo');
+  await w.dispatch({action:'aiPlan',title:'Add search'});assert.equal(asked[2],'plan');assert.equal(asked[3],true);assert.equal((await w.store().read()).plans[0].steps[0].status,'todo');
+});
+test('project rules require explicit selection and can be cleared without changing a file',async t=>{
+  const {workbench:w,v}=await fixture(t);v.window.showQuickPick=async choices=>[choices[0]];
+  await w.dispatch({action:'rules'});assert.deepEqual((await w.store().read()).projectRules,['app.js']);
+  v.window.showQuickPick=async()=>[];await w.dispatch({action:'rules'});assert.deepEqual((await w.store().read()).projectRules,[]);
+  assert.match(await fs.readFile(path.join(w.assistant.root(),'app.js'),'utf8'),/app.get/);
 });
 test('restored history does not resume execution or reuse old apply permissions',async t=>{
   const {workbench:w,assistant:a}=await fixture(t);await w.record({root:a.root(),title:'Task',messages:[{role:'user',text:'task'}],outcome:{status:'proposed'}});const item=(await w.store().read()).history[0];

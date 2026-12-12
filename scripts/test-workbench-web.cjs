@@ -17,6 +17,7 @@ async function main(){
       await page.getByRole('button',{name:'src/app.js:12'}).click();assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'openFile',path:'src/app.js',line:12});
       await page.locator('#title').fill('Добавить поиск');await page.locator('#steps').fill('Проверить API\nДобавить тест');await page.getByRole('button',{name:'Сохранить план'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'createPlan');
       await page.getByRole('button',{name:'Mango / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
+      await page.getByRole('button',{name:'Правила проекта',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'rules');
       await page.locator('#query').fill('function');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).query,'function');
       await page.evaluate(()=>window.postMessage({type:'error',message:'<img src=x onerror=alert(1)>'}));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('<img'));assert.equal(await page.locator('#status img').count(),0);assert.match(await page.locator('#status').textContent(),/<img/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow at '+width);assert.deepEqual(errors,[]);

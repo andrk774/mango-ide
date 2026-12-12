@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),crypto=require('node:crypto');
-const {MangoCodeClient,taskData}=require('../mango-code');
+const {MangoCodeClient,taskData,taskDraft,scenarios}=require('../mango-code');
 const {download}=require('../release-manager');
 const {localUrl,capture}=require('../visual-check');
 test('Mango Code session follows actual login/tasks/logout contract and forbids redirects',async()=>{
@@ -12,6 +12,11 @@ test('Mango Code session follows actual login/tasks/logout contract and forbids 
 });
 test('task creation is not retried on an ambiguous transport failure',async()=>{
   let calls=0;const client=new MangoCodeClient('https://code.example.org',{fetch:async()=>{calls++;throw Error('private token');}});await assert.rejects(client.request('POST','/api/tasks',{}),e=>!e.message.includes('private token'));assert.equal(calls,1);assert.throws(()=>taskData({kind:'fix'}));
+});
+test('Mango Code drafts keep plans read-only and separate explicit CI or fix publication',()=>{
+  for(const scenario of scenarios){const draft=taskData(taskDraft(scenario,['AGENTS.md']));assert.equal(draft.workflow,scenario.workflow);if(draft.workflow==='plan')assert.equal(draft.kind,'question');if(draft.kind==='ci')assert.deepEqual(draft.project_rules,[]);}
+  assert.throws(()=>taskData({...taskDraft(scenarios[0]),kind:'fix'}),/Несовместимые/);
+  assert.throws(()=>taskData({...taskDraft(scenarios[0]),project_rules:['AGENTS.md','AGENTS.md']}),/правил/);
 });
 test('release download commits only bytes matching published digest and size',async t=>{
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mango-release-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));const bytes=Buffer.from('synthetic package'),asset={name:'Mango.zip',size:bytes.length,digest:'sha256:'+crypto.createHash('sha256').update(bytes).digest('hex'),browser_download_url:'https://github.com/andrk774/mango-ide/releases/download/test/Mango.zip'};

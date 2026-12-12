@@ -226,11 +226,18 @@
           "type": "string",
           "enum": [
             "openai",
-            "anthropic"
+            "anthropic",
+            "responses"
           ],
           "default": "openai",
           "scope": "application",
           "description": "Протокол API выбранного провайдера."
+        },
+        "mango.planModel": {
+          "type": "string",
+          "default": "",
+          "description": "Модель для планирования; пусто — основная модель.",
+          "scope": "application"
         }
       }
     }

@@ -3,7 +3,7 @@ const fs=require('node:fs/promises'), path=require('node:path'), crypto=require(
 const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
-const actions=new Set(['refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant']);
+const actions=new Set(['refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules']);
 class Workbench {
   constructor(vscode,context,assistant) {this.vscode=vscode;this.context=context;this.assistant=assistant;this.report=null;this.chain=Promise.resolve();}
   tools(){try{return require('./core/project-tools.cjs');}catch{return require('../../packages/core/project-tools.cjs');}}
@@ -50,6 +50,15 @@ class Workbench {
     if(m.action==='assistant')return require('./assistant-hub').open(v);
     if(m.action==='updates')return require('./release-manager').open(v,this.context);
     this.assistant.root();
+    if(m.action==='rules'){
+      const current=(await this.store().read()).projectRules||[];
+      const names=await this.workspace().list();
+      const selected=await v.window.showQuickPick(names.map(label=>({label,picked:current.includes(label)})),{title:'Правила проекта: до 4 файлов; снимите выделение, чтобы очистить',canPickMany:true});
+      if(!selected)return;if(selected.length>4)throw Error('Выберите не более четырёх файлов правил');
+      for(const file of selected)await this.workspace().read(file.label);
+      await this.store().update(s=>{s.projectRules=selected.map(x=>x.label);});
+      return this.reportText('Правила проекта',selected.length?'Выбраны: '+selected.map(x=>x.label).join(', ')+'. Содержимое будет передано модели; изменения этих файлов агентом заблокированы на время задачи.':'Файлы правил не выбраны.');
+    }
     if(m.action==='map'){
       const map=await this.tools().projectMap(this.workspace());this.map=map;
       this.report={title:'Карта проекта',text:`Доступно файлов: ${map.totalFiles}. Проанализировано: ${map.files.length}. Пропущено: ${map.omitted.length}. Объявления и зависимости определены статически.`,files:map.files.map(f=>({path:f.path,line:1,detail:[...f.symbols.map(s=>s.name+':'+s.line),...f.imports.map(i=>i.specifier+(i.target?' → '+i.target:''))].slice(0,15).join(' · ')}))};return;
@@ -74,7 +83,7 @@ class Workbench {
     if(m.action==='aiPlan'){
       if(typeof m.title!=='string'||!m.title.trim()||m.title.length>500)throw Error('Введите название задачи');
       const files=await this.chooseFiles('Файлы для планирования');if(!files)return;
-      const result=await this.ask('Составь план задачи: '+m.title+'. Только изучи исходники, ничего не изменяй. Ответь одним JSON-объектом без Markdown: {"title":"...","steps":["..."],"files":["путь"],"checks":["..."]}. До 20 шагов. Укажи проверки, которые ещё предстоит выполнить.',files,'explain',true);
+      const result=await this.ask('Составь план задачи: '+m.title+'. Только изучи исходники, ничего не изменяй. Ответь одним JSON-объектом без Markdown: {"title":"...","steps":["..."],"files":["путь"],"checks":["..."]}. До 20 шагов. Укажи проверки, которые ещё предстоит выполнить.',files,'plan',true);
       if(result?.status!=='completed')return;
       try{const value=JSON.parse(result.text),plan=newPlan(value);await this.store().update(s=>s.plans.push(plan));await this.reportText('Черновик плана сохранён','Просмотрите шаги и файлы перед запуском. Ни один шаг не отмечен выполненным автоматически.');}catch{await this.reportText('Ответ доступен в помощнике','Модель не вернула допустимый JSON-план. Текст сохранён в истории; план автоматически не создан.');}return;
     }

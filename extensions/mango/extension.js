@@ -83,6 +83,8 @@ class Assistant{
         names.push(name);
       }
       if(options.contextPaths){if(!Array.isArray(options.contextPaths)||options.contextPaths.length>12)throw Error('Выберите не более 12 файлов');names.length=0;for(const name of options.contextPaths){await safePath(root,name);names.push(name);}}
+      const projectRules=(await new (require('./workbench-store').WorkbenchStore)(this.context.globalStorageUri.fsPath,root).read()).projectRules;
+      const modelKey={fix:'fixModel',explain:'explainModel',plan:'planModel'}[options.role];
       const runMode=options.mode||this.mode;
       const checkLanguage=names.some(n=>/\.py$/i.test(n))?'python':names.some(n=>/\.[cm]?[jt]sx?$/i.test(n))?'typescript':undefined;
       this.requestBuffers=buffers;this.contextNames=names.map(name=>({path:name,dirty:!!buffers[name]?.dirty}));
@@ -92,7 +94,7 @@ class Assistant{
       const core=this.core();
       const executor=new core.DockerExecutor({stateDirectory:path.join(this.context.globalStorageUri.fsPath,'checks'),docker:config.get('dockerPath','docker'),images:{python:config.get('pythonImage'),typescript:config.get('typescriptImage')}});
       this.session=core.createSession({
-        root,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':this.key,local,providerKind:config.get('providerKind','openai'),model:config.get(options.role==='fix'?'fixModel':'explainModel')||config.get('model'),endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),taskBudgetUsd:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,inputUsdPerMillion:local?0:config.get('inputPrice'),outputUsdPerMillion:local?0:config.get('outputPrice'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
+        root,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':this.key,local,providerKind:config.get('providerKind','openai'),model:(modelKey&&config.get(modelKey))||config.get('model'),projectRules,endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),taskBudgetUsd:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,inputUsdPerMillion:local?0:config.get('inputPrice'),outputUsdPerMillion:local?0:config.get('outputPrice'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
         mode:runMode,trusted:true,isTrusted:()=>vscode.workspace.isTrusted&&this.root()===root,allowApply:runMode==='auto'&&!options.readOnly,allowChecks:runMode==='auto'&&!options.readOnly,checkLanguage,buffers:async()=>this.workspaceBuffers(root),
         onCheck:async({language},signal)=>executor.run({root,workspace:new core.Workspace(root,{secrets:[this.key],maxBytes:100*1024*1024,buffers:async()=>this.workspaceBuffers(root)}),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal}),
         onProposal:async raw=>this.prepare(raw),onApply:async({proposalId})=>this.apply(proposalId,false)

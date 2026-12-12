@@ -7,8 +7,10 @@ class WorkbenchStore {
     try {
       const value=JSON.parse(await fs.readFile(this.file,'utf8'));
       if(value.version!==1||value.root!==this.root||!Array.isArray(value.plans)||!Array.isArray(value.history)) throw Error('Invalid workbench state');
+      if(value.projectRules===undefined)value.projectRules=[];
+      if(!Array.isArray(value.projectRules)||value.projectRules.length>4||value.projectRules.some(p=>typeof p!=='string'))throw Error('Invalid project rules');
       return value;
-    } catch(e) { if(e.code!=='ENOENT') throw e; return {version:1,root:this.root,plans:[],history:[],docs:null,glossary:{}}; }
+    } catch(e) { if(e.code!=='ENOENT') throw e; return {version:1,root:this.root,plans:[],history:[],docs:null,glossary:{},projectRules:[]}; }
   }
   async update(change) {
     await fs.mkdir(this.directory,{recursive:true,mode:0o700});
