@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_pro
 const root=path.resolve(__dirname,'..'),source=path.join(root,'vendor/code-oss');
 const targets={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'};
 const target=targets[process.platform];
+const signing=require('./windows-signing.cjs'), signConfig=signing.configuration();
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native x64 Windows/Linux or arm64 macOS required');
 if(process.platform==='win32'){
   const trackedOutput=path.join(source,'node_modules/.pnpm/@vscode+windows-process-tree@0.8.0/node_modules/@vscode/windows-process-tree/build/Release/obj/windows_process_tree/windows_.00000000.tlog/link-cvtres.write.1.tlog');
@@ -66,6 +67,7 @@ if(process.platform==='win32'){
   }
 }
 function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
+if(signConfig.enabled)signing.invoke('Validate',undefined,undefined,buildEnv);
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status)process.exit(identity.status);
 // Refresh advisory data before installation/build. Registry failures fail closed.
 require('./security-audit.cjs').run(root);
@@ -84,8 +86,9 @@ const componentCheck=cp.spawnSync(process.execPath,[path.join(root,'scripts/chec
 if(componentCheck.status!==0)process.exit(componentCheck.status||1);
 if(process.platform==='win32'){
   run(['run','gulp','vscode-win32-x64-inno-updater']);
+  if(signConfig.enabled)signing.invoke('Sign',path.join(root,'vendor','VSCode-'+target),undefined,buildEnv);
   run(['run','gulp','vscode-win32-x64-user-setup']);
 }
 if(process.platform==='linux'){run(['run','gulp','vscode-linux-x64-prepare-deb']);run(['run','gulp','vscode-linux-x64-build-deb']);}
 const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit',env:buildEnv});if(pack.status)process.exit(pack.status);
-console.log('Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');
+console.log(signConfig.enabled?'Windows packages signed and verified. User installation remains a separate step.':'Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');

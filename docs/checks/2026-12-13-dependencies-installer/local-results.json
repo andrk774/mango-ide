@@ -1,0 +1,97 @@
+{
+  "checkedAt": "2026-12-13T13:24:38.505Z",
+  "baseCommit": "d8875e731c134ab2a3d1b2c09ce71fe969614661",
+  "sourcePatches": [
+    {
+      "file": "patches/code-oss-mango-build.json",
+      "sha256": "f46ee488fbeb522a40c5e194eec891cf0ad4834aaeaf1ac8c7656091f2e34570"
+    },
+    {
+      "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
+      "sha256": "5b8a686186ed4bdb5514ba1063034d85c206e4600683b76e8cab0b77cc01b062"
+    },
+    {
+      "file": "patches/code-oss-dependencies/build-pnpm-lock.yaml",
+      "sha256": "042f09795ed51ac2c521cd3dba97d7bcb2a155ea96b16d1e64b29ad0fea2b858"
+    },
+    {
+      "file": "patches/code-oss-dependencies/remote-pnpm-lock.yaml",
+      "sha256": "9649d10e787da195fbf401fb3900725838d46e754adda181c350aea93f8cacbb"
+    },
+    {
+      "file": "patches/code-oss-dependencies/glob-compat/package.json",
+      "sha256": "0d1a0ef3a411092e2ce9b483bc2b6da275c50850ca6803399e670c7d2bc777cb"
+    },
+    {
+      "file": "patches/code-oss-dependencies/glob-compat/index.cjs",
+      "sha256": "bad5d0531b8b223dccbbef21459180eadeadd1be7c066997995e6978b9ed6096"
+    }
+  ],
+  "audit": {
+    "root": {
+      "passed": true,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "blocking": []
+    },
+    "build": {
+      "passed": true,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "blocking": []
+    },
+    "remote": {
+      "passed": true,
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "blocking": []
+    }
+  },
+  "local": {
+    "source": {
+      "passed": 132,
+      "skipped": 1,
+      "skipReason": "Windows ACL test on Linux"
+    },
+    "scriptTests": {
+      "passed": 18
+    },
+    "archiveAndStreamTests": {
+      "passed": 90
+    },
+    "dependencyApiChecks": {
+      "previous": 19,
+      "new": 14
+    },
+    "buildTypecheck": "PASS",
+    "installerLanguages": 13,
+    "cleanUpstreamOverlayReplay": "PASS"
+  },
+  "ci": "Not run at time of this local report; see the pull request for exact-head CI evidence.",
+  "signing": {
+    "implemented": "Windows certificate-store pipeline",
+    "configured": false,
+    "actualSignatureVerified": false
+  },
+  "installed": false,
+  "limitations": [
+    "No certificate connected; packages remain unsigned",
+    "No Galaxy, production server, real Microsoft sign-in or live AI checks",
+    "Native CI and actual signing are distinct from local source checks"
+  ]
+}

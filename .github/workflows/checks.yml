@@ -40,7 +40,21 @@ jobs:
         shell: powershell
         run: npm test
       - name: Network report regressions
-        run: node --test scripts/summarize-network.test.cjs
+        run: node --test scripts/summarize-network.test.cjs scripts/windows-signing.test.cjs
+      - name: Windows signing script syntax and missing-identity refusal
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $pwd 'scripts/sign-windows.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+          $env:MANGO_SIGN_WINDOWS = '1'
+          $env:MANGO_SIGN_CERT_SHA1 = ''
+          $ErrorActionPreference = 'Continue'
+          & powershell.exe -NoProfile -NonInteractive -File scripts/sign-windows.ps1 -Mode Validate 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'Signing accepted a missing certificate.' }
+          exit 0
       - name: Recorded acceptance evidence integrity
         shell: bash
         run: |
