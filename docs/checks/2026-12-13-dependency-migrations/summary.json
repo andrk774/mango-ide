@@ -63,7 +63,7 @@
     "upstreamArchiveTests": 79,
     "existingDependencyApiChecks": 8,
     "migrationCompatibility": {
-      "checkedAt": "2026-12-13T11:37:36.427Z",
+      "checkedAt": "2026-12-13T11:45:09.127Z",
       "node": "v24.22.3",
       "platform": "linux",
       "status": "PASS",
@@ -83,7 +83,7 @@
       "patches": [
         {
           "file": "patches/code-oss-mango-build.json",
-          "sha256": "f82e390a038cce656ff62de6c8b3f0658b06cc1491baf5e3b73815c74c4e68ea"
+          "sha256": "1a6215d4c2b6f43227944197539c25cd0ac2f8f9b1ca70bdf0b5bc83a3e1d942"
         },
         {
           "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -104,11 +104,13 @@
     "microsoftAuthenticationTypecheck": "PASS",
     "cleanPatchReplay": "PASS; repeated application unchanged",
     "installation": "Not performed",
-    "packagingStreamTests": 10,
+    "packagingStreamTests": 11,
     "metadataRegression": "Reproduced failure before fix; passes after delayed consumption and terminal stream draining",
-    "gulp5MergeRegression": "Empty streamx source ended merge before delayed package metadata: failed before normalization, passed after Node Readable wrapping",
+    "gulp5MergeRegression": "Empty streamx source ended merge before delayed package metadata: failed before normalization, passed after Node PassThrough bridging",
     "offlinePackagingProbe": "PASS: actual Linux package task with synthetic bundled files and Electron download stub, real installed production dependency graph; not native execution",
-    "packagingCheckedAt": "2026-12-13T11:37:56.440824+00:00"
+    "packagingCheckedAt": "2026-12-13T11:45:44.106823+00:00",
+    "legacyCloseRegression": "Readable.wrap lost buffered legacy plugin files on close: timed out before fix, passed with PassThrough bridge",
+    "localExtensionPackaging": "PASS: actual packageNonNativeLocalExtensionsStream builds and writes 89 extension-directory entries including shared node_modules"
   },
   "remoteCI": "Commit-specific workflow results are recorded in PR #6; local checks are not native acceptance",
   "limitations": [
