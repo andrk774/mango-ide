@@ -63,12 +63,13 @@
     "upstreamArchiveTests": 79,
     "existingDependencyApiChecks": 8,
     "migrationCompatibility": {
-      "checkedAt": "2026-12-13T10:54:22.619Z",
+      "checkedAt": "2026-12-13T11:05:03.757Z",
       "node": "v24.22.3",
       "platform": "linux",
       "status": "PASS",
       "checks": [
         "Gulp 5 facade: binary/text round trip and glob exclusions",
+        "Optional policy assets: absent directory, populated directory and invalid file path",
         "Gulp 5 task sequencing and file watcher",
         "CSS parser replacement/PostCSS 8: legacy CSS and CSS/JS identity sourcemaps",
         "tar 8 synchronous create and upstream Vinyl untar round trip",
@@ -82,7 +83,7 @@
       "patches": [
         {
           "file": "patches/code-oss-mango-build.json",
-          "sha256": "b78b4d9ec190ee50c62e8308bb2140b7eb594c12ad4eddbda9732b0cc6645284"
+          "sha256": "b4b8033a26093f53e6632545cfb34e1d661838b98be95aa5f63766c8e466e5d7"
         },
         {
           "file": "patches/code-oss-dependencies/pnpm-lock.yaml",

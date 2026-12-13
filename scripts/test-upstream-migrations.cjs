@@ -25,7 +25,7 @@ async function collect(...streams) {
 async function main() {
   const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'mango-migrations-'));
   try {
-    const { gulp, sourcemaps } = await import(pathToFileURL(path.join(upstream, 'build/lib/gulp/facade.ts')).href);
+    const { gulp, sourcemaps, srcOptionalDirectory } = await import(pathToFileURL(path.join(upstream, 'build/lib/gulp/facade.ts')).href);
     const input = path.join(temporary, 'input'), output = path.join(temporary, 'output');
     await fs.mkdir(input);
     const binary = Buffer.from(Array.from({ length: 4096 }, (_, i) => i % 256));
@@ -36,6 +36,11 @@ async function main() {
     await collect(gulp.src([globRoot + '/*.{bin,txt}', '!' + globRoot + '/excluded.txt'], { base: input }), gulp.dest(output));
     assert.deepEqual({ files: (await fs.readdir(output)).sort(), binary: await fs.readFile(path.join(output, 'native.bin')), text: await fs.readFile(path.join(output, 'note.txt'), 'utf8') }, { files: ['native.bin', 'note.txt'], binary, text: 'Mango Манго\n' });
     checks.push('Gulp 5 facade: binary/text round trip and glob exclusions');
+    assert.deepEqual(await collect(srcOptionalDirectory(path.join(temporary, 'missing-policies'))), []);
+    const optionalAssets = await collect(srcOptionalDirectory(input));
+    assert.deepEqual(optionalAssets.find(file => file.basename === 'native.bin').contents, binary);
+    assert.throws(() => srcOptionalDirectory(path.join(input, 'native.bin')), /Expected optional asset directory/);
+    checks.push('Optional policy assets: absent directory, populated directory and invalid file path');
 
     const g = requireUpstream('gulp'), order = [];
     await new Promise((resolve, reject) => g.series(done => { order.push(1); done(); }, done => { order.push(2); done(); })(error => error ? reject(error) : resolve()));
