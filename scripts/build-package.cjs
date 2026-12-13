@@ -6,6 +6,8 @@ if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Err
 const application=path.join(root,'vendor','VSCode-'+target),out=path.join(root,'artifacts',target);
 const sourcePatches=require('./build-patches.cjs').patchManifest();
 const linuxCompileCacheMetadata={};
+const signing=require('./windows-signing.cjs'), signConfig=signing.configuration();
+let signatureEvidence=null;
 if(process.platform==='linux'){
  const product=JSON.parse(fs.readFileSync(path.join(source,'product.json')));
  if(product.quality)throw Error('Linux packaging expects upstream OSS quality configuration');
@@ -14,11 +16,13 @@ if(process.platform==='linux'){
  linuxCompileCacheMetadata.compileCacheGenerated=false;
  linuxCompileCacheMetadata.compileCachePolicy='upstream-oss-no-precompile';
 }
+if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Package output must be empty; use a clean build directory to avoid including stale or unsigned artifacts');
 fs.mkdirSync(out,{recursive:true});
 if(!fs.existsSync(application))throw Error('Build native application first');
 function run(cmd,args){const r=cp.spawnSync(cmd,args,{stdio:'inherit'});if(r.status!==0)throw Error(cmd+' packaging failed');}
 function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):[path.join(dir,e.name)]);}
 if(process.platform==='win32'){
+ if(signConfig.enabled)signatureEvidence={application:signing.verify(application),installer:signing.verify(path.join(source,'.build/win32-x64/user-setup'))};
  for(const exe of files(path.join(source,'.build/win32-x64/user-setup')).filter(x=>x.endsWith('.exe')))fs.copyFileSync(exe,path.join(out,path.basename(exe)));
  // Portable profile remains isolated inside its data directory, with no VS Code profile reuse.
  const portableData=path.join(application,'data');
@@ -36,4 +40,4 @@ const entries=files(out).filter(x=>!x.endsWith('SHA256SUMS')&&!x.endsWith('manif
 if(!entries.length)throw Error('No packages produced');
 for(const extension of (process.platform==='win32'?['.exe','.zip']:process.platform==='linux'?['.deb','.tar.gz']:['.dmg']))if(!entries.some(e=>e.file.endsWith(extension)))throw Error('Missing required package '+extension);
 fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(e=>e.sha256+'  '+e.file).join('\n')+'\n');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,...linuxCompileCacheMetadata,platform:process.platform,arch:process.arch,node:process.version,signed:false,packages:entries},null,2)+'\n');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,...linuxCompileCacheMetadata,platform:process.platform,arch:process.arch,node:process.version,signed:!!signatureEvidence,signatureEvidence,packages:entries},null,2)+'\n');

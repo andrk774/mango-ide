@@ -19,8 +19,15 @@ test('all three install roots are audited and a build-only HIGH fails',()=>{
       const folder=path.basename(options.cwd);calls.push(folder);const r=report();
       if(folder==='build')r.metadata.vulnerabilities.high=1;
       return {status:folder==='build'?1:0,stdout:JSON.stringify(r)};
-    }),/High or critical/);
+    }),/low through critical/);
     const saved=JSON.parse(fs.readFileSync(path.join(root,'security-reports/all-upstream-gates.json')));
     assert.deepEqual({calls,passed:saved.passed,build:saved.scopes.build.counts.high},{calls:['code-oss','build','remote'],passed:false,build:1});
   }finally{fs.rmSync(root,{recursive:true,force:true});}
+});
+test('low and moderate metadata or advisories also block independently',()=>{
+  for(const severity of ['low','moderate']){
+    const metadata=report();metadata.metadata.vulnerabilities[severity]=1;
+    const advisory=report();advisory.advisories.x={severity,module_name:'example'};
+    assert.deepEqual([assess(metadata).passed,assess(advisory).passed],[false,false]);
+  }
 });

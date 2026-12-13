@@ -7,7 +7,7 @@ function overlayFile(entry){
   const file=path.resolve(path.dirname(patchFile),entry.overlay);
   if(!file.startsWith(path.dirname(patchFile)+path.sep)||!fs.lstatSync(file).isFile()||fs.lstatSync(file).isSymbolicLink())throw Error('Invalid dependency overlay path');
   const data=fs.readFileSync(file);
-  if(!/^[a-f0-9]{64}$/.test(entry.originalSha256)||sha256(data)!==entry.sha256)throw Error('Dependency overlay checksum mismatch: '+entry.path);
+  if(!(entry.originalSha256===null||/^[a-f0-9]{64}$/.test(entry.originalSha256))||sha256(data)!==entry.sha256)throw Error('Dependency overlay checksum mismatch: '+entry.path);
   return {file,data};
 }
 function patchManifest(){
@@ -34,11 +34,11 @@ function applyPatches(source){
   for(const entry of patch.overlays||[]){
     const file=path.resolve(source,entry.path);
     if(!file.startsWith(path.resolve(source)+path.sep))throw Error('Overlay target escapes source');
-    const {data}=overlayFile(entry),current=sha256(fs.readFileSync(file));
+    const {data}=overlayFile(entry),current=fs.existsSync(file)?sha256(fs.readFileSync(file)):null;
     if(current!==entry.originalSha256&&current!==entry.sha256)throw Error('Unexpected dependency overlay source in '+entry.path);
     prepared.push([file,data]);
   }
-  for(const [file,text] of prepared)fs.writeFileSync(file,text);
+  for(const [file,text] of prepared){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,text);}
   return patchManifest();
 }
 module.exports={applyPatches,patchManifest};

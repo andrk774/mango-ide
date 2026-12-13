@@ -3,18 +3,35 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Prepared native runner to build (unsigned)
+        description: Prepared native runner to build
         type: choice
         required: true
         default: linux-x64
         options: [windows-x64, linux-x64, darwin-arm64]
+      sign_windows:
+        description: Sign Windows binaries and installer using a prepared certificate store
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   native:
-    runs-on: ${{ fromJSON(inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","mango-build"]' || inputs.target == 'darwin-arm64' && '["self-hosted","macOS","ARM64","mango-build"]' || '["self-hosted","Linux","X64","mango-build"]') }}
+    environment: ${{ inputs.sign_windows && 'code-signing' || 'native-build' }}
+    env:
+      MANGO_SIGN_WINDOWS: ${{ inputs.sign_windows && '1' || '0' }}
+      MANGO_SIGN_CERT_SHA1: ${{ vars.MANGO_SIGN_CERT_SHA1 }}
+      MANGO_SIGN_STORE: ${{ vars.MANGO_SIGN_STORE }}
+      MANGO_SIGN_TIMESTAMP_URL: ${{ vars.MANGO_SIGN_TIMESTAMP_URL }}
+    runs-on: ${{ fromJSON(inputs.sign_windows && '["self-hosted","Windows","X64","mango-signing"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","mango-build"]' || inputs.target == 'darwin-arm64' && '["self-hosted","macOS","ARM64","mango-build"]' || '["self-hosted","Linux","X64","mango-build"]') }}
     timeout-minutes: 120
     steps:
+      - name: Signing requires the reviewed main branch and Windows target
+        if: inputs.sign_windows
+        shell: powershell
+        env:
+          REQUESTED_TARGET: ${{ inputs.target }}
+        run: |
+          if ($env:GITHUB_REF -ne 'refs/heads/main' -or $env:REQUESTED_TARGET -ne 'windows-x64') { throw 'Signed builds require main and windows-x64.' }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
@@ -32,7 +49,7 @@ jobs:
           npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
           npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
           npm ci --prefix extensions/mango --ignore-scripts --no-audit --no-fund
-      - name: Native build and unsigned packaging
+      - name: Native build and verified packaging
         run: node scripts/build-native.cjs
       - name: Updated dependency API compatibility
         shell: bash
@@ -44,6 +61,8 @@ jobs:
           node --test vendor/code-oss/build/lib/test/streams.test.ts vendor/code-oss/build/lib/test/inlineMeta.test.ts
           node scripts/test-upstream-dependency-compat.cjs
           node scripts/test-upstream-migrations.cjs
+          node scripts/test-upstream-remaining.cjs
+          node scripts/check-installer-localization.cjs
       - name: Source regressions and immutable fixtures
         shell: bash
         run: |

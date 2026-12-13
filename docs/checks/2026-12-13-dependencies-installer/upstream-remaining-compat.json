@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-13T13:36:45.834Z",
+  "status": "PASS",
+  "checks": [
+    "Legacy callback/promisify/sync glob API backed by glob 14; exclusions and empty matches",
+    "pnpm-style directory links: nodir excludes directory links, explicit dependency traversal includes their files",
+    "Legacy vinyl-fs 3 with maintained glob-stream 8 emits every file",
+    "Both legacy rimraf versions remove only matching temporary fixture files through glob 14",
+    "ASAR packaging retains Unicode content with the migrated glob engine",
+    "copyfiles callback consumer copies a normal glob selection",
+    "Octokit GraphQL query/response contract with an in-memory transport",
+    "UUID 11 v4 API through the tunnel and MSAL dependency paths",
+    "CSV 7 header/object parsing",
+    "Hono 4 / Node adapter 2 ordinary local HTTP request and shutdown",
+    "CSS selector 8 through SVGO and Markdown HTML consumers",
+    "XML parsing and validation",
+    "Query-string Unicode/array round trip",
+    "Application Insights 3 and upstream reporter await Promise-based flush and propagate failure without sending telemetry",
+    "Remote KaTeX 0.18 ordinary formula rendering"
+  ],
+  "scope": "Offline/local API compatibility; no real accounts, signing certificate or deployed server."
+}

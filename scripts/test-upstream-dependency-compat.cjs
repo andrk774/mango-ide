@@ -22,7 +22,7 @@ async function main(){
  const window=new (jsdomRequire('jsdom').JSDOM)('').window;
  try{const markup='<h1>Mango</h1><p><em>Ready</em></p><a href="https://example.test/docs">Docs</a>';assert.equal(domRequire('dompurify')(window).sanitize(markup),markup);}finally{window.close();}
  checks.push('DOMPurify Markdown formatting and ordinary HTTPS link');
- const forgeRequire=await installed('node-forge','1.4.1'),forge=forgeRequire('node-forge'),digest=forge.md.sha256.create();digest.update('Mango');
+ const forgeRequire=await installed('node-forge','1.4.4'),forge=forgeRequire('node-forge'),digest=forge.md.sha256.create();digest.update('Mango');
  assert.equal(digest.digest().toHex(),crypto.createHash('sha256').update('Mango').digest('hex'));
  const value=forge.asn1.create(forge.asn1.Class.UNIVERSAL,forge.asn1.Type.UTF8,false,'Mango');assert.equal(forge.asn1.fromDer(forge.asn1.toDer(value)).value,'Mango');checks.push('node-forge digest and ASN.1 round trip');
  const bodyRequire=await installed('body-parser','2.4.0'),parse=bodyRequire('body-parser').json();
