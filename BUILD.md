@@ -4,6 +4,8 @@
 
 # Building Mango IDE
 
+New candidate workflow: `.github/workflows/native-hosted.yml` prepares hosted Windows/Linux runners, builds unsigned packages and checks Windows package activation / Linux CLI. A successful job is still not full platform acceptance. `.github/workflows/workbench.yml` separately builds the development VSIX.
+
 Mango uses Code-OSS 1.148.0 at commit `661626d0e72f97806550790a98fb87116c9db825`. The source archive, Node 24.22.1, pnpm 12.16.0 and Electron 43.8.10 are pinned in [upstream.lock.json](upstream.lock.json). Native modules are built for the target Electron ABI. Do not copy `node_modules` between platforms, architectures or runtimes.
 
 ## Source and tools
@@ -17,6 +19,7 @@ git clone https://github.com/microsoft/vscode.git vendor/code-oss
 git -C vendor/code-oss checkout --detach 661626d0e72f97806550790a98fb87116c9db825
 npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
 npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+npm ci --prefix extensions/mango --ignore-scripts --no-audit --no-fund
 node scripts/build-native.cjs
 ```
 
@@ -53,6 +56,13 @@ Code-OSS, Git, `github` and `github-authentication` are retained. Distribution f
 Mango has distinct profile, bundle, protocol, installer and mutex identifiers. Product configuration excludes unconfigured marketplace, update, telemetry and Copilot feeds. Upstream copyright/notices remain. The unsigned pilot uses upstream dev quality to omit the stable/insider Explorer AppX shell extension. Upstream chat/agent defaults are disabled by source patch; this does not remove every upstream AI-related source file.
 
 The supported `FOUNDRY_LOCAL_SKIP_INSTALL=1` flag skips unused ONNX downloads: upstream excludes Foundry prebuilds from packaging and Mango has no dictation feed. Windows ripgrep downloads are hash-verified. The pinned upstream release tag v15.0.1 contains a binary reporting 15.0.0 (rev3a612f88b8); see [artifact provenance](evidence/windows-ripgrep-artifact.json).
+
+The hosted Linux workflow prepares the pinned `v20260212-405735` sysroot from
+the official direct release asset. It checks SHA256 against the pinned upstream
+checksum file before extraction and populates upstream's ordinary `.stamp`
+cache, as in `scripts/resume-linux-package.sh`. This avoids a GitHub release API
+lookup that returned HTTP 403 twice on 2026-12-12. An existing sysroot directory
+is not overwritten, and checksum/network errors still stop the build.
 
 ## Clean checkout replay and verification
 

@@ -3,7 +3,7 @@
   "displayName": "Mango",
   "description": "Помощник по коду с просмотром изменений и контролем расходов",
   "publisher": "mango",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.100.0"
@@ -56,6 +56,14 @@
       {
         "command": "mango.codexReview",
         "title": "Mango: проверить код через Codex"
+      },
+      {
+        "command": "mango.workbench",
+        "title": "Mango: рабочий процесс, планы и Docs AI"
+      },
+      {
+        "command": "mango.chooseAssistant",
+        "title": "Mango: выбрать помощника (Mango / Codex / Cline)"
       }
     ],
     "viewsContainers": {
@@ -175,6 +183,61 @@
           "default": "",
           "scope": "application",
           "description": "Модель для отдельной проверки кода через Codex SDK."
+        },
+        "mango.localModel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Локальный OpenAI-совместимый сервер на loopback. Ключ не отправляется; API-расход учитывается как нулевой.",
+          "scope": "application"
+        },
+        "mango.explainModel": {
+          "type": "string",
+          "default": "",
+          "description": "Модель для объяснений и документации; пусто — основная модель.",
+          "scope": "application"
+        },
+        "mango.fixModel": {
+          "type": "string",
+          "default": "",
+          "description": "Модель для исправлений; пусто — основная модель.",
+          "scope": "application"
+        },
+        "mango.taskBudget": {
+          "type": "number",
+          "default": 0.25,
+          "minimum": 0.001,
+          "maximum": 100,
+          "description": "Верхний лимит USD на одну задачу дополнительно к общему бюджету проекта.",
+          "scope": "application"
+        },
+        "mango.browserPath": {
+          "type": "string",
+          "default": "",
+          "description": "Исполняемый файл Chromium для локальных визуальных проверок.",
+          "scope": "application"
+        },
+        "mango.mangoCodeUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8088",
+          "description": "Адрес Mango Code: HTTPS либо локальный HTTP.",
+          "scope": "application"
+        },
+        "mango.providerKind": {
+          "type": "string",
+          "enum": [
+            "openai",
+            "anthropic",
+            "responses"
+          ],
+          "default": "openai",
+          "scope": "application",
+          "description": "Протокол API выбранного провайдера."
+        },
+        "mango.planModel": {
+          "type": "string",
+          "default": "",
+          "description": "Модель для планирования; пусто — основная модель.",
+          "scope": "application"
         }
       }
     }
@@ -183,6 +246,7 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@openai/codex-sdk": "0.174.0"
+    "@openai/codex-sdk": "0.174.0",
+    "playwright-core": "1.65.0"
   }
 }

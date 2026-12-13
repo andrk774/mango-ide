@@ -31,6 +31,7 @@ jobs:
           node -e "require('fs').mkdirSync('.runtime/build-tools',{recursive:true})"
           npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
           npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+          npm ci --prefix extensions/mango --ignore-scripts --no-audit --no-fund
       - name: Native build and unsigned packaging
         run: node scripts/build-native.cjs
       - name: Source regressions and immutable fixtures

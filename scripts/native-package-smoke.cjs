@@ -19,6 +19,10 @@ exports.run=async function(){
    assert.equal(vscode.workspace.getConfiguration('chat').get('copilotCliCommand.enabled'),false,'Upstream Copilot CLI must be disabled by default');
    await vscode.commands.executeCommand('mango.open');
    assert((await vscode.commands.getCommands()).includes('mango.codexReview'),'Codex review command missing');
+   assert((await vscode.commands.getCommands()).includes('mango.workbench'),'Workbench command missing');
+   assert((await vscode.commands.getCommands()).includes('mango.chooseAssistant'),'Assistant selector missing');
+   await vscode.commands.executeCommand('mango.workbench');
+   await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
    const sdk=await import(require('node:url').pathToFileURL(path.join(extension.extensionPath,'node_modules/@openai/codex-sdk/dist/index.js')).href);
    assert.equal(typeof sdk.Codex,'function','Packaged Codex SDK cannot be imported');
    const platformFolder={win32:'x86_64-pc-windows-msvc',linux:'x86_64-unknown-linux-musl'}[process.platform];

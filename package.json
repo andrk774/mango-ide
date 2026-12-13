@@ -1,6 +1,6 @@
 {
   "name": "mango-ide",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "private": true,
   "description": "Independent Code-OSS desktop editor with a bounded local AI agent",
   "engines": {
@@ -12,6 +12,17 @@
     "fixtures:verify": "node scripts/verify-fixtures.cjs",
     "acceptance": "node scripts/acceptance.cjs",
     "test:core": "node --test packages/core/test/*.test.cjs",
-    "build:native": "node scripts/build-native.cjs"
+    "build:native": "node scripts/build-native.cjs",
+    "test:workbench": "node scripts/test-workbench-web.cjs",
+    "package:extension": "node scripts/package-workbench.cjs"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "playwright": "1.65.0"
+  },
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "11.0.12"
+    }
   }
 }

@@ -12,7 +12,7 @@ const saveDraft=()=>api.setState({version:1,draft:$('prompt').value.slice(0,8000
 $('prompt').addEventListener('input',saveDraft);
 $('prompt').addEventListener('select',saveDraft);
 const send=(type,extra={})=>api.postMessage({version:1,taskId,requestId:crypto.randomUUID(),type,...extra});
-for(const type of ['configure','stop','undo','clear'])$(type).addEventListener('click',()=>send(type));
+for(const type of ['configure','stop','undo','clear','workbench'])$(type).addEventListener('click',()=>send(type));
 $('mode').addEventListener('change',()=>send('mode',{mode:$('mode').value}));
 $('form').addEventListener('submit',event=>{event.preventDefault();const prompt=$('prompt').value.trim();if(prompt){send('send',{prompt});$('prompt').value='';saveDraft();}});
 const money=n=>Number.isFinite(n)?n.toFixed(4):'—';
@@ -42,7 +42,7 @@ window.addEventListener('message',event=>{
  $('context').replaceChildren();for(const c of d.context||[]){const tag=document.createElement('span');tag.className='context';tag.textContent=c.path+(c.dirty?' · несохранённый':'');$('context').append(tag);}
  $('messages').replaceChildren();for(const item of d.messages){const article=document.createElement('article');article.className=item.role;const who=document.createElement('small');who.textContent=item.role==='user'?'Вы':'Mango';const body=document.createElement('p');body.textContent=item.text;article.append(who,body);$('messages').append(article);}
  outcome(d.outcome);
- $('proposals').replaceChildren();for(const p of d.proposals){const card=document.createElement('article');card.className='proposal';const title=document.createElement('h2');title.textContent=p.summary;card.append(title);for(const f of p.files){const line=document.createElement('p');line.textContent=f.operation+' · '+f.path+(f.to?' → '+f.to:'');card.append(line);}const diff=document.createElement('button');diff.textContent='Посмотреть diff';diff.addEventListener('click',()=>send('diff',{id:p.id}));const apply=document.createElement('button');apply.textContent=p.applied?'Применено':'Применить';apply.disabled=p.applied||d.running;apply.addEventListener('click',()=>send('apply',{id:p.id}));card.append(diff,apply);$('proposals').append(card);}
+ $('proposals').replaceChildren();for(const p of d.proposals){const card=document.createElement('article');card.className='proposal';const title=document.createElement('h2');title.textContent=p.summary;card.append(title);for(const f of p.files){const line=document.createElement('p');line.textContent=f.operation+' · '+f.path+(f.to?' → '+f.to:'');card.append(line);}const diff=document.createElement('button');diff.textContent='Посмотреть diff';diff.addEventListener('click',()=>send('diff',{id:p.id}));const apply=document.createElement('button');apply.textContent=p.applied?'Применено':'Применить';apply.disabled=p.applied||d.running;apply.addEventListener('click',()=>send('apply',{id:p.id}));const select=document.createElement('button');select.textContent='Выбрать фрагменты';select.disabled=p.applied||d.running;select.addEventListener('click',()=>send('selectChanges',{id:p.id}));card.append(diff,select,apply);$('proposals').append(card);}
 });
 send('ready');
 window.mangoBoot.ready();

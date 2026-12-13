@@ -1,5 +1,7 @@
 # Mango IDE
 
+**Кандидат 0.2.0: [рабочий процесс, планы, Docs AI, модели, ревью и интеграция Mango Code](docs/WORKBENCH_2026-12-12.md).** Исходники и VSIX проверяются отдельно от самостоятельных установщиков. [Что полезно из OpenAI, Anthropic, Cline и OpenAL](docs/AI_COMPONENTS_REVIEW_2026-12-12.md).
+
 **[Подробный запуск: отдельно и в экосистеме Mango, со скриншотами](docs/RUNNING_MODES_RU.md).**
 
 [Скачать 0.1.4](https://github.com/andrk774/mango-ide/releases/tag/v0.1.4) · [Подробная инструкция со скриншотами](docs/GUIDE_RU.md) · [Mango Code](https://github.com/andrk774/mango-code)

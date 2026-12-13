@@ -1,16 +1,16 @@
 'use strict';
 const {redact}=require('./workspace.cjs');
 class OpenAIProvider{
- constructor({apiKey,model,endpoint='https://api.openai.com/v1',maxOutputTokens=4096,timeoutMs=90000,inputUsdPerMillion,outputUsdPerMillion,fetch:transport=globalThis.fetch}={}){
-  const url=new URL(endpoint);if(url.protocol!=='https:'||url.username||url.password||url.search||url.hash)throw Error('Provider requires a trusted HTTPS endpoint');
+ constructor({apiKey,model,endpoint='https://api.openai.com/v1',maxOutputTokens=4096,timeoutMs=90000,inputUsdPerMillion,outputUsdPerMillion,fetch:transport=globalThis.fetch,local=false}={}){
+  const url=new URL(endpoint);if((!local&&url.protocol!=='https:')||(local&&(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname)))||url.username||url.password||url.search||url.hash)throw Error('Provider requires a trusted HTTPS endpoint');
   if(!Number.isInteger(maxOutputTokens)||maxOutputTokens<1||maxOutputTokens>16384)throw Error('Invalid token cap');
-  this.apiKey=apiKey;this.model=model;this.endpoint=endpoint.replace(/\/$/,'');this.maxOutputTokens=maxOutputTokens;this.timeoutMs=timeoutMs;this.inputRate=inputUsdPerMillion;this.outputRate=outputUsdPerMillion;this.fetch=transport;
+  this.local=local;this.apiKey=local?'':apiKey;this.model=model;this.endpoint=endpoint.replace(/\/$/,'');this.maxOutputTokens=maxOutputTokens;this.timeoutMs=timeoutMs;this.inputRate=local?0:inputUsdPerMillion;this.outputRate=local?0:outputUsdPerMillion;this.fetch=transport;
  }
- ceiling(messages,tools){if(!this.apiKey||!this.model)throw Error('Provider is not configured');if(![this.inputRate,this.outputRate].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0))throw Error('Configure price ceilings first');const encoded=JSON.stringify({messages,tools});if(encoded.includes(this.apiKey))throw Error('Known credential excluded from model context');const bytes=Buffer.byteLength(encoded);if(bytes>300000)throw Error('Model context exceeds limit');return ((bytes+4096)*this.inputRate+this.maxOutputTokens*this.outputRate)/1e6;}
+ ceiling(messages,tools){if((!this.local&&!this.apiKey)||!this.model)throw Error('Provider is not configured');if(![this.inputRate,this.outputRate].every(x=>typeof x==='number'&&Number.isFinite(x)&&x>=0))throw Error('Configure price ceilings first');const encoded=JSON.stringify({messages,tools});if(this.apiKey&&encoded.includes(this.apiKey))throw Error('Known credential excluded from model context');const bytes=Buffer.byteLength(encoded);if(bytes>300000)throw Error('Model context exceeds limit');return ((bytes+4096)*this.inputRate+this.maxOutputTokens*this.outputRate)/1e6;}
  async complete(messages,tools,{signal,onText=()=>{}}={}){
   this.ceiling(messages,tools);signal?.throwIfAborted();
   const combined=AbortSignal.any([...(signal?[signal]:[]),AbortSignal.timeout(this.timeoutMs)]);
-  let response;try{response=await this.fetch(this.endpoint+'/chat/completions',{method:'POST',redirect:'error',signal:combined,headers:{'Content-Type':'application/json',Authorization:'Bearer '+this.apiKey},body:JSON.stringify({model:this.model,messages,tools,stream:true,stream_options:{include_usage:true},max_completion_tokens:this.maxOutputTokens})});}catch(e){throw Error(combined.aborted?'Model request interrupted; cost may be unknown':'Model transport failed; cost may be unknown');}
+  let response;try{response=await this.fetch(this.endpoint+'/chat/completions',{method:'POST',redirect:'error',signal:combined,headers:{'Content-Type':'application/json',...(!this.local?{Authorization:'Bearer '+this.apiKey}:{})},body:JSON.stringify({model:this.model,messages,tools,stream:true,stream_options:{include_usage:true},max_completion_tokens:this.maxOutputTokens})});}catch(e){throw Error(combined.aborted?'Model request interrupted; cost may be unknown':'Model transport failed; cost may be unknown');}
   if(!response.ok)throw Error('Model returned HTTP '+response.status);
   if(!response.body)throw Error('Model returned no stream');
   const decoder=new TextDecoder();let buffer='',total=0,text='',streamLine='',usage=null,done=false,finish=null;const calls=new Map();
@@ -20,7 +20,7 @@ class OpenAIProvider{
   if(usage&&(!['prompt_tokens','completion_tokens','total_tokens'].every(k=>Number.isInteger(usage[k])&&usage[k]>=0)))throw Error('Invalid provider usage');
   if(streamLine)onText(redact(streamLine,[this.apiKey]));
   for(const call of calls.values())if(!call.id||!call.function.name)throw Error('Incomplete tool call');
-  return {requestId:response.headers.get('x-request-id'),text:redact(text,[this.apiKey]),toolCalls:[...calls.values()],usage,costUsd:usage?(usage.prompt_tokens*this.inputRate+usage.completion_tokens*this.outputRate)/1e6:null,model:this.model};
+  return {requestId:response.headers.get('x-request-id'),text:redact(text,[this.apiKey]),toolCalls:[...calls.values()],usage,costUsd:this.local?0:usage?(usage.prompt_tokens*this.inputRate+usage.completion_tokens*this.outputRate)/1e6:null,model:this.model};
  }
 }
 module.exports={OpenAIProvider};
