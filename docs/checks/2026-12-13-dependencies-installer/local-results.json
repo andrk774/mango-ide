@@ -4,7 +4,7 @@
   "sourcePatches": [
     {
       "file": "patches/code-oss-mango-build.json",
-      "sha256": "2b85e033c1c18cfb18bbbd116ab0f9ab9a4b18dbe2b7990c9a7ec65d331902d2"
+      "sha256": "67916a50a3bba84c3eeee82078bda810bf1535273ee32d590a41b4a32933e8ba"
     },
     {
       "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -24,7 +24,7 @@
     },
     {
       "file": "patches/code-oss-dependencies/glob-compat/index.cjs",
-      "sha256": "f8e6154242fecb674074e4231bd29ef9d9016e0665f582c79d5d25afd1b25671"
+      "sha256": "59e0d671cdfb12902f63e1d82b51718a4699afa9411b19381e5c2447d75d349c"
     }
   ],
   "audit": {

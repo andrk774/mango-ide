@@ -843,7 +843,7 @@
       "path": "build/npm/mango-glob-compat/index.cjs",
       "overlay": "code-oss-dependencies/glob-compat/index.cjs",
       "originalSha256": null,
-      "sha256": "f8e6154242fecb674074e4231bd29ef9d9016e0665f582c79d5d25afd1b25671"
+      "sha256": "59e0d671cdfb12902f63e1d82b51718a4699afa9411b19381e5c2447d75d349c"
     }
   ]
 }
