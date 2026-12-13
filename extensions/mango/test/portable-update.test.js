@@ -31,3 +31,11 @@ test('recovery from a dead updater journal restores the original profile and rel
 test('recovery before the first rename aborts the prepared transaction without replacing the application',async t=>{
  const f=await fixture(t),prepared=await update.prepare({installation:f.app,...f});const result=await update.rollback(prepared.journal,{recover:true,probe});assert.equal(result.state,'aborted');assert.equal((await probe(f.app)).version,'1.0.0');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');
 });
+test('UI updater starts outside the installation and does not inherit editor entrypoints',async t=>{
+ const f=await fixture(t),prepared=await update.prepare({installation:f.app,...f}),previous={pid:process.env.VSCODE_PID,entry:process.env.VSCODE_ESM_ENTRYPOINT};
+ t.after(()=>{for(const [name,value] of [['VSCODE_PID',previous.pid],['VSCODE_ESM_ENTRYPOINT',previous.entry]])if(value===undefined)delete process.env[name];else process.env[name]=value;});
+ process.env.VSCODE_PID=String(process.pid);process.env.VSCODE_ESM_ENTRYPOINT='fixture-editor-entrypoint';let options,args,quit;
+ const v={env:{appRoot:path.join(f.app,'resources/app')},workspace:{getConfiguration:()=>({get:()=>process.execPath})},window:{showWarningMessage:async()=> 'Закрыть и продолжить'},commands:{executeCommand:async command=>{quit=command;}}};
+ await require('../portable-update-ui').launch(v,{},prepared.journal,'apply',{spawnChild:(_binary,argv,opts)=>{args=argv;options=opts;const child=new(require('node:events').EventEmitter)();child.unref=()=>{};queueMicrotask(()=>child.emit('spawn'));return child;}});
+ assert.equal(options.cwd,path.join(path.dirname(prepared.journal),'runner'));assert.equal(options.env.VSCODE_ESM_ENTRYPOINT,undefined);assert.deepEqual(args.slice(-2),['--wait-pid',String(process.pid)]);assert.equal(quit,'workbench.action.quit');
+});

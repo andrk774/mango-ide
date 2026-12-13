@@ -8,13 +8,14 @@ async function nodePath(v,installation){
  const version=await new Promise((resolve,reject)=>execFile(binary,['--version'],{timeout:5000,maxBuffer:8192,windowsHide:true},(error,output)=>error?reject(Error('Node.js недоступен')):resolve(output.trim())));
  if(!/^v24\./.test(version))throw Error('Для updater требуется Node.js 24');return binary;
 }
-async function launch(v,context,journal,action){
+async function launch(v,context,journal,action,{spawnChild=spawn}={}){
  const updater=require('./portable-update'),p=await updater.paths(journal),binary=await nodePath(v,p.installation);if(!binary)return;
  const current=path.resolve(v.env.appRoot,'../..');if(await fs.realpath(current)!==await fs.realpath(p.installation))throw Error('Откройте переносимую установку, для которой подготовлен журнал');
  const pid=Number(process.env.VSCODE_PID);if(!Number.isInteger(pid)||pid<1)throw Error('Редактор не предоставил PID. Закройте его и запустите portable-update-cli.js с --editor-closed по инструкции. Журнал: '+journal);
  const runner=path.join(p.work,'runner');await fs.mkdir(runner,{recursive:true,mode:0o700});for(const file of ['portable-update.js','portable-update-cli.js'])await fs.copyFile(path.join(__dirname,file),path.join(runner,file));
  if(await v.window.showWarningMessage((action==='apply'?'Применить подготовленное обновление':'Вернуться к предыдущей версии')+' после закрытия всех окон Mango IDE? Настройки сохраняются, при ошибке запуска новая версия откатывается. Сохраните открытые файлы.',{modal:true},'Закрыть и продолжить')!=='Закрыть и продолжить')return;
- const child=spawn(binary,[path.join(runner,'portable-update-cli.js'),action,journal,'--wait-pid',String(pid)],{detached:true,stdio:'ignore',windowsHide:true});await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject);});child.unref();await v.commands.executeCommand('workbench.action.quit');
+ const env={...process.env};for(const key of Object.keys(env))if(/^VSCODE_/i.test(key)||key.toUpperCase()==='NODE_OPTIONS')delete env[key];
+ const child=spawnChild(binary,[path.join(runner,'portable-update-cli.js'),action,journal,'--wait-pid',String(pid)],{cwd:runner,env,detached:true,stdio:'ignore',windowsHide:true});await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject);});child.unref();await v.commands.executeCommand('workbench.action.quit');
 }
 async function prepare(v,context,archive,sha256){
  if(!['win32','linux'].includes(process.platform))throw Error('Portable updater сейчас поддерживает Windows и Linux');
