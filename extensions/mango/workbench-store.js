@@ -30,10 +30,12 @@ class WorkbenchStore {
     } finally { if(temp) await fs.unlink(temp).catch(()=>{});await lock.close();await fs.unlink(this.file+'.lock'); }
   }
 }
-function newPlan({title,steps,files=[],checks=[]}) {
+function newPlan({title,steps,files=[],checks=[],criteria=[],dependencies=[]}) {
   if(typeof title!=='string'||!title.trim()||title.length>500||!Array.isArray(steps)||!steps.length||steps.length>30) throw Error('План: название и от 1 до 30 шагов');
   for(const list of [steps,files,checks]) if(!Array.isArray(list)||list.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)) throw Error('Некорректный пункт плана');
   if(files.length>12)throw Error('План может включать не более 12 файлов. Разделите задачу на этапы.');
-  return {id:crypto.randomUUID(),title:title.trim(),steps:steps.map(text=>({text,status:'todo'})),files,checks,createdAt:new Date().toISOString()};
+  if(!Array.isArray(criteria)||criteria.length>20||criteria.some(c=>!c||!['manual','check'].includes(c.type)||typeof c.id!=='string'||typeof c.text!=='string'||!c.text.trim()||c.text.length>500)||new Set(criteria.map(c=>c.id)).size!==criteria.length)throw Error('Некорректные критерии готовности');
+  if(!Array.isArray(dependencies)||dependencies.length>20||dependencies.some(id=>typeof id!=='string')||new Set(dependencies).size!==dependencies.length)throw Error('Некорректные зависимости');
+  return {id:crypto.randomUUID(),title:title.trim(),steps:steps.map(text=>({text,status:'todo'})),files,checks,criteria:criteria.map(({id,type,text})=>({id,type,text})),dependencies,evidence:{},createdAt:new Date().toISOString()};
 }
 module.exports={WorkbenchStore,newPlan};

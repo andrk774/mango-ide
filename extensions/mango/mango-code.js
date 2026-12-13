@@ -37,6 +37,7 @@ async function open(v,context,assistant,store){
   if(action==='Новая задача CI / AI'){
     const doc=v.window.activeTextEditor?.document;if(!doc)throw Error('Откройте JSON задачи в редакторе');draft=taskData(JSON.parse(doc.getText()));
   }
+  await require('./integrations').permit(v,store,'gitea',action==='Новая задача CI / AI'?'create_task':'read_tasks');
   const address=await v.window.showInputBox({title:'Сервер Mango Code',value:config.get('mangoCodeUrl','http://127.0.0.1:8088'),validateInput:x=>{try{baseUrl(x);return null;}catch(e){return e.message;}}});if(!address)return;
   const token=await v.window.showInputBox({title:'Персональный токен Gitea — только на эту операцию',password:true,ignoreFocusOut:true});if(!token)return;
   const client=new MangoCodeClient(address);let logoutError;

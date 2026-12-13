@@ -89,6 +89,9 @@ jobs:
         shell: powershell
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: '& ./scripts/test-windows-package.ps1 -Binary "./vendor/VSCode-win32-x64/Mango IDE.exe" -Runs 1'
+      - name: Portable updater with native CLI and disposable profile
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: node scripts/test-portable-updater.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-candidate-${{ matrix.os }}

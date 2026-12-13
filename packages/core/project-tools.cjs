@@ -16,6 +16,10 @@ function inspectFile(file) {
     if (route) routes.push({method:route[1].toUpperCase(), route:route[2], line});
     const imported = text.match(/(?:\bfrom\s*|\brequire\s*\(\s*|\bimport\s*\(\s*|\bimport\s*)['"]([^'"]+)['"]/);
     if (imported) imports.push({specifier:imported[1], line});
+    if (file.path.endsWith('.py')) {
+      const python = text.match(/^\s*(?:from\s+([.\w]+)\s+import\s+([\w*]+)|import\s+([\w.]+))/);
+      if (python) imports.push({specifier:python[1] && /^\.+$/.test(python[1]) ? python[1]+python[2] : python[1]||python[3], line, language:'python'});
+    }
   });
   return {path:file.path, hash:digest(file.text), dirty:!!file.dirty, symbols, routes, imports};
 }
@@ -34,6 +38,13 @@ async function projectMap(workspace, {maxFiles=512, maxBytes=3*1024*1024}={}) {
   }
   const available = new Set(names);
   for (const file of files) for (const item of file.imports) {
+    if (item.language==='python') {
+      const match=item.specifier.match(/^(\.*)([\w.]*)$/), depth=match[1].length, module=match[2].replaceAll('.','/');
+      let bases;
+      if(depth){let parent=path.posix.dirname(file.path);for(let i=1;i<depth;i++)parent=path.posix.dirname(parent);bases=[path.posix.join(parent,module)];}
+      else {bases=[module,'src/'+module];let parent=path.posix.dirname(file.path);while(parent!=='.'){bases.push(path.posix.join(parent,module));parent=path.posix.dirname(parent);}}
+      item.target=bases.flatMap(base=>[base+'.py',base+'/__init__.py']).find(name=>available.has(name))||null;continue;
+    }
     if (!item.specifier.startsWith('.')) continue;
     const base = path.posix.normalize(path.posix.join(path.posix.dirname(file.path),item.specifier));
     try { safeRelative(base); } catch { continue; }

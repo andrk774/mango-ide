@@ -32,7 +32,7 @@ class Workspace{
   try{initial=await handle.stat();if(!initial.isFile()||initial.nlink!==1||initial.size>this.maxBytes)throw Error('File exceeds context limit or is not regular');bytes=await handle.readFile();const after=await handle.stat();if(initial.ino!==after.ino||initial.size!==after.size||initial.mtimeMs!==after.mtimeMs)throw Error('File changed during read');const current=await fs.stat(await this.resolve(relative));if(current.ino!==initial.ino||current.dev!==initial.dev)throw Error('File replaced during read');}finally{await handle.close();}
   if(bytes.length>this.maxBytes||bytes.includes(0))throw Error('Binary or oversized file');
   let text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes),version=null,dirty=false;
-  if(overlay){const buffers=typeof this.buffers==='function'?await this.buffers():this.buffers;if(Object.hasOwn(buffers,relative)){const b=buffers[relative];if(!b||typeof b.text!=='string'||Buffer.byteLength(b.text)>this.maxBytes)throw Error('Invalid editor buffer');text=b.text;version=b.version;dirty=true;}}
+  if(overlay){const buffers=typeof this.buffers==='function'?await this.buffers():this.buffers;if(Object.hasOwn(buffers,relative)){const b=buffers[relative];if(!b||typeof b.text!=='string'||Buffer.byteLength(b.text)>this.maxBytes)throw Error('Invalid editor buffer');text=b.text;version=b.version;dirty=b.dirty!==false;}}
   if(redact(text,this.secrets)!==text)throw Error('Potential secret excluded from context');
   return {path:relative,text,version,dirty,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
  }
