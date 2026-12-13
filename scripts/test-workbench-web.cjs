@@ -15,7 +15,12 @@ async function main(){
       await page.goto('http://127.0.0.1:'+server.address().port);
       await page.evaluate(()=>window.postMessage({type:'state',root:'mango-example',plans:[{id:'plan1',title:'Улучшить API',steps:[{text:'Проверить контракты',status:'todo'}]}],history:[{id:'history1',title:'Разбор ошибки',status:'completed',time:'2026-12-12'}],report:{title:'Карта проекта',text:'Локальные результаты',files:[{path:'src/app.js',line:12,detail:'GET /api/items'}]}}));
       await page.getByRole('button',{name:'src/app.js:12'}).click();assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'openFile',path:'src/app.js',line:12});
-      await page.locator('#title').fill('Добавить поиск');await page.locator('#steps').fill('Проверить API\nДобавить тест');await page.getByRole('button',{name:'Сохранить план'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'createPlan');
+      await page.locator('#title').fill('Добавить поиск');await page.locator('#steps').fill('Проверить API\nДобавить тест');await page.locator('#criteria').fill('Новый поиск работает');await page.locator('#require-check').check();await page.getByRole('button',{name:'Сохранить план'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'createPlan');assert.equal((await page.evaluate(()=>window.sent.at(-1))).criteria,'Новый поиск работает');assert.equal((await page.evaluate(()=>window.sent.at(-1))).requireCheck,true);
+      await page.evaluate(()=>window.postMessage({type:'state',plans:[],history:[],report:{title:'Карта',graph:{nodes:[{path:'src/service.py',routes:1,symbols:2}],edges:[],impacted:[],selected:null}}}));
+      await page.getByRole('button',{name:'src/service.py',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'impact',path:'src/service.py'});
+      await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
+      await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
+      for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
       await page.getByRole('button',{name:'Mango / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
       await page.getByRole('button',{name:'Правила проекта',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'rules');
       await page.locator('#query').fill('function');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).query,'function');
@@ -25,6 +30,19 @@ async function main(){
       if(process.env.MANGO_SCREENSHOT_DIR){await fs.mkdir(process.env.MANGO_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.MANGO_SCREENSHOT_DIR,'workbench-'+width+'.png'),fullPage:true});}
       await page.close();
     }
+    const temporary=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'mango-visual-browser-'));
+    try {
+      const {capture}=require('../extensions/mango/visual-check'),{batch}=require('../extensions/mango/responsive-visual');
+      let longLabel=true;
+      const fixture=http.createServer((_req,res)=>{res.setHeader('content-type','text/html');res.end('<html><body><div id="translation" data-i18n="long-label" style="width:120px;white-space:nowrap;overflow:hidden">'+(longLabel?'Очень длинный перевод названия функции для маленького экрана':'Label')+'</div></body></html>');});
+      await new Promise(resolve=>fixture.listen(0,'127.0.0.1',resolve));
+      try {
+        const url='http://127.0.0.1:'+fixture.address().port;
+        const evidence=await batch(capture,{directory:temporary,url,executablePath:process.env.CHROME_PATH||chromium.executablePath(),sizes:[[390,844],[768,1024],[1440,900]]});
+        longLabel=false;const after=await batch(capture,{directory:temporary,url,executablePath:process.env.CHROME_PATH||chromium.executablePath(),sizes:evidence.sizes});assert(after.captures.every((item,i)=>item.sha256!==evidence.captures[i].sha256&&!item.issues.some(x=>x.key==='long-label')));
+        assert.equal(evidence.captures.length,3);for(const item of evidence.captures){assert(item.issues.some(i=>i.key==='long-label'&&i.kind==='content_overflow'));assert.equal(item.sha256.length,64);assert((await fs.stat(path.join(temporary,item.file))).size>1000);}
+      }finally{await new Promise(resolve=>fixture.close(resolve));}
+    }finally{await fs.rm(temporary,{recursive:true,force:true});}
     console.log('PASS: workbench Chromium 390/900/1440, navigation/forms, no overflow or script injection; VS Code boundary substituted.');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }

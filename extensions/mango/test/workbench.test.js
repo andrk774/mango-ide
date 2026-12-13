@@ -24,3 +24,18 @@ test('selected diff fragments preserve unselected lines, CRLF, additions and del
 test('local model endpoints cannot resolve to remote or credential-bearing destinations',()=>{
   assert.equal(endpoint('http://127.0.0.1:11434/v1',true),'http://127.0.0.1:11434/v1');for(const value of ['http://example.org/v1','http://localhost.evil/v1','http://user:password@localhost/v1','file:///tmp/model'])assert.throws(()=>endpoint(value,true));assert.throws(()=>endpoint('http://localhost/v1',false));
 });
+test('plan capacity never silently evicts a prerequisite from the queue',async t=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mango-plan-capacity-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));const store=new WorkbenchStore(dir,dir);
+ await store.update(s=>{s.plans=Array.from({length:100},(_,i)=>newPlan({title:'Task '+i,steps:['Inspect']}));s.plans[99].dependencies=[s.plans[0].id];});const before=(await store.read()).plans;
+ await assert.rejects(store.update(s=>s.plans.push(newPlan({title:'Overflow',steps:['Inspect']}))),/100/);assert.deepEqual((await store.read()).plans,before);
+});
+test('workbench recovers a dead writer without losing committed history or removing unknown locks',async t=>{
+ const {execFile}=require('node:child_process'),{promisify}=require('node:util');
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'mango-workbench-crash-'));t.after(()=>fs.rm(dir,{recursive:true,force:true}));const store=new WorkbenchStore(dir,dir);
+ await store.update(s=>s.history.push({id:'saved'}));
+ const code="const {WorkbenchStore}=require(process.argv[1]);new WorkbenchStore(process.argv[2],process.argv[2]).update(s=>{s.history=[];process.exit(23)}).catch(()=>process.exit(24))";
+ await assert.rejects(promisify(execFile)(process.execPath,['-e',code,require.resolve('../workbench-store'),dir]),e=>e.code===23);
+ await store.update(s=>s.history.push({id:'after-crash'}));assert.deepEqual((await store.read()).history,[{id:'saved'},{id:'after-crash'}]);
+ await fs.writeFile(store.file+'.lock','');await assert.rejects(store.update(s=>{s.history=[];}),/блокировки/);assert.equal(await fs.readFile(store.file+'.lock','utf8'),'');
+ assert.equal((await store.read()).history.length,2);
+});

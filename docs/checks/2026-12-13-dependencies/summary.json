@@ -1,0 +1,100 @@
+{
+  "checkedAt": "2026-12-13T10:09:03.860Z",
+  "upstreamCommit": "661626d0e72f97806550790a98fb87116c9db825",
+  "before": {
+    "critical": 0,
+    "high": 24,
+    "moderate": 49,
+    "low": 18
+  },
+  "after": {
+    "info": 0,
+    "low": 9,
+    "moderate": 34,
+    "high": 6,
+    "critical": 0
+  },
+  "audit_sha256": "7ad5d60a1003da6bdf45659715dfce1dc4428690128a3277facb9d9c6fb972ef",
+  "remainingHigh": [
+    {
+      "package": "braces",
+      "versions": [
+        "2.3.2"
+      ],
+      "patched_versions": ">=3.0.3",
+      "url": "https://github.com/advisories/GHSA-grv7-fg5c-xmjg"
+    },
+    {
+      "package": "postcss",
+      "versions": [
+        "7.0.39"
+      ],
+      "patched_versions": ">=8.5.12",
+      "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+    },
+    {
+      "package": "postcss",
+      "versions": [
+        "7.0.39"
+      ],
+      "patched_versions": ">=8.5.18",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    {
+      "package": "zod",
+      "versions": [
+        "3.25.76"
+      ],
+      "patched_versions": ">=4.6.6",
+      "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    {
+      "package": "@azure/msal-node",
+      "versions": [
+        "5.4.0"
+      ],
+      "patched_versions": ">=7.1.0",
+      "url": "https://github.com/advisories/GHSA-xcx6-jx8p-x3h5"
+    },
+    {
+      "package": "decode-uri-component",
+      "versions": [
+        "0.2.2"
+      ],
+      "patched_versions": ">=0.5.1",
+      "url": "https://github.com/advisories/GHSA-qr28-fpjm-wq7f"
+    }
+  ],
+  "compatibility": {
+    "checkedAt": "2026-12-13T10:10:55.521Z",
+    "status": "PASS",
+    "checks": [
+      "cross-spawn 6.0.8 argument round trip",
+      "cross-spawn 7.1.1 argument round trip",
+      "DOMPurify Markdown formatting and ordinary HTTPS link",
+      "node-forge digest and ASN.1 round trip",
+      "body-parser ordinary JSON request",
+      "MCP SDK in-memory initialize/listTools contract",
+      "Vite JavaScript library build",
+      "Electron test-dependency manifest pin (not application startup)"
+    ],
+    "patches": [
+      {
+        "file": "patches/code-oss-mango-build.json",
+        "sha256": "d6847c376b92903e8c23f762ed983dcba82030189ec80b838a9db6bd0d8dc0a1"
+      },
+      {
+        "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
+        "sha256": "fb9d1df7de6b1f44f70929e2aaa45994e0e751a9b4a54a2a672ccff05c2f87af"
+      }
+    ],
+    "scope": "Ordinary dependency API checks; native packages, real provider accounts and production installation are separate."
+  },
+  "source_tests": {
+    "passed": 132,
+    "skipped": 1,
+    "skip_reason": "Windows ACL on Linux"
+  },
+  "native_verification": "Not run locally; actual commit-specific workflow results are recorded in the pull request",
+  "installed": false
+}

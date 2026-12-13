@@ -22,6 +22,10 @@ function taskData(value){
   const workflow=value.workflow||'general';
   if(!['general','plan','docs','tests'].includes(workflow)||workflow==='plan'&&value.kind!=='question'||['docs','tests'].includes(workflow)&&!['question','fix'].includes(value.kind))throw Error('Несовместимые тип задачи и сценарий');
   if(value.project_rules!==undefined&&(!Array.isArray(value.project_rules)||value.project_rules.length>4||value.project_rules.some(p=>typeof p!=='string')||new Set(value.project_rules).size!==value.project_rules.length||value.kind==='ci'&&value.project_rules.length))throw Error('Некорректный список файлов правил');
+  if(value.acceptance!==undefined){
+    if(!Array.isArray(value.acceptance)||value.acceptance.length>20||value.acceptance.some(c=>!c||typeof c.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(c.id)||!['manual','check'].includes(c.type)||typeof c.text!=='string'||!c.text.trim()||c.text.length>500)||new Set(value.acceptance.map(c=>c.id)).size!==value.acceptance.length)throw Error('Некорректные критерии готовности');
+    if(value.acceptance.some(c=>c.type==='check')&&(!['ci','fix'].includes(value.kind)||!Array.isArray(value.ci_command)||!value.ci_command.length))throw Error('Критерий проверки требует сценарий CI/исправление и команду проверки. Измените критерии плана или сценарий.');
+  }
   return value;
 }
 const scenarios=[{label:'План без изменений',kind:'question',workflow:'plan'},{label:'Документация и API',kind:'question',workflow:'docs'},{label:'Предложения регрессионных тестов',kind:'question',workflow:'tests'},{label:'Исправление с отдельным PR',kind:'fix',workflow:'general'},{label:'Проверка CI',kind:'ci',workflow:'general'}];
@@ -37,6 +41,7 @@ async function open(v,context,assistant,store){
   if(action==='Новая задача CI / AI'){
     const doc=v.window.activeTextEditor?.document;if(!doc)throw Error('Откройте JSON задачи в редакторе');draft=taskData(JSON.parse(doc.getText()));
   }
+  await require('./integrations').permit(v,store,'gitea',action==='Новая задача CI / AI'?'create_task':'read_tasks');
   const address=await v.window.showInputBox({title:'Сервер Mango Code',value:config.get('mangoCodeUrl','http://127.0.0.1:8088'),validateInput:x=>{try{baseUrl(x);return null;}catch(e){return e.message;}}});if(!address)return;
   const token=await v.window.showInputBox({title:'Персональный токен Gitea — только на эту операцию',password:true,ignoreFocusOut:true});if(!token)return;
   const client=new MangoCodeClient(address);let logoutError;

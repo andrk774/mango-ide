@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-12-13T10:55:20.306362+00:00",
+  "upstreamCommit": "661626d0e72f97806550790a98fb87116c9db825",
+  "baselineCommit": "b5d799c0e9899921d09282398a8634baeffb0066",
+  "beforePerInstallRoot": {
+    "root": {
+      "info": 0,
+      "low": 9,
+      "moderate": 34,
+      "high": 6,
+      "critical": 0
+    },
+    "build": {
+      "info": 0,
+      "low": 1,
+      "moderate": 8,
+      "high": 6,
+      "critical": 1
+    },
+    "remote": {
+      "info": 0,
+      "low": 1,
+      "moderate": 5,
+      "high": 28,
+      "critical": 0
+    }
+  },
+  "afterPerInstallRoot": {
+    "root": {
+      "info": 0,
+      "low": 9,
+      "moderate": 29,
+      "high": 0,
+      "critical": 0
+    },
+    "build": {
+      "info": 0,
+      "low": 1,
+      "moderate": 8,
+      "high": 0,
+      "critical": 0
+    },
+    "remote": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    }
+  },
+  "auditSha256": {
+    "root": "b85733349cc8b071a147b8e1838dde54ee113fcbb076dfcab29fd080ccc988eb",
+    "build": "8513ae5f35738bb9f413da91eb355b631f09a396affe1891046b4371e988027e",
+    "remote": "7038f0a6b812092a69ff4f8ab5f31acb16eb9ecb301d0a4710d15dfd65062bd7"
+  },
+  "checks": {
+    "source": {
+      "passed": 132,
+      "skipped": 1,
+      "skipReason": "Windows ACL on Linux"
+    },
+    "auditGateTests": 6,
+    "upstreamArchiveTests": 79,
+    "existingDependencyApiChecks": 8,
+    "migrationCompatibility": {
+      "checkedAt": "2026-12-13T12:22:05.830Z",
+      "node": "v24.22.3",
+      "platform": "linux",
+      "status": "PASS",
+      "checks": [
+        "Gulp 5 facade: binary/text round trip and glob exclusions",
+        "Optional generated assets: absent/present directory, invalid file path, hidden files and preserved base",
+        "Gulp 5 task sequencing and file watcher",
+        "CSS parser replacement/PostCSS 8: legacy CSS and CSS/JS identity sourcemaps",
+        "tar 8 synchronous create and upstream Vinyl untar round trip",
+        "Zod 4 parsing and OpenAI/Anthropic structured-output schemas, offline",
+        "MCP tool registration, JSON schema and invocation with Zod 4, in memory",
+        "Root and remote sandbox configuration schemas with Zod 4, no process execution",
+        "MSAL 7 empty token-cache round trip in extension and build roots, offline",
+        "MSAL flow selection and resource/claims forwarding with offline service doubles",
+        "Replacement ZIP reader: nested headers and binary library round trip"
+      ],
+      "patches": [
+        {
+          "file": "patches/code-oss-mango-build.json",
+          "sha256": "2199b7179fca4ae9ec4dcae9ffc0c48be242ab33edb51c548d51677b53ef5fca"
+        },
+        {
+          "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
+          "sha256": "0b86e320c7f2d4faf45dcb75977c0947f7a9359e7b576c33a649b45c3fef7c2e"
+        },
+        {
+          "file": "patches/code-oss-dependencies/build-pnpm-lock.yaml",
+          "sha256": "549c0717e965e0a88124c13c0e118284f9dc54a6d2d8c1a915004b3723ef4faa"
+        },
+        {
+          "file": "patches/code-oss-dependencies/remote-pnpm-lock.yaml",
+          "sha256": "8132f15ce6b48cb932c88169ebd9a2a4d4c65fbf00f7035b700577c7c282099e"
+        }
+      ],
+      "scope": "Ordinary API contracts only; no real Microsoft login, broker session, AI request or production installation."
+    },
+    "buildTypecheck": "PASS: upstream product and generated Mango linux/win32/darwin product identities, checked on Linux",
+    "microsoftAuthenticationTypecheck": "PASS",
+    "cleanPatchReplay": "PASS; repeated application unchanged",
+    "installation": "Not performed",
+    "packagingStreamTests": 11,
+    "metadataRegression": "Reproduced failure before fix; passes after delayed consumption and terminal stream draining",
+    "gulp5MergeRegression": "Empty streamx source ended merge before delayed package metadata: failed before normalization, passed after Node PassThrough bridging",
+    "offlinePackagingProbe": "PASS: actual Linux package task with synthetic bundled files and Electron download stub, real installed production dependencies, telemetry/policy/extra-license directories absent; not native execution",
+    "packagingCheckedAt": "2026-12-13T11:55:53.612402+00:00",
+    "legacyCloseRegression": "Readable.wrap lost buffered legacy plugin files on close: timed out before fix, passed with PassThrough bridge",
+    "localExtensionPackaging": "PASS: actual packageNonNativeLocalExtensionsStream builds and writes 89 extension-directory entries including shared node_modules",
+    "brandedCompatibility": "PASS: complete native CI compatibility block with generated Mango Linux identity and no global pnpm on PATH; product.json restored afterward"
+  },
+  "remoteCI": "Commit-specific workflow results are recorded in PR #6; local checks are not native acceptance",
+  "limitations": [
+    "Real Microsoft sign-in and native broker sessions not exercised",
+    "Remote Microsoft sign-in uses device code; unsupported custom URI loopback integration removed",
+    "No real AI requests, Galaxy or production-server checks",
+    "Unsigned packages; no existing user installation migrated"
+  ]
+}

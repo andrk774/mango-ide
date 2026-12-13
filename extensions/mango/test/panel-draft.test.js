@@ -3,11 +3,18 @@ const test=require('node:test'),assert=require('node:assert/strict'),vm=require(
 const script=fs.readFileSync(path.join(__dirname,'../media/panel.js'),'utf8');
 function open(shared){
  const nodes=new Map(),messages=[];
- const document={getElementById(id){if(!nodes.has(id))nodes.set(id,{value:'',selectionStart:0,selectionEnd:0,addEventListener(type,fn){this[type]=fn;},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end;}});return nodes.get(id);}};
+ const element=()=>({value:'',selectionStart:0,selectionEnd:0,children:[],append(...items){this.children.push(...items);},replaceChildren(...items){this.children=items;},addEventListener(type,fn){this[type]=fn;},setSelectionRange(start,end){this.selectionStart=start;this.selectionEnd=end;}});
+ const document={createElement:element,getElementById(id){if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);}};
  const api={getState:()=>shared.value,setState:value=>{shared.value=JSON.parse(JSON.stringify(value));},postMessage:message=>messages.push(message)};
- vm.runInNewContext(script,{document,window:{mangoBoot:{api,ready(){}},addEventListener(){}},crypto:{randomUUID:()=>require('node:crypto').randomUUID()}});
- return {prompt:document.getElementById('prompt'),form:document.getElementById('form'),messages};
+ let receive;const context={document,window:{mangoBoot:{api,ready(){}},addEventListener(type,listener){if(type==='message')receive=listener;}},crypto:{randomUUID:()=>require('node:crypto').randomUUID()}};
+ vm.runInNewContext(script,context);
+ return {prompt:document.getElementById('prompt'),form:document.getElementById('form'),messages,renderOutcome:outcome=>receive({data:{version:1,type:'state',data:{outcome,messages:[],proposals:[]}}}),outcome:document.getElementById('outcome')};
 }
+test('historical checks remain visible but are not presented as current verification',()=>{
+ const panel=open({});panel.renderOutcome({status:'verified',historical:true,summary:{checks:[{result:{passed:true}}]}});
+ let card=panel.outcome.children[0];assert.equal(card.className,'outcome historical');assert.match(card.children[0].textContent,/Сохранённый результат/);assert.match(card.children[1].textContent,/текущих файлов не запускались/);assert.match(card.children.at(-1).textContent,/пройдена/);
+ panel.renderOutcome({status:'verified'});card=panel.outcome.children[0];assert.equal(card.className,'outcome verified');assert.equal(card.children[0].textContent,'Проверки пройдены');
+});
 test('draft and selection survive destroyed webview without sending a model request',()=>{
  const shared={},first=open(shared);first.prompt.value='Fix café 日本語\n  keep spacing  ';first.prompt.selectionStart=4;first.prompt.selectionEnd=9;first.prompt.input();
  for(let cycle=0;cycle<20;cycle++){const next=open(shared);assert.equal(next.prompt.value,first.prompt.value);assert.equal(next.prompt.selectionStart,4);assert.equal(next.prompt.selectionEnd,9);assert.deepEqual(next.messages.map(x=>x.type),['ready']);}

@@ -26,7 +26,7 @@ test('release download commits only bytes matching published digest and size',as
 });
 test('visual capture fixes viewport, closes browser and restricts requests to local URLs',async()=>{
   let closed=false,routeHook,shot,options;
-  const chromium={launch:async()=>({newContext:async opts=>{options=opts;return {route:async(_pattern,fn)=>routeHook=fn,newPage:async()=>({goto:async()=>{},screenshot:async value=>shot=value})};},close:async()=>closed=true})};
+  const chromium={launch:async()=>({newContext:async opts=>{options=opts;return {route:async(_pattern,fn)=>routeHook=fn,newPage:async()=>({goto:async()=>{},evaluate:async()=>[],screenshot:async value=>{shot=value;return Buffer.from("fixture png");}})};},close:async()=>closed=true})};
   await capture({url:'http://127.0.0.1:3000/app',executablePath:'chromium',output:'/tmp/test.png',chromium});assert.equal(options.viewport.width,1280);assert.equal(shot.animations,'disabled');assert(closed);
   let blocked=false;await routeHook({request:()=>({url:()=> 'https://example.org'}),abort:()=>blocked=true});assert(blocked);assert.throws(()=>localUrl('http://localhost.evil/'));
 });

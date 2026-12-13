@@ -19,8 +19,9 @@ const money=n=>Number.isFinite(n)?n.toFixed(4):'—';
 function outcome(value){
  const target=$('outcome');target.replaceChildren();if(!value)return;
  const titles={verified:'Проверки пройдены',incomplete:'Осталась незавершённая работа',proposed:'Изменения готовы к просмотру',completed:'Ответ получен',stopped:'Задача остановлена',error:'Задача завершилась с ошибкой'};
- const card=document.createElement('article');card.className='outcome '+(value.status||'incomplete');
- const title=document.createElement('h2');title.textContent=titles[value.status]||'Результат задачи';card.append(title);
+ const card=document.createElement('article');card.className='outcome '+(value.historical?'historical':value.status||'incomplete');
+ const title=document.createElement('h2');title.textContent=(value.historical?'Сохранённый результат: ':'')+(titles[value.status]||'Результат задачи');card.append(title);
+ if(value.historical){const note=document.createElement('p');note.textContent='Это результат прошлого сеанса. Проверки для текущих файлов не запускались; предложения изменений не восстановлены.';card.append(note);}
  const summary=value.summary||{},counts=document.createElement('p');
  counts.textContent='Предложений: '+(summary.proposed?.length||0)+' · Применено: '+(summary.applied?.length||0)+' · Запросов: '+(summary.modelCalls??value.steps??0)+'/4';card.append(counts);
  for(const check of summary.checks||[]){
@@ -31,7 +32,7 @@ function outcome(value){
  if(value.status==='incomplete'){
   const reason=document.createElement('p');reason.textContent=['call_limit','model_call_limit','max_model_calls'].includes(value.reason)?'Достигнут лимит четырёх запросов. Применённые изменения сохранены; проверьте результаты и diff.':'Задача завершена частично. Проверьте изменения и результаты тестов.';card.append(reason);
  }
- if(value.status==='proposed'){const note=document.createElement('p');note.textContent='Файлы не изменены автоматически. Просмотрите diff и подтвердите применение.';card.append(note);}
+ if(value.status==='proposed'&&!value.historical){const note=document.createElement('p');note.textContent='Файлы не изменены автоматически. Просмотрите diff и подтвердите применение.';card.append(note);}
  target.append(card);
 }
 window.addEventListener('message',event=>{

@@ -6,6 +6,9 @@ on:
       - 'extensions/**'
       - 'packages/core/**'
       - 'scripts/build-*.cjs'
+      - 'scripts/test-upstream-*.cjs'
+      - 'scripts/security-audit*.cjs'
+      - 'patches/**'
       - '.github/workflows/native-hosted.yml'
 permissions:
   contents: read
@@ -77,6 +80,16 @@ jobs:
       - name: Build candidate and packages
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: node scripts/build-native.cjs
+      - name: Updated dependency API compatibility
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: |
+          node vendor/code-oss/build/lib/policies/copyPolicyDto.ts
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss exec tsc --project build/tsconfig.json --noEmit
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss exec tsc --project extensions/microsoft-authentication/tsconfig.json --noEmit
+          node --test vendor/code-oss/build/lib/test/npmPackage.test.ts vendor/code-oss/build/lib/test/copilot.test.ts vendor/code-oss/build/lib/test/osProxyResolver.test.ts
+          node --test vendor/code-oss/build/lib/test/streams.test.ts vendor/code-oss/build/lib/test/inlineMeta.test.ts
+          node scripts/test-upstream-dependency-compat.cjs
+          node scripts/test-upstream-migrations.cjs
       - name: Linux packaged CLI
         if: runner.os == 'Linux'
         working-directory: ${{ env.MANGO_BUILD_DIR }}
@@ -89,6 +102,9 @@ jobs:
         shell: powershell
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: '& ./scripts/test-windows-package.ps1 -Binary "./vendor/VSCode-win32-x64/Mango IDE.exe" -Runs 1'
+      - name: Portable updater with native CLI and disposable profile
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: node scripts/test-portable-updater.cjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: native-candidate-${{ matrix.os }}

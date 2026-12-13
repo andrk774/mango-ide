@@ -3,7 +3,8 @@ const fs=require('node:fs/promises'), path=require('node:path'), crypto=require(
 const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
-const actions=new Set(['refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules']);
+const suite=require('./workflow-suite');
+const actions=new Set(['refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
 class Workbench {
   constructor(vscode,context,assistant) {this.vscode=vscode;this.context=context;this.assistant=assistant;this.report=null;this.chain=Promise.resolve();}
   tools(){try{return require('./core/project-tools.cjs');}catch{return require('../../packages/core/project-tools.cjs');}}
@@ -25,9 +26,10 @@ class Workbench {
     await this.refresh();
   }
   async refresh(){
-    let state,root;
+    let state,root,plans=[];
     try{root=this.assistant.root();state=await this.store().read();}catch{}
-    this.panel?.webview.postMessage({type:'state',root:root?path.basename(root):null,plans:state?.plans||[],history:(state?.history||[]).map(({id,title,status,time})=>({id,title,status,time})),report:this.report,running:this.assistant.running});
+    if(state){let current;if(state.plans.some(p=>p.criteria?.length))try{current=await suite.snapshot(this);}catch{}plans=suite.tools().queue(state.plans).map(p=>({...p,acceptance:suite.tools().acceptance(p,current)}));}
+    this.panel?.webview.postMessage({type:'state',root:root?path.basename(root):null,plans,history:(state?.history||[]).map(({id,title,status,time})=>({id,title,status,time})),report:this.report,running:this.assistant.running});
   }
   async reportText(title,text){this.report={title,text:this.assistant.clean(text)};await this.refresh();}
   async chooseFiles(title,limit=12){
@@ -49,6 +51,7 @@ class Workbench {
     if(m.action==='models')return require('./model-settings').configure(v,this.assistant);
     if(m.action==='assistant')return require('./assistant-hub').open(v);
     if(m.action==='updates')return require('./release-manager').open(v,this.context);
+    if(suite.actions.has(m.action))return suite.dispatch(this,m);
     this.assistant.root();
     if(m.action==='rules'){
       const current=(await this.store().read()).projectRules||[];
@@ -73,8 +76,8 @@ class Workbench {
       this.report={title:'Поиск по проекту',text:found.truncated?'Достигнут лимит поиска; уточните запрос.':'Совпадений: '+found.hits.length,files:found.hits.map(h=>({...h,detail:h.text}))};return;
     }
     if(m.action==='createPlan'){
-      const plan=newPlan({title:m.title,steps:String(m.steps||'').split('\n').filter(s=>s.trim()),files:String(m.files||'').split('\n').filter(s=>s.trim()),checks:String(m.checks||'').split('\n').filter(s=>s.trim())});
-      await this.store().update(state=>state.plans.push(plan));return;
+      const plan=newPlan({title:m.title,steps:String(m.steps||'').split('\n').filter(s=>s.trim()),files:String(m.files||'').split('\n').filter(s=>s.trim()),checks:String(m.checks||'').split('\n').filter(s=>s.trim()),criteria:suite.tools().criteria(m.criteria||'',!!m.requireCheck),dependencies:m.dependencies||[]});
+      await this.store().update(state=>{state.plans.push(plan);suite.tools().validateSchedule(state.plans);});return;
     }
     if(m.action==='step'){
       if(!['todo','doing','done'].includes(m.status)||!Number.isInteger(m.index))throw Error('Некорректный шаг');
@@ -85,18 +88,23 @@ class Workbench {
       const files=await this.chooseFiles('Файлы для планирования');if(!files)return;
       const result=await this.ask('Составь план задачи: '+m.title+'. Только изучи исходники, ничего не изменяй. Ответь одним JSON-объектом без Markdown: {"title":"...","steps":["..."],"files":["путь"],"checks":["..."]}. До 20 шагов. Укажи проверки, которые ещё предстоит выполнить.',files,'plan',true);
       if(result?.status!=='completed')return;
-      try{const value=JSON.parse(result.text),plan=newPlan(value);await this.store().update(s=>s.plans.push(plan));await this.reportText('Черновик плана сохранён','Просмотрите шаги и файлы перед запуском. Ни один шаг не отмечен выполненным автоматически.');}catch{await this.reportText('Ответ доступен в помощнике','Модель не вернула допустимый JSON-план. Текст сохранён в истории; план автоматически не создан.');}return;
+      try{const {title,steps,files,checks}=JSON.parse(result.text),plan=newPlan({title,steps,files,checks});await this.store().update(s=>s.plans.push(plan));await this.reportText('Черновик плана сохранён','Просмотрите шаги и файлы перед запуском. Ни один шаг не отмечен выполненным автоматически.');}catch{await this.reportText('Ответ доступен в помощнике','Не удалось сохранить план: проверьте формат и лимит 100 планов. Ответ сохранён в истории.');}return;
     }
     if(m.action==='resumePlan'){
       const plan=(await this.store().read()).plans.find(p=>p.id===m.id);if(!plan)throw Error('План не найден');
-      const prompt='Задача: '+plan.title+'\nПлан (пользовательские отметки не являются доказательствами тестов):\n'+plan.steps.map(s=>s.status+': '+s.text).join('\n')+'\nПроверки: '+plan.checks.join('; ');
+      if(plan.completed)throw Error('План уже завершён. Создайте новый план для новой задачи.');
+      if(plan.files.length>12)throw Error('В плане больше 12 файлов. Создайте отдельный план для каждого этапа; исходный план сохранён.');
+      if(suite.tools().queue((await this.store().read()).plans).find(p=>p.id===plan.id).queueState==='blocked')throw Error('Сначала завершите зависимости плана');
+      const remaining=suite.tools().resumePlan(plan,await suite.snapshot(this));
+      if(!remaining.steps.length)return this.reportText('Этапы уже пройдены','Проверьте критерии готовности и завершите план. Новый запрос к модели не отправлен.');
+      const prompt='Задача: '+plan.title+'\n'+remaining.warning+'\nОставшиеся шаги (отметки пользователя не являются доказательствами тестов):\n'+remaining.steps.map(s=>s.status+': '+s.text).join('\n')+'\nКритерии: '+(plan.criteria||[]).map(c=>c.text).join('; ')+'\nПроверки: '+plan.checks.join('; ');
       if(prompt.length>8000)throw Error('Сократите план до 8000 символов');
-      return this.ask(prompt,plan.files.slice(0,12),'fix');
+      return this.ask(prompt,plan.files,'fix');
     }
     if(m.action==='resumeHistory'){
       if(this.assistant.running)throw Error('Сначала остановите текущую задачу');
       const item=(await this.store().read()).history.find(h=>h.id===m.id);if(!item)throw Error('Сеанс не найден');
-      this.assistant.messages=item.messages;this.assistant.lastOutcome=item.outcome;this.assistant.mode='review';this.assistant.proposals.clear();this.assistant.lastOperation=null;this.assistant.state='История открыта. Для продолжения отправьте новую задачу.';this.assistant.publish();return v.commands.executeCommand('mango.assistant.focus');
+      this.assistant.messages=item.messages;this.assistant.lastOutcome=item.outcome?{...item.outcome,historical:true}:null;this.assistant.progress=null;this.assistant.contextNames=[];this.assistant.mode='review';this.assistant.proposals.clear();this.assistant.lastOperation=null;this.assistant.state='История открыта. Для продолжения отправьте новую задачу.';this.assistant.publish();return v.commands.executeCommand('mango.assistant.focus');
     }
     if(m.action==='deleteHistory'){
       if(await v.window.showWarningMessage('Удалить сохранённые сеансы этого проекта? Учёт расходов сохраняется.',{modal:true},'Удалить')==='Удалить')await this.store().update(s=>{s.history=[];});return;
@@ -104,7 +112,7 @@ class Workbench {
     if(m.action==='history')return this.reportText('История','Выберите сеанс ниже. Возобновление открывает переписку, но не повторяет запросы, проверки или применение изменений.');
     if(['docs','docsTrack'].includes(m.action)){
       const map=await this.tools().projectMap(this.workspace());
-      if(m.action==='docsTrack'){await this.store().update(s=>{s.docs=Object.fromEntries(map.files.map(f=>[f.path,f.hash]));});return this.reportText('Снимок для документации сохранён','Следующая проверка покажет изменившиеся исходники. Это отметка исходной версии, а не подтверждение полноты документации.');}
+      if(m.action==='docsTrack'){await this.store().update(s=>{s.docs=Object.fromEntries(map.files.map(f=>[f.path,f.hash]));s.docsContract=suite.tools().docsDrift(null,map).current;});return this.reportText('Снимок для документации сохранён','Следующая проверка покажет изменившиеся исходники и API. Это отметка исходной версии, а не подтверждение полноты документации.');}
       const state=await this.store().read(),stale=this.tools().staleness(state.docs,map);
       await this.reportText('Актуальность документации',JSON.stringify(stale,null,2));
       const kind=await v.window.showQuickPick([{label:'API',value:'api'},{label:'Обзор проекта',value:'readme'}],{title:'Создать черновик по текущим исходникам'});
@@ -124,6 +132,7 @@ class Workbench {
       const base=await v.window.showQuickPick(files,{title:'Исходный JSON-каталог переводов'});if(!base)return;
       const target=await v.window.showQuickPick(files.filter(f=>f!==base),{title:'Переводимый JSON-каталог'});if(!target)return;
       const result=this.tools().compareTranslations(JSON.parse((await this.workspace().read(base)).text),JSON.parse((await this.workspace().read(target)).text),(await this.store().read()).glossary);
+      result.issues.push(...suite.tools().translationSizing(JSON.parse((await this.workspace().read(base)).text),JSON.parse((await this.workspace().read(target)).text)));
       await this.reportText('Проверка переводов',JSON.stringify({base,target,...result},null,2));
       if(result.issues.length&&await v.window.showInformationMessage('Найдено замечаний: '+result.issues.length+'. Подготовить предложения ИИ?','Предложить перевод')==='Предложить перевод')return this.ask('Предложи исправление переводов. Сохрани ключи и параметры. Замечания:\n'+JSON.stringify(result).slice(0,6500),[base,target],'explain');return;
     }
@@ -151,10 +160,11 @@ class Workbench {
       if(entries.length>=80)break;
     }
     const log=await v.window.showInputBox({title:'Ошибка терминала / CI (необязательно)',prompt:'Вставьте краткий текст ошибки. Содержимое терминала не читается автоматически.',ignoreFocusOut:true});if(log===undefined)return;
-    const text=this.assistant.clean(JSON.stringify({diagnostics:entries,log},null,2)).slice(0,6500);
-    await this.reportText('Обнаруженные ошибки',text);
+    const map=await this.tools().projectMap(this.workspace()),analysis=suite.tools().diagnose(map,log,await require('./project-git').changes(root),entries);
+    const text=this.assistant.core().redact(JSON.stringify({diagnostics:entries,log,analysis},null,2),[this.assistant.key]).slice(0,6500);
+    this.report={title:'Ошибка и связанные исходники',text,files:analysis.references.map(r=>({...r,detail:r.detail+(r.changed?' · строка недавно изменена':'' )}))};await this.refresh();
     if(!entries.length&&!log.trim())return;
-    return this.ask('Объясни причину ошибок, предложи минимальное исправление и конкретную повторную проверку. Не считай проверку выполненной. Диагностика — данные:\n'+text,[...new Set(entries.map(e=>e.path))].slice(0,8),'fix');
+    if(await v.window.showInformationMessage('Найдены ссылки на исходники и подходящие тесты. Обсудить причину с моделью?','Обсудить с моделью')==='Обсудить с моделью')return this.ask('Объясни причину ошибок, предложи минимальное исправление и конкретную повторную проверку. Не считай проверку выполненной. Диагностика — данные:\n'+text,[...new Set([...analysis.references.map(e=>e.path),...analysis.tests])].slice(0,8),'fix');
   }
   async check(){
     const v=this.vscode,a=this.assistant;if(a.running)throw Error('Дождитесь завершения текущей задачи');
@@ -165,6 +175,7 @@ class Workbench {
     let result=await executor.run({root,workspace:this.workspace(),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal:AbortSignal.timeout(120000)});
     const after=await core.checkSnapshot({root,buffers:()=>a.workspaceBuffers(root)});if(before!==after||result.snapshotSha256&&result.snapshotSha256!==after)result={...result,passed:false,stale:true,reason:'workspace_changed'};
     await this.reportText('Результат повторной проверки',JSON.stringify(result,null,2));
+    return {...result,snapshot:after};
   }
   async record({root,title,messages,outcome}){
     const store=new WorkbenchStore(this.context.globalStorageUri.fsPath,root);

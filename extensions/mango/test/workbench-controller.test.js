@@ -18,6 +18,14 @@ test('AI planning is read-only and never marks generated steps complete',async t
   const {workbench:w}=await fixture(t);let asked;w.chooseFiles=async()=>['app.js'];w.ask=async(...args)=>{asked=args;return {status:'completed',text:JSON.stringify({title:'Plan',steps:['Inspect','Test'],files:['app.js'],checks:['npm test']})};};
   await w.dispatch({action:'aiPlan',title:'Add search'});assert.equal(asked[2],'plan');assert.equal(asked[3],true);assert.equal((await w.store().read()).plans[0].steps[0].status,'todo');
 });
+test('resuming an oversized saved plan refuses instead of silently dropping files',async t=>{
+  const {workbench:w}=await fixture(t);let asked=false;w.ask=async()=>{asked=true;};
+  const files=Array.from({length:13},(_,i)=>'file'+i+'.js');
+  await w.store().update(s=>s.plans.push({id:'legacy',title:'All files',steps:[{text:'Inspect',status:'todo'}],files,checks:[]}));
+  await assert.rejects(w.dispatch({action:'resumePlan',id:'legacy'}),/12 файлов/);assert.equal(asked,false);
+  assert.deepEqual((await w.store().read()).plans[0].files,files);
+  await assert.rejects(w.dispatch({action:'createPlan',title:'Too many',steps:'Inspect',files:files.join('\n')}),/12 файлов/);
+});
 test('project rules require explicit selection and can be cleared without changing a file',async t=>{
   const {workbench:w,v}=await fixture(t);v.window.showQuickPick=async choices=>[choices[0]];
   await w.dispatch({action:'rules'});assert.deepEqual((await w.store().read()).projectRules,['app.js']);
@@ -26,7 +34,8 @@ test('project rules require explicit selection and can be cleared without changi
 });
 test('restored history does not resume execution or reuse old apply permissions',async t=>{
   const {workbench:w,assistant:a}=await fixture(t);await w.record({root:a.root(),title:'Task',messages:[{role:'user',text:'task'}],outcome:{status:'proposed'}});const item=(await w.store().read()).history[0];
-  a.mode='auto';a.proposals.set('old',{});await w.dispatch({action:'resumeHistory',id:item.id});assert.equal(a.mode,'review');assert.equal(a.proposals.size,0);assert.equal(a.messages[0].text,'task');assert.equal(a.running,false);
+  a.mode='auto';a.proposals.set('old',{});a.progress={modelCalls:4};a.contextNames=[{path:'unrelated.js'}];await w.dispatch({action:'resumeHistory',id:item.id});assert.equal(a.mode,'review');assert.equal(a.proposals.size,0);assert.equal(a.messages[0].text,'task');assert.equal(a.running,false);
+  assert.equal(a.lastOutcome.historical,true);assert.equal(a.progress,null);assert.deepEqual(a.contextNames,[]);assert.equal((await w.store().read()).history[0].outcome.historical,undefined);
   a.running=true;await assert.rejects(w.dispatch({action:'resumeHistory',id:item.id}),/остановите/);
 });
 test('cancelled model configuration leaves previous provider and key intact',async()=>{
@@ -37,4 +46,27 @@ test('cancelled model configuration leaves previous provider and key intact',asy
 test('Cline selector activates the installed extension without copying Mango credentials',async()=>{
   const {open,CLINE_ID}=require('../assistant-hub');let active=false,command;const v={window:{showQuickPick:async()=> 'Cline · отдельное расширение'},extensions:{getExtension:id=>{assert.equal(id,CLINE_ID);return {activate:async()=>active=true};}},commands:{executeCommand:async c=>command=c}};
   await open(v);assert(active);assert.equal(command,'claude-dev.SidebarProvider.focus');
+});
+test('model-generated planning cannot attach unselected dependencies or acceptance evidence',async t=>{
+ const {workbench:w}=await fixture(t);w.chooseFiles=async()=>['app.js'];w.ask=async()=>({status:'completed',text:JSON.stringify({title:'Plan',steps:['Inspect'],files:['app.js'],checks:[],dependencies:['unknown'],criteria:[{id:'x',type:'manual',text:'Claim'}],evidence:{x:{confirmed:true}}})});
+ await w.dispatch({action:'aiPlan',title:'Inspect'});const plan=(await w.store().read()).plans[0];assert.deepEqual(plan.dependencies,[]);assert.deepEqual(plan.criteria,[]);await w.refresh();
+});
+test('plan removal preserves dependencies and requires explicit confirmation',async t=>{
+ const {workbench:w,v}=await fixture(t);v.window.showWarningMessage=async()=> 'Удалить план';
+ await w.dispatch({action:'createPlan',title:'First',steps:'Inspect'});const first=(await w.store().read()).plans[0];await w.dispatch({action:'createPlan',title:'Second',steps:'Inspect',dependencies:[first.id]});const second=(await w.store().read()).plans[1];
+ await assert.rejects(w.dispatch({action:'deletePlan',id:first.id}),/зависит/);assert.equal((await w.store().read()).plans.length,2);await w.dispatch({action:'deletePlan',id:second.id});assert.deepEqual((await w.store().read()).plans.map(p=>p.id),[first.id]);
+});
+test('a dependent plan cannot complete before its prerequisite even with current evidence',async t=>{
+ const {workbench:w}=await fixture(t);
+ await w.dispatch({action:'createPlan',title:'First',steps:'Inspect',criteria:'Reviewed'});
+ const first=(await w.store().read()).plans[0];
+ await w.dispatch({action:'createPlan',title:'Second',steps:'Inspect',criteria:'Reviewed',dependencies:[first.id]});
+ const second=(await w.store().read()).plans[1],snapshot=await require('../workflow-suite').snapshot(w);
+ await w.store().update(s=>{for(const p of s.plans)p.evidence={'manual-0':{confirmed:true,snapshot}};});
+ await assert.rejects(w.dispatch({action:'planComplete',id:second.id}),/зависимости/);
+ assert.equal((await w.store().read()).plans[1].completed,undefined);
+ await w.dispatch({action:'planComplete',id:first.id});await w.dispatch({action:'planComplete',id:second.id});
+ assert.ok((await w.store().read()).plans.every(p=>p.completed));
+ let calls=0;w.ask=async()=>calls++;
+ await assert.rejects(w.dispatch({action:'resumePlan',id:second.id}),/завершён/);assert.equal(calls,0);
 });

@@ -4,18 +4,24 @@ function assess(report){
   if(!report || report.error || !report.metadata || !report.metadata.vulnerabilities || !report.advisories || typeof report.advisories!=='object')throw Error('Invalid/incomplete pnpm audit response');
   const counts=report.metadata.vulnerabilities;
   for(const key of ['critical','high','moderate','low'])if(!Number.isInteger(counts[key])||counts[key]<0)throw Error('Invalid audit count: '+key);
-  const critical=Object.values(report.advisories).filter(a=>a.severity==='critical');
-  return {passed:counts.critical===0&&critical.length===0,counts,critical:critical.map(a=>({module:a.module_name,url:a.url}))};
+  const blocking=Object.values(report.advisories).filter(a=>a.severity==='critical'||a.severity==='high');
+  return {passed:counts.critical===0&&counts.high===0&&blocking.length===0,counts,blocking:blocking.map(a=>({severity:a.severity,module:a.module_name,url:a.url}))};
 }
-function run(root=path.resolve(__dirname,'..')){
+function run(root=path.resolve(__dirname,'..'),execute=cp.spawnSync){
   const out=path.join(root,'security-reports');fs.mkdirSync(out,{recursive:true});
-  const result=cp.spawnSync(process.execPath,[path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs'),'audit','--json'],{cwd:path.join(root,'vendor/code-oss'),encoding:'utf8',timeout:180000,maxBuffer:20*1024*1024});
-  fs.writeFileSync(path.join(out,'upstream-audit.json'),result.stdout||'');
-  if(result.error||result.signal||![0,1].includes(result.status))throw Error('Audit execution failed: '+(result.error?.message||result.stderr||result.status));
-  const assessment=assess(JSON.parse(result.stdout));
-  fs.writeFileSync(path.join(out,'upstream-gate.json'),JSON.stringify({checkedAt:new Date().toISOString(),...assessment,scope:'Entire upstream workspace, all dependencies; CRITICAL blocks. HIGH remains visible. Not native release acceptance.'},null,2)+'\n');
+  const scopes={};
+  for(const folder of ['', 'build', 'remote']){
+    const name=folder||'root',prefix=folder?folder+'-upstream':'upstream';
+    const result=execute(process.execPath,[path.join(root,'.runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs'),'audit','--json'],{cwd:path.join(root,'vendor/code-oss',folder),encoding:'utf8',timeout:180000,maxBuffer:20*1024*1024});
+    fs.writeFileSync(path.join(out,prefix+'-audit.json'),result.stdout||'');
+    if(result.error||result.signal||![0,1].includes(result.status))throw Error('Audit execution failed ('+name+'): '+(result.error?.message||result.stderr||result.status));
+    scopes[name]=assess(JSON.parse(result.stdout));
+    fs.writeFileSync(path.join(out,prefix+'-gate.json'),JSON.stringify({checkedAt:new Date().toISOString(),...scopes[name],scope:name+' install root, all dependencies; HIGH and CRITICAL block. Not native release acceptance.'},null,2)+'\n');
+  }
+  const assessment={passed:Object.values(scopes).every(scope=>scope.passed),scopes};
+  fs.writeFileSync(path.join(out,'all-upstream-gates.json'),JSON.stringify({checkedAt:new Date().toISOString(),...assessment},null,2)+'\n');
   console.log(JSON.stringify(assessment));
-  if(!assessment.passed)throw Error('Critical upstream dependency vulnerabilities block the build');
+  if(!assessment.passed)throw Error('High or critical upstream dependency vulnerabilities block the build');
   return assessment;
 }
 module.exports={assess,run};
