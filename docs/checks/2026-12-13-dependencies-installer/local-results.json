@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-13T13:37:44.509Z",
+  "checkedAt": "2026-12-13T14:08:37.642467+00:00",
   "baseCommit": "d8875e731c134ab2a3d1b2c09ce71fe969614661",
   "sourcePatches": [
     {
       "file": "patches/code-oss-mango-build.json",
-      "sha256": "67916a50a3bba84c3eeee82078bda810bf1535273ee32d590a41b4a32933e8ba"
+      "sha256": "e853b3b1d55856638a083f62bed61e0238126281ee4e1e263165e42909f58880"
     },
     {
       "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -25,6 +25,22 @@
     {
       "file": "patches/code-oss-dependencies/glob-compat/index.cjs",
       "sha256": "59e0d671cdfb12902f63e1d82b51718a4699afa9411b19381e5c2447d75d349c"
+    },
+    {
+      "file": "patches/code-oss-installer/Default.hu.isl",
+      "sha256": "5e19cec24dbd150ff19917473fe30d27f183182a019224f25993163d4dffe1a2"
+    },
+    {
+      "file": "patches/code-oss-installer/Default.ko.isl",
+      "sha256": "5f1943b370d639e30c3b53eab5dc6b94b7ebf771fef8506f3610473d47ba11d0"
+    },
+    {
+      "file": "patches/code-oss-installer/Default.zh-cn.isl",
+      "sha256": "dceca9fea16ea057a64012ac8744a1eca7dc6ce3187d0c8991accbb539f2d4a0"
+    },
+    {
+      "file": "patches/code-oss-installer/Default.zh-tw.isl",
+      "sha256": "3fcb3be931c13500b26fcd1d7484507b31a2bf2fa8095164b20aa4161548e998"
     }
   ],
   "audit": {
@@ -80,10 +96,16 @@
     },
     "buildTypecheck": "PASS",
     "installerLanguages": 13,
-    "cleanUpstreamOverlayReplay": "PASS",
-    "nativeExtensionPackaging": "PASS: Gulp compile-native-extensions-build (not full native release acceptance)"
+    "cleanUpstreamOverlayReplay": "PASS: initial and repeated apply, byte match for 72 patched source files",
+    "nativeExtensionPackaging": "PASS: Gulp compile-native-extensions-build (not full native release acceptance)",
+    "installerBaseMessages": 266,
+    "installerFailureChecks": [
+      "missing base message rejected",
+      "wrong numeric argument rejected",
+      "missing active custom message rejected"
+    ]
   },
-  "ci": "Initial native Linux CI exposed EISDIR for a pnpm directory link. Fixed explicit dependency traversal and legacy nodir filtering; exact-head rerun tracked on PR #7.",
+  "ci": "All four workflows passed for c98b14c. Windows log then exposed 103 missing base-language warnings. Updated base translations and pre-build gate; final exact-head CI results will be recorded on PR #7.",
   "signing": {
     "implemented": "Windows certificate-store pipeline",
     "configured": false,

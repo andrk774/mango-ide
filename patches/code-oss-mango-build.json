@@ -809,7 +809,7 @@
       "replacements": [
         {
           "before": "﻿[CustomMessages]\nAddContextMenuFiles=Adicione a ação \"Abrir com %1\" ao menu de contexto de arquivo do Windows Explorer\nAddContextMenuFolders=Adicione a ação \"Abrir com %1\" ao menu de contexto de diretório do Windows Explorer\nAssociateWithFiles=Registre %1 como um editor para tipos de arquivos suportados\nAddToPath=Adicione em PATH (disponível após reiniciar)\nRunAfter=Executar %1 após a instalação\nOther=Outros:\nSourceFile=Arquivo Fonte %1\nOpenWithCodeContextMenu=Abrir com %1\nUpdatingVisualStudioCode=Atualizando o Visual Studio Code...",
-          "after": "﻿[CustomMessages]\nAddContextMenuFiles=Adicione a ação \"Abrir com %1\" ao menu de contexto de arquivo do Windows Explorer\nAddContextMenuFolders=Adicione a ação \"Abrir com %1\" ao menu de contexto de diretório do Windows Explorer\nAssociateWithFiles=Registre %1 como um editor para tipos de arquivos suportados\nAddToPath=Adicione em PATH (disponível após reiniciar)\nRunAfter=Executar %1 após a instalação\nOther=Outros:\nSourceFile=Arquivo Fonte %1\nOpenWithCodeContextMenu=Abrir com %1\nUpdatingVisualStudioCode=Atualizando o Mango IDE..."
+          "after": "﻿[Messages]\nOnlyOnTheseArchitectures=Este programa só pode ser instalado em versões do Windows projetadas para as seguintes arquiteturas de processadores:%n%n%1\n\n[CustomMessages]\nAddContextMenuFiles=Adicione a ação \"Abrir com %1\" ao menu de contexto de arquivo do Windows Explorer\nAddContextMenuFolders=Adicione a ação \"Abrir com %1\" ao menu de contexto de diretório do Windows Explorer\nAssociateWithFiles=Registre %1 como um editor para tipos de arquivos suportados\nAddToPath=Adicione em PATH (disponível após reiniciar)\nRunAfter=Executar %1 após a instalação\nOther=Outros:\nSourceFile=Arquivo Fonte %1\nOpenWithCodeContextMenu=Abrir com %1\nUpdatingVisualStudioCode=Atualizando o Mango IDE..."
         }
       ]
     }
@@ -844,6 +844,34 @@
       "overlay": "code-oss-dependencies/glob-compat/index.cjs",
       "originalSha256": null,
       "sha256": "59e0d671cdfb12902f63e1d82b51718a4699afa9411b19381e5c2447d75d349c"
+    },
+    {
+      "path": "build/win32/i18n/Default.hu.isl",
+      "overlay": "code-oss-installer/Default.hu.isl",
+      "originalSha256": "c40f2409a3776742a5e8641603a1a69214d1dc9719df8299255679bbe50248f2",
+      "sha256": "5e19cec24dbd150ff19917473fe30d27f183182a019224f25993163d4dffe1a2",
+      "source": "innosetup@6.4.1/bin/Languages/Hungarian.isl"
+    },
+    {
+      "path": "build/win32/i18n/Default.ko.isl",
+      "overlay": "code-oss-installer/Default.ko.isl",
+      "originalSha256": "d35a900619849e1fe33674a8b8cb312d5374de60b11688005c95b5b46561dd20",
+      "sha256": "5f1943b370d639e30c3b53eab5dc6b94b7ebf771fef8506f3610473d47ba11d0",
+      "source": "innosetup@6.4.1/bin/Languages/Korean.isl"
+    },
+    {
+      "path": "build/win32/i18n/Default.zh-cn.isl",
+      "overlay": "code-oss-installer/Default.zh-cn.isl",
+      "originalSha256": "2dc33b32e8c785e810c03d51c7dfc92ea5c407b15222e7dc43873b00d63187aa",
+      "sha256": "dceca9fea16ea057a64012ac8744a1eca7dc6ce3187d0c8991accbb539f2d4a0",
+      "source": "Inno Setup 6.4.1 / jrsoftware/issrc@5ca28c62ce06dd39c95ef4e4dacdca5c5934e669"
+    },
+    {
+      "path": "build/win32/i18n/Default.zh-tw.isl",
+      "overlay": "code-oss-installer/Default.zh-tw.isl",
+      "originalSha256": "47f292c8f56e75ddec55a7a7460ff6d39f04bfdd86458b5d2a65625ca46eb9b6",
+      "sha256": "3fcb3be931c13500b26fcd1d7484507b31a2bf2fa8095164b20aa4161548e998",
+      "source": "Inno Setup 6.4.1 / jrsoftware/issrc@5ca28c62ce06dd39c95ef4e4dacdca5c5934e669; five Mango extraction translations and removal of obsolete ConfirmDeleteSharedFile2 argument"
     }
   ]
 }

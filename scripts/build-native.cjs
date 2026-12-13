@@ -74,6 +74,7 @@ require('./security-audit.cjs').run(root);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 if(process.platform==='linux')require('./build-ripgrep-linux.cjs').prepare(source);
 run(['install','--frozen-lockfile']);
+require('./check-installer-localization.cjs').check(source);
 // This upstream uses ripgrep-universal for editor search; legacy ripgrep is transitive.
 if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/win32-x64/rg.exe'));
 if(process.platform==='linux')require('./build-ripgrep-linux.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg'));
