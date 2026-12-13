@@ -63,7 +63,7 @@
     "upstreamArchiveTests": 79,
     "existingDependencyApiChecks": 8,
     "migrationCompatibility": {
-      "checkedAt": "2026-12-13T11:05:03.757Z",
+      "checkedAt": "2026-12-13T11:20:19.190Z",
       "node": "v24.22.3",
       "platform": "linux",
       "status": "PASS",
@@ -83,7 +83,7 @@
       "patches": [
         {
           "file": "patches/code-oss-mango-build.json",
-          "sha256": "b4b8033a26093f53e6632545cfb34e1d661838b98be95aa5f63766c8e466e5d7"
+          "sha256": "66f1a021fc4cf957b86175d748cb4680ba505a5bc9f26d6d78ff63a70423c825"
         },
         {
           "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -103,7 +103,9 @@
     "buildTypecheck": "PASS",
     "microsoftAuthenticationTypecheck": "PASS",
     "cleanPatchReplay": "PASS; repeated application unchanged",
-    "installation": "Not performed"
+    "installation": "Not performed",
+    "packagingStreamTests": 9,
+    "metadataRegression": "Reproduced failure before fix; passes after delayed consumption and terminal stream draining"
   },
   "remoteCI": "Commit-specific workflow results are recorded in PR #6; local checks are not native acceptance",
   "limitations": [
