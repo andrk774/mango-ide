@@ -34,6 +34,8 @@ jobs:
           npm ci --prefix extensions/mango --ignore-scripts --no-audit --no-fund
       - name: Native build and unsigned packaging
         run: node scripts/build-native.cjs
+      - name: Updated dependency API compatibility
+        run: node scripts/test-upstream-dependency-compat.cjs
       - name: Source regressions and immutable fixtures
         shell: bash
         run: |

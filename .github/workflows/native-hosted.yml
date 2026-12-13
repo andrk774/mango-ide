@@ -77,6 +77,9 @@ jobs:
       - name: Build candidate and packages
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: node scripts/build-native.cjs
+      - name: Updated dependency API compatibility
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: node scripts/test-upstream-dependency-compat.cjs
       - name: Linux packaged CLI
         if: runner.os == 'Linux'
         working-directory: ${{ env.MANGO_BUILD_DIR }}
