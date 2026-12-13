@@ -89,14 +89,15 @@ class Workbench {
     }
     if(m.action==='resumePlan'){
       const plan=(await this.store().read()).plans.find(p=>p.id===m.id);if(!plan)throw Error('План не найден');
+      if(plan.files.length>12)throw Error('В плане больше 12 файлов. Создайте отдельный план для каждого этапа; исходный план сохранён.');
       const prompt='Задача: '+plan.title+'\nПлан (пользовательские отметки не являются доказательствами тестов):\n'+plan.steps.map(s=>s.status+': '+s.text).join('\n')+'\nПроверки: '+plan.checks.join('; ');
       if(prompt.length>8000)throw Error('Сократите план до 8000 символов');
-      return this.ask(prompt,plan.files.slice(0,12),'fix');
+      return this.ask(prompt,plan.files,'fix');
     }
     if(m.action==='resumeHistory'){
       if(this.assistant.running)throw Error('Сначала остановите текущую задачу');
       const item=(await this.store().read()).history.find(h=>h.id===m.id);if(!item)throw Error('Сеанс не найден');
-      this.assistant.messages=item.messages;this.assistant.lastOutcome=item.outcome;this.assistant.mode='review';this.assistant.proposals.clear();this.assistant.lastOperation=null;this.assistant.state='История открыта. Для продолжения отправьте новую задачу.';this.assistant.publish();return v.commands.executeCommand('mango.assistant.focus');
+      this.assistant.messages=item.messages;this.assistant.lastOutcome=item.outcome?{...item.outcome,historical:true}:null;this.assistant.progress=null;this.assistant.contextNames=[];this.assistant.mode='review';this.assistant.proposals.clear();this.assistant.lastOperation=null;this.assistant.state='История открыта. Для продолжения отправьте новую задачу.';this.assistant.publish();return v.commands.executeCommand('mango.assistant.focus');
     }
     if(m.action==='deleteHistory'){
       if(await v.window.showWarningMessage('Удалить сохранённые сеансы этого проекта? Учёт расходов сохраняется.',{modal:true},'Удалить')==='Удалить')await this.store().update(s=>{s.history=[];});return;

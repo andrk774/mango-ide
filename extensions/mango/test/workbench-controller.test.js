@@ -18,6 +18,14 @@ test('AI planning is read-only and never marks generated steps complete',async t
   const {workbench:w}=await fixture(t);let asked;w.chooseFiles=async()=>['app.js'];w.ask=async(...args)=>{asked=args;return {status:'completed',text:JSON.stringify({title:'Plan',steps:['Inspect','Test'],files:['app.js'],checks:['npm test']})};};
   await w.dispatch({action:'aiPlan',title:'Add search'});assert.equal(asked[2],'plan');assert.equal(asked[3],true);assert.equal((await w.store().read()).plans[0].steps[0].status,'todo');
 });
+test('resuming an oversized saved plan refuses instead of silently dropping files',async t=>{
+  const {workbench:w}=await fixture(t);let asked=false;w.ask=async()=>{asked=true;};
+  const files=Array.from({length:13},(_,i)=>'file'+i+'.js');
+  await w.store().update(s=>s.plans.push({id:'legacy',title:'All files',steps:[{text:'Inspect',status:'todo'}],files,checks:[]}));
+  await assert.rejects(w.dispatch({action:'resumePlan',id:'legacy'}),/12 файлов/);assert.equal(asked,false);
+  assert.deepEqual((await w.store().read()).plans[0].files,files);
+  await assert.rejects(w.dispatch({action:'createPlan',title:'Too many',steps:'Inspect',files:files.join('\n')}),/12 файлов/);
+});
 test('project rules require explicit selection and can be cleared without changing a file',async t=>{
   const {workbench:w,v}=await fixture(t);v.window.showQuickPick=async choices=>[choices[0]];
   await w.dispatch({action:'rules'});assert.deepEqual((await w.store().read()).projectRules,['app.js']);
@@ -26,7 +34,8 @@ test('project rules require explicit selection and can be cleared without changi
 });
 test('restored history does not resume execution or reuse old apply permissions',async t=>{
   const {workbench:w,assistant:a}=await fixture(t);await w.record({root:a.root(),title:'Task',messages:[{role:'user',text:'task'}],outcome:{status:'proposed'}});const item=(await w.store().read()).history[0];
-  a.mode='auto';a.proposals.set('old',{});await w.dispatch({action:'resumeHistory',id:item.id});assert.equal(a.mode,'review');assert.equal(a.proposals.size,0);assert.equal(a.messages[0].text,'task');assert.equal(a.running,false);
+  a.mode='auto';a.proposals.set('old',{});a.progress={modelCalls:4};a.contextNames=[{path:'unrelated.js'}];await w.dispatch({action:'resumeHistory',id:item.id});assert.equal(a.mode,'review');assert.equal(a.proposals.size,0);assert.equal(a.messages[0].text,'task');assert.equal(a.running,false);
+  assert.equal(a.lastOutcome.historical,true);assert.equal(a.progress,null);assert.deepEqual(a.contextNames,[]);assert.equal((await w.store().read()).history[0].outcome.historical,undefined);
   a.running=true;await assert.rejects(w.dispatch({action:'resumeHistory',id:item.id}),/остановите/);
 });
 test('cancelled model configuration leaves previous provider and key intact',async()=>{

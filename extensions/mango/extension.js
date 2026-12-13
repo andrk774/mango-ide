@@ -42,7 +42,7 @@ class Assistant{
         this.legacyHistoryUnarchived=false;
       }
       let same=false;try{same=data.root===this.root();}catch{}
-      this.messages=same?(data.messages||[]):[];this.lastOutcome=same?(data.lastOutcome||null):null;
+      this.messages=same?(data.messages||[]):[];this.lastOutcome=same&&data.lastOutcome?{...data.lastOutcome,historical:true}:null;
       this.restoredInterrupted=!!data.running;this.state=data.running?'Предыдущая задача прервана. Автоповтор отключён':'Провайдер не настроен';this.publish();
     }catch(e){if(this.legacyHistoryUnarchived){this.state='Старая история не архивирована; запись новой истории остановлена';this.publish();}}
   }
@@ -76,21 +76,25 @@ class Assistant{
       const config=vscode.workspace.getConfiguration('mango');
       if(!local&&!(config.get('inputPrice')>0&&config.get('outputPrice')>0))throw new Error('Задайте подтверждённые ценовые потолки в настройке модели');
       const editor=vscode.window.activeTextEditor,names=[],buffers=this.workspaceBuffers(root);
-      if(editor?.document.uri.scheme==='file'){
+      if(options.contextPaths!==undefined){
+        if(!Array.isArray(options.contextPaths)||options.contextPaths.length>12)throw Error('Выберите не более 12 файлов');
+        for(const name of options.contextPaths){await safePath(root,name);names.push(name);}
+      }else if(editor?.document.uri.scheme==='file'){
         const name=path.relative(root,editor.document.uri.fsPath).split(path.sep).join('/');
         await safePath(root,name);
         if(editor.document.getText().length>64000)throw new Error('Открытый файл превышает лимит контекста');
         names.push(name);
       }
-      if(options.contextPaths){if(!Array.isArray(options.contextPaths)||options.contextPaths.length>12)throw Error('Выберите не более 12 файлов');names.length=0;for(const name of options.contextPaths){await safePath(root,name);names.push(name);}}
       const projectRules=(await new (require('./workbench-store').WorkbenchStore)(this.context.globalStorageUri.fsPath,root).read()).projectRules;
+      if(this.cancelled)throw new Error('Задача остановлена');
       const modelKey={fix:'fixModel',explain:'explainModel',plan:'planModel'}[options.role];
       const runMode=options.mode||this.mode;
       const checkLanguage=names.some(n=>/\.py$/i.test(n))?'python':names.some(n=>/\.[cm]?[jt]sx?$/i.test(n))?'typescript':undefined;
       this.requestBuffers=buffers;this.contextNames=names.map(name=>({path:name,dirty:!!buffers[name]?.dirty}));
-      this.cancelled=false;this.lastOutcome=null;this.progress={modelCalls:0,maxCalls:4,remainingCalls:4};
+      this.lastOutcome=null;this.progress={modelCalls:0,maxCalls:4,remainingCalls:4};
       const conversation=this.messages.slice(-6).map(m=>({role:m.role,text:this.clean(m.text).slice(0,2000)}));
       this.taskId=crypto.randomUUID();this.running=true;this.state='Выполняется';this.messages.push({role:'user',text:prompt});await this.save();this.publish();
+      if(this.cancelled)throw new Error('Задача остановлена');
       const core=this.core();
       const executor=new core.DockerExecutor({stateDirectory:path.join(this.context.globalStorageUri.fsPath,'checks'),docker:config.get('dockerPath','docker'),images:{python:config.get('pythonImage'),typescript:config.get('typescriptImage')}});
       this.session=core.createSession({

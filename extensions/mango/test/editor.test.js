@@ -8,6 +8,31 @@ const original=Module._load;Module._load=function(name,...args){return name==='v
 // macOS /var aliases and Windows 8.3 TEMP must not create duplicate mock documents.
 async function setup(){root=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'mango-editor-')));await fs.writeFile(path.join(root,'a.py'),'old');documents.clear();writes=0;fail=false;const assistant=new Assistant({globalStorageUri:{fsPath:path.join(root,'.profile')}});assistant.key='test-key';assistant.requestBuffers={'a.py':{text:'old',version:1}};return {assistant,dir:root};}
 const patch={summary:'repair',changes:[{path:'a.py',operation:'write',content:'new'}]};
+test('explicit workflow context ignores an unrelated active editor, including an empty selection',async()=>{
+ const {assistant:a,dir}=await setup(),oldEditor=mock.window.activeTextEditor,oldConfig=mock.workspace.getConfiguration;
+ try{
+  mock.workspace.getConfiguration=()=>({get:(key,fallback)=>({model:'fixture',inputPrice:1,outputPrice:1}[key]??fallback)});
+  const received=[];a.core=()=>({DockerExecutor:class{},createSession:()=>({async run(_prompt,names){received.push(names);return {status:'completed'};}})});
+  mock.window.activeTextEditor={document:{uri:uri(path.join(path.dirname(dir),'unrelated.txt')),getText:()=> 'x'.repeat(64001)}};
+  await a.run('Read selected files',{contextPaths:['a.py']});await a.run('Plan without files',{contextPaths:[]});
+  assert.deepEqual(received,[['a.py'],[]]);
+  mock.window.activeTextEditor={document:{uri:uri(path.join(dir,'a.py')),getText:()=> 'x'.repeat(64001)}};
+  await a.run('Read selected files',{contextPaths:['a.py']});assert.equal(received.length,3);
+  await a.run('Use active editor');assert.equal(received.length,3);assert.match(a.state,/превышает лимит/);
+ }finally{mock.window.activeTextEditor=oldEditor;mock.workspace.getConfiguration=oldConfig;await fs.rm(dir,{recursive:true,force:true});}
+});
+for(const phase of ['rules','save'])test('Stop during '+phase+' preparation prevents starting a model session',async()=>{
+ const {assistant:a,dir}=await setup(),oldConfig=mock.workspace.getConfiguration;
+ const {WorkbenchStore}=require('../workbench-store'),read=WorkbenchStore.prototype.read;
+ try{
+  await a.restorePromise;mock.workspace.getConfiguration=()=>({get:(key,fallback)=>({model:'fixture',inputPrice:1,outputPrice:1}[key]??fallback)});
+  let calls=0;a.core=()=>({DockerExecutor:class{},createSession:()=>{calls++;return {async run(){return {status:'completed'};}};}});
+  if(phase==='rules')WorkbenchStore.prototype.read=async function(){const value=await read.call(this);a.stop();return value;};
+  else{const save=a.save.bind(a);a.save=async()=>{await save();if(a.running)a.stop();};}
+  await a.run('Do not send after Stop',{contextPaths:['a.py']});
+  assert.equal(calls,0);assert.equal(a.running,false);assert.equal(a.cancelled,true);assert.equal(a.state,'Остановлено');
+ }finally{WorkbenchStore.prototype.read=read;mock.workspace.getConfiguration=oldConfig;await fs.rm(dir,{recursive:true,force:true});}
+});
 test('user disk edit during checkpoint write is rechecked before editor apply',async()=>{
  const {assistant:a,dir}=await setup();try{
   const {proposalId}=await a.prepare(patch),originalJournal=a.writeJournal.bind(a);

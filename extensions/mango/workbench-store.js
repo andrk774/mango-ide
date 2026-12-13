@@ -33,6 +33,7 @@ class WorkbenchStore {
 function newPlan({title,steps,files=[],checks=[]}) {
   if(typeof title!=='string'||!title.trim()||title.length>500||!Array.isArray(steps)||!steps.length||steps.length>30) throw Error('План: название и от 1 до 30 шагов');
   for(const list of [steps,files,checks]) if(!Array.isArray(list)||list.some(x=>typeof x!=='string'||!x.trim()||x.length>1000)) throw Error('Некорректный пункт плана');
+  if(files.length>12)throw Error('План может включать не более 12 файлов. Разделите задачу на этапы.');
   return {id:crypto.randomUUID(),title:title.trim(),steps:steps.map(text=>({text,status:'todo'})),files,checks,createdAt:new Date().toISOString()};
 }
 module.exports={WorkbenchStore,newPlan};
