@@ -16,6 +16,7 @@ if(process.platform==='linux'){
  linuxCompileCacheMetadata.compileCacheGenerated=false;
  linuxCompileCacheMetadata.compileCachePolicy='upstream-oss-no-precompile';
 }
+if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Package output must be empty; use a clean build directory to avoid including stale or unsigned artifacts');
 fs.mkdirSync(out,{recursive:true});
 if(!fs.existsSync(application))throw Error('Build native application first');
 function run(cmd,args){const r=cp.spawnSync(cmd,args,{stdio:'inherit'});if(r.status!==0)throw Error(cmd+' packaging failed');}
