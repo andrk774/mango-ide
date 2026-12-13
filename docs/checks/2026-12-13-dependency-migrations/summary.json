@@ -63,7 +63,7 @@
     "upstreamArchiveTests": 79,
     "existingDependencyApiChecks": 8,
     "migrationCompatibility": {
-      "checkedAt": "2026-12-13T11:55:53.064Z",
+      "checkedAt": "2026-12-13T12:22:05.830Z",
       "node": "v24.22.3",
       "platform": "linux",
       "status": "PASS",
@@ -83,7 +83,7 @@
       "patches": [
         {
           "file": "patches/code-oss-mango-build.json",
-          "sha256": "436189a9cb32cea0e9f37ac4d7c5277618c8e3f3c6b7cfbce723e2b6ef297d7d"
+          "sha256": "2199b7179fca4ae9ec4dcae9ffc0c48be242ab33edb51c548d51677b53ef5fca"
         },
         {
           "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -100,7 +100,7 @@
       ],
       "scope": "Ordinary API contracts only; no real Microsoft login, broker session, AI request or production installation."
     },
-    "buildTypecheck": "PASS",
+    "buildTypecheck": "PASS: upstream product and generated Mango linux/win32/darwin product identities, checked on Linux",
     "microsoftAuthenticationTypecheck": "PASS",
     "cleanPatchReplay": "PASS; repeated application unchanged",
     "installation": "Not performed",
@@ -110,7 +110,8 @@
     "offlinePackagingProbe": "PASS: actual Linux package task with synthetic bundled files and Electron download stub, real installed production dependencies, telemetry/policy/extra-license directories absent; not native execution",
     "packagingCheckedAt": "2026-12-13T11:55:53.612402+00:00",
     "legacyCloseRegression": "Readable.wrap lost buffered legacy plugin files on close: timed out before fix, passed with PassThrough bridge",
-    "localExtensionPackaging": "PASS: actual packageNonNativeLocalExtensionsStream builds and writes 89 extension-directory entries including shared node_modules"
+    "localExtensionPackaging": "PASS: actual packageNonNativeLocalExtensionsStream builds and writes 89 extension-directory entries including shared node_modules",
+    "brandedCompatibility": "PASS: complete native CI compatibility block with generated Mango Linux identity and no global pnpm on PATH; product.json restored afterward"
   },
   "remoteCI": "Commit-specific workflow results are recorded in PR #6; local checks are not native acceptance",
   "limitations": [
