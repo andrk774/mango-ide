@@ -28,3 +28,6 @@ test('recovery from a dead updater journal restores the original profile and rel
  await fs.writeFile(p.journal,JSON.stringify({...p.record,state:'profile_moved'}));await fs.writeFile(p.lock,JSON.stringify({id:p.record.id,pid:child.pid}));
  assert.equal((await update.rollback(p.journal,{recover:true,probe})).state,'rolled_back');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');await assert.rejects(fs.access(p.lock));
 });
+test('recovery before the first rename aborts the prepared transaction without replacing the application',async t=>{
+ const f=await fixture(t),prepared=await update.prepare({installation:f.app,...f});const result=await update.rollback(prepared.journal,{recover:true,probe});assert.equal(result.state,'aborted');assert.equal((await probe(f.app)).version,'1.0.0');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');
+});

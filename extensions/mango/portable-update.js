@@ -82,7 +82,7 @@ async function apply(journal,{probe=health,afterPhase=async()=>{}}={}){
  }finally{if(terminal)await unlock();}
 }
 async function rollback(journal,{probe=health,recover=false}={}){
- const p=await paths(journal);if(!['installed','previous_saved','profile_moved','candidate_installed','profile_backed_up'].includes(p.record.state))throw Error('Нет обновления для отката');const unlock=await lock(p,recover);let terminal=false;
+ const p=await paths(journal);if(!['installed','previous_saved','profile_moved','candidate_installed','profile_backed_up',...(recover?['prepared']:[])].includes(p.record.state))throw Error('Нет обновления для отката');const unlock=await lock(p,recover);let terminal=false;
  try{if(!await exists(p.previous)&&await exists(p.installation)){p.record.state='aborted';await atomic(journal,p.record);terminal=true;return p.record;}await restore(p);terminal=true;p.record.health=await probe(p.installation);await atomic(journal,p.record);return p.record;}finally{if(terminal)await unlock();}
 }
 async function waitForExit(pid,timeout=300000){if(!Number.isInteger(pid)||pid<1||pid===process.pid)throw Error('Некорректный PID редактора');const until=Date.now()+timeout;while(alive(pid)){if(Date.now()>until)throw Error('Закройте Mango IDE и повторите обновление');await new Promise(resolve=>setTimeout(resolve,500));}}

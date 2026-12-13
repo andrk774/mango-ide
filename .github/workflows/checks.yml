@@ -24,7 +24,9 @@ jobs:
         with:
           node-version: '24.22.1'
       - name: Locked dependencies
-        run: npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+        run: |
+          npm ci --prefix packages/core --ignore-scripts --no-audit --no-fund
+          npm ci --prefix extensions/mango --ignore-scripts --no-audit --no-fund
       - name: Frozen fixtures
         run: npm run fixtures:verify
       - name: Source regressions

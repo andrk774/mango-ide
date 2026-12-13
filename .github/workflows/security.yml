@@ -35,6 +35,9 @@ jobs:
       - name: Audit Mango core
         if: ${{ !cancelled() }}
         run: npm --prefix packages/core audit --audit-level=low
+      - name: Audit Mango extension
+        if: ${{ !cancelled() }}
+        run: npm --prefix extensions/mango audit --omit=dev --audit-level=low
       - name: Scan reachable Git history for credentials
         if: ${{ !cancelled() }}
         run: |
