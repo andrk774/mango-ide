@@ -63,13 +63,13 @@
     "upstreamArchiveTests": 79,
     "existingDependencyApiChecks": 8,
     "migrationCompatibility": {
-      "checkedAt": "2026-12-13T11:45:09.127Z",
+      "checkedAt": "2026-12-13T11:55:53.064Z",
       "node": "v24.22.3",
       "platform": "linux",
       "status": "PASS",
       "checks": [
         "Gulp 5 facade: binary/text round trip and glob exclusions",
-        "Optional policy assets: absent directory, populated directory and invalid file path",
+        "Optional generated assets: absent/present directory, invalid file path, hidden files and preserved base",
         "Gulp 5 task sequencing and file watcher",
         "CSS parser replacement/PostCSS 8: legacy CSS and CSS/JS identity sourcemaps",
         "tar 8 synchronous create and upstream Vinyl untar round trip",
@@ -83,7 +83,7 @@
       "patches": [
         {
           "file": "patches/code-oss-mango-build.json",
-          "sha256": "1a6215d4c2b6f43227944197539c25cd0ac2f8f9b1ca70bdf0b5bc83a3e1d942"
+          "sha256": "436189a9cb32cea0e9f37ac4d7c5277618c8e3f3c6b7cfbce723e2b6ef297d7d"
         },
         {
           "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -107,8 +107,8 @@
     "packagingStreamTests": 11,
     "metadataRegression": "Reproduced failure before fix; passes after delayed consumption and terminal stream draining",
     "gulp5MergeRegression": "Empty streamx source ended merge before delayed package metadata: failed before normalization, passed after Node PassThrough bridging",
-    "offlinePackagingProbe": "PASS: actual Linux package task with synthetic bundled files and Electron download stub, real installed production dependency graph; not native execution",
-    "packagingCheckedAt": "2026-12-13T11:45:44.106823+00:00",
+    "offlinePackagingProbe": "PASS: actual Linux package task with synthetic bundled files and Electron download stub, real installed production dependencies, telemetry/policy/extra-license directories absent; not native execution",
+    "packagingCheckedAt": "2026-12-13T11:55:53.612402+00:00",
     "legacyCloseRegression": "Readable.wrap lost buffered legacy plugin files on close: timed out before fix, passed with PassThrough bridge",
     "localExtensionPackaging": "PASS: actual packageNonNativeLocalExtensionsStream builds and writes 89 extension-directory entries including shared node_modules"
   },

@@ -40,7 +40,10 @@ async function main() {
     const optionalAssets = await collect(srcOptionalDirectory(input));
     assert.deepEqual(optionalAssets.find(file => file.basename === 'native.bin').contents, binary);
     assert.throws(() => srcOptionalDirectory(path.join(input, 'native.bin')), /Expected optional asset directory/);
-    checks.push('Optional policy assets: absent directory, populated directory and invalid file path');
+    await fs.writeFile(path.join(input, '.metadata'), 'fixture');
+    const optionalWithBase = await collect(srcOptionalDirectory(input, { base: temporary, dot: true }));
+    assert.equal(optionalWithBase.find(file => file.basename === '.metadata').relative.replaceAll('\\', '/'), 'input/.metadata');
+    checks.push('Optional generated assets: absent/present directory, invalid file path, hidden files and preserved base');
 
     const g = requireUpstream('gulp'), order = [];
     await new Promise((resolve, reject) => g.series(done => { order.push(1); done(); }, done => { order.push(2); done(); })(error => error ? reject(error) : resolve()));
