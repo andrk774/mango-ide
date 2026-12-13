@@ -21,3 +21,10 @@ test('interruption after profile move restores a usable previous layout',async t
 test('changes after preparation block replacement and checksum mismatch never reaches installation',async t=>{
  const f=await fixture(t);await assert.rejects(update.prepare({installation:f.app,...f,sha256:'0'.repeat(64)}),/SHA256/);const prepared=await update.prepare({installation:f.app,...f});await fs.writeFile(path.join(f.app,'mango-ide'),'user changed file');await assert.rejects(update.apply(prepared.journal,{probe}),/изменились/);assert.equal(await fs.readFile(path.join(f.app,'mango-ide'),'utf8'),'user changed file');
 });
+test('recovery from a dead updater journal restores the original profile and releases its lock',async t=>{
+ const f=await fixture(t),prepared=await update.prepare({installation:f.app,...f}),p=await update.paths(prepared.journal);
+ const {spawn}=require('node:child_process');const child=spawn(process.execPath,['-e','process.exit(0)']);await new Promise((resolve,reject)=>{child.once('error',reject);child.once('exit',resolve);});
+ await fs.rename(p.installation,p.previous);await fs.rmdir(path.join(p.candidate,'data'));await fs.rename(path.join(p.previous,'data'),path.join(p.candidate,'data'));
+ await fs.writeFile(p.journal,JSON.stringify({...p.record,state:'profile_moved'}));await fs.writeFile(p.lock,JSON.stringify({id:p.record.id,pid:child.pid}));
+ assert.equal((await update.rollback(p.journal,{recover:true,probe})).state,'rolled_back');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');await assert.rejects(fs.access(p.lock));
+});

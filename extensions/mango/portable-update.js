@@ -31,7 +31,8 @@ async function product(directory){
 }
 async function health(directory){
  const p=await product(directory),binary=path.join(directory,process.platform==='win32'?p.nameShort+'.exe':p.applicationName);
- const output=await new Promise((resolve,reject)=>execFile(binary,[path.join(directory,'resources/app/out/cli.js'),'--version'],{env:{...process.env,ELECTRON_RUN_AS_NODE:'1'},timeout:30000,maxBuffer:32000,windowsHide:true},(error,stdout)=>error?reject(Error('Новая версия не прошла запуск CLI')):resolve(stdout)));
+ const env={...process.env};for(const key of Object.keys(env))if(/^VSCODE_/i.test(key)||key.toUpperCase()==='NODE_OPTIONS')delete env[key];env.ELECTRON_RUN_AS_NODE='1';
+ const output=await new Promise((resolve,reject)=>execFile(binary,[path.join(directory,'resources/app/out/cli.js'),'--version'],{env,timeout:30000,maxBuffer:32000,windowsHide:true},(error,stdout)=>error?reject(Error('Новая версия не прошла запуск CLI')):resolve(stdout)));
  if(!/\d+\.\d+\.\d+/.test(output))throw Error('CLI не подтвердил запуск');return {mangoVersion:p.mangoVersion,cli:output.trim().slice(0,1000)};
 }
 async function inventory(directory){
