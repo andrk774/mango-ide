@@ -1,6 +1,6 @@
 'use strict';
 function tools(){try{return require('./core/workflow-tools.cjs');}catch{return require('../../packages/core/workflow-tools.cjs');}}
-const actions=new Set(['graph','impact','modelProbe','criteriaEdit','criteriaConfirm','planCheck','planComplete','planCheckpoint','movePlan','runNext','docsDrift','docsPR','handoff','integrations','modelEvaluation']);
+const actions=new Set(['graph','impact','modelProbe','criteriaEdit','criteriaConfirm','planCheck','planComplete','planCheckpoint','movePlan','deletePlan','runNext','docsDrift','docsPR','handoff','integrations','modelEvaluation']);
 const now=()=>new Date().toISOString();
 const snapshot=w=>w.assistant.core().checkSnapshot({root:w.assistant.root(),buffers:()=>w.assistant.workspaceBuffers(w.assistant.root())});
 async function plan(w,id){const p=(await w.store().read()).plans.find(p=>p.id===id);if(!p)throw Error('План не найден');return p;}
@@ -44,6 +44,11 @@ async function dispatch(w,m){
  }
  if(m.action==='runNext'){
   const next=t.queue((await w.store().read()).plans).find(p=>p.queueState==='ready');if(!next)throw Error('Нет доступных задач: проверьте зависимости и завершённые планы');return w.dispatch({action:'resumePlan',id:next.id});
+ }
+ if(m.action==='deletePlan'){
+  const current=await plan(w,m.id);if((await w.store().read()).plans.some(p=>p.dependencies?.includes(m.id)))throw Error('От этого плана зависит другая задача');
+  if(await v.window.showWarningMessage('Удалить план «'+current.title+'»?',{modal:true},'Удалить план')!=='Удалить план')return;
+  await w.store().update(s=>{if(s.plans.some(p=>p.dependencies?.includes(m.id)))throw Error('От этого плана зависит другая задача');s.plans=s.plans.filter(p=>p.id!==m.id);});return;
  }
  if(m.action==='docsDrift'){
   const map=await w.tools().projectMap(w.workspace()),state=await w.store().read(),drift=t.docsDrift(state.docsContract,map);

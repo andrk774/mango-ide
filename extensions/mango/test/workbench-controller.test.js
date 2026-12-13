@@ -47,3 +47,12 @@ test('Cline selector activates the installed extension without copying Mango cre
   const {open,CLINE_ID}=require('../assistant-hub');let active=false,command;const v={window:{showQuickPick:async()=> 'Cline · отдельное расширение'},extensions:{getExtension:id=>{assert.equal(id,CLINE_ID);return {activate:async()=>active=true};}},commands:{executeCommand:async c=>command=c}};
   await open(v);assert(active);assert.equal(command,'claude-dev.SidebarProvider.focus');
 });
+test('model-generated planning cannot attach unselected dependencies or acceptance evidence',async t=>{
+ const {workbench:w}=await fixture(t);w.chooseFiles=async()=>['app.js'];w.ask=async()=>({status:'completed',text:JSON.stringify({title:'Plan',steps:['Inspect'],files:['app.js'],checks:[],dependencies:['unknown'],criteria:[{id:'x',type:'manual',text:'Claim'}],evidence:{x:{confirmed:true}}})});
+ await w.dispatch({action:'aiPlan',title:'Inspect'});const plan=(await w.store().read()).plans[0];assert.deepEqual(plan.dependencies,[]);assert.deepEqual(plan.criteria,[]);await w.refresh();
+});
+test('plan removal preserves dependencies and requires explicit confirmation',async t=>{
+ const {workbench:w,v}=await fixture(t);v.window.showWarningMessage=async()=> 'Удалить план';
+ await w.dispatch({action:'createPlan',title:'First',steps:'Inspect'});const first=(await w.store().read()).plans[0];await w.dispatch({action:'createPlan',title:'Second',steps:'Inspect',dependencies:[first.id]});const second=(await w.store().read()).plans[1];
+ await assert.rejects(w.dispatch({action:'deletePlan',id:first.id}),/зависит/);assert.equal((await w.store().read()).plans.length,2);await w.dispatch({action:'deletePlan',id:second.id});assert.deepEqual((await w.store().read()).plans.map(p=>p.id),[first.id]);
+});

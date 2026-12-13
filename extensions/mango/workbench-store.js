@@ -19,7 +19,7 @@ class WorkbenchStore {
     let temp;
     try {
       const state=await this.read(); await change(state);
-      state.plans=state.plans.slice(-100);state.history=state.history.slice(-100);
+      if(state.plans.length>100)throw Error('Можно сохранить до 100 планов. Удалите ненужный план без зависимых задач.');state.history=state.history.slice(-100);
       const encoded=JSON.stringify(state);
       if(Buffer.byteLength(encoded)>4*1024*1024) throw Error('История превышает 4 МиБ. Удалите ненужные сеансы.');
       temp=this.file+'.'+crypto.randomUUID()+'.tmp';

@@ -88,7 +88,7 @@ class Workbench {
       const files=await this.chooseFiles('Файлы для планирования');if(!files)return;
       const result=await this.ask('Составь план задачи: '+m.title+'. Только изучи исходники, ничего не изменяй. Ответь одним JSON-объектом без Markdown: {"title":"...","steps":["..."],"files":["путь"],"checks":["..."]}. До 20 шагов. Укажи проверки, которые ещё предстоит выполнить.',files,'plan',true);
       if(result?.status!=='completed')return;
-      try{const value=JSON.parse(result.text),plan=newPlan(value);await this.store().update(s=>s.plans.push(plan));await this.reportText('Черновик плана сохранён','Просмотрите шаги и файлы перед запуском. Ни один шаг не отмечен выполненным автоматически.');}catch{await this.reportText('Ответ доступен в помощнике','Модель не вернула допустимый JSON-план. Текст сохранён в истории; план автоматически не создан.');}return;
+      try{const {title,steps,files,checks}=JSON.parse(result.text),plan=newPlan({title,steps,files,checks});await this.store().update(s=>s.plans.push(plan));await this.reportText('Черновик плана сохранён','Просмотрите шаги и файлы перед запуском. Ни один шаг не отмечен выполненным автоматически.');}catch{await this.reportText('Ответ доступен в помощнике','Не удалось сохранить план: проверьте формат и лимит 100 планов. Ответ сохранён в истории.');}return;
     }
     if(m.action==='resumePlan'){
       const plan=(await this.store().read()).plans.find(p=>p.id===m.id);if(!plan)throw Error('План не найден');
