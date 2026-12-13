@@ -11,7 +11,9 @@ async function unpack(file,destination,expected){
  await fs.mkdir(destination,{recursive:false,mode:0o700});let count=0,size=0;
  const inspect=(name,length,type)=>{archivePath(name);if(!['file','directory'].includes(type))throw Error('Пакет содержит неподдерживаемые ссылки или специальные файлы');if(++count>100000||(size+=length)>3*1024**3)throw Error('Пакет превышает лимит распаковки');};
  if(file.toLowerCase().endsWith('.zip')){
-  const yauzl=require('yauzl');await new Promise((resolve,reject)=>yauzl.open(file,{lazyEntries:true,validateEntrySizes:true,strictFileNames:true},(error,zip)=>{
+  // .NET ZIP archives use Windows separators. yauzl normalizes them before
+  // validating names; archivePath then validates the same normalized path.
+  const yauzl=require('yauzl');await new Promise((resolve,reject)=>yauzl.open(file,{lazyEntries:true,validateEntrySizes:true,strictFileNames:false},(error,zip)=>{
    if(error)return reject(error);let ended=false;const fail=e=>{if(ended)return;ended=true;zip.close();reject(e);};zip.on('error',fail);zip.on('end',()=>{if(!ended){ended=true;resolve();}});
    zip.on('entry',entry=>{(async()=>{const mode=entry.externalFileAttributes>>>16,type=entry.fileName.endsWith('/')?'directory':(mode&0o170000)===0o120000?'link':'file';inspect(entry.fileName,entry.uncompressedSize,type);const target=path.join(destination,archivePath(entry.fileName));if(type==='directory')await fs.mkdir(target,{recursive:true,mode:0o700});else{await fs.mkdir(path.dirname(target),{recursive:true,mode:0o700});const stream=await new Promise((ok,no)=>zip.openReadStream(entry,(e,s)=>e?no(e):ok(s)));await pipeline(stream,nativeFs.createWriteStream(target,{flags:'wx',mode:mode&0o777||0o600}));}zip.readEntry();})().catch(fail);});zip.readEntry();
   }));

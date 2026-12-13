@@ -39,3 +39,16 @@ test('UI updater starts outside the installation and does not inherit editor ent
  await require('../portable-update-ui').launch(v,{},prepared.journal,'apply',{spawnChild:(_binary,argv,opts)=>{args=argv;options=opts;const child=new(require('node:events').EventEmitter)();child.unref=()=>{};queueMicrotask(()=>child.emit('spawn'));return child;}});
  assert.equal(options.cwd,path.join(path.dirname(prepared.journal),'runner'));assert.equal(options.env.VSCODE_ESM_ENTRYPOINT,undefined);assert.deepEqual(args.slice(-2),['--wait-pid',String(process.pid)]);assert.equal(quit,'workbench.action.quit');
 });
+function storedWindowsZip(entries){
+ const {crc32}=require('node:zlib'),parts=[],directory=[];let offset=0;
+ for(const [name,text] of entries){const file=Buffer.from(name),data=Buffer.from(text),local=Buffer.alloc(30),central=Buffer.alloc(46),crc=crc32(data);
+  local.writeUInt32LE(0x04034b50,0);local.writeUInt16LE(20,4);local.writeUInt16LE(0x800,6);local.writeUInt32LE(crc,14);local.writeUInt32LE(data.length,18);local.writeUInt32LE(data.length,22);local.writeUInt16LE(file.length,26);
+  central.writeUInt32LE(0x02014b50,0);central.writeUInt16LE(20,4);central.writeUInt16LE(20,6);central.writeUInt16LE(0x800,8);central.writeUInt32LE(crc,16);central.writeUInt32LE(data.length,20);central.writeUInt32LE(data.length,24);central.writeUInt16LE(file.length,28);central.writeUInt32LE(name.endsWith('\\')?0x10:0,38);central.writeUInt32LE(offset,42);
+  parts.push(local,file,data);directory.push(central,file);offset+=local.length+file.length+data.length;
+ }
+ const central=Buffer.concat(directory),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50,0);end.writeUInt16LE(entries.length,8);end.writeUInt16LE(entries.length,10);end.writeUInt32LE(central.length,12);end.writeUInt32LE(offset,16);return Buffer.concat([...parts,central,end]);
+}
+test('Windows .NET ZIP separators are normalized before portable package extraction',async t=>{
+ const f=await fixture(t),archive=path.join(f.root,'windows.zip');const bytes=storedWindowsZip([['data\\',''],['resources\\app\\product.json',JSON.stringify({nameShort:'Mango IDE',applicationName:'mango-ide',mangoVersion:'1.1.0'})],['mango-ide','fixture executable']]);await fs.writeFile(archive,bytes);
+ const prepared=await update.prepare({installation:f.app,archive,sha256:crypto.createHash('sha256').update(bytes).digest('hex')});await update.apply(prepared.journal,{probe});assert.equal((await probe(f.app)).version,'1.1.0');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');await update.rollback(prepared.journal,{probe});assert.equal((await probe(f.app)).version,'1.0.0');
+});
