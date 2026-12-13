@@ -35,7 +35,12 @@ jobs:
       - name: Native build and unsigned packaging
         run: node scripts/build-native.cjs
       - name: Updated dependency API compatibility
-        run: node scripts/test-upstream-dependency-compat.cjs
+        run: |
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss/build run typecheck
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss exec tsc --project extensions/microsoft-authentication/tsconfig.json --noEmit
+          node --test vendor/code-oss/build/lib/test/npmPackage.test.ts vendor/code-oss/build/lib/test/copilot.test.ts vendor/code-oss/build/lib/test/osProxyResolver.test.ts
+          node scripts/test-upstream-dependency-compat.cjs
+          node scripts/test-upstream-migrations.cjs
       - name: Source regressions and immutable fixtures
         shell: bash
         run: |

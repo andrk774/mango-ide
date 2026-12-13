@@ -6,6 +6,9 @@ on:
       - 'extensions/**'
       - 'packages/core/**'
       - 'scripts/build-*.cjs'
+      - 'scripts/test-upstream-*.cjs'
+      - 'scripts/security-audit*.cjs'
+      - 'patches/**'
       - '.github/workflows/native-hosted.yml'
 permissions:
   contents: read
@@ -79,7 +82,12 @@ jobs:
         run: node scripts/build-native.cjs
       - name: Updated dependency API compatibility
         working-directory: ${{ env.MANGO_BUILD_DIR }}
-        run: node scripts/test-upstream-dependency-compat.cjs
+        run: |
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss/build run typecheck
+          node .runtime/build-tools/node_modules/pnpm/bin/pnpm.mjs --dir vendor/code-oss exec tsc --project extensions/microsoft-authentication/tsconfig.json --noEmit
+          node --test vendor/code-oss/build/lib/test/npmPackage.test.ts vendor/code-oss/build/lib/test/copilot.test.ts vendor/code-oss/build/lib/test/osProxyResolver.test.ts
+          node scripts/test-upstream-dependency-compat.cjs
+          node scripts/test-upstream-migrations.cjs
       - name: Linux packaged CLI
         if: runner.os == 'Linux'
         working-directory: ${{ env.MANGO_BUILD_DIR }}

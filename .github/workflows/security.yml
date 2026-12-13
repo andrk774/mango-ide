@@ -28,7 +28,7 @@ jobs:
           git -C vendor/code-oss checkout --detach FETCH_HEAD
           npm install --prefix .runtime/build-tools --ignore-scripts --no-audit --no-fund pnpm@12.16.0
           node scripts/build-patches.cjs vendor/code-oss
-      - name: Critical upstream gate and complete advisory report
+      - name: High and critical gate for root, build and remote dependencies
         run: |
           node --test scripts/security-audit.test.cjs
           node scripts/security-audit.cjs
