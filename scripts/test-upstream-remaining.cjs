@@ -22,6 +22,13 @@ async function main(){
   assert.deepEqual(await new Promise((resolve,reject)=>glob('*.txt',opts,(err,files)=>err?reject(err):resolve(files))),['note.txt']);
   assert.deepEqual(await promisify(glob)('missing*.txt',opts),[]);
   checks.push('Legacy callback/promisify/sync glob API backed by glob 14; exclusions and empty matches');
+  const linked=path.join(temp,'linked');await fs.symlink(input,linked,'junction');
+  assert(!(await promisify(glob)('**',{cwd:temp,nodir:true})).includes('linked'));
+  assert(!glob.sync('**',{cwd:temp,nodir:true}).includes('linked'));
+  const linkedFiles=glob.sync('**',{cwd:linked,absolute:true,nodir:true,dot:true,follow:true,ignore:'node_modules/**'});
+  assert.deepEqual(linkedFiles.map(file=>path.basename(file)).sort(),['.hidden','note.txt','omit.txt']);
+  for(const file of linkedFiles)assert((await fs.stat(file)).isFile());
+  checks.push('pnpm-style directory links: nodir excludes directory links, explicit dependency traversal includes their files');
   const vinyl=await installed('vinyl-fs','3.0.3');
   const bridge=new PassThrough({objectMode:true});
   vinyl('vinyl-fs').src(input.replaceAll('\\','/')+'/*.txt',{base:input}).on('error',error=>bridge.destroy(error)).pipe(bridge);

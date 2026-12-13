@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-13T13:24:38.505Z",
+  "checkedAt": "2026-12-13T13:37:44.509Z",
   "baseCommit": "d8875e731c134ab2a3d1b2c09ce71fe969614661",
   "sourcePatches": [
     {
       "file": "patches/code-oss-mango-build.json",
-      "sha256": "f46ee488fbeb522a40c5e194eec891cf0ad4834aaeaf1ac8c7656091f2e34570"
+      "sha256": "2b85e033c1c18cfb18bbbd116ab0f9ab9a4b18dbe2b7990c9a7ec65d331902d2"
     },
     {
       "file": "patches/code-oss-dependencies/pnpm-lock.yaml",
@@ -20,11 +20,11 @@
     },
     {
       "file": "patches/code-oss-dependencies/glob-compat/package.json",
-      "sha256": "0d1a0ef3a411092e2ce9b483bc2b6da275c50850ca6803399e670c7d2bc777cb"
+      "sha256": "91cff8a7cd86f339df108b67f3fa6c74c5893a9254db4904fe704cf82c821763"
     },
     {
       "file": "patches/code-oss-dependencies/glob-compat/index.cjs",
-      "sha256": "bad5d0531b8b223dccbbef21459180eadeadd1be7c066997995e6978b9ed6096"
+      "sha256": "f8e6154242fecb674074e4231bd29ef9d9016e0665f582c79d5d25afd1b25671"
     }
   ],
   "audit": {
@@ -76,13 +76,14 @@
     },
     "dependencyApiChecks": {
       "previous": 19,
-      "new": 14
+      "new": 15
     },
     "buildTypecheck": "PASS",
     "installerLanguages": 13,
-    "cleanUpstreamOverlayReplay": "PASS"
+    "cleanUpstreamOverlayReplay": "PASS",
+    "nativeExtensionPackaging": "PASS: Gulp compile-native-extensions-build (not full native release acceptance)"
   },
-  "ci": "Not run at time of this local report; see the pull request for exact-head CI evidence.",
+  "ci": "Initial native Linux CI exposed EISDIR for a pnpm directory link. Fixed explicit dependency traversal and legacy nodir filtering; exact-head rerun tracked on PR #7.",
   "signing": {
     "implemented": "Windows certificate-store pipeline",
     "configured": false,

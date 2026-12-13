@@ -1,8 +1,9 @@
 {
-  "checkedAt": "2026-12-13T13:23:02.426Z",
+  "checkedAt": "2026-12-13T13:36:45.834Z",
   "status": "PASS",
   "checks": [
     "Legacy callback/promisify/sync glob API backed by glob 14; exclusions and empty matches",
+    "pnpm-style directory links: nodir excludes directory links, explicit dependency traversal includes their files",
     "Legacy vinyl-fs 3 with maintained glob-stream 8 emits every file",
     "Both legacy rimraf versions remove only matching temporary fixture files through glob 14",
     "ASAR packaging retains Unicode content with the migrated glob engine",
