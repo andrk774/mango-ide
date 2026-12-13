@@ -8,6 +8,13 @@ test('model catalogue probe sends no generation request and separates availabili
 test('integration registry never invokes an adapter without its exact capability grant',async()=>{
  let calls=0;const registry=new Registry({gitea:['read_tasks']});registry.register('gitea',{read_tasks:async()=>calls++,create_task:async()=>calls++});await registry.call('gitea','read_tasks');await assert.rejects(registry.call('gitea','create_task'));assert.equal(calls,1);
 });
+test('handoff task validation rejects check criteria without a runnable CI scenario',()=>{
+ const {taskData,taskDraft,scenarios}=require('../mango-code');
+ const acceptance=[{id:'tests',type:'check',text:'Tests pass'}];
+ assert.throws(()=>taskData({...taskDraft(scenarios[0]),acceptance}),/команду проверки/);
+ const fix={...taskDraft(scenarios[3]),acceptance};assert.equal(taskData(fix),fix);
+ assert.throws(()=>taskData({...fix,ci_command:undefined}),/команду проверки/);
+});
 test('saved editor buffers remain saved while real project evaluation keeps tests immutable',async t=>{
  const root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-evaluation-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(path.join(root,'app.py'),'x=1\n');await fs.writeFile(path.join(root,'test_app.py'),'assert True\n');
  const workspace=new Workspace(root,{buffers:()=>({'app.py':{text:'x=1\n',version:1,dirty:false}})});assert.equal((await workspace.read('app.py')).dirty,false);
@@ -16,8 +23,11 @@ test('saved editor buffers remain saved while real project evaluation keeps test
 });
 test('handoff retains the same request after a lost response and removes it only after acknowledgement',async t=>{
  const {WorkbenchStore}=require('../workbench-store'),{send}=require('../handoff');
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-outbox-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));const store=new WorkbenchStore(root,root),w={store:()=>store},v={window:{showInformationMessage:async()=>{}}},value={request_id:'same-request',project:{source_sha:'a'.repeat(40)},task:{prompt:'A task'}};
- await assert.rejects(send(w,{request:async()=>{throw Error('response lost');}},value,v));assert.deepEqual((await store.read()).handoffOutbox,[value]);
- let sent;const client={request:async(_method,_route,envelope)=>{sent=envelope;return {id:'remote-task',state:'queued'};}};
- await send(w,client,(await store.read()).handoffOutbox[0],v);assert.equal(sent.request_id,value.request_id);assert.deepEqual((await store.read()).handoffOutbox,[]);assert.equal((await store.read()).history.length,1);
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-outbox-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));const store=new WorkbenchStore(root,root),w={store:()=>store},v={window:{showInformationMessage:async()=>{}}},value={request_id:require('node:crypto').randomUUID(),project:{repo:'owner/project',branch:'main',source_sha:'a'.repeat(40)},task:{prompt:'A task'}};
+ const url='https://code.example';await assert.rejects(send(w,{url,request:async()=>{throw Error('response lost');}},value,v));assert.deepEqual((await store.read()).handoffOutbox,[value]);
+ let requests=0;await assert.rejects(send(w,{url:'https://other.example',request:async()=>requests++},value,v),/исходный сервер/);assert.equal(requests,0);
+ const response={id:value.request_id,state:'queued',...value.project};
+ for(const invalid of [{},{...response,id:'other'},{...response,source_sha:'b'.repeat(40)},{...response,state:'unknown'}]){await assert.rejects(send(w,{url,request:async()=>invalid},value,v),/не подтвердил/);assert.deepEqual((await store.read()).handoffOutbox,[value]);assert.equal((await store.read()).history.length,0);}
+ let sent;const client={url,request:async(_method,_route,envelope)=>{sent=envelope;return response;}};
+ await send(w,client,(await store.read()).handoffOutbox[0],v);assert.equal(sent.request_id,value.request_id);assert.deepEqual((await store.read()).handoffOutbox,[]);assert.deepEqual((await store.read()).handoffServers,{});assert.equal((await store.read()).history.length,1);
 });

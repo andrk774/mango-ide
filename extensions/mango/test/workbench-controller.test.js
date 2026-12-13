@@ -56,3 +56,17 @@ test('plan removal preserves dependencies and requires explicit confirmation',as
  await w.dispatch({action:'createPlan',title:'First',steps:'Inspect'});const first=(await w.store().read()).plans[0];await w.dispatch({action:'createPlan',title:'Second',steps:'Inspect',dependencies:[first.id]});const second=(await w.store().read()).plans[1];
  await assert.rejects(w.dispatch({action:'deletePlan',id:first.id}),/зависит/);assert.equal((await w.store().read()).plans.length,2);await w.dispatch({action:'deletePlan',id:second.id});assert.deepEqual((await w.store().read()).plans.map(p=>p.id),[first.id]);
 });
+test('a dependent plan cannot complete before its prerequisite even with current evidence',async t=>{
+ const {workbench:w}=await fixture(t);
+ await w.dispatch({action:'createPlan',title:'First',steps:'Inspect',criteria:'Reviewed'});
+ const first=(await w.store().read()).plans[0];
+ await w.dispatch({action:'createPlan',title:'Second',steps:'Inspect',criteria:'Reviewed',dependencies:[first.id]});
+ const second=(await w.store().read()).plans[1],snapshot=await require('../workflow-suite').snapshot(w);
+ await w.store().update(s=>{for(const p of s.plans)p.evidence={'manual-0':{confirmed:true,snapshot}};});
+ await assert.rejects(w.dispatch({action:'planComplete',id:second.id}),/зависимости/);
+ assert.equal((await w.store().read()).plans[1].completed,undefined);
+ await w.dispatch({action:'planComplete',id:first.id});await w.dispatch({action:'planComplete',id:second.id});
+ assert.ok((await w.store().read()).plans.every(p=>p.completed));
+ let calls=0;w.ask=async()=>calls++;
+ await assert.rejects(w.dispatch({action:'resumePlan',id:second.id}),/завершён/);assert.equal(calls,0);
+});

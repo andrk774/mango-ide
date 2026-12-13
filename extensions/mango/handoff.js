@@ -3,8 +3,9 @@ const crypto=require('node:crypto');
 const {MangoCodeClient,baseUrl,scenarios,taskData}=require('./mango-code');
 const {permit}=require('./integrations');
 const git=require('./project-git');
-async function connection(v,assistant,callback){
- const cfg=v.workspace.getConfiguration('mango'),address=await v.window.showInputBox({title:'Сервер Mango Code',value:cfg.get('mangoCodeUrl','http://127.0.0.1:8088'),validateInput:x=>{try{baseUrl(x);return null;}catch(e){return e.message;}}});if(!address)return;
+async function connection(v,assistant,callback,server){
+ const cfg=v.workspace.getConfiguration('mango'),address=await v.window.showInputBox({title:'Сервер Mango Code',value:server||cfg.get('mangoCodeUrl','http://127.0.0.1:8088'),validateInput:x=>{try{if(server&&baseUrl(x)!==server)return 'Повтор должен использовать исходный сервер';baseUrl(x);return null;}catch(e){return e.message;}}});if(!address)return;
+ if(server&&baseUrl(address)!==server)throw Error('Повтор должен использовать исходный сервер');
  const token=await v.window.showInputBox({title:'Токен Gitea для этой операции',password:true,ignoreFocusOut:true});if(!token)return;
  const client=new MangoCodeClient(address);try{await client.login(token);return await callback(client);}finally{try{await client.close();}catch{await v.window.showWarningMessage('Выход из Mango Code не подтверждён; проверьте сессию на сервере.');}}
 }
@@ -50,12 +51,15 @@ async function open(v,w,assistant,options={}){
  if(mode==='Сохранить пакет передачи'){const file=await v.window.showSaveDialog({filters:{'Mango task':['json']},saveLabel:'Сохранить контекст'});if(file)await v.workspace.fs.writeFile(file,Buffer.from(JSON.stringify(value,null,2)));return;}
  await permit(v,w.store(),'gitea','create_task');
  if(await v.window.showWarningMessage(`${value.task.kind}: ${value.project.repo}\nCommit: ${value.project.source_sha}\nБюджет: $${value.task.budget}. Контекст переписки будет передан серверу. ${value.task.kind==='fix'?'Будет создан отдельный PR.':''}`,{modal:true},'Передать задачу')!=='Передать задачу')return;
- return connection(v,assistant,client=>send(w,client,value,v));
+ const server=(await w.store().read()).handoffServers?.[value.request_id];
+ return connection(v,assistant,client=>send(w,client,value,v),server);
 }
 async function send(w,client,value,v){
- await w.store().update(s=>{s.handoffOutbox??=[];if(!s.handoffOutbox.some(p=>p.request_id===value.request_id)){if(s.handoffOutbox.length>=20)throw Error('Сначала завершите неподтверждённые передачи');s.handoffOutbox.push(value);}});
+ const server=baseUrl(client.url);
+ await w.store().update(s=>{s.handoffOutbox??=[];s.handoffServers??={};const existing=s.handoffOutbox.find(p=>p.request_id===value.request_id);if(existing&&JSON.stringify(existing)!==JSON.stringify(value))throw Error('Содержимое неподтверждённой передачи изменилось');if(s.handoffServers[value.request_id]&&s.handoffServers[value.request_id]!==server)throw Error('Повтор должен использовать исходный сервер');if(!existing){if(s.handoffOutbox.length>=20)throw Error('Сначала завершите неподтверждённые передачи');s.handoffOutbox.push(value);}s.handoffServers[value.request_id]=server;});
  const created=await client.request('POST','/api/handoffs',value);
- await w.store().update(s=>{s.handoffOutbox=s.handoffOutbox.filter(p=>p.request_id!==value.request_id);if(!s.history.some(h=>h.handoffId===value.request_id))s.history.push({id:crypto.randomUUID(),title:'Передано: '+value.task.prompt.slice(0,100),time:new Date().toISOString(),status:created.state,remoteTaskId:created.id,handoffId:value.request_id,messages:[{role:'assistant',text:'Mango Code: '+created.id+' · '+value.project.source_sha}],outcome:null});});
+ if(!created||created.id!==value.request_id||created.repo!==value.project.repo||created.branch!==value.project.branch||created.source_sha!==value.project.source_sha||!['queued','running','succeeded','failed','cancelled','timed_out'].includes(created.state))throw Error('Mango Code не подтвердил исходную задачу. Пакет сохранён для повтора на том же сервере.');
+ await w.store().update(s=>{s.handoffOutbox=s.handoffOutbox.filter(p=>p.request_id!==value.request_id);delete s.handoffServers[value.request_id];if(!s.history.some(h=>h.handoffId===value.request_id))s.history.push({id:crypto.randomUUID(),title:'Передано: '+value.task.prompt.slice(0,100),time:new Date().toISOString(),status:created.state,remoteTaskId:created.id,handoffId:value.request_id,messages:[{role:'assistant',text:'Mango Code: '+created.id+' · '+value.project.source_sha}],outcome:null});});
  await v.window.showInformationMessage('Передано в Mango Code: '+created.id);return created;
 }
 module.exports={draft,connection,receive,open,send};

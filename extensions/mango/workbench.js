@@ -92,6 +92,7 @@ class Workbench {
     }
     if(m.action==='resumePlan'){
       const plan=(await this.store().read()).plans.find(p=>p.id===m.id);if(!plan)throw Error('План не найден');
+      if(plan.completed)throw Error('План уже завершён. Создайте новый план для новой задачи.');
       if(plan.files.length>12)throw Error('В плане больше 12 файлов. Создайте отдельный план для каждого этапа; исходный план сохранён.');
       if(suite.tools().queue((await this.store().read()).plans).find(p=>p.id===plan.id).queueState==='blocked')throw Error('Сначала завершите зависимости плана');
       const remaining=suite.tools().resumePlan(plan,await suite.snapshot(this));

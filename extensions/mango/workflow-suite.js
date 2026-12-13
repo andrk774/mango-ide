@@ -31,7 +31,7 @@ async function dispatch(w,m){
  }
  if(m.action==='planCheck')return checked(w,m.id);
  if(m.action==='planComplete'){
-  const current=await snapshot(w);await w.store().update(s=>t.completePlan(s.plans.find(p=>p.id===m.id)||{},current));return;
+  const current=await snapshot(w);await w.store().update(s=>{const item=t.queue(s.plans).find(p=>p.id===m.id);if(!item)throw Error('План не найден');if(item.queueState==='blocked')throw Error('Сначала завершите зависимости плана');t.completePlan(s.plans.find(p=>p.id===m.id),current);});return;
  }
  if(m.action==='planCheckpoint'){
   const p=await plan(w,m.id),step=await v.window.showQuickPick(p.steps.map((s,index)=>({label:(index+1)+'. '+s.text,index})),{title:'Последний выполненный этап: затем запускается проверка'});if(!step)return;

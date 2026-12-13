@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs/promises'), path=require('node:path'), crypto=require('node:crypto');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
+const {acquire}=require('./workbench-lock');
 class WorkbenchStore {
   constructor(directory, root) { this.directory=path.join(directory,'workbench'); this.root=path.resolve(root); this.file=path.join(this.directory,hash(this.root)+'.json'); }
   async read() {
@@ -14,8 +15,7 @@ class WorkbenchStore {
   }
   async update(change) {
     await fs.mkdir(this.directory,{recursive:true,mode:0o700});
-    let lock;
-    try { lock=await fs.open(this.file+'.lock','wx',0o600); } catch(e) { if(e.code==='EEXIST') throw Error('Рабочий процесс открыт другим окном или прерван. Повторите позже; данные сохранены.'); throw e; }
+    const unlock=await acquire(this.file+'.lock');
     let temp;
     try {
       const state=await this.read(); await change(state);
@@ -27,7 +27,7 @@ class WorkbenchStore {
       try { await handle.writeFile(encoded); await handle.sync(); } finally { await handle.close(); }
       await fs.rename(temp,this.file);temp=null;
       return state;
-    } finally { if(temp) await fs.unlink(temp).catch(()=>{});await lock.close();await fs.unlink(this.file+'.lock'); }
+    } finally { if(temp) await fs.unlink(temp).catch(()=>{});await unlock(); }
   }
 }
 function newPlan({title,steps,files=[],checks=[],criteria=[],dependencies=[]}) {
