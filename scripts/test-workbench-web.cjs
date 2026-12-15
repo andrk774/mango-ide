@@ -8,7 +8,7 @@ async function main(){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
   try{
     browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
-    for(const width of [390,900,1440]){
+    for(const width of [320,390,900,1440]){
       const page=await browser.newPage({viewport:{width,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
       // This explicitly substitutes only VS Code's webview message boundary.
       await page.addInitScript(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
@@ -21,6 +21,14 @@ async function main(){
       await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
       await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
       for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
+      await page.locator('button[data-dev="symbols"]').click();
+      assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id:'symbols'});
+      await page.evaluate(()=>window.postMessage({type:'state',plans:[],history:[],report:{title:'Большая карта',files:Array.from({length:1000},(_,n)=>({path:'src/file'+n+'.ts',line:1}))}}));
+      await page.getByRole('button',{name:'Далее',exact:true}).click();
+      await page.getByRole('button',{name:'src/file50.ts:1',exact:true}).click();
+      assert.equal(await page.locator('#report .file').count(),50);
+      assert.equal((await page.evaluate(()=>window.sent.at(-1))).path,'src/file50.ts');
+      await page.locator('summary').first().click();
       await page.getByRole('button',{name:'Mango / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
       await page.getByRole('button',{name:'Правила проекта',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'rules');
       await page.locator('#query').fill('function');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).query,'function');
@@ -43,7 +51,7 @@ async function main(){
         assert.equal(evidence.captures.length,3);for(const item of evidence.captures){assert(item.issues.some(i=>i.key==='long-label'&&i.kind==='content_overflow'));assert.equal(item.sha256.length,64);assert((await fs.stat(path.join(temporary,item.file))).size>1000);}
       }finally{await new Promise(resolve=>fixture.close(resolve));}
     }finally{await fs.rm(temporary,{recursive:true,force:true});}
-    console.log('PASS: workbench Chromium 390/900/1440, navigation/forms, no overflow or script injection; VS Code boundary substituted.');
+    console.log('PASS: workbench Chromium 320/390/900/1440, navigation/forms, no overflow or script injection; VS Code boundary substituted.');
   }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

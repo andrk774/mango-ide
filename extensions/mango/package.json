@@ -64,6 +64,70 @@
       {
         "command": "mango.chooseAssistant",
         "title": "Mango: выбрать помощника (Mango / Codex / Cline)"
+      },
+      {
+        "command": "mango.dev.run",
+        "title": "Mango: запустить файл"
+      },
+      {
+        "command": "mango.dev.debug",
+        "title": "Mango: отладить файл"
+      },
+      {
+        "command": "mango.dev.symbols",
+        "title": "Mango: найти объявление в проекте"
+      },
+      {
+        "command": "mango.dev.modules",
+        "title": "Mango: выбрать модуль и команду сборки"
+      },
+      {
+        "command": "mango.dev.python",
+        "title": "Mango: выбрать интерпретатор Python"
+      },
+      {
+        "command": "mango.dev.test",
+        "title": "Mango: запустить один тест или файл"
+      },
+      {
+        "command": "mango.dev.tests",
+        "title": "Mango: открыть дерево тестов"
+      },
+      {
+        "command": "mango.dev.coverage",
+        "title": "Mango: проверить покрытие Node.js"
+      },
+      {
+        "command": "mango.dev.configurations",
+        "title": "Mango: выбрать конфигурацию запуска"
+      },
+      {
+        "command": "mango.dev.problems",
+        "title": "Mango: открыть диагностику"
+      },
+      {
+        "command": "mango.dev.rename",
+        "title": "Mango: переименовать символ"
+      },
+      {
+        "command": "mango.dev.refactor",
+        "title": "Mango: варианты рефакторинга"
+      },
+      {
+        "command": "mango.dev.renameDefinition",
+        "title": "Mango: переименовать по месту объявления"
+      },
+      {
+        "command": "mango.dev.newProject",
+        "title": "Mango: создать проект из шаблона"
+      },
+      {
+        "command": "mango.dev.inspections",
+        "title": "Mango: замечания по проекту"
+      },
+      {
+        "command": "mango.dev.quickFix",
+        "title": "Mango: показать доступные исправления"
       }
     ],
     "viewsContainers": {
@@ -89,6 +153,12 @@
         "command": "mango.open",
         "key": "ctrl+alt+m",
         "mac": "cmd+alt+m"
+      },
+      {
+        "command": "mango.dev.symbols",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "isWorkspaceTrusted"
       }
     ],
     "configuration": {
@@ -244,8 +314,109 @@
           "default": "",
           "scope": "application",
           "description": "Node.js 24 вне каталога Mango IDE для portable-обновления после закрытия редактора."
+        },
+        "mango.inspections": {
+          "type": "string",
+          "enum": [
+            "errors",
+            "warnings",
+            "all"
+          ],
+          "enumDescriptions": [
+            "Только ошибки",
+            "Ошибки и предупреждения",
+            "Все замечания языковых служб"
+          ],
+          "default": "warnings",
+          "scope": "resource",
+          "description": "Какие замечания показывать в списке Mango для рабочего проекта."
         }
       }
+    },
+    "submenus": [
+      {
+        "id": "mango.developerMenu",
+        "label": "Mango · Разработка"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "mango.developerMenu",
+          "when": "isWorkspaceTrusted && resourceScheme == file",
+          "group": "navigation@99"
+        }
+      ],
+      "mango.developerMenu": [
+        {
+          "command": "mango.dev.run",
+          "group": "1_run@0"
+        },
+        {
+          "command": "mango.dev.debug",
+          "group": "1_run@1"
+        },
+        {
+          "command": "mango.dev.test",
+          "group": "1_run@2"
+        },
+        {
+          "command": "mango.dev.tests",
+          "group": "1_run@3"
+        },
+        {
+          "command": "mango.dev.coverage",
+          "group": "1_run@4"
+        },
+        {
+          "command": "mango.dev.symbols",
+          "group": "2_code@5"
+        },
+        {
+          "command": "editor.action.revealDefinition",
+          "group": "2_code@6"
+        },
+        {
+          "command": "editor.action.goToReferences",
+          "group": "2_code@7"
+        },
+        {
+          "command": "mango.dev.rename",
+          "group": "2_code@8",
+          "when": "editorHasRenameProvider"
+        },
+        {
+          "command": "mango.dev.refactor",
+          "group": "2_code@9",
+          "when": "editorHasCodeActionsProvider"
+        },
+        {
+          "command": "mango.dev.problems",
+          "group": "3_setup@10"
+        },
+        {
+          "command": "mango.dev.modules",
+          "group": "3_setup@11"
+        },
+        {
+          "command": "mango.dev.python",
+          "group": "3_setup@12"
+        },
+        {
+          "command": "mango.dev.configurations",
+          "group": "3_setup@13"
+        },
+        {
+          "command": "mango.dev.renameDefinition",
+          "when": "editorHasRenameProvider && editorHasDefinitionProvider",
+          "group": "2_code@8.5"
+        },
+        {
+          "command": "mango.dev.quickFix",
+          "when": "editorHasCodeActionsProvider",
+          "group": "2_code@9.5"
+        }
+      ]
     }
   },
   "scripts": {

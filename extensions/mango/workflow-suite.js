@@ -14,7 +14,7 @@ async function dispatch(w,m){
  if(m.action==='integrations')return require('./integrations').open(v,w.context,w.assistant,w.store());
  if(m.action==='modelEvaluation')return require('./evaluation').open(v,w,w.assistant);
  if(['graph','impact'].includes(m.action)){
-  const map=await w.tools().projectMap(w.workspace());if(m.path&&!map.files.some(f=>f.path===m.path))throw Error('Файл карты не найден');const g=t.graph(map,m.path);
+  const map=await w.scan();if(m.path&&!map.files.some(f=>f.path===m.path))throw Error('Файл карты не найден');const g=t.graph(map,m.path);
   w.report={title:'Карта зависимостей',text:`Статические связи. Файлов: ${g.nodes.length}. ${g.partial?'Обзор неполный. ':''}${m.path?'Изменение '+m.path+' может затронуть '+g.impacted.length+' файлов.':'Выберите файл, чтобы увидеть связанные компоненты.'}`,graph:g,files:g.impacted.map(path=>({path,line:1,detail:'Может зависеть от выбранного файла'}))};return;
  }
  if(m.action==='criteriaEdit'){
@@ -51,7 +51,7 @@ async function dispatch(w,m){
   await w.store().update(s=>{if(s.plans.some(p=>p.dependencies?.includes(m.id)))throw Error('От этого плана зависит другая задача');s.plans=s.plans.filter(p=>p.id!==m.id);});return;
  }
  if(m.action==='docsDrift'){
-  const map=await w.tools().projectMap(w.workspace()),state=await w.store().read(),drift=t.docsDrift(state.docsContract,map);
+  const map=await w.scan(),state=await w.store().read(),drift=t.docsDrift(state.docsContract,map);
   w.report={title:'Актуальность документации',text:drift.tracked?JSON.stringify({...drift,current:undefined},null,2):'Сначала зафиксируйте исходники для Docs. Дрейф показывает изменения кода, требующие проверки документации.',files:drift.changed.map(f=>({path:f.path,line:1,detail:[...f.addedRoutes.map(r=>'Добавлено: '+r),...f.removedRoutes.map(r=>'Удалено: '+r)].join('; ')||'Изменён исходник'}))};return;
  }
  if(m.action==='handoff'||m.action==='docsPR')return require('./handoff').open(v,w,w.assistant,{docs:m.action==='docsPR'});

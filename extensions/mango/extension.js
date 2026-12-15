@@ -13,6 +13,7 @@ function activate(context){
   const controller=new Assistant(context);active=controller;
   require('./codex-review').register(vscode,context,controller);
   require('./workbench').register(vscode,context,controller);
+  require('./developer').register(vscode,context,controller);
   void controller.recoverChecks().catch(e=>{controller.state=controller.clean(e.message);controller.publish();});
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('mango.assistant',controller),
     vscode.commands.registerCommand('mango.chooseAssistant',()=>require('./assistant-hub').open(vscode)),
@@ -26,7 +27,7 @@ function activate(context){
     vscode.commands.registerCommand('mango.clearHistory',()=>controller.clear()));
   const disposable=vscode.workspace.registerTextDocumentContentProvider('mango-preview',{provideTextDocumentContent:uri=>controller.previews.get(uri.toString())||''});
   context.subscriptions.push(disposable,{dispose:()=>controller.stop()});
-  context.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{controller.stop();controller.mode='review';controller.proposals.clear();controller.lastOperation=null;controller.messages=[];controller.lastOutcome=null;controller.workbench?.panel?.dispose();controller.publish();}));
+  context.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{controller.stop();controller.mode='review';controller.proposals.clear();controller.lastOperation=null;controller.messages=[];controller.lastOutcome=null;controller.workbench?.panel?.dispose();controller.workbench.report=null;controller.workbench.indexCache?.clear();controller.publish();}));
 }
 function deactivate(){active?.stop();}
 class Assistant{

@@ -36,7 +36,26 @@ class Workspace{
   if(redact(text,this.secrets)!==text)throw Error('Potential secret excluded from context');
   return {path:relative,text,version,dirty,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};
  }
- async search(query){if(typeof query!=='string'||!query||query.length>256)throw Error('Invalid search');const hits=[];let inspected=0;for(const p of await this.list()){if(++inspected>256)break;let file;try{file=await this.read(p);}catch{continue;}file.text.split(/\r?\n/).forEach((line,i)=>{if(hits.length<100&&line.includes(query))hits.push({path:p,line:i+1,text:line.slice(0,500)});});}return {hits,truncated:inspected>256||hits.length===100};}
+ async search(query,{maxFiles=256,maxHits=100,maxBytes=64*1024*1024}={}){
+  if(typeof query!=='string'||!query||query.length>256)throw Error('Invalid search');
+  const hits=[];let inspected=0,bytes=0,excluded=0;
+  for(const p of await this.list()){
+   if(inspected>=maxFiles||bytes>=maxBytes||hits.length>=maxHits)return {hits,truncated:true,excluded};
+   inspected++;
+   let file;try{file=await this.read(p);}catch{excluded++;continue;}
+   bytes+=Buffer.byteLength(file.text);
+   if(bytes>maxBytes)return {hits,truncated:true,excluded};
+   let line=0;
+   for(const text of file.text.split(/\r?\n/)){
+    line++;
+    if(text.includes(query)){
+     if(hits.length>=maxHits)return {hits,truncated:true,excluded};
+     hits.push({path:p,line,text:text.slice(0,500)});
+    }
+   }
+  }
+  return {hits,truncated:false,excluded};
+ }
  async context(paths){if(!Array.isArray(paths)||paths.length>24)throw Error('Select at most 24 context files');const result=[];let total=0;for(const p of [...new Set(paths)]){const f=await this.read(p);total+=Buffer.byteLength(f.text);if(total>this.maxBytes)throw Error('Selected context exceeds limit');result.push(f);}return result;}
 }
 module.exports={Workspace,safeRelative,redact};

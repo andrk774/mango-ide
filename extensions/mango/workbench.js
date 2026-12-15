@@ -4,12 +4,31 @@ const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
 const suite=require('./workflow-suite');
-const actions=new Set(['refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
+const developerActions=new Set(['newProject','run','debug','symbols','modules','python','test','tests','coverage','configurations','problems','inspections']);
+const actions=new Set(['developer','refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
 class Workbench {
   constructor(vscode,context,assistant) {this.vscode=vscode;this.context=context;this.assistant=assistant;this.report=null;this.chain=Promise.resolve();}
   tools(){try{return require('./core/project-tools.cjs');}catch{return require('../../packages/core/project-tools.cjs');}}
   store(){return new WorkbenchStore(this.context.globalStorageUri.fsPath,this.assistant.root());}
-  workspace(){return new (this.assistant.core().Workspace)(this.assistant.root(),{buffers:()=>this.assistant.workspaceBuffers(this.assistant.root()),secrets:[this.assistant.key]});}
+  workspace(maxFiles=4096){return new (this.assistant.core().Workspace)(this.assistant.root(),{maxFiles,buffers:()=>this.assistant.workspaceBuffers(this.assistant.root()),secrets:[this.assistant.key]});}
+  async scan() {
+    const root=this.assistant.root();
+    if(this.indexRoot!==root){this.indexRoot=root;this.indexCache=new Map();}
+    const ws=this.workspace(32768);
+    ws.buffers=this.assistant.workspaceBuffers(root);
+    const controller=new AbortController();
+    const collect=()=>this.tools().projectMap(ws,{cache:this.indexCache,signal:controller.signal});
+    const v=this.vscode;
+    if(!v.window.withProgress)return collect();
+    return v.window.withProgress({location:v.ProgressLocation.Notification,title:'Mango · Индексация проекта',cancellable:true},async(_,token)=>{
+      const hook=token.onCancellationRequested(()=>controller.abort());
+      try {
+        const map=await collect();
+        if(token.isCancellationRequested||this.assistant.root()!==root)throw Error('Индексация отменена');
+        return map;
+      } finally {hook.dispose();}
+    });
+  }
   async open() {
     const v=this.vscode;
     if(this.panel){this.panel.reveal();return this.refresh();}
@@ -46,6 +65,10 @@ class Workbench {
   async dispatch(m){
     const v=this.vscode;
     if(m.action==='refresh')return;
+    if(m.action==='developer'){
+      if(!developerActions.has(m.id))throw Error('Неизвестная команда разработки');
+      return v.commands.executeCommand('mango.dev.'+m.id);
+    }
     if(m.action==='openFolder')return v.commands.executeCommand('workbench.action.files.openFolder');
     if(m.action==='doctor')return this.doctor();
     if(m.action==='models')return require('./model-settings').configure(v,this.assistant);
@@ -63,8 +86,8 @@ class Workbench {
       return this.reportText('Правила проекта',selected.length?'Выбраны: '+selected.map(x=>x.label).join(', ')+'. Содержимое будет передано модели; изменения этих файлов агентом заблокированы на время задачи.':'Файлы правил не выбраны.');
     }
     if(m.action==='map'){
-      const map=await this.tools().projectMap(this.workspace());this.map=map;
-      this.report={title:'Карта проекта',text:`Доступно файлов: ${map.totalFiles}. Проанализировано: ${map.files.length}. Пропущено: ${map.omitted.length}. Объявления и зависимости определены статически.`,files:map.files.map(f=>({path:f.path,line:1,detail:[...f.symbols.map(s=>s.name+':'+s.line),...f.imports.map(i=>i.specifier+(i.target?' → '+i.target:''))].slice(0,15).join(' · ')}))};return;
+      const map=await this.scan();
+      this.report={title:'Карта проекта',text:`Доступно файлов: ${map.totalFiles}. Проанализировано: ${map.files.length}. Без повторного разбора: ${map.reused}. Пропущено при чтении: ${map.omitted.length}. ${map.warnings.length?'Неполные связи: '+map.warnings.slice(0,5).join(', ')+'. ':''}Учитываются поддерживаемые форматы и статические импорты.`,files:map.files.map(f=>({path:f.path,line:1,detail:[...f.symbols.map(s=>s.name+':'+s.line),...f.imports.map(i=>i.specifier+(i.target?' → '+i.target:''))].slice(0,15).join(' · ')}))};return;
     }
     if(m.action==='openFile'){
       if(typeof m.path!=='string'||!Number.isInteger(m.line)||m.line<1)throw Error('Некорректная ссылка');
@@ -72,8 +95,9 @@ class Workbench {
       const editor=await v.window.showTextDocument(doc);const position=new v.Position(Math.min(m.line-1,doc.lineCount-1),0);editor.selection=new v.Selection(position,position);editor.revealRange(new v.Range(position,position));return;
     }
     if(m.action==='search'){
-      const found=await this.workspace().search(m.query);
-      this.report={title:'Поиск по проекту',text:found.truncated?'Достигнут лимит поиска; уточните запрос.':'Совпадений: '+found.hits.length,files:found.hits.map(h=>({...h,detail:h.text}))};return;
+      const ws=this.workspace(32768);ws.buffers=this.assistant.workspaceBuffers(this.assistant.root());
+      const found=await ws.search(m.query,{maxFiles:16384,maxHits:1000,maxBytes:32*1024*1024});
+      this.report={title:'Поиск по проекту',text:(found.truncated?'Достигнут лимит поиска. Уточните запрос.':'Совпадений: '+found.hits.length)+(found.excluded?' Пропущено файлов: '+found.excluded:''),files:found.hits.map(h=>({...h,detail:h.text}))};return;
     }
     if(m.action==='createPlan'){
       const plan=newPlan({title:m.title,steps:String(m.steps||'').split('\n').filter(s=>s.trim()),files:String(m.files||'').split('\n').filter(s=>s.trim()),checks:String(m.checks||'').split('\n').filter(s=>s.trim()),criteria:suite.tools().criteria(m.criteria||'',!!m.requireCheck),dependencies:m.dependencies||[]});
@@ -111,7 +135,7 @@ class Workbench {
     }
     if(m.action==='history')return this.reportText('История','Выберите сеанс ниже. Возобновление открывает переписку, но не повторяет запросы, проверки или применение изменений.');
     if(['docs','docsTrack'].includes(m.action)){
-      const map=await this.tools().projectMap(this.workspace());
+      const map=await this.scan();
       if(m.action==='docsTrack'){await this.store().update(s=>{s.docs=Object.fromEntries(map.files.map(f=>[f.path,f.hash]));s.docsContract=suite.tools().docsDrift(null,map).current;});return this.reportText('Снимок для документации сохранён','Следующая проверка покажет изменившиеся исходники и API. Это отметка исходной версии, а не подтверждение полноты документации.');}
       const state=await this.store().read(),stale=this.tools().staleness(state.docs,map);
       await this.reportText('Актуальность документации',JSON.stringify(stale,null,2));
@@ -160,7 +184,7 @@ class Workbench {
       if(entries.length>=80)break;
     }
     const log=await v.window.showInputBox({title:'Ошибка терминала / CI (необязательно)',prompt:'Вставьте краткий текст ошибки. Содержимое терминала не читается автоматически.',ignoreFocusOut:true});if(log===undefined)return;
-    const map=await this.tools().projectMap(this.workspace()),analysis=suite.tools().diagnose(map,log,await require('./project-git').changes(root),entries);
+    const map=await this.scan(),analysis=suite.tools().diagnose(map,log,await require('./project-git').changes(root),entries);
     const text=this.assistant.core().redact(JSON.stringify({diagnostics:entries,log,analysis},null,2),[this.assistant.key]).slice(0,6500);
     this.report={title:'Ошибка и связанные исходники',text,files:analysis.references.map(r=>({...r,detail:r.detail+(r.changed?' · строка недавно изменена':'' )}))};await this.refresh();
     if(!entries.length&&!log.trim())return;

@@ -37,8 +37,13 @@ function resumePlan(plan,snapshot){
 }
 function graph(map,selected){
  const known=new Set(map.files.map(f=>f.path)),edges=map.files.flatMap(f=>f.imports.filter(i=>i.target&&known.has(i.target)).map(i=>({from:f.path,to:i.target,line:i.line})));
- const impacted=new Set(selected?[selected]:[]);let changed=true;
- while(changed){changed=false;for(const edge of edges)if(impacted.has(edge.to)&&!impacted.has(edge.from)){impacted.add(edge.from);changed=true;}}
+ const reverse=new Map();
+ for (const {from,to} of edges) {
+   if (!reverse.has(to)) reverse.set(to,[]);
+   reverse.get(to).push(from);
+ }
+ const impacted=new Set(selected?[selected]:[]);
+ for (const name of impacted) for (const source of reverse.get(name)||[]) impacted.add(source);
  return {nodes:map.files.map(f=>({path:f.path,routes:f.routes.length,symbols:f.symbols.length,dirty:f.dirty,impacted:impacted.has(f.path)})),edges,selected:selected||null,impacted:[...impacted],partial:map.partial};
 }
 function parseHunks(diff){

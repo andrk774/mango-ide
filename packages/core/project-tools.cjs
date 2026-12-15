@@ -1,57 +1,97 @@
 'use strict';
 const crypto = require('node:crypto');
-const path = require('node:path');
-const {safeRelative} = require('./workspace.cjs');
+const {meta,resolver} = require('./module-resolution.cjs');
 const digest = text => crypto.createHash('sha256').update(text).digest('hex');
-const source = /\.(?:[cm]?[jt]sx?|py|go|rs|java|cs|php|rb|json|md|ya?ml)$/i;
+const source = /(?:\.(?:[cm]?[jt]sx?|py|go|rs|java|kt|kts|gradle|cs|php|rb|json|md|ya?ml)|(?:^|\/)(?:pom\.xml|gradle\.properties|go\.(?:mod|work)))$/i;
 
-// These are navigable static observations, not an executed parser or a complete API contract.
-function inspectFile(file) {
+// Static observations only. Never load a project's build scripts or language runtime.
+function inspectFile(file, hash=digest(file.text)) {
   const symbols = [], routes = [], imports = [];
-  file.text.split(/\r?\n/).forEach((text, index) => {
-    const line = index + 1;
-    const symbol = text.match(/^\s*(?:export\s+(?:default\s+)?)?(?:async\s+)?(?:function|class|def|func|pub\s+fn|fn)\s+([\w$]+)/);
-    if (symbol) symbols.push({name:symbol[1], line});
-    const route = text.match(/(?:\b(?:app|router|server)\.|@\w+\.)(get|post|put|patch|delete|head|options)\s*\(\s*['"]([^'"]+)['"]/i);
-    if (route) routes.push({method:route[1].toUpperCase(), route:route[2], line});
-    const imported = text.match(/(?:\bfrom\s*|\brequire\s*\(\s*|\bimport\s*\(\s*|\bimport\s*)['"]([^'"]+)['"]/);
-    if (imported) imports.push({specifier:imported[1], line});
+  const jvm=/\.(?:java|kt|kts)$/.test(file.path), go=file.path.endsWith('.go');
+  let importBlock=false;
+  file.text.split(/\r?\n/).forEach((text,index)=>{
+    const line=index+1;
+    if (/^\s*(?:\/\/|#|\/\*|\*)/.test(text)) return;
+    const t = text.trimStart();
+    if (jvm) {
+      const plain=t.replace(/^(?:(?:public|private|protected|static|final|abstract|synchronized|sealed|data|value|internal|open|suspend|override|inline|actual|expect|native|default|strictfp|external|operator|infix|tailrec)\s+)+/,'');
+      const type=plain.match(/^(?:enum\s+class|class|record|enum|interface|object|typealias)\s+([\w$]+)/);
+      if (type) symbols.push({name:type[1],line,kind:'type'});
+      else if (!/^(?:return|throw|new|if|for|while|case|else|switch|yield)\b/.test(plain)) {
+        const method=plain.match(/^fun\s+(?:<[^>]+>\s*)?(?:[\w.<>?]+\.)?([\w$]+)\s*\(/)
+          || (file.path.endsWith('.java') && plain.match(/^(?:<[^>]+>\s*)?[\w.$]+(?:<[^;{}()]+>)?(?:\[\])*\s+([\w$]+)\s*\(/));
+        if (method) symbols.push({name:method[1],line,kind:'method'});
+      }
+      const imp=t.match(/^import\s+(?:static\s+)?([\w.]+)(?:\*)?/);
+      if (imp) imports.push({specifier:imp[1],line,language:'jvm'});
+      return;
+    }
+    if (go) {
+      const symbol=t.match(/^(?:func\s+(?:\([^)]*\)\s*)?|type\s+)(\w+)/);
+      if (symbol) symbols.push({name:symbol[1],line});
+      if (/^import\s*\(/.test(t)) importBlock=true;
+      if (importBlock && t.startsWith(')')) importBlock=false;
+      const imp=(importBlock||t.startsWith('import ')) && t.match(/^(?:import\s+)?(?:[\w.]+\s+)?["`]([^"`]+)["`]/);
+      if (imp) imports.push({specifier:imp[1],line,language:'go'});
+      return;
+    }
+    const symbol=t.match(/^(?:export\s+(?:default\s+)?)?(?:async\s+)?(?:function|class|interface|type|enum|def|pub\s+fn|fn)\s+([\w$]+)/)
+      || t.match(/^(?:export\s+)?(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s+)?(?:function\b|[^;]*=>)/);
+    if (symbol) symbols.push({name:symbol[1],line});
+    const route=t.match(/(?:\b(?:app|router|server)\.|@\w+\.)(get|post|put|patch|delete|head|options)\s*\(\s*['"]([^'"]+)['"]/i);
+    if (route) routes.push({method:route[1].toUpperCase(),route:route[2],line});
     if (file.path.endsWith('.py')) {
-      const python = text.match(/^\s*(?:from\s+([.\w]+)\s+import\s+([\w*]+)|import\s+([\w.]+))/);
-      if (python) imports.push({specifier:python[1] && /^\.+$/.test(python[1]) ? python[1]+python[2] : python[1]||python[3], line, language:'python'});
+      const imp=t.match(/^(?:from\s+([.\w]+)\s+import\s+([\w*]+)|import\s+([\w.]+))/);
+      if (imp) imports.push({specifier:imp[1] && /^\.+$/.test(imp[1]) ? imp[1]+imp[2] : imp[1]||imp[3],line,language:'python'});
+    } else if (/\.[cm]?[jt]sx?$/.test(file.path)) {
+      for (const imp of t.matchAll(/(?:\bfrom\s*|\brequire\s*\(\s*|\bimport\s*(?:\(\s*)?)['"]([^'"]+)['"]/g))
+        imports.push({specifier:imp[1],line});
     }
   });
-  return {path:file.path, hash:digest(file.text), dirty:!!file.dirty, symbols, routes, imports};
+  return {path:file.path,hash,dirty:!!file.dirty,symbols,routes,imports};
 }
 
-async function projectMap(workspace, {maxFiles=512, maxBytes=3*1024*1024}={}) {
-  const names = await workspace.list(), files = [], omitted = [];
-  let bytes = 0;
+async function projectMap(workspace,{maxFiles=16384,maxBytes=32*1024*1024,cache,signal}={}) {
+  const names=await workspace.list(), files=[], omitted=[], metadata=new Map(), warnings=new Set();
+  const next=new Map();
+  let bytes=0, reused=0;
   for (const name of names.filter(name=>source.test(name))) {
-    if (files.length >= maxFiles) { omitted.push({path:name, reason:'file_limit'}); continue; }
-    if (bytes >= maxBytes) { omitted.push({path:name, reason:'byte_limit'}); continue; }
+    signal?.throwIfAborted();
+    if (files.length>=maxFiles) {omitted.push({path:name,reason:'file_limit'});continue;}
+    if (bytes>=maxBytes) {omitted.push({path:name,reason:'byte_limit'});continue;}
+    // Recheck ignore rules, sensitive text, file identity and editor overlays on every scan.
     let file;
-    try { file = await workspace.read(name); } catch { omitted.push({path:name, reason:'unreadable_or_excluded'}); continue; }
-    bytes += Buffer.byteLength(file.text);
-    if (bytes > maxBytes) { omitted.push({path:name, reason:'byte_limit'}); continue; }
-    files.push(inspectFile(file));
+    try { file=await workspace.read(name); } catch {omitted.push({path:name,reason:'unreadable_or_excluded'});continue;}
+    const size=Buffer.byteLength(file.text);
+    if (bytes+size>maxBytes) {omitted.push({path:name,reason:'byte_limit'});continue;}
+    bytes+=size;
+    const hash=digest(file.text);
+    let record=cache?.get(name);
+    if (record?.file.hash===hash) reused++;
+    else record={file:inspectFile(file,hash),metadata:meta(file)};
+    next.set(name,record);
+    if (Object.keys(record.metadata).length) metadata.set(name,record.metadata);
+    files.push({...record.file,dirty:!!file.dirty});
   }
-  const available = new Set(names);
-  for (const file of files) for (const item of file.imports) {
-    if (item.language==='python') {
-      const match=item.specifier.match(/^(\.*)([\w.]*)$/), depth=match[1].length, module=match[2].replaceAll('.','/');
-      let bases;
-      if(depth){let parent=path.posix.dirname(file.path);for(let i=1;i<depth;i++)parent=path.posix.dirname(parent);bases=[path.posix.join(parent,module)];}
-      else {bases=[module,'src/'+module];let parent=path.posix.dirname(file.path);while(parent!=='.'){bases.push(path.posix.join(parent,module));parent=path.posix.dirname(parent);}}
-      item.target=bases.flatMap(base=>[base+'.py',base+'/__init__.py']).find(name=>available.has(name))||null;continue;
+  const targets=resolver(files,metadata,warnings);
+  let edges=0;
+  for (const file of files) {
+    const imports=[];
+    for (const item of file.imports) {
+      if (edges>=50000) {warnings.add(file.path);break;}
+      const resolved=targets(file,item);
+      if (!resolved.length) imports.push(item);
+      for (const target of resolved) {
+        if (edges>=50000) {warnings.add(file.path);break;}
+        imports.push({...item,target});edges++;
+      }
     }
-    if (!item.specifier.startsWith('.')) continue;
-    const base = path.posix.normalize(path.posix.join(path.posix.dirname(file.path),item.specifier));
-    try { safeRelative(base); } catch { continue; }
-    item.target = [base,...['.ts','.tsx','.js','.mjs','.cjs','.json','/index.ts','/index.js'].map(s=>base+s)].find(n=>available.has(n)) || null;
+    file.imports=imports;
   }
-  return {version:1, files, omitted, totalFiles:names.length, scannedBytes:Math.min(bytes,maxBytes), partial:omitted.length>0};
+  if (cache) {cache.clear();for(const [k,v] of next) cache.set(k,v);}
+  return {version:1,files,omitted,warnings:[...warnings],reused,totalFiles:names.length,scannedBytes:bytes,partial:omitted.length>0||warnings.size>0};
 }
+
 
 const md = value => String(value).replace(/[\\`*_[\]<>|]/g,'\\$&').replace(/[\r\n]/g,' ');
 function documentation(map, kind='api') {
