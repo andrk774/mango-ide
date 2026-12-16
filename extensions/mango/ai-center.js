@@ -10,9 +10,13 @@ function render(list,active,d,budget){
   const cards=list.map((p,i)=>'<article><small>'+escape(p.id===active?'Выбран · '+p.id.slice(0,6):p.id.slice(0,6))+'</small><h2>'+escape(label(p))+'</h2><p>'+escape(p.endpoint)+'</p><p>'+
     (p.localModel?'Локальная обработка':p.persist?'Системное хранилище':'Ключ на сеанс')+' · до $'+p.taskBudget+' за задачу</p><div class="controls">'+
     button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+button('remove','Удалить',i)+'</div></article>').join('');
-  const rows=totals(budget).map(r=>'<tr><td>'+escape(r.provider+' · '+r.model+(r.profile?' · '+r.profile.slice(0,6):''))+'</td><td>'+r.requests+'</td><td>'+r.tokens+(r.missing?' + ?':'')+'</td><td>$'+r.usd.toFixed(6)+(r.unknown?' · нужна сверка':'')+'</td></tr>').join('');
-  return '<div class="controls">'+button('new','Добавить профиль',null,true)+button('compare','Сравнить ответы')+button('import','Перенести прежние настройки')+button('reload','Обновить')+'</div><h2>Мои модели</h2>'+
-    (cards?'<div class="cards">'+cards+'</div>':'<p>Добавьте OpenAI, Claude или локальную модель. Для каждого подключения можно задать собственный лимит и тарифы.</p>')+
+  const groups=totals(budget);
+  const max=field=>Math.max(0,...groups.map(r=>r[field]))||1;
+  const limits={requests:max('requests'),tokens:max('tokens'),usd:max('usd')};
+  const bar=(r,field,title)=>'<progress aria-label="'+title+'" value="'+r[field]+'" max="'+limits[field]+'"></progress>';
+  const rows=groups.map(r=>'<tr><td>'+escape(r.provider+' · '+r.model+(r.profile?' · '+r.profile.slice(0,6):''))+'</td><td>'+r.requests+bar(r,'requests','Запросы')+'</td><td>'+r.tokens+(r.missing?' + ?':'')+bar(r,'tokens','Токены')+'</td><td>$'+r.usd.toFixed(6)+(r.unknown?' · нужна сверка':'')+bar(r,'usd','Известные расходы')+'</td></tr>').join('');
+  return '<div class="controls">'+button('new','Добавить профиль',null,true)+button('compare','Сравнить ответы')+button('studio','Mango UI')+button('palette','Быстрые команды')+button('import','Перенести прежние настройки')+button('reload','Обновить')+'</div><h2>Мои модели</h2>'+
+    (cards?'<div class="cards">'+cards+'</div>':'<p>Добавьте OpenAI, Claude, Kimi, Qwen или локальную модель. Для каждого подключения можно задать собственный лимит и тарифы.</p>')+
     '<h2>Выбор модели по задаче</h2><div class="cards"><article><strong>Основной профиль</strong><p>'+escape(current?label(current):'Не выбран')+'</p>'+
     Object.entries(roles).map(([role,title])=>'<p>'+title+' · '+escape(name(d.routes[role]))+'</p>').join('')+
     button('route','Настроить выбор')+'</article><article><strong>Резерв для проекта</strong><p>'+escape(d.backup?name(d.backup.from)+' → '+name(d.backup.to):'Выключен')+'</p><p>Доступность проверяется до отправки задачи. Платные запросы не повторяются.</p>'+
@@ -20,7 +24,7 @@ function render(list,active,d,budget){
     '<h2>Инструменты проекта</h2><div class="controls">'+button('generate','Проект по описанию')+button('fix','Исправить сборку')+button('second','Второе ревью')+button('voice','Диктовка')+button('cline','Cline')+button('mcp','Сервер MCP')+'</div>'+
     '<h2>Расходы Mango в проекте</h2><div class="metrics">$'+budget.spent.toFixed(6)+' из $'+budget.limit.toFixed(2)+' · резерв $'+budget.reserved.toFixed(6)+'</div>'+
     (budget.unknown?button('reconcile','Сверить списание'):'')+
-    (rows?'<div class="scroll"><table><thead><tr><th>Профиль</th><th>Запросы</th><th>Токены</th><th>Расход</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>Запросов пока нет.</p>')+
+    (rows?'<div class="scroll"><table class="usage-bars"><caption>Шкала каждого столбца соответствует наибольшему известному значению.</caption><thead><tr><th>Профиль</th><th>Запросы</th><th>Токены</th><th>Расход</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>Запросов пока нет.</p>')+
     '<p>Расчёт по заданным тарифам. Знак вопроса означает неполные данные. Cline, Codex и локальное автодополнение ведут собственный учёт.</p>';
 }
 async function document(v,content){
@@ -37,6 +41,7 @@ function register(v,ctx,view,a){
     view.show('ai','Центр ИИ','Модели, задачи и расходы',[],render(list,profiles.active,d,book.snapshot()),async(action,id)=>{
       if(root!==a.root())throw Error('Проект изменился');
       const p=Number.isInteger(id)?profiles.find(list[id]?.id):null;
+      if(action==='studio'||action==='palette')return v.commands.executeCommand('mango.tools.'+action);
       if(action==='new')await a.configure();
       else if(action==='import')await profiles.edit(()=>profiles.importLegacy());
       else if(action==='select'&&p)await profiles.edit(()=>profiles.select(p));
@@ -53,9 +58,9 @@ function register(v,ctx,view,a){
       });
       else if((['test','question'].includes(action)&&p)||action==='compare'){
         const single=action==='test',compare=action==='compare';
-        const chosen=!compare?[{p}]:await v.window.showQuickPick(list.map(p=>({label:label(p),detail:p.endpoint+' · '+p.id.slice(0,6),p})),{title:'Сравнить два или три ответа параллельно',canPickMany:true});
+        const chosen=!compare?[{p}]:await v.window.showQuickPick(list.map(p=>({label:label(p),detail:p.endpoint+' · '+p.id.slice(0,6),p})),{title:'Сравнить от двух до четырёх ответов параллельно',canPickMany:true});
         if(!chosen)return;
-        if(compare&&(chosen.length<2||chosen.length>3))throw Error('Нужны два или три профиля');
+        if(compare&&(chosen.length<2||chosen.length>4))throw Error('Выберите от двух до четырёх профилей');
         const text=single?'Return only the result of 12 + 7 as digits.':await v.window.showInputBox({title:compare?'Одинаковая задача для моделей':'Вопрос для '+label(p),prompt:'Только текст. Файлы проекта не передаются.'});
         if(!text?.trim())return;
         const result=await ask(v,a,chosen.map(c=>c.p),text,single?'Проверить генерацию':compare?'Сравнить ответы':'Спросить без файлов',{limit:single?64:512});

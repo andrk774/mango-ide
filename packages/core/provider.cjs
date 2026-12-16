@@ -10,7 +10,14 @@ class OpenAIProvider{
  async complete(messages,tools,{signal,onText=()=>{}}={}){
   this.ceiling(messages,tools);signal?.throwIfAborted();
   const combined=AbortSignal.any([...(signal?[signal]:[]),AbortSignal.timeout(this.timeoutMs)]);
-  let response;try{response=await this.fetch(this.endpoint+'/chat/completions',{method:'POST',redirect:'error',signal:combined,headers:{'Content-Type':'application/json',...(!this.local?{Authorization:'Bearer '+this.apiKey}:{})},body:JSON.stringify({model:this.model,messages,tools,stream:true,stream_options:{include_usage:true},max_completion_tokens:this.maxOutputTokens})});}catch(e){throw Error(combined.aborted?'Model request interrupted; cost may be unknown':'Model transport failed; cost may be unknown');}
+  const kimi=this.endpoint==='https://api.moonshot.ai/v1';
+  const qwen=this.endpoint==='https://dashscope-intl.aliyuncs.com/compatible-mode/v1';
+  const payload={model:this.model,messages,stream:true,stream_options:{include_usage:true}};
+  if(tools?.length)payload.tools=tools;
+  payload[kimi||qwen?'max_tokens':'max_completion_tokens']=this.maxOutputTokens;
+  if(kimi&&this.model==='kimi-k2.5')payload.thinking={type:'disabled'};
+  if(qwen&&this.model==='qwen-plus')payload.enable_thinking=false;
+  let response;try{response=await this.fetch(this.endpoint+'/chat/completions',{method:'POST',redirect:'error',signal:combined,headers:{'Content-Type':'application/json',...(!this.local?{Authorization:'Bearer '+this.apiKey}:{})},body:JSON.stringify(payload)});}catch(e){throw Error(combined.aborted?'Model request interrupted; cost may be unknown':'Model transport failed; cost may be unknown');}
   if(!response.ok)throw Error('Model returned HTTP '+response.status);
   if(!response.body)throw Error('Model returned no stream');
   const decoder=new TextDecoder();let buffer='',total=0,text='',streamLine='',usage=null,done=false,finish=null;const calls=new Map();

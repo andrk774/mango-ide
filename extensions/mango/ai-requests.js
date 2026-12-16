@@ -40,7 +40,7 @@ function make(p,key,limit){
 }
 function info(p){return {profile:p.id,provider:kind(p),model:p.model};}
 async function batch(jobs,messages,budget,signal){
-  if(!jobs.length||jobs.length>3)throw Error('Выберите от одного до трёх профилей');
+  if(!jobs.length||jobs.length>4)throw Error('Выберите от одного до четырёх профилей');
   const id=randomUUID();
   const caps=jobs.map(({p,client})=>{
     const cap=client.ceiling(messages,[]);
@@ -69,7 +69,7 @@ async function batch(jobs,messages,budget,signal){
 }
 // Only user-approved text goes into these requests. No workspace tools are exposed.
 async function ask(v,a,profiles,text,title,{limit=480,preview=false}={}){
-  if(!profiles.length||profiles.length>3||!text?.trim()||text.length>32000)throw Error('Проверьте текст и выбор профилей');
+  if(!profiles.length||profiles.length>4||!text?.trim()||text.length>32000)throw Error('Проверьте текст и выбор профилей');
   if(a.running||a.aiRunning||a.profiles.busy)throw Error('Сначала завершите текущую задачу');
   const root=a.root(),controller=new AbortController();
   a.aiRunning=controller;

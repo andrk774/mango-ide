@@ -1,5 +1,7 @@
 # Mango IDE
 
+[Mango UI · каталог, генерация и Agentic UI](docs/MANGO_UI_RU.md)
+
 [Центр ИИ · профили, сравнение, ревью и расходы](docs/AI_CENTER_RU.md)
 
 **[Базы данных, Docker, Kubernetes, SSH, каталог расширений и локальные подсказки ИИ](docs/INTEGRATIONS_RU.md)** · Настройка Java и Kotlin и сборка для Linux.

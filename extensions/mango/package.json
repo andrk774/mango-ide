@@ -130,6 +130,22 @@
         "title": "Mango: показать доступные исправления"
       },
       {
+        "command": "mango.tools.hex",
+        "title": "Mango: открыть двоичный файл в HEX"
+      },
+      {
+        "command": "mango.tools.studio",
+        "title": "Mango UI: открыть каталог компонентов"
+      },
+      {
+        "command": "mango.tools.palette",
+        "title": "Mango: быстрые команды"
+      },
+      {
+        "command": "mango.tools.agentic",
+        "title": "Mango UI: найти компонент через Agentic UI MCP"
+      },
+      {
         "command": "mango.tools.ai",
         "title": "Mango: Центр ИИ"
       },
@@ -382,6 +398,13 @@
       }
     ],
     "menus": {
+      "explorer/context": [
+        {
+          "command": "mango.tools.hex",
+          "when": "isWorkspaceTrusted && resourceScheme == file && !explorerResourceIsFolder",
+          "group": "navigation@6"
+        }
+      ],
       "editor/context": [
         {
           "submenu": "mango.developerMenu",
@@ -390,6 +413,14 @@
         }
       ],
       "mango.developerMenu": [
+        {
+          "command": "mango.tools.studio",
+          "group": "0_ui@1"
+        },
+        {
+          "command": "mango.tools.palette",
+          "group": "0_ui@2"
+        },
         {
           "command": "mango.dev.run",
           "group": "1_run@0"

@@ -21,7 +21,7 @@ async function main(){
       await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
       await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
       for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
-      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete']){
+      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete','studio','palette']){
         await page.locator('button[data-dev="'+id+'"]').click();
         assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id});
       }
@@ -66,12 +66,30 @@ async function main(){
       await page.evaluate(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
       const {render}=require('../extensions/mango/ai-center');
       const p={id:'test',providerKind:'openai',model:'<img src=x>'+('a'.repeat(120)),endpoint:'http://127.0.0.1:11434/v1',localModel:true,taskBudget:0.1};
-      view.show('ai','Центр ИИ','Модели',[],render([p],p.id,{routes:{}},{events:[],spent:0,reserved:0,limit:1}),()=>{});
+      view.show('ai','Центр ИИ','Модели',[],render([p],p.id,{routes:{}},{events:[{type:'model.settled',costUsd:.02,tokens:32}],spent:.02,reserved:0,limit:1}),()=>{});
       await page.setContent(panel.webview.html);
       assert.equal(await page.locator('article img').count(),0);
       await page.getByRole('button',{name:'Спросить без файлов'}).click();
       assert.equal(await page.evaluate(()=>window.sent[0].action),'question');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'AI center overflow at '+width);
+      assert.equal(await page.locator('.usage-bars progress').count(),3);
+      await page.goto('about:blank');
+      await page.evaluate(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
+      require('../extensions/mango/ui-studio').register(host,{},view,{}).studio();
+      await page.setContent(panel.webview.html);
+      assert.equal(await page.locator('.studio aside button').count(),8);
+      assert.equal(await page.locator('.mu-status h2').textContent(),'Страница не найдена');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mango UI overflow at '+width);
+      await page.locator('button[data-do="preview"]').nth(2).click();
+      assert.deepEqual(await page.evaluate(()=>[window.sent[0].action,window.sent[0].id]),['preview',2]);
+      await page.goto('about:blank');
+      await page.evaluate(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
+      await require('../extensions/mango/hex-view').register(host,{},view).hex({scheme:'file',fsPath:__filename});
+      await page.setContent(panel.webview.html);
+      assert.equal(await page.locator('.hex-pane tbody tr').count(),32);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'HEX overflow at '+width);
+      await page.locator('button[data-do="byte"]').nth(17).click();
+      assert.deepEqual(await page.evaluate(()=>[window.sent[0].action,window.sent[0].id]),['byte',17]);
       await page.close();
     }
     const temporary=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'mango-visual-browser-'));

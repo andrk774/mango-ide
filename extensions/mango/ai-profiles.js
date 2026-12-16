@@ -1,10 +1,11 @@
 'use strict';
 const {randomUUID}=require('node:crypto');
-const {endpoint}=require('./model-settings');
+const {endpoint,presets}=require('./model-settings');
 const stateKey='mango.ai.profiles.v1';
 const fields=['providerKind','localModel','model','explainModel','fixModel','planModel','endpoint','taskBudget','inputPrice','outputPrice','pricingSource'];
-const kind=p=>p.localModel?'local':p.providerKind;
-const label=p=>({anthropic:'Claude',responses:'OpenAI Responses',openai:'Chat Completions',local:'Локальная модель'}[kind(p)]||'Модель')+' · '+p.model;
+const kind=p=>p.localModel?'local':p.providerKind==='openai'?
+  (presets.find(item=>p.endpoint===item.endpoint)?.label.split(' ')[0]||p.providerKind):p.providerKind;
+const label=p=>({Kimi:'Kimi',Qwen:'Qwen',anthropic:'Claude',responses:'OpenAI Responses',openai:'Chat Completions',local:'Локальная модель'}[kind(p)]||'Модель')+' · '+p.model;
 function config(v,p){
   const fallback=v.workspace.getConfiguration('mango');
   return {get:(key,def)=>p&&fields.includes(key)?p[key]??def:fallback.get(key,def)};

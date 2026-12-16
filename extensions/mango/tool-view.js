@@ -5,7 +5,7 @@ const labels={refresh:'Обновить',sql:'Редактор SQL',execute:'В�
 function create(v,context,fail){
   const panels=new Map(),listeners=new Map();
   const close=key=>panels.get(key)?.panel.dispose();
-  function show(key,title,hint,actions,html,dispatch){
+  function show(key,title,hint,actions,html,dispatch,componentStyles=""){
     let record=panels.get(key);
     if(!record){
       const panel=v.window.createWebviewPanel('mango.tools.'+key,title,key==='data'?v.ViewColumn.Beside:v.ViewColumn.Active,{enableScripts:true,localResourceRoots:[]});
@@ -39,10 +39,14 @@ function create(v,context,fail){
     details button{margin:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;word-break:break-word}article{padding:16px;border:1px solid var(--vscode-panel-border,#7776);border-radius:10px;min-width:0}
     .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}article p{margin:5px 0 12px}.status{margin:6px 0;min-height:1em}
     @media(max-width:680px){body{padding:14px}.split{grid-template-columns:minmax(0,1fr)}aside{max-height:35vh}button{padding:7px 9px}}
+    .usage-bars progress{width:100%;min-width:65px;accent-color:var(--vscode-progressBar-background,#277ade);height:9px;display:block;margin-top:6px}
+    .usage-bars caption{text-align:left;padding-block:6px;color:var(--vscode-descriptionForeground)}
+    `+componentStyles+`
     </style></head><body><b class="brand">Mango IDE</b><h1>`+escape(title)+'</h1><small>'+escape(hint)+'</small><nav>'+
       actions.map(a=>'<button data-do="'+a+'">'+escape(labels[a])+'</button>').join('')+'</nav><div role="status" class="status"></div>'+html+
       `<script nonce="`+nonce+`">
       const api=acquireVsCodeApi();
+      document.querySelector('.hex-pane [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
       function wait(enabled){
         for(const b of document.querySelectorAll('[data-do]'))b.disabled=enabled;
         document.querySelector('[role=status]').textContent=enabled?'Выполняется…':'';
