@@ -128,6 +128,38 @@
       {
         "command": "mango.dev.quickFix",
         "title": "Mango: показать доступные исправления"
+      },
+      {
+        "command": "mango.tools.database",
+        "title": "Mango: открыть базу данных"
+      },
+      {
+        "command": "mango.tools.sql",
+        "title": "Mango: выполнить запрос в редакторе SQL"
+      },
+      {
+        "command": "mango.tools.disconnect",
+        "title": "Mango: отключиться от базы данных"
+      },
+      {
+        "command": "mango.tools.docker",
+        "title": "Mango: контейнеры и образы Docker"
+      },
+      {
+        "command": "mango.tools.kubernetes",
+        "title": "Mango: просмотреть ресурсы Kubernetes"
+      },
+      {
+        "command": "mango.tools.remote",
+        "title": "Mango: удалённая разработка по SSH"
+      },
+      {
+        "command": "mango.tools.catalog",
+        "title": "Mango: каталог расширений"
+      },
+      {
+        "command": "mango.tools.autocomplete",
+        "title": "Mango: включить или выключить локальные подсказки ИИ"
       }
     ],
     "viewsContainers": {
@@ -159,6 +191,12 @@
         "key": "ctrl+alt+o",
         "mac": "cmd+alt+o",
         "when": "isWorkspaceTrusted"
+      },
+      {
+        "command": "mango.tools.sql",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && mango.sqlActive && editorLangId == sql && resourceScheme == untitled && isWorkspaceTrusted"
       }
     ],
     "configuration": {
@@ -416,6 +454,13 @@
           "when": "editorHasCodeActionsProvider",
           "group": "2_code@9.5"
         }
+      ],
+      "editor/title": [
+        {
+          "command": "mango.tools.sql",
+          "when": "mango.sqlActive && editorLangId == sql && resourceScheme == untitled",
+          "group": "navigation@2"
+        }
       ]
     }
   },
@@ -424,6 +469,9 @@
   },
   "dependencies": {
     "@openai/codex-sdk": "0.174.0",
+    "@redis/client": "6.4.0",
+    "mysql2": "3.27.0",
+    "pg": "8.23.1",
     "playwright-core": "1.65.0",
     "tar": "8.1.8",
     "yauzl": "3.4.0"

@@ -14,6 +14,7 @@ function activate(context){
   require('./codex-review').register(vscode,context,controller);
   require('./workbench').register(vscode,context,controller);
   require('./developer').register(vscode,context,controller);
+  require('./tools').register(vscode,context,controller);
   void controller.recoverChecks().catch(e=>{controller.state=controller.clean(e.message);controller.publish();});
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('mango.assistant',controller),
     vscode.commands.registerCommand('mango.chooseAssistant',()=>require('./assistant-hub').open(vscode)),

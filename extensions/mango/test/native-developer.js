@@ -11,6 +11,18 @@ exports.run=async function(){
   assert(ext);await ext.activate();
   const all=await v.commands.getCommands(true);
   for(const name of ['run','debug','symbols','modules','tests','test','coverage','python','configurations','problems'])assert(all.includes('mango.dev.'+name),name);
+  for(const name of ['database','sql','disconnect','docker','kubernetes','remote','catalog','autocomplete'])assert(all.includes('mango.tools.'+name),name);
+  await v.commands.executeCommand('mango.tools.catalog');
+  await v.commands.executeCommand('workbench.action.closeActiveEditor');
+  const {DatabaseSync}=require('node:sqlite');
+  const filename=path.join(root,'native-test.db');
+  const db=new DatabaseSync(filename);db.exec('CREATE TABLE IF NOT EXISTS demo(id INTEGER)');db.close();
+  const reader=await require(path.join(ext.extensionPath,'database.js')).connect({kind:'sqlite',filename});
+  try{
+    assert.equal((await reader.tables())[0].name,'demo');
+    assert.deepEqual((await reader.query('SELECT 42 AS n')).rows,[['42']]);
+  }finally{await reader.close();}
+  console.log('PASS native extension tools and SQLite');
   await v.commands.executeCommand('mango.dev.tests');
   const registered=require('../test-explorer');
   const entries=[],reports=[],picks=['success','failure','success'];

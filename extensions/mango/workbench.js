@@ -4,6 +4,7 @@ const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
 const suite=require('./workflow-suite');
+const toolActions=new Set(['database','docker','kubernetes','remote','catalog','autocomplete']);
 const developerActions=new Set(['newProject','run','debug','symbols','modules','python','test','tests','coverage','configurations','problems','inspections']);
 const actions=new Set(['developer','refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
 class Workbench {
@@ -66,6 +67,7 @@ class Workbench {
     const v=this.vscode;
     if(m.action==='refresh')return;
     if(m.action==='developer'){
+      if(toolActions.has(m.id))return v.commands.executeCommand('mango.tools.'+m.id);
       if(!developerActions.has(m.id))throw Error('Неизвестная команда разработки');
       return v.commands.executeCommand('mango.dev.'+m.id);
     }

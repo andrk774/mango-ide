@@ -19,7 +19,14 @@ function processSpec(file,python,debug=false) {
   if (/\.[cm]?[jt]s$/.test(file)) return {bin:'node',type:'node',args:[...(debug?['inspect']:[]),file],launch:{program:file}};
   if (/\.py$/.test(file)) return {bin:python,type:'debugpy',args:[...(debug?['-m','pdb']:[]),file],launch:{program:file,python}};
   if (/\.go$/.test(file)) return {bin:debug?'dlv':'go',type:'go',args:debug?['debug','.']:['run','.'],launch:{program:path.dirname(file),mode:'debug'}};
+  if (/\.kt$/.test(file))return {type:'kotlin'};
   if (/\.java$/.test(file))return {bin:'java',type:'java',args:[file],launch:{mainClass:file}};
+}
+function kotlinMain(file,text){
+  const pkg=text.match(/^\s*package\s+([\w.]+)/m)?.[1];
+  const name=path.basename(file,'.kt');
+  const cls=text.match(/@file:JvmName\(\s*"(\w+)"\s*\)/)?.[1]||(name.charAt(0).toUpperCase()+name.slice(1)+'Kt');
+  return [pkg,cls].filter(Boolean).join('.');
 }
 function nativeAdapter(v,type){
   return v.extensions.all.some(e=>e.packageJSON?.contributes?.debuggers?.some(d=>d.type===type&&(d.label||d.program||d.languages)));
@@ -115,16 +122,27 @@ function register(v,ctx,a) {
     let file=active?.uri.scheme==='file'?path.relative(root,active.uri.fsPath).split(path.sep).join('/'):null;
     if(!file||!processSpec(file,python())||file.startsWith('../')||path.isAbsolute(file)){
       const names=(await ws.list()).filter(n=>processSpec(n,python()));
-      if(!names.length)throw Error('Выберите исходный файл JavaScript, TypeScript, Go, Python или Java');
+      if(!names.length)throw Error('Выберите исходный файл JavaScript, TypeScript, Go, Python, Kotlin или Java');
       file=await v.window.showQuickPick(names,{title:debug?'Отладить файл':'Запустить файл'});
       if(!file)return;
     }
     const absolute=await safePath(root,file);
     if(v.workspace.textDocuments.some(d=>d.uri.fsPath===absolute&&d.isDirty))throw Error('Перед запуском сохраните файл');
-    await ws.read(file,{overlay:false});
+    const saved=await ws.read(file,{overlay:false});
     if(root!==a.root())return;
     const spec=processSpec(absolute,python(),debug);
     const cwd=spec.type==='go'?path.dirname(absolute):root;
+    if(spec.type==='kotlin'){
+      if(!nativeAdapter(v,'kotlin'))throw Error('Для запуска Kotlin откройте «Расширения» и настройте Kotlin с адаптером отладки');
+      const build=nearest(file,new Set(await ws.list()),['pom.xml','build.gradle','build.gradle.kts']);
+      if(!build)throw Error('Для Kotlin откройте проект Maven или Gradle');
+      const mainClass=await v.window.showInputBox({title:'Kotlin · Главный класс',value:kotlinMain(file,saved.text),
+        validateInput:x=>/^[\p{L}_$][\p{L}\p{N}_$]*(?:\.[\p{L}_$][\p{L}\p{N}_$]*)*$/u.test(x)?undefined:'Укажите полное имя класса'});
+      if(!mainClass||root!==a.root())return;
+      const config={type:'kotlin',request:'launch',name:'Mango · '+file,projectRoot:path.join(root,build.dir),mainClass};
+      if(!await v.debug.startDebugging(folder,config,{noDebug:!debug}))throw Error('Проверьте адаптер отладки Kotlin и настройки JDK');
+      return;
+    }
     if(debug&&nativeAdapter(v,spec.type)){
       const config={type:spec.type,request:'launch',name:'Mango · '+file,cwd,...spec.launch};
       if(!await v.debug.startDebugging(folder,config))throw Error('Отладчик не запустился. Проверьте конфигурацию запуска');
@@ -180,4 +198,4 @@ function register(v,ctx,a) {
   }
   return explorer;
 }
-module.exports={register,builds,processSpec,nativeAdapter,symbolDefinition,issues};
+module.exports={register,builds,processSpec,kotlinMain,nativeAdapter,symbolDefinition,issues};

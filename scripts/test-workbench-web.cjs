@@ -21,8 +21,10 @@ async function main(){
       await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
       await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
       for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
-      await page.locator('button[data-dev="symbols"]').click();
-      assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id:'symbols'});
+      for(const id of ['symbols','database','docker','kubernetes','remote','catalog','autocomplete']){
+        await page.locator('button[data-dev="'+id+'"]').click();
+        assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id});
+      }
       await page.evaluate(()=>window.postMessage({type:'state',plans:[],history:[],report:{title:'Большая карта',files:Array.from({length:1000},(_,n)=>({path:'src/file'+n+'.ts',line:1}))}}));
       await page.getByRole('button',{name:'Далее',exact:true}).click();
       await page.getByRole('button',{name:'src/file50.ts:1',exact:true}).click();
@@ -36,6 +38,30 @@ async function main(){
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow at '+width);assert.deepEqual(errors,[]);
       await page.evaluate(()=>window.postMessage({type:'error',message:'Локальные инструменты готовы · план сохранён'}));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Локальные инструменты готовы'));
       if(process.env.MANGO_SCREENSHOT_DIR){await fs.mkdir(process.env.MANGO_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:path.join(process.env.MANGO_SCREENSHOT_DIR,'workbench-'+width+'.png'),fullPage:true});}
+      await page.close();
+    }
+    const {create}=require('../extensions/mango/tool-view');
+    const {grid}=require('../extensions/mango/data-view');
+    const panel={webview:{onDidReceiveMessage(){}},onDidDispose(){},reveal(){}};
+    const host={workspace:{isTrusted:true},extensions:{getExtension(){}},ViewColumn:{},window:{createWebviewPanel:()=>panel}};
+    const view=create(host,{subscriptions:[]},assert.fail);
+    for(const width of [320,900,1440]){
+      const page=await browser.newPage({viewport:{width,height:800}});
+      await page.evaluate(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
+      require('../extensions/mango/catalog').register(host,{},view).catalog();
+      await page.setContent(panel.webview.html);
+      assert.equal(await page.locator('article').count(),require('../extensions/mango/tool-catalog').length);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('button[data-do="info"]').first().click();
+      const msg=await page.evaluate(()=>window.sent[0]);
+      assert.equal(msg.action,'info');assert.equal(msg.id,0);assert.equal(msg.nonce.length,36);
+      await page.goto('about:blank');
+      await page.evaluate(()=>{window.acquireVsCodeApi=()=>({postMessage:()=>{}});});
+      const table=grid({columns:['Code','Name','Details'],rows:[['a','<script>x</script>','b'.repeat(400)]]});
+      view.show('data','SQLite · Sample','Только просмотр',['sql','execute','disconnect'],'<div class="split"><aside>Таблицы</aside><main>'+table+'</main></div>',()=>{});
+      await page.setContent(panel.webview.html);
+      assert.equal(await page.locator('td').nth(1).textContent(),'<script>x</script>');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'data view overflow at '+width);
       await page.close();
     }
     const temporary=await fs.mkdtemp(path.join(require('node:os').tmpdir(),'mango-visual-browser-'));
