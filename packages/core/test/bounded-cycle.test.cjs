@@ -15,7 +15,8 @@ test('baseline context and remaining-call plan lead to apply plus checks without
  const f=await fixture(t,[[call('propose_patch',change,'p1')],[call('apply_patch',{proposalId:'p'},'a1')],[]]);
  const result=await f.session.run('fix',['app.py']);
  assert.equal(result.status,'verified');assert.equal(result.steps,3);assert.deepEqual(f.checks,[false,true]);
- assert.match(f.requests[0][1].content,/expected 2, got 1/);assert.match(f.requests[0].at(-1).content,/4 calls remain/);assert.match(f.requests[2].at(-1).content,/2 calls remain/);
+ assert.equal(f.requests[0].at(-1).role,'user');assert.equal(f.requests[2].at(-1).role,'tool');
+ assert.match(f.requests[0][1].content,/expected 2, got 1/);assert.match(f.requests[0][0].content,/4 calls remain/);assert.match(f.requests[2][0].content,/2 calls remain/);
  assert(f.requests[2].some(m=>m.role==='tool'&&m.content.includes('"exitCode":0')));
 });
 test('fourth call can apply and verify, with no fifth model request',async t=>{

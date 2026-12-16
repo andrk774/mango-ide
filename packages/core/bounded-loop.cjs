@@ -30,7 +30,8 @@ async function runBounded(session,prompt,context,onEvent,{tools,system}){
   session.check();for(const f of files)session.bases[f.path]={...f};
   session.emit('context',files.map(({path,dirty,version,sha256})=>({path,dirty,version,sha256})));
   const canCheck=!session.config.readOnly&&session.config.mode==='auto'&&session.config.allowChecks&&['typescript','python'].includes(session.config.checkLanguage)&&typeof session.config.onCheck==='function';
-  const availableTools=tools.filter(t=>(!session.config.readOnly||['list_files','read_file','search_text'].includes(t.function.name))).filter(t=>t.function.name!=='propose_apply_check'||canCheck&&session.config.allowApply);
+  const localQuestion=session.provider.local&&session.config.readOnly&&!files.length&&!projectRules.length&&!session.config.conversation?.length;
+  const availableTools=localQuestion?[]:tools.filter(t=>(!session.config.readOnly||['list_files','read_file','search_text'].includes(t.function.name))).filter(t=>t.function.name!=='propose_apply_check'||canCheck&&session.config.allowApply);
   let baseline;
   if(canCheck&&session.config.initialCheck!==false){
    if(session.config.initialCheckResult){baseline=session.config.initialCheckResult;session.progress.checks.push({phase:'baseline',revision:0,result:baseline});}
@@ -43,11 +44,18 @@ async function runBounded(session,prompt,context,onEvent,{tools,system}){
   for(let step=0;step<MAX_CALLS;step++){
    session.check();session.emit('progress',{modelCalls:step,maxCalls:MAX_CALLS,remainingCalls:MAX_CALLS-step});
    const requestId=crypto.randomUUID();
-   const requestMessages=[...messages,{role:'system',content:`Call ${step+1} of ${MAX_CALLS}. Including this call, ${MAX_CALLS-step} calls remain. Mode: ${session.config.mode||'review'}. Automatic post-apply checks: ${canCheck?'enabled':'unavailable'}.`}];
-   const ceiling=session.provider.ceiling(requestMessages,availableTools);if(session.config.taskBudgetUsd!==undefined&&session.budget.spent-startingSpend+ceiling>session.config.taskBudgetUsd)throw Error('Insufficient task budget');await session.ledger.reserve(ceiling,requestId);session.emit('budget',session.budget);
+   const progressNote=`Call ${step+1} of ${MAX_CALLS}. Including this call, ${MAX_CALLS-step} calls remain. Mode: ${session.config.mode||'review'}. Automatic post-apply checks: ${canCheck?'enabled' :'unavailable'}.`;
+   // Keep tool replies contiguous and finish on the user/tool turn for strict chat templates.
+   const requestMessages=[{role:'system',content:messages[0].content+'\n'+progressNote},...messages.slice(1)];
+   if(session.provider.local&&step===0&&!files.length&&!projectRules.length&&!contextResult.omitted?.length&&!session.config.conversation?.length&&!baseline)
+     requestMessages[1]={role:'user',content:redact(prompt,[session.config.apiKey])};
+   if(localQuestion)requestMessages[0]={role:'system',content:'You are Mango IDE. Answer the question directly. No access to tools or project files.'};
+   const ceiling=session.provider.ceiling(requestMessages,availableTools);if(session.config.taskBudgetUsd!==undefined&&session.budget.spent-startingSpend+ceiling>session.config.taskBudgetUsd)throw Error('Insufficient task budget');if(session.config.excludedKeys?.some(k=>k&&JSON.stringify(requestMessages).includes(k)))throw Error('Excluded content in model context');
+   await session.ledger.reserve(ceiling,requestId,{profile:session.config.profileId,provider:session.provider.local?'local':session.config.providerKind,model:session.provider.model});session.emit('budget',session.budget);
    let answer;session.progress.modelCalls++;
    try{answer=await session.provider.complete(requestMessages,availableTools,{signal:session.controller.signal,onText:text=>{session.check();session.emit('text',{text},requestId);}});}catch(e){await session.ledger.settle(session.provider.local?0:null,requestId);throw e;}
-   await session.ledger.settle(answer.costUsd,requestId);session.emit('budget',session.budget);session.check();lastAnswer=answer;
+   await session.ledger.settle(answer.costUsd,requestId,answer.usage);session.emit('budget',session.budget);session.check();lastAnswer=answer;
+   if(localQuestion&&answer.toolCalls.length)throw Error('В режиме вопроса вызовы инструментов недоступны');
    if(!answer.toolCalls.length)return await outcome(session,'model_completed',answer.text,answer);
    messages.push({role:'assistant',content:answer.text||null,tool_calls:answer.toolCalls,...(answer.responseItems?{response_items:answer.responseItems}:{})});
    for(const call of answer.toolCalls){

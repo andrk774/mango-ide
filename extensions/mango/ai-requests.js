@@ -1,0 +1,102 @@
+'use strict';
+const path=require('node:path');
+const {randomUUID}=require('node:crypto');
+const {hash}=require('./policy');
+const {kind,label}=require('./ai-profiles');
+
+function ledger(v,a,root=a.root()){
+  return new (a.core().Ledger)(v.workspace.getConfiguration('mango').get('budget',1),{
+    directory:path.join(a.context.globalStorageUri.fsPath,'sessions'),sessionId:'workspace-'+hash(root).slice(0,48)});
+}
+
+function totals(state){
+  const groups=new Map(),pending=new Map();
+  const add=(p,cost,tokens)=>{
+    const group=JSON.stringify([p.profile,p.provider,p.model]);
+    if(!groups.has(group))groups.set(group,{provider:p.provider||'Архив',model:p.model||'—',profile:p.profile,requests:0,usd:0,tokens:0,unknown:0,missing:0});
+    const row=groups.get(group);row.requests++;
+    if(Number.isFinite(cost))row.usd+=cost;else row.unknown++;
+    if(Number.isSafeInteger(tokens))row.tokens+=tokens;else row.missing++;
+  };
+  for(const e of state.events){
+    if(e.type==='model.reserved')pending.set(e.requestId,e);
+    if(!['model.reconciled','model.settled'].includes(e.type))continue;
+    const p=pending.get(e.requestId)||{};pending.delete(e.requestId);
+    if(e.parts?.length)for(const part of e.parts)add(part,part.costUsd,part.tokens);
+    else add(p,e.costUsd,e.tokens);
+  }
+  for(const p of pending.values())add(p);
+  return [...groups.values()];
+}
+function make(p,key,limit){
+  const settings={apiKey:key,model:p.model,endpoint:p.endpoint,local:p.localModel,
+    inputUsdPerMillion:p.localModel?0:p.inputPrice,outputUsdPerMillion:p.localModel?0:p.outputPrice,
+    maxOutputTokens:limit,timeoutMs:60000};
+  const file={anthropic:'anthropic-provider',openai:'provider',responses:'responses-provider'}[p.providerKind];
+  const moduleName={anthropic:'AnthropicProvider',openai:'OpenAIProvider',responses:'ResponsesProvider'}[p.providerKind];
+  const src=require('node:fs').existsSync(path.join(__dirname,'core/index.cjs'))?'./core/':'../../packages/core/';
+  const Provider=require(src+file+'.cjs')[moduleName];
+  return new Provider(settings);
+}
+function info(p){return {profile:p.id,provider:kind(p),model:p.model};}
+async function batch(jobs,messages,budget,signal){
+  if(!jobs.length||jobs.length>3)throw Error('Выберите от одного до трёх профилей');
+  const id=randomUUID();
+  const caps=jobs.map(({p,client})=>{
+    const cap=client.ceiling(messages,[]);
+    if(!Number.isFinite(cap)||cap<0||cap>p.taskBudget)throw Error('Превышен лимит профиля · '+label(p));
+    return cap;
+  });
+  const total=caps.reduce((a,b)=>a+b,0);
+  signal.throwIfAborted();
+  await budget.reserve(total,id,jobs.length===1?info(jobs[0].p):{provider:'Сравнение',model:'Группа моделей'});
+  const answers=await Promise.all(jobs.map(async({p,client},i)=>{
+    const start=Date.now();
+    try{
+      const r=await client.complete(messages,[],{signal});
+      const valid=Number.isFinite(r.costUsd)&&r.costUsd>=0&&r.costUsd<=caps[i]+1e-9;
+      return {...info(p),ms:Date.now()-start,text:r.text,costUsd:valid?r.costUsd:null,
+        tokens:r.usage?.total_tokens,ok:!!r.text?.trim()&&!r.toolCalls.length};
+    }catch(e){
+      return {...info(p),ms:Date.now()-start,ok:false,costUsd:p.localModel?0:null,
+        text:signal.aborted?'Остановлено':e.message};
+    }
+  }));
+  const cost=answers.every(r=>r.costUsd!==null)?answers.reduce((n,r)=>n+r.costUsd,0):null;
+  const parts=answers.map(({profile,provider,model,costUsd,tokens})=>({profile,provider,model,costUsd,tokens}));
+  await budget.settle(cost,id,{parts});
+  return answers;
+}
+// Only user-approved text goes into these requests. No workspace tools are exposed.
+async function ask(v,a,profiles,text,title,{limit=480,preview=false}={}){
+  if(!profiles.length||profiles.length>3||!text?.trim()||text.length>32000)throw Error('Проверьте текст и выбор профилей');
+  if(a.running||a.aiRunning||a.profiles.busy)throw Error('Сначала завершите текущую задачу');
+  const root=a.root(),controller=new AbortController();
+  a.aiRunning=controller;
+  try{
+    const jobs=[];
+    for(const p of profiles)jobs.push({p,client:make(p,await a.profiles.key(p),limit)});
+    if(a.clean(text)!==text||a.core().redact(text,a.keys())!==text)throw Error('Уберите приватные данные из запроса');
+    const messages=[{role:'user',content:text}];
+    const max=jobs.reduce((total,j)=>total+j.client.ceiling(messages,[]),0);
+    if(preview){
+      const document=await v.workspace.openTextDocument({language:'plaintext',content:text});
+      await v.window.showTextDocument(document,{preview:true});
+    }
+    const detail=profiles.map(p=>label(p)+' · '+p.endpoint).join('\n')+'\n\nВерхняя оценка по вашим тарифам · $'+max.toFixed(6)+'\n'+(preview?'Отправится показанный исходный снимок.':'Будет отправлен только введённый текст.');
+    if(await v.window.showInformationMessage(title,{modal:true,detail},'Отправить')!=='Отправить')return;
+    if(a.root()!==root||profiles.some(p=>!a.profiles.find(p.id)))throw Error('Изменились проект или настройки');
+    const rows=await v.window.withProgress({location:v.ProgressLocation.Notification,title,cancellable:true},async(_,token)=>{
+      const listener=token.onCancellationRequested(()=>controller.abort());
+      try{return await batch(jobs,messages,ledger(v,a,root),controller.signal);}
+      finally{listener.dispose();}
+    });
+    if(a.root()!==root)return;
+    return rows.map(r=>({...r,text:a.clean(r.text||'Нет ответа')}));
+  }finally{a.aiRunning=null;}
+}
+function report(rows){
+  return rows.map(r=>[r.provider+' · '+r.model,'Время · '+r.ms+' мс   Токены · '+(r.tokens??'нет данных')+
+    '   Расход · '+(r.costUsd===null?'нужна сверка':'$'+r.costUsd.toFixed(6)),r.ok?'Ответ получен':'Ошибка',r.text].join('\n')).join('\n\n────────────\n\n');
+}
+module.exports={make,ledger,totals,batch,ask,report};

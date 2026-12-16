@@ -47,7 +47,8 @@ const templates=[
     'build.gradle.kts':'plugins {\n    kotlin("jvm") version "2.3.21"\n}\n\nrepositories { mavenCentral() }\ndependencies { testImplementation(kotlin("test-junit")) }\n',
     'src/main/kotlin/example/App.kt':'package example\n\nfun add(a: Int, b: Int) = a + b\n',
     'src/test/kotlin/example/AppTest.kt':'package example\n\nimport kotlin.test.Test\nimport kotlin.test.assertEquals\n\nclass AppTest {\n    @Test fun sum() { assertEquals(5, add(2, 3)) }\n}\n'
-  }}
+  }},
+  require('./openal-template')
 ];
 function invalidName(name) {
   if(typeof name!=='string'||!/^[\p{L}\p{N}_-][\p{L}\p{N}_. -]{0,79}$/u.test(name)||/[. ]$/.test(name)||/^(?:con|aux|prn|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(name))return 'Укажите имя новой папки без разделителей пути';

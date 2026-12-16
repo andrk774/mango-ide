@@ -12,8 +12,8 @@ class SecretStore{
       if(status?.version!==1||status.platform!=='linux'||status.available!==true||status.storageType!=='persisted'||!linuxProviders.has(status.provider))throw new Error('Системное хранилище Linux недоступно; используйте сеансовый ключ');
     }
   }
-  async load(){if(!this.supported)return null;await this.requireProtected();return await this.secrets.get('mango.openai.key')||null;}
-  async save(value){await this.requireProtected();await this.secrets.store('mango.openai.key',value);await this.requireProtected();if(await this.secrets.get('mango.openai.key')!==value)throw new Error('Хранилище не подтвердило сохранение');}
-  async clear(){await this.secrets.delete('mango.openai.key');}
+  async load(slot='mango.openai.key'){if(!this.supported)return null;await this.requireProtected();return await this.secrets.get(slot)||null;}
+  async save(value,slot='mango.openai.key'){await this.requireProtected();await this.secrets.store(slot,value);await this.requireProtected();if(await this.secrets.get(slot)!==value)throw new Error('Хранилище не подтвердило сохранение');}
+  async clear(slot='mango.openai.key'){await this.secrets.delete(slot);}
 }
 module.exports={SecretStore};

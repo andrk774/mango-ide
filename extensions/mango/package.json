@@ -130,6 +130,10 @@
         "title": "Mango: показать доступные исправления"
       },
       {
+        "command": "mango.tools.ai",
+        "title": "Mango: Центр ИИ"
+      },
+      {
         "command": "mango.tools.database",
         "title": "Mango: открыть базу данных"
       },

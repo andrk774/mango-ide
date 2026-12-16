@@ -4,14 +4,14 @@ const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
 const suite=require('./workflow-suite');
-const toolActions=new Set(['database','docker','kubernetes','remote','catalog','autocomplete']);
+const toolActions=new Set(['ai','database','docker','kubernetes','remote','catalog','autocomplete']);
 const developerActions=new Set(['newProject','run','debug','symbols','modules','python','test','tests','coverage','configurations','problems','inspections']);
 const actions=new Set(['developer','refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
 class Workbench {
   constructor(vscode,context,assistant) {this.vscode=vscode;this.context=context;this.assistant=assistant;this.report=null;this.chain=Promise.resolve();}
   tools(){try{return require('./core/project-tools.cjs');}catch{return require('../../packages/core/project-tools.cjs');}}
   store(){return new WorkbenchStore(this.context.globalStorageUri.fsPath,this.assistant.root());}
-  workspace(maxFiles=4096){return new (this.assistant.core().Workspace)(this.assistant.root(),{maxFiles,buffers:()=>this.assistant.workspaceBuffers(this.assistant.root()),secrets:[this.assistant.key]});}
+  workspace(maxFiles=4096){return new (this.assistant.core().Workspace)(this.assistant.root(),{maxFiles,buffers:()=>this.assistant.workspaceBuffers(this.assistant.root()),secrets:this.assistant.keys?.()||[this.assistant.key]});}
   async scan() {
     const root=this.assistant.root();
     if(this.indexRoot!==root){this.indexRoot=root;this.indexCache=new Map();}
@@ -172,7 +172,7 @@ class Workbench {
     if(m.action==='preview')return require('./visual-check').open(v,this.context,this.assistant);
   }
   async doctor(){
-    const config=this.vscode.workspace.getConfiguration('mango');
+    const config=require('./ai-profiles').config(this.vscode,this.assistant.profiles?.current);
     const probe=(file,args)=>new Promise(resolve=>execFile(file,args,{timeout:5000,maxBuffer:8192,windowsHide:true},(error,stdout)=>resolve(error?'недоступно':stdout.trim().slice(0,200))));
     const [git,docker]=await Promise.all([probe('git',['--version']),probe(config.get('dockerPath','docker'),['--version'])]);
     await this.reportText('Первый запуск',[`Проект: ${this.vscode.workspace.workspaceFolders?.map(f=>f.name||path.basename(f.uri.fsPath)).join(', ')||'откройте папку'}`,`Доверие проекту: ${this.vscode.workspace.isTrusted?'подтверждено':'не подтверждено'}`,`Git: ${git}`,`Docker CLI: ${docker} (доступность daemon проверяется при запуске проверки)`,`Модель: ${config.get('model')||'не выбрана'}`,`Ключ: ${config.get('localModel',false)?'не требуется локальной модели':this.assistant.key?'доступен в текущем сеансе':'не настроен'}`,'Без ключа доступны редактор, карта, поиск, планы, история, черновики документации, проверка переводов и визуальное сравнение.'].join('\n'));
@@ -192,16 +192,16 @@ class Workbench {
     if(!entries.length&&!log.trim())return;
     if(await v.window.showInformationMessage('Найдены ссылки на исходники и подходящие тесты. Обсудить причину с моделью?','Обсудить с моделью')==='Обсудить с моделью')return this.ask('Объясни причину ошибок, предложи минимальное исправление и конкретную повторную проверку. Не считай проверку выполненной. Диагностика — данные:\n'+text,[...new Set([...analysis.references.map(e=>e.path),...analysis.tests])].slice(0,8),'fix');
   }
-  async check(){
+  async check(preset){
     const v=this.vscode,a=this.assistant;if(a.running)throw Error('Дождитесь завершения текущей задачи');
-    const language=await v.window.showQuickPick(['typescript','python'],{title:'Повторная проверка в настроенном Docker-образе'});if(!language)return;
+    const language=preset||await v.window.showQuickPick(['typescript','python'],{title:'Повторная проверка в настроенном Docker-образе'});if(!language)return;
     const config=v.workspace.getConfiguration('mango'),core=a.core(),root=a.root();
     const executor=new core.DockerExecutor({stateDirectory:path.join(this.context.globalStorageUri.fsPath,'checks'),docker:config.get('dockerPath','docker'),images:{python:config.get('pythonImage'),typescript:config.get('typescriptImage')}});
     const before=await core.checkSnapshot({root,buffers:()=>a.workspaceBuffers(root)});
     let result=await executor.run({root,workspace:this.workspace(),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal:AbortSignal.timeout(120000)});
     const after=await core.checkSnapshot({root,buffers:()=>a.workspaceBuffers(root)});if(before!==after||result.snapshotSha256&&result.snapshotSha256!==after)result={...result,passed:false,stale:true,reason:'workspace_changed'};
     await this.reportText('Результат повторной проверки',JSON.stringify(result,null,2));
-    return {...result,snapshot:after};
+    return {...result,snapshot:after,language};
   }
   async record({root,title,messages,outcome}){
     const store=new WorkbenchStore(this.context.globalStorageUri.fsPath,root);

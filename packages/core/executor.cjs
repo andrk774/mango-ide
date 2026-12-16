@@ -8,11 +8,22 @@ class DockerExecutor{
  constructor({docker='docker',images={},timeoutMs=120000,stateDirectory}={}){this.ownership=new JobOwnership(stateDirectory,args=>this.command(args));this.docker=docker;this.images={...images};this.timeoutMs=Math.min(120000,timeoutMs);this.active=new Set();}
  async command(args){return new Promise((resolve,reject)=>{const child=spawn(this.docker,args,{windowsHide:true,stdio:['ignore','pipe','pipe']});let output='';const timer=setTimeout(()=>{child.kill();reject(Error('Docker lifecycle timed out'));},10000);child.on('error',()=>{clearTimeout(timer);reject(Error('Docker is unavailable'));});for(const stream of [child.stdout,child.stderr])stream.on('data',data=>{output=(output+data.toString()).slice(-10000);});child.on('close',code=>{clearTimeout(timer);if(code!==0)reject(Error('Docker lifecycle failed'));else resolve(output);});});}
  async recoverOrphans(){return this.ownership.recover();}
- async available(){try{const [osType,architecture,os]=(await this.command(['info','--format','{{.OSType}}|{{.Architecture}}|{{.OperatingSystem}}'])).trim().split('|');if(osType!=='linux')throw Error('Linux containers required');return {available:true,architecture,os};}catch{return {available:false,reason:'Docker with Linux containers is required; host execution is disabled'};}}
+ async available(){
+  try{
+   const report=await this.command(['info','--format','MANGO_INFO|{{.OSType}}|{{.Architecture}}|{{.OperatingSystem}}|{{.CgroupDriver}}|{{.PidsLimit}}|{{.MemoryLimit}}|{{.CPUCfsQuota}}|{{.SwapLimit}}']);
+   const line=report.split(/\r?\n/).find(x=>x.startsWith('MANGO_INFO|'));
+   const [,osType,architecture,os,driver,pids,memory,cpu,swap]=line.split('|');
+   if(osType!=='linux')throw Error('Linux containers required');
+   if(!driver||driver==='none'||[pids,memory,cpu,swap].some(value=>value!=='true')){
+    return {available:false,reason:'Docker не поддерживает требуемые лимиты cgroups (процессы, память, CPU и swap). Автопроверка не запущена.'};
+   }
+   return {available:true,architecture,os};
+  }catch{return {available:false,reason:'Docker with Linux containers is required. Host execution is disabled.'};}
+ }
  async run({root,workspace=new Workspace(root,{maxBytes:100*1024*1024}),language,command,signal}){
   signal?.throwIfAborted();if(!['typescript','python'].includes(language))throw Error('Unsupported check language');const image=this.images[language];if(typeof image!=='string'||!/^[-\w./:]+@sha256:[a-f0-9]{64}$/.test(image))throw Error('Configure a platform-specific immutable Docker image');
   if(!Array.isArray(command)||!command.length||command.length>32||command.some(x=>typeof x!=='string'||x.length>4096||x.includes('\0')))throw Error('Invalid approved check command');
-  if(!(await this.available()).available)throw Error('Docker checks unavailable');
+  const backend=await this.available();if(!backend.available)throw Error(backend.reason);
   const files={};let bytes=0;for(const p of await workspace.list()){signal?.throwIfAborted();const data=await workspace.read(p);bytes+=Buffer.byteLength(data.text);if(bytes>100*1024*1024)throw Error('Snapshot exceeds 100 MiB');files[p]=Buffer.from(data.text).toString('base64');}
   const snapshotSha256=crypto.createHash('sha256').update(JSON.stringify(files)).digest('hex'),name='mango-ide-check-'+crypto.randomUUID();
   const args=['run','--pull','never','--name',name,'--label','mango.ide.check=true','--label','mango.ide.owner='+this.ownership.owner,'--rm','-i','--network','none','--read-only','--user','65534:65534','--cap-drop','ALL','--security-opt','no-new-privileges','--pids-limit','128','--memory','2g','--memory-swap','2g','--cpus','2','--log-driver','none','--tmpfs','/work:rw,noexec,nosuid,nodev,size=1006632960,uid=65534,gid=65534,mode=0700','--tmpfs','/tmp:rw,noexec,nosuid,nodev,size=67108864,uid=65534,gid=65534,mode=0700','--workdir','/work','--env','PYTHONDONTWRITEBYTECODE=1',image,...(language==='python'?['python','-I','-c',PY]:['node','-e',JS])];

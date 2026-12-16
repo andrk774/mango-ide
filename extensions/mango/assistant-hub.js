@@ -4,6 +4,9 @@ async function open(v){
   const choice=await v.window.showQuickPick(['Mango · встроенный помощник','Codex · ревью кода','Cline · отдельное расширение'],{title:'Выбор помощника'});if(!choice)return;
   if(choice.startsWith('Mango'))return v.commands.executeCommand('mango.assistant.focus');
   if(choice.startsWith('Codex'))return v.commands.executeCommand('mango.codexReview');
+  return cline(v);
+}
+async function cline(v){
   const extension=v.extensions.getExtension(CLINE_ID);
   if(extension){await extension.activate();return v.commands.executeCommand('claude-dev.SidebarProvider.focus');}
   const next=await v.window.showInformationMessage('Cline пока не установлен. Это отдельный помощник со своими настройками, ключами, разрешениями и расходами.','Открыть официальные выпуски','Установить выбранный VSIX');
@@ -15,4 +18,4 @@ async function open(v){
     await installed.activate();await v.commands.executeCommand('claude-dev.SidebarProvider.focus');
   }
 }
-module.exports={open,CLINE_ID};
+module.exports={open,cline,CLINE_ID};

@@ -23,3 +23,33 @@ test('translation checks detect missing/extra keys, blank values, parameters and
 test('ambiguous translation keys and arrays are rejected',()=>{
   assert.throws(()=>compareTranslations({'a.b':'x',a:{b:'y'}},{}),/Ambiguous/);assert.throws(()=>compareTranslations({x:['a']},{}),/strings/);
 });
+
+test('concurrent map keeps traversal order, limits reads and preserves cache on cancellation',async()=>{
+  const names=Array.from({length:19},(_,i)=>i+'.js');
+  let active=0,peak=0;
+  const cache=new Map(),workspace={list:async()=>names,read:async name=>{
+    peak=Math.max(peak,++active);
+    await new Promise(resolve=>setTimeout(resolve,name==='0.js'?14:1));active--;
+    return {path:name,text:'const value=1;'};
+  }};
+  const first=await projectMap(workspace,{cache});
+  assert(peak>1&&peak<=8);
+  assert.deepEqual(first.files.map(f=>f.path),names);
+  const snapshot=[...cache],stop=new AbortController();
+  await assert.rejects(projectMap({...workspace,read:async name=>{
+    stop.abort();return {path:name,text:'new'};
+  }},{cache,signal:stop.signal}),{name:'AbortError'});
+  assert.deepEqual([...cache],snapshot);
+  assert.equal((await projectMap(workspace,{cache})).reused,19);
+});
+test('Docker stops before starting a job when cgroups or required limits are unavailable',async()=>{
+  const {DockerExecutor}=require('../executor.cjs');
+  const check=values=>DockerExecutor.prototype.available.call({command:async()=> 'MANGO_INFO|linux|amd64|Test|'+values.join('|')+'\n'});
+  const caps=['systemd',true,true,true,true];
+  assert.equal((await check(caps)).available,true);
+  for(let i=0;i<caps.length;i++){
+    const incomplete=caps.slice();incomplete[i]=i?false:'none';
+    const status=await check(incomplete);
+    assert.equal(status.available,false);assert.match(status.reason,/cgroups/);
+  }
+});

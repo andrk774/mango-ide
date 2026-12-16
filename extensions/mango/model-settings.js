@@ -5,6 +5,10 @@ function endpoint(value,local=false) {
   return url.href.replace(/\/$/,'');
 }
 async function configure(v,assistant){
+  if(assistant.profiles)return assistant.profiles.edit(()=>form(v,assistant));
+  return form(v,assistant);
+}
+async function form(v,assistant){
   if(assistant.running)throw Error('Сначала остановите текущую задачу');
   const config=v.workspace.getConfiguration('mango');
   const type=await v.window.showQuickPick([{label:'OpenAI / совместимый HTTPS API',local:false,kind:'openai'},{label:'OpenAI Responses API',local:false,kind:'responses'},{label:'Anthropic / Claude Messages API',local:false,kind:'anthropic'},{label:'Локальная модель (Ollama / LM Studio)',local:true,kind:'openai'}],{title:'Провайдер модели'});if(!type)return;
@@ -23,6 +27,7 @@ async function configure(v,assistant){
     key=await v.window.showInputBox({title:'API-ключ выбранного провайдера',password:true,ignoreFocusOut:true});if(!key)return;
     if(assistant.vault.supported){const destination=await v.window.showQuickPick(['Только текущий сеанс','Системное защищённое хранилище'],{title:'Хранение ключа'});if(!destination)return;persist=destination==='Системное защищённое хранилище';}
   }
+  if(assistant.profiles)return assistant.profiles.add(values,key,persist);
   // All input is collected before changing settings. Never reuse a previous provider's key.
   await assistant.vault.clear();assistant.key='';
   for(const [name,value] of Object.entries(values))await config.update(name,value,v.ConfigurationTarget.Global);

@@ -23,34 +23,34 @@ async function review({sdk,root,prompt,key,model,endpoint,signal,onText=()=>{}})
 function register(vscode,context,controller){
   let running=null;
   context.subscriptions.push(vscode.commands.registerCommand('mango.codexReview',async()=>{
-    if(running){vscode.window.showInformationMessage('Проверка Codex уже выполняется');return;}
+    if(running||controller.running||controller.aiRunning||controller.profiles?.busy){vscode.window.showInformationMessage('Сначала завершите текущую задачу');return;}
+    running=controller.aiRunning=new AbortController();
     try{
       const root=controller.root();await controller.keyLoadPromise;
-      const config=vscode.workspace.getConfiguration('mango');
-      if(!controller.key)throw Error('Сначала выполните «Mango: настроить модель»');
-      let model=config.get('codexModel');
-      if(!model){
-        model=await vscode.window.showInputBox({title:'Модель для Codex',prompt:'Введите доступную вашему ключу модель Codex',ignoreFocusOut:true});
-        if(!model?.trim())return;
-        model=model.trim();await config.update('codexModel',model,vscode.ConfigurationTarget.Global);
-      }
+      const profiles=controller.profiles,link=profiles?.data.codex;
+      const eligible=p=>!p.localModel&&p.providerKind!=='anthropic'&&p.endpoint==='https://api.openai.com/v1';
+      const selected=profiles?.find(link?.id);
+      if(!selected||!eligible(selected))throw Error('В Центре ИИ выберите отдельный профиль OpenAI для Codex');
+      const key=await profiles.key(selected);
+      const model=link.model;
+      if(!model?.trim())throw Error('Укажите модель Codex в Центре ИИ');
       const prompt=await vscode.window.showInputBox({title:'Проверка кода через Codex',
         prompt:'Codex прочитает файлы открытого проекта. Запрос оплачивается по тарифу API; бюджет основного помощника сюда не входит.',
         placeHolder:'Например: проверь обработку ошибок в API',ignoreFocusOut:true});
       if(!prompt?.trim())return;
-      running=new AbortController();
+      if(running.signal.aborted||controller.root()!==root)return;
       const answer=await vscode.window.withProgress({location:vscode.ProgressLocation.Notification,
         title:'Codex проверяет код',cancellable:true},async(_progress,cancel)=>{
         const listener=cancel.onCancellationRequested(()=>running?.abort());
         try{return await review({sdk:await import('@openai/codex-sdk'),root,prompt:controller.clean(prompt),
-          key:controller.key,model,endpoint:config.get('endpoint'),signal:running.signal});}
+          key,model,endpoint:selected.endpoint,signal:running.signal});}
         finally{listener.dispose();}
       });
       const document=await vscode.workspace.openTextDocument({language:'markdown',content:controller.clean(answer)});
       await vscode.window.showTextDocument(document,{preview:true});
     }catch(error){vscode.window.showErrorMessage(running?.signal.aborted?'Проверка Codex остановлена':
       error.code==='ERR_MODULE_NOT_FOUND'?'Установите зависимости расширения Mango (npm ci в extensions/mango).':controller.clean(error.message));}
-    finally{running=null;}
+    finally{controller.aiRunning=running=null;}
   }),{dispose:()=>running?.abort()});
 }
 

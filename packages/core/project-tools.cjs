@@ -55,23 +55,36 @@ async function projectMap(workspace,{maxFiles=16384,maxBytes=32*1024*1024,cache,
   const names=await workspace.list(), files=[], omitted=[], metadata=new Map(), warnings=new Set();
   const next=new Map();
   let bytes=0, reused=0;
-  for (const name of names.filter(name=>source.test(name))) {
+  // Bound simultaneous file handles. Commit results in traversal order to preserve
+  // byte/file limits, resolution order and the previous cache after cancellation.
+  const candidates=names.filter(name=>source.test(name));
+  for(let start=0;start<candidates.length;){
     signal?.throwIfAborted();
-    if (files.length>=maxFiles) {omitted.push({path:name,reason:'file_limit'});continue;}
-    if (bytes>=maxBytes) {omitted.push({path:name,reason:'byte_limit'});continue;}
-    // Recheck ignore rules, sensitive text, file identity and editor overlays on every scan.
-    let file;
-    try { file=await workspace.read(name); } catch {omitted.push({path:name,reason:'unreadable_or_excluded'});continue;}
-    const size=Buffer.byteLength(file.text);
-    if (bytes+size>maxBytes) {omitted.push({path:name,reason:'byte_limit'});continue;}
-    bytes+=size;
-    const hash=digest(file.text);
-    let record=cache?.get(name);
-    if (record?.file.hash===hash) reused++;
-    else record={file:inspectFile(file,hash),metadata:meta(file)};
-    next.set(name,record);
-    if (Object.keys(record.metadata).length) metadata.set(name,record.metadata);
-    files.push({...record.file,dirty:!!file.dirty});
+    if(files.length>=maxFiles||bytes>=maxBytes){
+      const reason=files.length>=maxFiles?'file_limit':'byte_limit';
+      for(const name of candidates.slice(start))omitted.push({path:name,reason});
+      break;
+    }
+    const chunk=candidates.slice(start,start+Math.min(8,maxFiles-files.length));
+    start+=chunk.length;
+    const batch=await Promise.all(chunk.map(async name=>{
+      try{return {name,file:await workspace.read(name)};}catch{return {name};}
+    }));
+    signal?.throwIfAborted();
+    for(const {name,file} of batch){
+      if(bytes>=maxBytes){omitted.push({path:name,reason:'byte_limit'});continue;}
+      if(!file){omitted.push({path:name,reason:'unreadable_or_excluded'});continue;}
+      const size=Buffer.byteLength(file.text);
+      if (bytes+size>maxBytes) {omitted.push({path:name,reason:'byte_limit'});continue;}
+      bytes+=size;
+      const hash=digest(file.text);
+      let record=cache?.get(name);
+      if (record?.file.hash===hash) reused++;
+      else record={file:inspectFile(file,hash),metadata:meta(file)};
+      next.set(name,record);
+      if (Object.keys(record.metadata).length) metadata.set(name,record.metadata);
+      files.push({...record.file,dirty:!!file.dirty});
+    }
   }
   const targets=resolver(files,metadata,warnings);
   let edges=0;

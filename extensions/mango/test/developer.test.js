@@ -68,11 +68,11 @@ test('webview accepts only explicit developer actions, never runner arguments',a
   assert.deepEqual(calls,[['mango.dev.symbols']]);
   await assert.rejects(w.dispatch({action:'developer',id:'other'}),/Неизвестная/);
 });
-test('six templates create runnable test targets and never overwrite existing folders',async t=>{
+test('seven templates create runnable test targets and never overwrite existing folders',async t=>{
   const {templates,create,invalidName}=require('../project-templates');
   const parent=await fs.mkdtemp(path.join(os.tmpdir(),'mango-template-'));
   t.after(()=>fs.rm(parent,{recursive:true,force:true}));
-  assert.equal(templates.length,6);
+  assert.equal(templates.length,7);
   for(const {label,files} of templates){
     const root=await create(parent,'Мой проект '+label,label);
     const test=Object.keys(files).find(family);
