@@ -138,6 +138,18 @@
         "title": "Mango UI: открыть каталог компонентов"
       },
       {
+        "command": "mango.tools.builder",
+        "title": "Mango UI: конструктор, интерфейс по скриншоту и приложение по описанию"
+      },
+      {
+        "command": "mango.tools.projectDiff",
+        "title": "Mango: сравнить изменения проекта"
+      },
+      {
+        "command": "mango.tools.repairBuild",
+        "title": "Mango: исправить сборку и повторить проверку"
+      },
+      {
         "command": "mango.tools.palette",
         "title": "Mango: быстрые команды"
       },

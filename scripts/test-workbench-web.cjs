@@ -21,7 +21,7 @@ async function main(){
       await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
       await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
       for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
-      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete','studio','palette']){
+      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete','studio','builder','projectDiff','repairBuild','palette']){
         await page.locator('button[data-dev="'+id+'"]').click();
         assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id});
       }

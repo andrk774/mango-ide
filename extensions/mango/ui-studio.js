@@ -99,18 +99,19 @@ function register(v,ctx,view,a){
   let design=defaults(0);
   const agentic=()=>registry.open(v,a,view);
   const palette=async()=>{
-    const commands=[['studio','Компоненты Mango UI'],['hex','Открыть двоичный файл'],['agentic','Поиск Agentic UI'],['ai','Центр ИИ и сравнение моделей'],['catalog','Расширения'],['database','Базы данных'],['docker','Docker'],['kubernetes','Kubernetes'],['autocomplete','Автодополнение']];
+    const commands=[['studio','Компоненты Mango UI'],['builder','Конструктор, скриншот и приложение'],['projectDiff','Изменения проекта'],['repairBuild','Исправить сборку'],['hex','Открыть двоичный файл'],['agentic','Поиск Agentic UI'],['ai','Центр ИИ и сравнение моделей'],['catalog','Расширения'],['database','Базы данных'],['docker','Docker'],['kubernetes','Kubernetes'],['autocomplete','Автодополнение']];
     const selected=await v.window.showQuickPick(commands.map(([id,label])=>({id,label,description:'Mango'})),{title:'Mango · быстрые команды',matchOnDescription:true});
     if(selected)return v.commands.executeCommand('mango.tools.'+selected.id);
   };
   function studio(){
     const current=component(design);
     const preview=current.html.replace('<a href="/">','<a aria-disabled="true">');
-    const html='<div class="controls">'+control('design','Создать с ИИ')+control('agentic','Agentic UI')+control('palette','Команды')+'</div>'+
+    const html='<div class="controls">'+control('builder','Конструктор · скриншот · приложение')+control('design','Создать с ИИ')+control('agentic','Agentic UI')+control('palette','Команды')+'</div>'+
       '<div class="studio"><aside>'+presets.map(([key,name],i)=>'<button aria-pressed="'+(key===design.kind)+'" data-do="preview" data-id="'+i+'">'+name+'</button>').join('')+'</aside>'+
       '<main><div class="mu-preview">'+preview+'</div><h2>HTML и CSS</h2><div class="controls">'+control('copy','Скопировать')+control('editor','Открыть в редакторе')+'</div>'+
       '<pre class="mu-source"><code>'+escape(current.source)+'</code></pre></main></div>';
     view.show('studio','Mango UI','Интерактивные примеры. При экспорте подключите данные и адреса своего приложения.',[],html,async(action,id)=>{
+      if(action==='builder')return v.commands.executeCommand('mango.tools.builder');
       if(action==='palette')return palette();
       if(action==='agentic')return agentic();
       if(action==='copy'){await v.env.clipboard.writeText(current.source);return v.window.showInformationMessage('HTML и CSS скопированы');}
