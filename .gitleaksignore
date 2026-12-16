@@ -27,3 +27,5 @@ f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950
 f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950/exe-verify.json:generic-api-key:35
 4fbb1c05b147f00e15ab827cba5a719a1f9b3cbb:evidence/local-fixes-validation.json:generic-api-key:48
 4fbb1c05b147f00e15ab827cba5a719a1f9b3cbb:evidence/local-fixes-validation.json:generic-api-key:52
+# Reviewed Debian Depends field, including the public package name libsecret-1-0.
+a5923be0e8f7981e73841b3ea62ef4c2dc59c882:scripts/package-linux-preview.py:generic-api-key:91

@@ -163,6 +163,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  semver@>=7 <8: 7.8.6
   '@octokit/graphql@>=5 <10': 9.0.3
   diff@>=7 <9: 8.0.3
   uuid@>=3 <12: 11.1.1
@@ -933,8 +934,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  semver@7.8.0:
-    resolution: {integrity: sha512-AcM7dV/5ul4EekoQ29Agm5vri8JNqRyj39o0qpX6vDF2GZrtutZl5RwgD1XnZjiTAfncsJhMI48QQH3sN87YNA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -1471,7 +1472,7 @@ snapshots:
 
   node-abi@3.8.0:
     dependencies:
-      semver: 7.8.0
+      semver: 7.8.6
 
   node-addon-api@7.1.0: {}
 
@@ -1530,7 +1531,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  semver@7.8.0: {}
+  semver@7.8.6: {}
 
   shell-quote@1.12.0: {}
 
