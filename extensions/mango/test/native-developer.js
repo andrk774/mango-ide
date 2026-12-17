@@ -11,7 +11,7 @@ exports.run=async function(){
   assert(ext);await ext.activate();
   const all=await v.commands.getCommands(true);
   for(const name of ['run','debug','symbols','modules','tests','test','coverage','python','configurations','problems'])assert(all.includes('mango.dev.'+name),name);
-  for(const name of ['hex','studio','palette','agentic','ai','database','sql','disconnect','docker','kubernetes','remote','catalog','autocomplete'])assert(all.includes('mango.tools.'+name),name);
+  for(const name of ['hex','studio','palette','agentic','ai','database','sql','disconnect','docker','kubernetes','gitBash','gitBashCommands','remote','catalog','autocomplete'])assert(all.includes('mango.tools.'+name),name);
   await v.commands.executeCommand('mango.tools.hex',v.Uri.file(path.join(root,'lib.js')));
   await v.commands.executeCommand('workbench.action.closeActiveEditor');
   await v.commands.executeCommand('mango.tools.studio');

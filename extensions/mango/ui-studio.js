@@ -99,7 +99,7 @@ function register(v,ctx,view,a){
   let design=defaults(0);
   const agentic=()=>registry.open(v,a,view);
   const palette=async()=>{
-    const commands=[['studio','Компоненты Mango UI'],['builder','Конструктор, скриншот и приложение'],['projectDiff','Изменения проекта'],['repairBuild','Исправить сборку'],['hex','Открыть двоичный файл'],['agentic','Поиск Agentic UI'],['ai','Центр ИИ и сравнение моделей'],['catalog','Расширения'],['database','Базы данных'],['docker','Docker'],['kubernetes','Kubernetes'],['autocomplete','Автодополнение']];
+    const commands=[['gitBash','Открыть Git Bash'],['gitBashCommands','Git Bash · вставить команду Git'],['studio','Компоненты Mango UI'],['builder','Конструктор, скриншот и приложение'],['projectDiff','Изменения проекта'],['repairBuild','Исправить сборку'],['hex','Открыть двоичный файл'],['agentic','Поиск Agentic UI'],['ai','Центр ИИ и сравнение моделей'],['catalog','Расширения'],['database','Базы данных'],['docker','Docker'],['kubernetes','Kubernetes'],['autocomplete','Автодополнение']];
     const selected=await v.window.showQuickPick(commands.map(([id,label])=>({id,label,description:'Mango'})),{title:'Mango · быстрые команды',matchOnDescription:true});
     if(selected)return v.commands.executeCommand('mango.tools.'+selected.id);
   };

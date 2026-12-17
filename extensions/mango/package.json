@@ -182,6 +182,16 @@
         "title": "Mango: просмотреть ресурсы Kubernetes"
       },
       {
+        "command": "mango.tools.gitBash",
+        "title": "Mango: открыть Git Bash",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "mango.tools.gitBashCommands",
+        "title": "Mango: вставить команду Git в Git Bash",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
         "command": "mango.tools.remote",
         "title": "Mango: удалённая разработка по SSH"
       },
@@ -229,6 +239,12 @@
         "key": "ctrl+enter",
         "mac": "cmd+enter",
         "when": "editorTextFocus && mango.sqlActive && editorLangId == sql && resourceScheme == untitled && isWorkspaceTrusted"
+      },
+      {
+        "command": "mango.tools.gitBash",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g",
+        "when": "isWorkspaceTrusted && !terminalFocus"
       }
     ],
     "configuration": {
@@ -400,6 +416,12 @@
           "default": "warnings",
           "scope": "resource",
           "description": "Какие замечания показывать в списке Mango для рабочего проекта."
+        },
+        "mango.gitBashPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Абсолютный путь к Bash. Для Git for Windows выберите Git\\bin\\bash.exe. Оставьте поле пустым для автоматического поиска."
         }
       }
     },
@@ -415,6 +437,11 @@
           "command": "mango.tools.hex",
           "when": "isWorkspaceTrusted && resourceScheme == file && !explorerResourceIsFolder",
           "group": "navigation@6"
+        },
+        {
+          "command": "mango.tools.gitBash",
+          "when": "isWorkspaceTrusted && resourceScheme == file",
+          "group": "navigation@7"
         }
       ],
       "editor/context": [
@@ -500,6 +527,14 @@
           "command": "mango.dev.quickFix",
           "when": "editorHasCodeActionsProvider",
           "group": "2_code@9.5"
+        },
+        {
+          "command": "mango.tools.gitBash",
+          "group": "4_git@0"
+        },
+        {
+          "command": "mango.tools.gitBashCommands",
+          "group": "4_git@1"
         }
       ],
       "editor/title": [
@@ -507,6 +542,15 @@
           "command": "mango.tools.sql",
           "when": "mango.sqlActive && editorLangId == sql && resourceScheme == untitled",
           "group": "navigation@2"
+        }
+      ]
+    },
+    "terminal": {
+      "profiles": [
+        {
+          "id": "mango.gitBash",
+          "title": "Mango · Git Bash",
+          "icon": "terminal-bash"
         }
       ]
     }
