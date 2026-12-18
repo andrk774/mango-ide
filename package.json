@@ -13,7 +13,7 @@
     "acceptance": "node scripts/acceptance.cjs",
     "test:core": "node --test packages/core/test/*.test.cjs",
     "build:native": "node scripts/build-native.cjs",
-    "test:workbench": "node scripts/test-workbench-web.cjs",
+    "test:workbench": "node scripts/test-workbench-web.cjs && node scripts/test-ui-builder.cjs",
     "package:extension": "node scripts/package-workbench.cjs"
   },
   "devDependencies": {

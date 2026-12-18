@@ -96,7 +96,7 @@ class Assistant{
       if(this.cancelled)throw new Error('Задача остановлена');
       const modelKey={fix:'fixModel',explain:'explainModel',plan:'planModel'}[options.role];
       const runMode=options.mode||this.mode;
-      const checkLanguage=names.some(n=>/\.py$/i.test(n))?'python':names.some(n=>/\.[cm]?[jt]sx?$/i.test(n))?'typescript':undefined;
+      const checkLanguage=['typescript','python'].includes(options.checkLanguage)?options.checkLanguage:names.some(n=>/\.py$/i.test(n))?'python':names.some(n=>/\.[cm]?[jt]sx?$/i.test(n))?'typescript':undefined;
       this.requestBuffers=buffers;this.contextNames=names.map(name=>({path:name,dirty:!!buffers[name]?.dirty}));
       this.lastOutcome=null;this.progress={modelCalls:0,maxCalls:4,remainingCalls:4};
       const conversation=this.messages.filter(m=>m.profileId===profile?.id).slice(-6).map(m=>({role:m.role,text:this.clean(m.text).slice(0,2000)}));

@@ -14,6 +14,12 @@ async function main(){
       await page.addInitScript(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
       await page.goto('http://127.0.0.1:'+server.address().port);
       await page.evaluate(()=>window.postMessage({type:'state',root:'mango-example',plans:[{id:'plan1',title:'Улучшить API',steps:[{text:'Проверить контракты',status:'todo'}]}],history:[{id:'history1',title:'Разбор ошибки',status:'completed',time:'2026-12-12'}],report:{title:'Карта проекта',text:'Локальные результаты',files:[{path:'src/app.js',line:12,detail:'GET /api/items'}]}}));
+      for(const id of ['gitBash','gitBashCommands']){
+        const button=page.locator('[data-dev="'+id+'"]');
+        await button.click();
+        assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id});
+        assert(await button.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Git action overflow at '+width);
+      }
       await page.getByRole('button',{name:'src/app.js:12'}).click();assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'openFile',path:'src/app.js',line:12});
       await page.locator('#title').fill('Добавить поиск');await page.locator('#steps').fill('Проверить API\nДобавить тест');await page.locator('#criteria').fill('Новый поиск работает');await page.locator('#require-check').check();await page.getByRole('button',{name:'Сохранить план'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'createPlan');assert.equal((await page.evaluate(()=>window.sent.at(-1))).criteria,'Новый поиск работает');assert.equal((await page.evaluate(()=>window.sent.at(-1))).requireCheck,true);
       await page.evaluate(()=>window.postMessage({type:'state',plans:[],history:[],report:{title:'Карта',graph:{nodes:[{path:'src/service.py',routes:1,symbols:2}],edges:[],impacted:[],selected:null}}}));
@@ -21,7 +27,7 @@ async function main(){
       await page.evaluate(()=>window.postMessage({type:'state',plans:[{id:'blocked',title:'Ожидает предпосылку',queueState:'blocked',steps:[]},{id:'finished',title:'Уже принят',queueState:'completed',steps:[]}],history:[]}));
       await page.waitForFunction(()=>document.querySelectorAll('#plans article').length===2);
       for(const name of ['Продолжить с ИИ','Принять результат']){const buttons=page.getByRole('button',{name,exact:true});assert.equal(await buttons.count(),2);assert(await buttons.nth(0).isDisabled());assert(await buttons.nth(1).isDisabled());}
-      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete','studio','palette']){
+      for(const id of ['ai','symbols','database','docker','kubernetes','remote','catalog','autocomplete','studio','builder','projectDiff','repairBuild','palette']){
         await page.locator('button[data-dev="'+id+'"]').click();
         assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{action:'developer',id});
       }

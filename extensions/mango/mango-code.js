@@ -30,6 +30,29 @@ function taskData(value){
 }
 const scenarios=[{label:'План без изменений',kind:'question',workflow:'plan'},{label:'Документация и API',kind:'question',workflow:'docs'},{label:'Предложения регрессионных тестов',kind:'question',workflow:'tests'},{label:'Исправление с отдельным PR',kind:'fix',workflow:'general'},{label:'Проверка CI',kind:'ci',workflow:'general'}];
 function taskDraft(scenario,rules=[]){return {repo:'owner/project',branch:'main',kind:scenario.kind,workflow:scenario.workflow,files:['package.json'],project_rules:scenario.kind==='ci'?[]:rules,budget:0.1,...(['ci','fix'].includes(scenario.kind)?{ci_runtime:'node',ci_command:['npm','test']}:{}),prompt:''};}
+// Create only an editable task document. Sending it uses the existing separate
+// authenticated workflow, which asks the owner to confirm the PR and budget.
+async function applicationDraft(v,a,brief,git=require('./project-git')){
+  const root=a.root(),w=a.workbench,identity=await git.identity(root);
+  const repo=await v.window.showInputBox({title:'Репозиторий Mango Code для черновика',value:identity.repo});
+  if(!repo)return;
+  const files=await w.chooseFiles('Выберите опубликованные файлы для доступа Mango Code. Задача fix разрешает их правку.',12);
+  if(!files?.length)return;
+  const target=await v.window.showInputBox({title:'Новый файл приложения HTML',value:'mango-app.html'});
+  if(!target)return;
+  a.core().safeRelative(target);
+  if(!/\.html$/i.test(target)||/^\.(github|gitea)\//i.test(target))throw Error('Выберите новый HTML-файл приложения');
+  if(root!==a.root())throw Error('Проект изменился');
+  const ws=w.workspace();
+  if((await ws.list()).includes(target))throw Error('Файл уже существует');
+  await git.committedContext(root,ws,files,identity.source_sha);
+  if(root!==a.root()||(await git.identity(root)).source_sha!==identity.source_sha)throw Error('Проект изменился');
+  const prompt='Создай автономное приложение в новом файле '+target+'. Сохрани существующие файлы. Описание пользователя\n'+a.core().redact(a.clean(brief));
+  const value=taskData({repo,branch:identity.branch,kind:'fix',workflow:'general',files,new_files:[target],context_scope:'selected',
+    expected_source_sha:identity.source_sha,request_id:crypto.randomUUID(),budget:v.workspace.getConfiguration('mango').get('taskBudget',.25),
+    prompt,acceptance:[{id:'app',type:'manual',text:'Открыть HTML и проверить действия из описания приложения'}]});
+  return w.draft(JSON.stringify(value,null,2),'json');
+}
 async function open(v,context,assistant,store){
   const config=v.workspace.getConfiguration('mango');
   const action=await v.window.showQuickPick(['Задачи и результаты','Новая задача CI / AI','Создать JSON задачи','Открыть или клонировать проект'],{title:'Mango Code'});if(!action)return;
@@ -69,4 +92,4 @@ async function open(v,context,assistant,store){
     await v.window.showTextDocument(await v.workspace.openTextDocument({language:'json',content:JSON.stringify(task,null,2).split(token).join('[REDACTED]')}));
   }finally{try{await client.close();}catch{logoutError=true;}if(logoutError)await v.window.showWarningMessage('Не удалось подтвердить выход из Mango Code. Сессия завершится по серверному сроку; при необходимости отзовите её на сервере.');}
 }
-module.exports={MangoCodeClient,baseUrl,taskData,taskDraft,scenarios,open};
+module.exports={MangoCodeClient,baseUrl,taskData,taskDraft,scenarios,applicationDraft,open};

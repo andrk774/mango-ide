@@ -1,6 +1,6 @@
 # Mango IDE
 
-[Mango UI · каталог, генерация и Agentic UI](docs/MANGO_UI_RU.md)
+[Mango UI · конструктор, скриншоты, приложения, сравнение проекта и исправление сборки](docs/MANGO_UI_RU.md)
 
 [Центр ИИ · профили, сравнение, ревью и расходы](docs/AI_CENTER_RU.md)
 

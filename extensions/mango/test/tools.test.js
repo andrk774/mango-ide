@@ -96,7 +96,7 @@ test('inline completion is opt-in, uses local streaming without a key and drops 
   const values=['http://127.0.0.1:'+server.address().port+'/v1','test-model'];
   const commands={},noop=()=>({dispose(){}});let provider;
   const v={workspace:{isTrusted:true,getConfiguration:()=>({get:()=>undefined}),onDidChangeWorkspaceFolders:noop},
-    window:{showInputBox:async()=>values.shift(),showInformationMessage:async()=>'Включить',showErrorMessage:assert.fail,onDidChangeActiveTextEditor:noop},
+    window:{registerTerminalProfileProvider:noop,showInputBox:async()=>values.shift(),showInformationMessage:async()=>'Включить',showErrorMessage:assert.fail,onDidChangeActiveTextEditor:noop},
     commands:{registerCommand:(name,fn)=>{commands[name]=fn;return noop();}},
     languages:{registerCompletionItemProvider:noop,registerInlineCompletionItemProvider:(_,p)=>{provider=p;return noop();}},
     Range:class {},InlineCompletionItem:class {constructor(text){this.text=text;}}};

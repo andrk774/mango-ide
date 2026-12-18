@@ -4,7 +4,7 @@ const {execFile}=require('node:child_process');
 const {WorkbenchStore,newPlan}=require('./workbench-store');
 const {safePath}=require('./policy');
 const suite=require('./workflow-suite');
-const toolActions=new Set(['ai','studio','palette','database','docker','kubernetes','remote','catalog','autocomplete']);
+const toolActions=new Set(['ai','studio','builder','projectDiff','repairBuild','palette','database','docker','kubernetes','gitBash','gitBashCommands','remote','catalog','autocomplete']);
 const developerActions=new Set(['newProject','run','debug','symbols','modules','python','test','tests','coverage','configurations','problems','inspections']);
 const actions=new Set(['developer','refresh','doctor','map','search','openFile','createPlan','step','resumePlan','aiPlan','history','resumeHistory','deleteHistory','docs','docsAI','docsTrack','translations','glossary','diagnose','check','review','models','code','preview','updates','openFolder','assistant','rules',...suite.actions]);
 class Workbench {

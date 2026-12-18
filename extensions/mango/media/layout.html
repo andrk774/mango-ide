@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-{{nonce}}'; style-src-attr 'unsafe-inline'; script-src 'nonce-{{nonce}}'; form-action 'none';">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style nonce="{{nonce}}">
+*{box-sizing:border-box}
+body{font:14px/1.5 var(--vscode-font-family,system-ui);padding:clamp(12px,3vw,36px);max-width:1450px;margin:auto;color:var(--vscode-foreground)}
+h1{font-size:24px;letter-spacing:-.025em;margin:0 0 12px}h2{font-size:16px;margin:0}
+small,summary{color:var(--vscode-descriptionForeground,#778498)}
+header,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;background:var(--vscode-input-background,#273041);color:var(--vscode-input-foreground,white);border:1px solid #8e9eba50;border-radius:7px;padding:6px 10px;max-width:100%}
+button{cursor:pointer;background:var(--vscode-button-secondaryBackground,#354259);color:var(--vscode-button-secondaryForeground,#fff)}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default}
+.primary,[aria-pressed=true]{background:var(--vscode-button-background,#365ed0);color:var(--vscode-button-foreground,white)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--vscode-focusBorder,#6298ff)}
+[hidden]{display:none!important}
+#design{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,24%);gap:22px}
+#shelf{margin:12px 0}#shelf button{font-size:13px}
+aside,fieldset{display:grid;gap:10px;align-content:start;border:0;margin:0;padding:0;min-width:0}
+aside label{display:grid;gap:3px;font-size:13px;min-width:0}
+aside input,aside select,textarea{width:100%;min-width:0}
+input[type=color]{padding:3px;height:34px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#stage{padding:clamp(6px,2vw,24px);border-radius:14px;background:radial-gradient(#8599bb77 1px,transparent 1px) 0 0/15px 15px,#9aabce18;overflow:auto;max-height:80vh}
+#surface{position:relative;margin:auto}
+#reference{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#board:not(.live) .mu-part{cursor:grab;user-select:none;touch-action:none;animation:none}
+#board:not(.live) .mu-part>*{pointer-events:none}
+#board .chosen{outline:2px dashed #3c87fd;outline-offset:-2px;z-index:1}
+#feedback{min-height:1.5em;margin:12px 0;overflow-wrap:anywhere}
+#application{max-width:880px;margin:auto}
+#application small{display:block;margin:10px 0}
+#source{background:#171f2c;color:#d0e2ff;padding:18px;max-height:360px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;border-radius:12px}
+summary{margin-top:20px;cursor:pointer}
+@media(max-width:750px){#design{grid-template-columns:minmax(0,1fr)}#stage{max-height:65vh}}
+
+/* Mango dropdowns. Preserve the platform picker on older browsers. */
+:root {
+ --dd-bg:var(--vscode-dropdown-background,#273041); --dd-text:var(--vscode-dropdown-foreground,#f0f5ff); --dd-hint:var(--vscode-descriptionForeground,#8291a6); --dd-line:var(--vscode-dropdown-border,#798390); --dd-focus:var(--vscode-focusBorder,#649afe);
+ --dd-strong:color-mix(in srgb,var(--dd-focus) 64%,var(--dd-text));
+ --dd-edge:color-mix(in srgb,var(--dd-line) 84%,var(--dd-hint));
+ --dd-ring:color-mix(in srgb,var(--dd-focus) 19%,transparent);
+ --dd-active:color-mix(in srgb,var(--dd-focus) 15%,var(--dd-bg));
+ --dd-hover:color-mix(in srgb,var(--dd-focus) 8%,var(--dd-bg));
+ --dd-shadow:0 14px 38px -10px #081d4138,0 3px 10px -3px #061c391a;
+ --dd-target:32px;
+}
+@media (pointer:coarse) { :root { --dd-target:44px } }
+:root body select:not([multiple]):not([size]:not([size="1"])) {--dd-field-edge: var(--dd-edge); --dd-field-arrow: var(--dd-hint); --dd-field-fill: var(--dd-bg); box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; min-block-size: var(--dd-target); padding: 7px 11px; border: 1px solid var(--dd-field-edge); border-radius: 12px; background-color: var(--dd-field-fill); color: var(--dd-text); line-height: 1.35; text-align: start; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px #061c3906; vertical-align: middle;}
+ :root body select:not([multiple]):not([size]:not([size="1"])):disabled {opacity: .62; cursor: not-allowed; box-shadow: none;}
+ @media (hover:hover) {
+:root body select:not([multiple]):not([size]:not([size="1"])):enabled:hover {--dd-field-edge: color-mix(in srgb, var(--dd-focus) 58%, var(--dd-line)); --dd-field-arrow: var(--dd-strong);}
+}
+ :root body select:not([multiple]):not([size]:not([size="1"])):focus-visible {--dd-field-edge: var(--dd-focus); --dd-field-arrow: var(--dd-strong); outline: 2px solid var(--dd-focus); outline-offset: 2px;}
+ @supports not (appearance: base-select) {
+@media (forced-colors:none) {
+:root body select:not([multiple]):not([size]:not([size="1"])) {appearance: none; padding-inline-end: 36px; background-image: linear-gradient(45deg,transparent 43%,var(--dd-field-arrow) 44% 65%,transparent 66%), linear-gradient(-45deg,transparent 43%,var(--dd-field-arrow) 44% 65%,transparent 66%); background-repeat: no-repeat; background-size: 6px 7px; background-position: right 19px center,right 14px center;}
+ body select:not([multiple]):dir(rtl) {background-position: left 14px center,left 19px center}
+}
+}
+ @supports (appearance:base-select) and selector(select::picker(select)) {
+:root body select:not([multiple]):not([size]:not([size="1"])), body select:not([multiple]):not([size]:not([size="1"]))::picker(select) {appearance: base-select;}
+ :root body select:not([multiple]):not([size]:not([size="1"])) {display: inline-block; position: relative; overflow: hidden; padding-inline-end: 34px;}
+ select::picker-icon {content: ""; position: absolute; inset-inline-end: 0; inset-block: 0; inline-size: 34px; pointer-events: none; background: linear-gradient(45deg,transparent 42%,var(--dd-field-arrow) 43% 64%,transparent 65%) center left 11px / 6px 7px no-repeat, linear-gradient(-45deg,transparent 42%,var(--dd-field-arrow) 43% 64%,transparent 65%) center left 16px / 6px 7px no-repeat, linear-gradient(to right,transparent,var(--dd-field-fill) 8px);}
+ :root body select:not([multiple]):not([size]:not([size="1"])):open {--dd-field-arrow: var(--dd-strong); --dd-field-edge: var(--dd-focus); box-shadow: 0 0 0 3px var(--dd-ring); outline: none;}
+ body select:open::picker-icon {scale: 1 -1}
+ select::picker(select) {box-sizing: border-box; margin-block: 6px; padding: 5px; border: 1px solid var(--dd-edge); border-radius: 16px; background: var(--dd-bg); color: var(--dd-text); font: inherit; font-size: clamp(14px,1em,17px); line-height: 1.35; inline-size: max-content; min-inline-size: min(max(11.5rem,anchor-size(width)),calc(100dvw - 16px)); max-inline-size: min(26rem,calc(100dvw - 16px)); position-try-fallbacks: flip-block,flip-inline,flip-block flip-inline,--dd-below,--dd-above; max-block-size: min(22rem,46dvh); overflow: auto; overscroll-behavior: contain; scroll-padding-block: 5px; scrollbar-width: thin; scrollbar-color: var(--dd-edge) transparent; box-shadow: var(--dd-shadow);}
+ select:not([multiple]):not([size]:not([size="1"])) option {min-height: var(--dd-target); display: flex; align-items: center; gap: 12px; padding: 9px 11px; color: var(--dd-text); background: transparent; border-radius: 10px; white-space: normal; overflow-wrap: anywhere; text-align: start; font-size: inherit; font-weight: 450; cursor: pointer;}
+ select:not([multiple]):not([size]:not([size="1"])) option[hidden] {display: none}
+ select:not([multiple]):not([size]:not([size="1"])) option:checked {color: var(--dd-strong); background: var(--dd-active); font-weight: 650;}
+ select option::checkmark {order: 1; margin-inline-start: auto; color: var(--dd-strong); font: bold 17px/1 system-ui,sans-serif;}
+ select:not([multiple]):not([size]:not([size="1"])) option:not(:disabled):not(:checked):is(:hover,:focus-visible) {background: var(--dd-hover);}
+ select:not([multiple]) option:focus-visible {outline: 2px solid var(--dd-focus); outline-offset: -2px}
+ select:not([multiple]):not([size]:not([size="1"])) option:disabled {opacity: .55; cursor: not-allowed;}
+ select optgroup {padding: 4px; font-size: .93em; color: var(--dd-hint)}
+ select optgroup + optgroup {border-top: 1px solid var(--dd-line)}
+}
+ @position-try --dd-below {position-area: block-end span-all; justify-self: center}
+ @position-try --dd-above {position-area: block-start span-all; justify-self: center}
+ @media (prefers-reduced-motion:no-preference) {
+select::picker-icon {transition:scale .16s ease}
+ select:open::picker(select) {animation: mango-picker-in .14s ease-out}
+}
+ @keyframes mango-picker-in {from {opacity:0;scale:.985}
+}
+ @media (forced-colors:active) {
+select::picker-icon {content:"⌄"; color: ButtonText; background:Canvas; text-align:center}
+ select::picker(select) {border: 1px solid CanvasText}
+ select:not([multiple]) option:checked {outline: 1px solid Highlight; outline-offset: -2px}
+}
+</style>
+<style nonce="{{nonce}}" id="board-style"></style><style nonce="{{nonce}}" id="app-style"></style>
+</head>
+<body>
+<h1>Mango UI · Конструктор</h1>
+<header>
+<button id="canvas-tab" aria-pressed="true">Макет</button>
+<button id="app-tab" aria-pressed="false">Приложение по описанию</button>
+<button id="export" class="primary">Открыть HTML в редакторе</button>
+</header>
+<p role="status" id="feedback"></p>
+<section id="design">
+<div>
+<div class="row"><button id="import">По скриншоту</button><input type="file" accept="image/png,image/jpeg,image/webp" id="file" hidden>
+<button id="undo">Отменить шаг</button><button id="play">Предпросмотр</button>
+<label id="overlay" hidden>Оригинал <input type="range" id="blend" min="0" max="100" value="0"></label></div>
+<div id="shelf" class="row" aria-label="Добавить компонент"></div>
+<div id="stage"><div id="surface"><div id="board" class="mu-board"></div><canvas hidden id="reference"></canvas></div></div>
+<p><small>Скриншот PNG, JPEG или WebP разбирается локально. Конструктор оценивает границы и фон блоков. Подписи и типы можно уточнить вручную. Для действий кнопок макета добавьте обработчики в HTML.</small></p>
+</div>
+<aside>
+<h2>Свойства</h2>
+<label>Фон холста<input id="bg" type="color"></label>
+<label>Слой<select id="layer"></select></label>
+<fieldset id="settings">
+<label>Тип<select id="kind"></select></label>
+<label>Подпись<input id="text" maxlength="140"></label>
+<div class="pair"><label>Цвет<input id="fill" type="color"></label><label>Радиус, px<input id="radius" type="number" min="0" max="100"></label></div>
+<div class="pair"><label>X, %<input id="x" type="number" min="0" max="100" step=".1"></label><label>Y, %<input id="y" type="number" min="0" max="100" step=".1"></label>
+<label>Ширина, %<input id="w" type="number" min="1.5" max="100" step=".1"></label><label>Высота, %<input id="h" type="number" min="1" max="100" step=".1"></label></div>
+<label>Анимация<select id="animation"></select></label>
+<div class="pair"><button id="up">Выше</button><button id="delete">Удалить</button></div>
+</fieldset>
+</aside>
+</section>
+<section id="application" hidden>
+<label for="brief">Опишите приложение</label>
+<textarea id="brief" rows="3" maxlength="500">Тёмный список задач «Мой день» с зелёными кнопками</textarea>
+<div class="row"><button id="make" class="primary">Собрать локально</button><button id="project">Проект с ИИ</button><button id="draft">Черновик Mango Code</button></div>
+<small>Локальные шаблоны поддерживают список задач, заметки и счётчик. Укажите название в кавычках, тему и цвет в HEX. Данные формы живут до перезагрузки. Для других задач помощник может предложить файлы проекта после подтверждения. Черновик Mango Code откроется в редакторе без отправки на сервер.</small>
+<div id="result"></div>
+</section>
+<details><summary>Исходный код</summary><pre id="source"></pre></details>
+<script nonce="{{nonce}}">{{model}}</script>
+<script nonce="{{nonce}}">{{editor}}</script>
+</body></html>
