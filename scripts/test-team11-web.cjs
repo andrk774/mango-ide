@@ -27,7 +27,13 @@ async function test(){
    team.register(v,{subscriptions:[],workspaceState:store(memory),globalState:store(stats),extensionUri},{root:()=>'/tmp/mock',clean:x=>x});
    await open();
    await page.exposeFunction('toExtension',msg=>listener(msg));
-   await page.addInitScript(()=>{window.acquireVsCodeApi=()=>({postMessage:m=>window.toExtension(m)});});
+   await page.addInitScript(()=>{
+     window.confirmReplies=0;
+     window.acquireVsCodeApi=()=>({postMessage:async m=>{
+       await window.toExtension(m);
+       if(m.action==='confirm')window.confirmReplies++;
+     }});
+   });
    await page.route('**/*',async r=>{
     const u=new URL(r.request().url());
     if(u.origin!=='https://mango.test')return r.abort();
@@ -40,11 +46,11 @@ async function test(){
    await page.click('[data-provider=kimi] summary');
    await page.click('[data-set=kimi]');
    await page.click('[data-test=kimi]');
-   await page.waitForTimeout(100);
+   await page.waitForFunction(()=>window.confirmReplies===1);
    assert.equal(calls,0);
    await page.click('[data-choose=kimi]');
    await page.fill('#m11-task','Задание');
-   await page.click('#m11-start');await page.waitForTimeout(120);
+   await page.click('#m11-start');await page.waitForFunction(()=>window.confirmReplies===2);
    assert.equal(calls,0);confirm=true;
    await page.click('#m11-start');await page.waitForSelector('#m11-out pre');
    assert.equal(calls,1);
@@ -55,8 +61,12 @@ async function test(){
    await page.click('[data-section=models]');
    await page.waitForFunction(()=>document.querySelector('[data-provider=kimi] summary').textContent.includes('Есть ответ'));
    await page.click('[data-test=kimi]');
+   // The previous operation already marked one provider as successful.
+   // Wait for the second response to reach the UI before reading counters.
+   await page.waitForFunction(()=>/Токенов по отчётам\s+14\b/.test(document.querySelector('#m11-meter').textContent));
    await page.waitForFunction(()=>document.querySelector('#m11-checkstatus').textContent.includes('ответили в этой панели 1'));
    assert.equal(calls,2);
+   assert.equal(stats.get('team11.usage').tokens,14);
    assert.deepEqual(errors,[]);global.fetch=previous;
    console.log('PASS IDE command, CSP, consent refusal, mock Kimi response, usage, handoff');
  }finally{await browser.close()}

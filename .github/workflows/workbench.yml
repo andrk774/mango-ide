@@ -17,6 +17,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm run test:workbench
+      - run: npm run test:artex
+      - run: node scripts/test-team11-web.cjs
   extension:
     strategy:
       fail-fast: false

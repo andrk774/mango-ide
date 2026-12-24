@@ -40,6 +40,16 @@
           "submenu": "mango.developerMenu",
           "when": "isWorkspaceTrusted && resourceScheme == file",
           "group": "navigation@99"
+        },
+        {
+          "command": "mango.artex",
+          "when": "resourceScheme == file && isWorkspaceTrusted",
+          "group": "navigation@97"
+        },
+        {
+          "command": "mango.screen",
+          "when": "isWorkspaceTrusted && editorTextFocus",
+          "group": "navigation@98"
         }
       ],
       "mango.developerMenu": [
