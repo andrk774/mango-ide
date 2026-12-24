@@ -30,7 +30,7 @@ jobs:
           node scripts/build-patches.cjs vendor/code-oss
       - name: Low through critical gate for root, build and remote dependencies
         run: |
-          node --test scripts/security-audit.test.cjs
+          node --test scripts/security-audit.test.cjs scripts/security-pins.test.cjs
           node scripts/security-audit.cjs
       - name: Audit Mango core
         if: ${{ !cancelled() }}
