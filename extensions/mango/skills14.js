@@ -123,18 +123,18 @@
     return [custom(name?.trim(),body,'SKILL.md')];
   }
   function create(catalog,scope,storage,notify){
-    const key='mango.skills14.'+scope;
+    const storageSlot='mango.skills14.'+scope;
     const empty=()=>({hidden:[],imports:[],selection:'auto',watch:true});
     let state=empty();
     try{
-      const old=JSON.parse(storage.getItem(key)||'null');
+      const old=JSON.parse(storage.getItem(storageSlot)||'null');
       if(old&&Array.isArray(old.hidden)&&Array.isArray(old.imports))state={...state,...old};
     }catch{notify('Не удалось прочитать настройки навыков');}
     const all=()=>catalog.concat(state.imports);
     const enabled=()=>all().filter(s=>!state.hidden.includes(s.id));
     function save(next){
       if(next.imports.length>150||JSON.stringify(next).length>1000000)throw Error('Достигнут лимит импорта. Удалите ненужные инструкции.');
-      storage.setItem(key,JSON.stringify(next));state=next;
+      storage.setItem(storageSlot,JSON.stringify(next));state=next;
     }
     function select(value){save({...state,selection:value});}
     function toggle(id,on){

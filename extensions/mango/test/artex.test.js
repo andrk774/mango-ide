@@ -107,7 +107,9 @@ test('Artex handles streamed tool calls from the model adapter, explicit apply a
   vscode.WorkspaceEdit=class{replace(uri,range,value){this.replacement={uri,range,value};}};
   vscode.workspace.applyEdit=async edit=>{
     const {uri,range,value}=edit.replacement;
-    assert.equal(uri,source);assert.equal(range.start,0);assert.equal(range.end,text.length);
+    // macOS /var aliases /private/var and Windows TEMP may use an 8.3 alias.
+    assert.equal(await fs.realpath(uri),await fs.realpath(source));
+    assert.equal(range.start,0);assert.equal(range.end,text.length);
     text=value;document.version++;return true;
   };
   vscode.window.showWarningMessage=async()=> 'Применить';

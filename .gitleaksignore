@@ -29,3 +29,6 @@ f6c7b3ade9625dc696aac02728bebf7800ddf5c3:evidence/windows-update-20261202-143950
 4fbb1c05b147f00e15ab827cba5a719a1f9b3cbb:evidence/local-fixes-validation.json:generic-api-key:52
 # Reviewed Debian Depends field, including the public package name libsecret-1-0.
 a5923be0e8f7981e73841b3ea62ef4c2dc59c882:scripts/package-linux-preview.py:generic-api-key:91
+
+# Public localStorage namespace mango.skills14. + profile scope, reviewed in PR #9.
+103367d54f3b380d09bc1986c95001cefc05db9e:extensions/mango/skills14.js:generic-api-key:126
