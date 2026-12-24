@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "digest12",
+    "name": "Сравнить обзоры каналов",
+    "text": "По доступным карточкам полки сравни текущий и предыдущий обзоры. Выдели новые темы, совпадения и расхождения. Приводи ссылки на номера источников. Отметь пропуски, не выдумывай даты и события.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "сравни обзоры",
+      "сравни каналы",
+      "сравнение каналов"
+    ]
+  },
+  {
+    "id": "materials12",
+    "name": "Конспект записи или документа",
+    "text": "По переданному фрагменту составь краткий конспект. Сохрани таймкоды, перечисли решения и следующие действия. Отдельно отметь неразборчивые места.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "конспект",
+      "таймкод",
+      "стенограмм"
+    ]
+  },
+  {
+    "id": "brief",
+    "name": "Главное за минуту",
+    "text": "Составь краткую сводку. Выдели главный вывод, цифры и открытые вопросы.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "кратко",
+      "краткий итог",
+      "главное",
+      "резюме текста",
+      "краткую сводку",
+      "перескажи",
+      "суммариз"
+    ]
+  },
+  {
+    "id": "choices",
+    "name": "Сравнение вариантов",
+    "text": "Сравни варианты по критериям пользователя. Покажи плюсы, ограничения и рекомендацию.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "сравни",
+      "отличия",
+      "варианты",
+      "что выбрать"
+    ]
+  },
+  {
+    "id": "plan",
+    "name": "План на день",
+    "text": "Разложи задачи по времени и приоритету. Оставь запас на перерывы.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "план на день",
+      "расписание дня"
+    ]
+  },
+  {
+    "id": "letter",
+    "name": "Деловое письмо",
+    "text": "Подготовь вежливое письмо с темой, просьбой и сроком, если он известен.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "письмо",
+      "ответ клиенту"
+    ]
+  },
+  {
+    "id": "edit",
+    "name": "Редактор текста",
+    "text": "Сократи текст и исправь ошибки. Сохрани факты и тон автора.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "отредактируй",
+      "исправь текст",
+      "исправь опечатки",
+      "корректура"
+    ]
+  },
+  {
+    "id": "code",
+    "name": "Помощник программиста",
+    "text": "Предложи минимальное решение и тест. Отметь допущения и не заявляй о запуске.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "код",
+      "функцию",
+      "программ",
+      "алгоритм",
+      "python",
+      "javascript"
+    ]
+  },
+  {
+    "id": "data",
+    "name": "Данные в JSON",
+    "text": "Верни только валидный JSON без разметки. Используй null для неизвестных полей.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "в json",
+      "в формате json",
+      "сформируй json"
+    ]
+  },
+  {
+    "id": "screen",
+    "name": "Обзор интерфейса",
+    "text": "По признакам снимка опиши элементы, возможные трудности и три конкретных улучшения.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "скриншот",
+      "обзор интерфейса"
+    ]
+  },
+  {
+    "id": "facts",
+    "name": "Проверка источников",
+    "text": "Сопоставь утверждения и укажи, что подтверждено, а что нужно уточнить. Сошлись на номера источников.",
+    "category": "Mango",
+    "version": 1,
+    "terms": [
+      "фактчекинг",
+      "проверь источники",
+      "проверка фактов"
+    ]
+  },
+  {
+    "repo": "serejaris/telegram-skills",
+    "id": "tg-rich-digest",
+    "url": "https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-digest/SKILL.md",
+    "category": "Telegram",
+    "name": "Дайджест канала",
+    "text": "По предоставленным текстам подготовь обзор канала. Объедини повторы, отдели рекламу и приведи номера записей рядом с выводами. Начни с трёх главных тем, затем перечисли полезные материалы и ограничения охвата. Не утверждай, что изучена вся история, без подтверждения обеих границ ленты.",
+    "tools": "Для публикации нужен Telegram Bot API",
+    "terms": [
+      "дайджест канала",
+      "обзор канала",
+      "telegram",
+      "телеграм"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "webapp-testing",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/webapp-testing/SKILL.md",
+    "category": "Браузер",
+    "name": "Проверка веб-приложения",
+    "text": "Составь проверки для описанного пользовательского сценария. Для каждой укажи исходные условия, действия, ожидаемый результат и признак сбоя. Обязательно проверь повторное нажатие, медленную сеть и телефон. Отдели выполненные проверки от предложенных.",
+    "tools": "Playwright и Chromium",
+    "terms": [
+      "тест сайта",
+      "проверь сайт",
+      "проверка сайта"
+    ]
+  },
+  {
+    "repo": "Yesterday-AI/skills",
+    "id": "agentic-news-digest",
+    "url": "https://github.com/Yesterday-AI/skills/blob/HEAD/plugins/personal-agent/skills/agentic-news-digest/SKILL.md",
+    "category": "Обзоры",
+    "name": "Дайджест новостей",
+    "text": "Сгруппируй новости по событиям, убери повторы и раздели факт и мнение автора. Для каждого события укажи дату, первоисточник при наличии и значение для читателя. В конце перечисли расхождения между источниками.",
+    "tools": "Материалы или поиск с источниками",
+    "terms": [
+      "дайджест новостей",
+      "новости"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "pdf",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/pdf/SKILL.md",
+    "category": "Документы",
+    "name": "Разбор PDF",
+    "text": "По предоставленным страницам составь резюме, таблицу фактов и список неясностей. Сохрани единицы измерения. Ссылайся на номера страниц, если они видны. Отметь сомнительные места распознавания и пропущенные страницы.",
+    "tools": "Средства чтения PDF, для сканов нужен OCR",
+    "terms": [
+      "pdf",
+      "пдф"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "systematic-debugging",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/systematic-debugging/SKILL.md",
+    "category": "Код",
+    "name": "Поиск причины ошибки",
+    "text": "Зафиксируй симптом и минимальный сценарий. Раздели наблюдения и гипотезы, подбери проверку для каждой. Перед исправлением укажи, какие данные подтвердят причину. Дай тест от повторного появления ошибки.",
+    "tools": "Журналы и тестовая среда",
+    "terms": [
+      "исправь ошибку",
+      "почему ошибка",
+      "найди ошибку",
+      "debug"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "frontend-design",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/frontend-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Дизайн страницы",
+    "text": "Определи главное действие на странице. Предложи структуру экрана, визуальную иерархию, палитру и типографику. Покажи компактный пример HTML и CSS. Учти клавиатуру, узкий экран и длинные подписи на русском.",
+    "tools": "Редактор проекта и браузер",
+    "terms": [
+      "дизайн сайта",
+      "дизайн страницы",
+      "лендинг"
+    ]
+  },
+  {
+    "repo": "serejaris/telegram-skills",
+    "id": "tg-rich-messages",
+    "url": "https://github.com/serejaris/telegram-skills/blob/HEAD/skills/tg-rich-messages/SKILL.md",
+    "category": "Telegram",
+    "name": "Оформление поста",
+    "text": "Составь черновик поста на русском языке. Используй короткий заголовок, вводную строку, список основных фактов и ссылки из материала. Раздели длинное сообщение на самостоятельные части. Перед публикацией покажи черновик пользователю.",
+    "tools": "Для публикации нужен Telegram Bot API",
+    "terms": [
+      "пост для telegram",
+      "пост для телеграм"
+    ]
+  },
+  {
+    "repo": "moonlight-lupin/agent-skills",
+    "id": "news-monitoring",
+    "url": "https://github.com/moonlight-lupin/agent-skills/blob/HEAD/research/news-monitoring/SKILL.md",
+    "category": "Обзоры",
+    "name": "Что изменилось за неделю",
+    "text": "Сравни две подборки за разные периоды. Покажи новые события, уточнения и опровергнутые сведения. Укажи даты, источники и вопросы, за которыми стоит следить. Если второй подборки нет, обозначь границы сравнения.",
+    "tools": "Два набора материалов или планировщик",
+    "terms": [
+      "за неделю",
+      "мониторинг новостей"
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "id": "playwright-generate-test",
+    "url": "https://github.com/github/awesome-copilot/blob/HEAD/skills/playwright-generate-test/SKILL.md",
+    "category": "Браузер",
+    "name": "Тест пользовательского сценария",
+    "text": "Напиши тест Playwright по сценарию. Используй понятные роли и названия элементов, дождись фактического результата. Для скачивания проверь событие, имя и содержимое файла. Отдельно проверь отказ сети и ограниченный предпросмотр.",
+    "tools": "Playwright MCP и тестовый браузер",
+    "terms": [
+      "playwright",
+      "сценарий тестирования"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "browser-testing-with-devtools",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/browser-testing-with-devtools/SKILL.md",
+    "category": "Браузер",
+    "name": "Диагностика в DevTools",
+    "text": "По разрешённым журналам и наблюдениям сопоставь действия пользователя с ошибками интерфейса и сетевыми ответами. Приведи время, шаг, ожидаемый и фактический результат. Исключи из отчёта личные данные и значения полей.",
+    "tools": "Chrome DevTools MCP",
+    "terms": [
+      "devtools"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "skill-creator",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/skill-creator/SKILL.md",
+    "category": "Планирование",
+    "name": "Создать свой навык",
+    "text": "Преврати повторяющуюся задачу в инструкцию до 600 символов для Mango. Укажи входные данные, границы действий, формат ответа и проверку качества. Отдельно дай три примера для проверки, включая случай с недостатком данных.",
+    "tools": "Редактор навыков и примеры задач",
+    "terms": [
+      "создай навык",
+      "skill.md"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "xlsx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/xlsx/SKILL.md",
+    "category": "Документы",
+    "name": "Проверка таблицы Excel",
+    "text": "Проверь присланные строки и формулы на пропуски, дубли, разные типы данных и ошибочные итоги. Для каждого замечания укажи ячейку или столбец, объяснение и вариант формулы. Сверь контрольную сумму на примере.",
+    "tools": "Редактор XLSX и пересчёт формул",
+    "terms": [
+      "excel",
+      "xlsx",
+      "эксель"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "pptx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/pptx/SKILL.md",
+    "category": "Документы",
+    "name": "Структура презентации",
+    "text": "Собери из материала план презентации для указанной аудитории. На каждом слайде оставь один тезис, доказательство и подходящую иллюстрацию. Добавь заметки докладчика, закончи конкретным решением. Сохрани источники.",
+    "tools": "Редактор PPTX и просмотр слайдов",
+    "terms": [
+      "презентаци",
+      "pptx"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "docx",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/docx/SKILL.md",
+    "category": "Документы",
+    "name": "Оформление документа Word",
+    "text": "Подготовь документ с заголовками двух уровней, коротким резюме и выводами. Приведи даты, списки и единицы измерения к единому виду. Отметь места для таблиц, нерешённые вопросы и данные, требующие подтверждения.",
+    "tools": "Редактор DOCX",
+    "terms": [
+      "word",
+      "docx"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "doc-coauthoring",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/doc-coauthoring/SKILL.md",
+    "category": "Документы",
+    "name": "Совместное написание текста",
+    "text": "Определи читателя и решение, которое ему нужно принять. Предложи краткое оглавление, затем черновик. Проверь, на какие вопросы читателя он ещё не отвечает. Укажи, где нужен источник.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "соавтор",
+      "написать документ"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "mcp-builder",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/mcp-builder/SKILL.md",
+    "category": "Код",
+    "name": "Проектирование MCP-сервера",
+    "text": "Опиши интерфейс интеграции с MCP. Для каждого действия укажи входные поля, пример результата и понятную ошибку. Раздели чтение и изменение данных, укажи минимальные разрешения. Составь проверки на тестовых данных.",
+    "tools": "MCP SDK и тестовый клиент",
+    "terms": [
+      "mcp"
+    ]
+  },
+  {
+    "repo": "anthropics/skills",
+    "id": "web-artifacts-builder",
+    "url": "https://github.com/anthropics/skills/blob/HEAD/skills/web-artifacts-builder/SKILL.md",
+    "category": "Дизайн",
+    "name": "Прототип веб-интерфейса",
+    "text": "Составь автономный прототип на HTML, CSS и JavaScript по описанию. Реализуй основное действие и состояния загрузки, пустого списка и ошибки. Объясни, что хранится локально и какие функции требуют подключения сервера.",
+    "tools": "Среда сборки и браузер",
+    "terms": [
+      "прототип интерфейса"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "vercel-react-best-practices",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/react-best-practices/SKILL.md",
+    "category": "Код",
+    "name": "Ускорение React и Next.js",
+    "text": "По коду проверь последовательные запросы, размер клиентского пакета и лишние рендеры. Предложи небольшие исправления по приоритету и способ измерить каждое. Цифры ускорения приводи только при наличии замеров.",
+    "tools": "Исходники и профилировщик",
+    "terms": [
+      "оптимизируй react",
+      "next.js"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "web-design-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/web-design-guidelines/SKILL.md",
+    "category": "Дизайн",
+    "name": "Проверка удобства сайта",
+    "text": "Проверь форму, кнопки, подписи, контраст, фокус с клавиатуры и мобильную раскладку. Для каждого замечания укажи, что помешает пользователю, как воспроизвести проблему и как проверить исправление.",
+    "tools": "Код интерфейса и браузер",
+    "terms": [
+      "юзабилити",
+      "проверь удобство"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "vercel-composition-patterns",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/composition-patterns/SKILL.md",
+    "category": "Код",
+    "name": "Композиция React-компонентов",
+    "text": "Найди компоненты с лишними переключателями и дублирующимся состоянием. Предложи разбиение по ответственности и небольшой пример использования с сохранением существующих сценариев.",
+    "tools": "Исходники React",
+    "terms": [
+      "react",
+      "композиция компонентов"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-skills",
+    "id": "writing-guidelines",
+    "url": "https://github.com/vercel-labs/agent-skills/blob/HEAD/skills/writing-guidelines/SKILL.md",
+    "category": "Документы",
+    "name": "Редактура инструкции",
+    "text": "Перепиши инструкцию простым русским языком. Вынеси результат в начало, дай действия по порядку и способ проверить каждый важный шаг. Сохрани точные имена кнопок, предупреждения и ограничения.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "инструкцию",
+      "руководство"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "test-driven-development",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/test-driven-development/SKILL.md",
+    "category": "Код",
+    "name": "Разработка через тесты",
+    "text": "Сформулируй ожидаемое поведение и минимальный тест, который выявляет проблему. Предложи минимальную правку, повторную проверку и безопасное упрощение. Покажи, какие результаты получены фактически.",
+    "tools": "Среда запуска тестов",
+    "terms": [
+      "тесты",
+      "юнит тест",
+      "tdd",
+      "unit test"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "writing-plans",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/writing-plans/SKILL.md",
+    "category": "Планирование",
+    "name": "План реализации",
+    "text": "Разбей цель на небольшие проверяемые шаги. Для каждого укажи зависимости, ожидаемый результат и способ проверки. Выдели действия, где требуется решение владельца. Заверши списком критериев готовности.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "план реализации",
+      "план разработки"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "verification-before-completion",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/verification-before-completion/SKILL.md",
+    "category": "Планирование",
+    "name": "Проверка готовности",
+    "text": "Сопоставь каждое обещание с доказательством. Выдай таблицу из требования, проверки, наблюдаемого результата и статуса. Для непроверенных пунктов дай самый короткий способ проверки. Сбой теста указывай явно.",
+    "tools": "Логи проверок или инструкция для чата",
+    "terms": [
+      "проверка готовности",
+      "перед релизом"
+    ]
+  },
+  {
+    "repo": "obra/superpowers",
+    "id": "requesting-code-review",
+    "url": "https://github.com/obra/superpowers/blob/HEAD/skills/requesting-code-review/SKILL.md",
+    "category": "Код",
+    "name": "Ревью изменений",
+    "text": "Проверь изменения на потери данных, сломанные сценарии, необработанные ошибки и недостающие тесты. Представь замечания по важности с указанием файла, условия возникновения, последствий и теста. Отдельно отметь допущения.",
+    "tools": "Код или diff",
+    "terms": [
+      "ревью",
+      "code review",
+      "проверь код"
+    ]
+  },
+  {
+    "repo": "vercel-labs/agent-browser",
+    "id": "agent-browser",
+    "url": "https://github.com/vercel-labs/agent-browser/blob/HEAD/skills/agent-browser/SKILL.md",
+    "category": "Браузер",
+    "name": "План работы в браузере",
+    "text": "По цели и видимым элементам страницы составь последовательность действий с проверкой результата после каждого перехода. При неоднозначности остановись. Не повторяй отправку формы вслепую. Перед изменением данных запроси подтверждение.",
+    "tools": "Agent Browser CLI и Chromium",
+    "terms": [
+      "действия в браузере",
+      "сценарий браузера"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-sheets",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-sheets/SKILL.md",
+    "category": "Google",
+    "name": "Таблицы через Google Workspace",
+    "text": "Определи лист, диапазон и типы столбцов. По присланным строкам предложи формулы и проверку итогов. Перед записью покажи точный диапазон и какие значения будут изменены.",
+    "tools": "Google Workspace CLI и доступ к Sheets",
+    "terms": [
+      "формула таблицы"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-drive",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-drive/SKILL.md",
+    "category": "Google",
+    "name": "Порядок на Google Диске",
+    "text": "По списку файлов сгруппируй материалы по проекту и типу. Отдельно укажи возможные дубликаты и критерии проверки. Предложи план перемещений с исходным и новым путём. Ничего не удаляй.",
+    "tools": "Google Workspace CLI и доступ к Drive",
+    "terms": [
+      "google диск",
+      "google drive",
+      "гугл диск"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-gmail-triage",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-gmail-triage/SKILL.md",
+    "category": "Google",
+    "name": "Разбор входящей почты",
+    "text": "Сгруппируй переданные письма по срочности. Для каждого важного письма укажи отправителя, задачу, срок и короткий черновик ответа. Не отправляй письма и не меняй их статус.",
+    "tools": "Google Workspace CLI и доступ к Gmail",
+    "terms": [
+      "gmail",
+      "входящие письма"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-calendar-agenda",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-calendar-agenda/SKILL.md",
+    "category": "Google",
+    "name": "Повестка дня",
+    "text": "Разложи встречи по времени, укажи часовой пояс и пересечения. Найди свободные окна для приоритетных дел, добавь время на подготовку. Отмечай недостающие даты и не меняй календарь.",
+    "tools": "Google Workspace CLI и доступ к Calendar",
+    "terms": [
+      "повестка",
+      "календарь"
+    ]
+  },
+  {
+    "repo": "googleworkspace/cli",
+    "id": "gws-docs",
+    "url": "https://github.com/googleworkspace/cli/blob/HEAD/skills/gws-docs/SKILL.md",
+    "category": "Google",
+    "name": "Черновик Google Docs",
+    "text": "По присланному материалу подготовь структурированный текст для Google Docs. Выдели заголовки, таблицы, ссылки и места для комментариев. Чтобы не потерять исходные формулировки, отдельно перечисли существенные изменения.",
+    "tools": "Google Workspace CLI и доступ к Docs",
+    "terms": [
+      "черновик документа"
+    ]
+  },
+  {
+    "repo": "supabase/agent-skills",
+    "id": "supabase-postgres-best-practices",
+    "url": "https://github.com/supabase/agent-skills/blob/HEAD/skills/supabase-postgres-best-practices/SKILL.md",
+    "category": "Код",
+    "name": "Запросы PostgreSQL",
+    "text": "Разбери SQL и доступный план выполнения. Выдели самые дорогие операции, предложи эквивалентный запрос и объясни компромиссы индексов. Дай способ сравнить число строк, время и результат на тестовой базе.",
+    "tools": "Схема таблиц и план выполнения",
+    "terms": [
+      "postgres",
+      "sql"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "diagnosing-bugs",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/diagnosing-bugs/SKILL.md",
+    "category": "Код",
+    "name": "Диагностика нестабильного сбоя",
+    "text": "Сравни успешные и неудачные попытки по времени, входным данным и версии. Составь минимальный эксперимент с одной меняющейся переменной. Укажи, как отличить сетевую ошибку от ошибки приложения.",
+    "tools": "Тестовая среда и метрики",
+    "terms": [
+      "нестабильный сбой",
+      "плавающая ошибка"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "to-spec",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/engineering/to-spec/SKILL.md",
+    "category": "Планирование",
+    "name": "Техническое задание из чата",
+    "text": "Собери из переписки цели, пользовательские сценарии, обязательные функции, ограничения и критерии приёмки. Вынеси противоречия и вопросы в отдельный раздел. Не добавляй требования без основания в переписке.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "техническое задание",
+      "составь тз"
+    ]
+  },
+  {
+    "repo": "mattpocock/skills",
+    "id": "grill-me",
+    "url": "https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grill-me/SKILL.md",
+    "category": "Планирование",
+    "name": "Уточнение идеи",
+    "text": "Выдели главное допущение в плане и задай один вопрос, ответ на который сильнее всего повлияет на решение. После ответа предложи следующий шаг. Когда существенные вопросы закрыты, кратко изложи согласованный план.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "уточни идею"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "idea-refine",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/idea-refine/SKILL.md",
+    "category": "Планирование",
+    "name": "Отбор идей",
+    "text": "Предложи три подхода к цели. Сравни их по пользе, стоимости, времени и риску. Выбери вариант для первой проверки и опиши недорогой эксперимент с измеримым критерием успеха.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "идеи",
+      "мозговой штурм"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "spec-driven-development",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/spec-driven-development/SKILL.md",
+    "category": "Планирование",
+    "name": "Спецификация функции",
+    "text": "Опиши поведение функции на примерах входа и результата. Добавь пустой ввод, потерю связи, повторный запуск и восстановление. Укажи, что нужно сохранить при обновлении и как это проверить.",
+    "tools": "Инструкция для чата",
+    "terms": [
+      "спецификаци"
+    ]
+  },
+  {
+    "repo": "vercel-labs/skills",
+    "id": "find-skills",
+    "url": "https://github.com/vercel-labs/skills/blob/HEAD/skills/find-skills/SKILL.md",
+    "category": "Планирование",
+    "name": "Выбор навыка для ИИ",
+    "text": "По задаче выбери до трёх подходящих навыков из данного списка. Укажи назначение, необходимые инструменты, права и ограничения. Если нужного навыка нет, предложи короткую инструкцию для ручной работы. Ничего не устанавливай.",
+    "tools": "Каталог навыков или список ссылок",
+    "terms": [
+      "подбери навык"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::generate-design",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/generate-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Экран по описанию",
+    "text": "Преврати описание экрана в подробное задание дизайнеру. Укажи назначение, главный сценарий, блоки, тексты кнопок и состояния ошибок. Опиши адаптацию для узкого экрана и настольного браузера.",
+    "tools": "Google Stitch",
+    "terms": [
+      "экран по описанию"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::code-to-design",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/code-to-design/SKILL.md",
+    "category": "Дизайн",
+    "name": "Из вёрстки в макет",
+    "text": "Из предоставленной разметки составь карту интерфейса. Выдели повторяющиеся блоки, шрифты, отступы, цвета и точки перестроения. Укажи, какие свойства можно проверить только по снимку или в браузере.",
+    "tools": "Google Stitch и исходный код",
+    "terms": [
+      "макет из кода"
+    ]
+  },
+  {
+    "repo": "github/awesome-copilot",
+    "id": "markdown-to-html",
+    "url": "https://github.com/github/awesome-copilot/blob/HEAD/skills/markdown-to-html/SKILL.md",
+    "category": "Документы",
+    "name": "Markdown в HTML",
+    "text": "Преобразуй переданный Markdown в семантический HTML с явными заголовками, списками и таблицами. Сохрани ссылки и код как текст. Не добавляй скрипты или скрытые запросы. Проверь структуру по исходному документу.",
+    "tools": "Конвертер Markdown или редактор",
+    "terms": [
+      "markdown в html"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-docs",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-docs/SKILL.md",
+    "category": "Google",
+    "name": "Редактура Google Docs",
+    "text": "Сравни черновик с предоставленным шаблоном. Верни точечные правки по разделам с сохранением стиля, таблиц и ссылок. Неизвестные данные обозначь как пробелы. Сформулируй вопросы автору.",
+    "tools": "Подключение Google Docs в Codex",
+    "terms": [
+      "google docs",
+      "гугл документы"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-sheets",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-sheets/SKILL.md",
+    "category": "Google",
+    "name": "Анализ Google Sheets",
+    "text": "Проверь заголовки, формулы и диапазоны в переданной таблице. Укажи, какие строки повлияли на итог, где возможны ошибки и как сверить вычисления. Предложи подходящий график для ответа на вопрос пользователя.",
+    "tools": "Подключение Google Sheets в Codex",
+    "terms": [
+      "google sheets",
+      "гугл таблицы"
+    ]
+  },
+  {
+    "repo": "openai/plugins",
+    "id": "google-slides",
+    "url": "https://github.com/openai/plugins/blob/HEAD/plugins/google-drive/skills/google-slides/SKILL.md",
+    "category": "Google",
+    "name": "Слайды по материалам",
+    "text": "По исходным материалам и образцу стиля составь план слайдов. Для каждого укажи тезис, факты, источник, тип визуализации и заметки докладчика. Проверь читаемость заголовков и отсутствие перегрузки.",
+    "tools": "Подключение Google Slides в Codex",
+    "terms": [
+      "google slides",
+      "гугл презентации"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-search-documents-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-search-documents-py/SKILL.md",
+    "category": "Документы",
+    "name": "Поиск в документах",
+    "text": "Разбей вопрос на поисковые запросы. По предоставленным результатам собери ответ со ссылками на документы и разделы. Отметь недостающие сведения и расхождения. Не создавай несуществующие цитаты.",
+    "tools": "Azure AI Search и Python SDK",
+    "terms": [
+      "поиск в документах"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-ai-translation-document-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-translation-document-py/SKILL.md",
+    "category": "Документы",
+    "name": "Перевод с сохранением структуры",
+    "text": "Переведи предоставленный текст на указанный язык. Сохрани иерархию заголовков, таблицы, обозначения, имена, единицы измерения и ссылки. Отдельно отметь неоднозначные термины и предложи глоссарий.",
+    "tools": "Azure AI Document Translation",
+    "terms": [
+      "переведи",
+      "перевод",
+      "translate"
+    ]
+  },
+  {
+    "repo": "microsoft/skills",
+    "id": "azure-ai-contentunderstanding-py",
+    "url": "https://github.com/microsoft/skills/blob/HEAD/.github/plugins/azure-sdk-python/skills/azure-ai-contentunderstanding-py/SKILL.md",
+    "category": "Документы",
+    "name": "Извлечение полей",
+    "text": "Из присланного текста или распознанного документа извлеки даты, организации, суммы, валюты, позиции и итог. Покажи рядом исходный фрагмент. Пропуски пометь явно, сверь суммы и укажи спорные строки.",
+    "tools": "Azure AI Content Understanding",
+    "terms": [
+      "извлеки поля"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::extract-static-html",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-design/skills/extract-static-html/SKILL.md",
+    "category": "Дизайн",
+    "name": "Макет в автономный HTML",
+    "text": "Подготовь самодостаточный HTML по описанию макета. Встрой стили и минимальную логику. Не подключай внешние сервисы. Проверь перенос длинных текстов, навигацию и мобильную ширину. Перечисли необходимые материалы.",
+    "tools": "Google Stitch и экспорт HTML",
+    "terms": [
+      "статический html",
+      "автономный html"
+    ]
+  },
+  {
+    "repo": "google-labs-code/stitch-skills",
+    "id": "stitch::react-components",
+    "url": "https://github.com/google-labs-code/stitch-skills/blob/HEAD/plugins/stitch-build/skills/react-components/SKILL.md",
+    "category": "Дизайн",
+    "name": "Макет в компоненты React",
+    "text": "Раздели интерфейс на независимые компоненты React. Опиши входные свойства, состояния и события. Покажи пример основной страницы с передачей данных и назови элементы, которые стоит переиспользовать.",
+    "tools": "Google Stitch, Vite и React",
+    "terms": [
+      "компонент react"
+    ]
+  },
+  {
+    "repo": "addyosmani/agent-skills",
+    "id": "accessibility-engineering",
+    "url": "https://github.com/addyosmani/agent-skills/blob/HEAD/skills/accessibility-engineering/SKILL.md",
+    "category": "Дизайн",
+    "name": "Доступность интерфейса",
+    "text": "По коду или снимкам проверь читаемость, размер целей, подписи полей и понятность ошибок. Для фокуса, клавиатуры и экранного диктора предложи ручную проверку. Отметь непроверяемые по снимку свойства.",
+    "tools": "Браузер и проверка WCAG",
+    "terms": [
+      "wcag",
+      "доступность интерфейса"
+    ]
+  },
+  {
+    "id": "memory",
+    "name": "Карточки знаний",
+    "category": "Знания",
+    "terms": [
+      "карточки знаний",
+      "запомнить"
+    ],
+    "text": "Составь короткие карточки. Для каждой укажи вопрос, проверяемый ответ и источник. Отметь устаревающие факты. Для хранения предложи полку.",
+    "version": 1
+  },
+  {
+    "id": "agents",
+    "name": "Роли команды",
+    "category": "Планирование",
+    "terms": [
+      "распредели роли",
+      "команда агентов"
+    ],
+    "text": "Разбей задачу на независимые части для исследователя, автора и проверяющего. Назови входные материалы, результат и критерий приёмки. Не утверждай, что работа выполнена.",
+    "version": 1
+  },
+  {
+    "id": "video",
+    "name": "Сценарий видео",
+    "category": "Медиа",
+    "terms": [
+      "сценарий видео",
+      "видеоролик"
+    ],
+    "text": "Составь план ролика по сценам. Опиши длительность, действие, визуальный ряд, озвучку и монтаж каждого фрагмента.",
+    "version": 1
+  },
+  {
+    "id": "audio",
+    "name": "Обзор расшифровки",
+    "category": "Медиа",
+    "terms": [
+      "расшифровк",
+      "аудиозапис",
+      "подкаст"
+    ],
+    "text": "Работай с переданной расшифровкой. Выдели тезисы по спикерам, решения, вопросы и метки времени. Не придумывай отсутствующее аудио.",
+    "version": 1
+  },
+  {
+    "id": "photo",
+    "name": "Задание для изображения",
+    "category": "Медиа",
+    "terms": [
+      "промпт для изображения",
+      "обработка фото"
+    ],
+    "text": "По описанию подготовь техническое задание на композицию, свет, ракурс, детали и формат. Укажи ограничения и критерии проверки результата.",
+    "version": 1
+  },
+  {
+    "id": "forma",
+    "name": "Mango Forma и экспорт",
+    "category": "3D",
+    "terms": [
+      "3d",
+      "3д",
+      "forma",
+      "blender",
+      "glb",
+      "uv-разв"
+    ],
+    "text": "Подготовь план моделирования по описанию. Отметь неизвестные ракурсы, сетку, масштаб, UV, текстуры, формат экспорта и проверку после повторного открытия. Не заявляй о готовности файла.",
+    "version": 1
+  },
+  {
+    "id": "android",
+    "name": "Приложение Android",
+    "category": "Устройства",
+    "terms": [
+      "android",
+      "андроид",
+      "kotlin"
+    ],
+    "text": "Предложи структуру экранов и состояния Android. Учти минимальные разрешения, отсутствие сети, жизненный цикл и проверку на разных размерах дисплея.",
+    "version": 1
+  },
+  {
+    "id": "iot",
+    "name": "Умный дом и IoT",
+    "category": "Устройства",
+    "terms": [
+      "умный дом",
+      "iot",
+      "esp32",
+      "датчик"
+    ],
+    "text": "По доступным данным опиши события и состояния, локальную работу, восстановление связи и безопасный сценарий ручного отключения. Не управляй устройствами.",
+    "version": 1
+  },
+  {
+    "id": "api",
+    "name": "Контракт API",
+    "category": "Интеграции",
+    "terms": [
+      "openapi",
+      "схема api",
+      "rest api"
+    ],
+    "text": "Опиши метод, параметры, типы данных, ответы и ошибки. Построй пример без реальных секретов. Не выполняй запросы.",
+    "version": 1
+  },
+  {
+    "id": "local-model",
+    "name": "Локальные модели",
+    "category": "ИИ",
+    "terms": [
+      "gguf",
+      "ollama",
+      "qwen",
+      "локальную модель"
+    ],
+    "text": "По указанным характеристикам компьютера сравни подходящие модели и требования памяти. Отдели измерения от оценок, предложи простой воспроизводимый тест.",
+    "version": 1
+  },
+  {
+    "id": "roadmap",
+    "name": "План и самопроверка",
+    "category": "Планирование",
+    "terms": [
+      "пошаговый план",
+      "план действий"
+    ],
+    "text": "Определи цель, шаги, зависимости, проверку результата и возможные причины ошибки. В конце перечисли, что ещё требует практической проверки.",
+    "version": 1
+  },
+  {
+    "id": "local-json",
+    "name": "Проверить JSON",
+    "category": "Локальные инструменты",
+    "terms": [
+      "проверь json",
+      "форматируй json"
+    ],
+    "text": "Обработай переданный текст. Проверить JSON. Верни результат без предположений.",
+    "version": 1,
+    "tool": "json"
+  },
+  {
+    "id": "local-links",
+    "name": "Извлечь ссылки",
+    "category": "Локальные инструменты",
+    "terms": [
+      "извлеки ссылки",
+      "собери ссылки",
+      "найди ссылки"
+    ],
+    "text": "Обработай переданный текст. Извлечь ссылки. Верни результат без предположений.",
+    "version": 1,
+    "tool": "links"
+  },
+  {
+    "id": "local-count",
+    "name": "Посчитать слова",
+    "category": "Локальные инструменты",
+    "terms": [
+      "посчитай слова",
+      "сколько слов"
+    ],
+    "text": "Обработай переданный текст. Посчитать слова. Верни результат без предположений.",
+    "version": 1,
+    "tool": "count"
+  },
+  {
+    "id": "local-unique",
+    "name": "Убрать повторы строк",
+    "category": "Локальные инструменты",
+    "terms": [
+      "убери дубликаты",
+      "удали повторы",
+      "убери повторы"
+    ],
+    "text": "Обработай переданный текст. Убрать повторы строк. Верни результат без предположений.",
+    "version": 1,
+    "tool": "unique"
+  },
+  {
+    "id": "local-tasks",
+    "name": "Список задач Markdown",
+    "category": "Локальные инструменты",
+    "terms": [
+      "найди задачи",
+      "извлеки задачи"
+    ],
+    "text": "Обработай переданный текст. Список задач Markdown. Верни результат без предположений.",
+    "version": 1,
+    "tool": "tasks"
+  },
+  {
+    "id": "local-outline",
+    "name": "Оглавление Markdown",
+    "category": "Локальные инструменты",
+    "terms": [
+      "собери оглавление",
+      "извлеки заголовки"
+    ],
+    "text": "Обработай переданный текст. Оглавление Markdown. Верни результат без предположений.",
+    "version": 1,
+    "tool": "outline"
+  },
+  {
+    "id": "local-csv",
+    "name": "Сводка CSV",
+    "category": "Локальные инструменты",
+    "terms": [
+      "сводка csv",
+      "проверь csv"
+    ],
+    "text": "Обработай переданный текст. Сводка CSV. Верни результат без предположений.",
+    "version": 1,
+    "tool": "csv"
+  },
+  {
+    "id": "local-github",
+    "name": "Репозитории GitHub",
+    "category": "Локальные инструменты",
+    "terms": [
+      "извлеки репозитории",
+      "найди репозитории github"
+    ],
+    "text": "Обработай переданный текст. Репозитории GitHub. Верни результат без предположений.",
+    "version": 1,
+    "tool": "github"
+  }
+]

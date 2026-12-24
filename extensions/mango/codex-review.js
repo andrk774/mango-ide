@@ -22,7 +22,7 @@ async function review({sdk,root,prompt,key,model,endpoint,signal,onText=()=>{}})
 
 function register(vscode,context,controller){
   let running=null;
-  context.subscriptions.push(vscode.commands.registerCommand('mango.codexReview',async()=>{
+  context.subscriptions.push(vscode.commands.registerCommand('mango.codexReview',async(initial)=>{
     if(running||controller.running||controller.aiRunning||controller.profiles?.busy){vscode.window.showInformationMessage('Сначала завершите текущую задачу');return;}
     running=controller.aiRunning=new AbortController();
     try{
@@ -34,7 +34,7 @@ function register(vscode,context,controller){
       const key=await profiles.key(selected);
       const model=link.model;
       if(!model?.trim())throw Error('Укажите модель Codex в Центре ИИ');
-      const prompt=await vscode.window.showInputBox({title:'Проверка кода через Codex',
+      const prompt=await vscode.window.showInputBox({title:'Проверка кода через Codex',value:typeof initial==='string'?initial.slice(0,5000):'',
         prompt:'Codex прочитает файлы открытого проекта. Запрос оплачивается по тарифу API; бюджет основного помощника сюда не входит.',
         placeHolder:'Например: проверь обработку ошибок в API',ignoreFocusOut:true});
       if(!prompt?.trim())return;

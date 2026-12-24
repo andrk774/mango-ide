@@ -1,0 +1,116 @@
+{
+ "qwen": [
+  "Qwen 2.5 · Mango",
+  "base",
+  "qwen.gguf",
+  ""
+ ],
+ "ollama": [
+  "Ollama",
+  "ollama",
+  "qwen2.5:1.5b",
+  ""
+ ],
+ "llama": [
+  "Llama",
+  "ollama",
+  "llama3.2",
+  ""
+ ],
+ "gemma": [
+  "Gemma",
+  "ollama",
+  "gemma3",
+  ""
+ ],
+ "coder": [
+  "Qwen Coder",
+  "ollama",
+  "qwen2.5-coder",
+  ""
+ ],
+ "studio": [
+  "LM Studio",
+  "studio",
+  "",
+  "http://127.0.0.1:1234/v1/chat/completions"
+ ],
+ "openai": [
+  "OpenAI GPT",
+  "chat",
+  "gpt-4.1-mini",
+  "https://api.openai.com/v1/chat/completions"
+ ],
+ "kimi": [
+  "Kimi · Moonshot",
+  "chat",
+  "kimi-k2.5",
+  "https://api.moonshot.ai/v1/chat/completions"
+ ],
+ "claude": [
+  "Claude",
+  "anthropic",
+  "",
+  "https://api.anthropic.com/v1/messages"
+ ],
+ "gemini": [
+  "Gemini",
+  "chat",
+  "",
+  "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+ ],
+ "deepseek": [
+  "DeepSeek",
+  "chat",
+  "deepseek-chat",
+  "https://api.deepseek.com/chat/completions"
+ ],
+ "grok": [
+  "Grok",
+  "chat",
+  "",
+  "https://api.x.ai/v1/chat/completions"
+ ],
+ "mistral": [
+  "Mistral",
+  "chat",
+  "mistral-small-latest",
+  "https://api.mistral.ai/v1/chat/completions"
+ ],
+ "codestral": [
+  "Codestral",
+  "chat",
+  "codestral-latest",
+  "https://api.mistral.ai/v1/chat/completions"
+ ],
+ "perplexity": [
+  "Perplexity",
+  "chat",
+  "sonar",
+  "https://api.perplexity.ai/chat/completions"
+ ],
+ "gigachat": [
+  "GigaChat",
+  "chat",
+  "GigaChat",
+  "https://gigachat.devices.sberbank.ru/api/v1/chat/completions"
+ ],
+ "yandex": [
+  "YandexGPT",
+  "yandex",
+  "",
+  "https://llm.api.cloud.yandex.net/foundationModels/v1/completion"
+ ],
+ "sd": [
+  "Stable Diffusion",
+  "image",
+  "",
+  "http://127.0.0.1:7860/sdapi/v1/txt2img"
+ ],
+ "flux": [
+  "FLUX",
+  "image",
+  "",
+  "http://127.0.0.1:7860/sdapi/v1/txt2img"
+ ]
+}

@@ -1,9 +1,9 @@
 {
   "name": "mango-assistant",
   "displayName": "Mango",
-  "description": "Помощник по коду с просмотром изменений и контролем расходов",
+  "description": "Mango и Artex для работы с кодом, просмотра изменений и контроля расходов",
   "publisher": "mango",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.100.0"
@@ -11,7 +11,9 @@
   "main": "./extension.js",
   "activationEvents": [
     "onView:mango.assistant",
-    "onCommand:mango.open"
+    "onCommand:mango.open",
+    "onCommand:mango.screen",
+    "onCommand:mango.screenDesktop"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -20,7 +22,139 @@
     "virtualWorkspaces": false
   },
   "contributes": {
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "mango.tools.hex",
+          "when": "isWorkspaceTrusted && resourceScheme == file && !explorerResourceIsFolder",
+          "group": "navigation@6"
+        },
+        {
+          "command": "mango.tools.gitBash",
+          "when": "isWorkspaceTrusted && resourceScheme == file",
+          "group": "navigation@7"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "mango.developerMenu",
+          "when": "isWorkspaceTrusted && resourceScheme == file",
+          "group": "navigation@99"
+        },
+        {
+          "command": "mango.artex",
+          "when": "resourceScheme == file && isWorkspaceTrusted",
+          "group": "navigation@97"
+        },
+        {
+          "command": "mango.screen",
+          "when": "isWorkspaceTrusted && editorTextFocus",
+          "group": "navigation@98"
+        }
+      ],
+      "mango.developerMenu": [
+        {
+          "command": "mango.tools.studio",
+          "group": "0_ui@1"
+        },
+        {
+          "command": "mango.tools.palette",
+          "group": "0_ui@2"
+        },
+        {
+          "command": "mango.dev.run",
+          "group": "1_run@0"
+        },
+        {
+          "command": "mango.dev.debug",
+          "group": "1_run@1"
+        },
+        {
+          "command": "mango.dev.test",
+          "group": "1_run@2"
+        },
+        {
+          "command": "mango.dev.tests",
+          "group": "1_run@3"
+        },
+        {
+          "command": "mango.dev.coverage",
+          "group": "1_run@4"
+        },
+        {
+          "command": "mango.dev.symbols",
+          "group": "2_code@5"
+        },
+        {
+          "command": "editor.action.revealDefinition",
+          "group": "2_code@6"
+        },
+        {
+          "command": "editor.action.goToReferences",
+          "group": "2_code@7"
+        },
+        {
+          "command": "mango.dev.rename",
+          "group": "2_code@8",
+          "when": "editorHasRenameProvider"
+        },
+        {
+          "command": "mango.dev.refactor",
+          "group": "2_code@9",
+          "when": "editorHasCodeActionsProvider"
+        },
+        {
+          "command": "mango.dev.problems",
+          "group": "3_setup@10"
+        },
+        {
+          "command": "mango.dev.modules",
+          "group": "3_setup@11"
+        },
+        {
+          "command": "mango.dev.python",
+          "group": "3_setup@12"
+        },
+        {
+          "command": "mango.dev.configurations",
+          "group": "3_setup@13"
+        },
+        {
+          "command": "mango.dev.renameDefinition",
+          "when": "editorHasRenameProvider && editorHasDefinitionProvider",
+          "group": "2_code@8.5"
+        },
+        {
+          "command": "mango.dev.quickFix",
+          "when": "editorHasCodeActionsProvider",
+          "group": "2_code@9.5"
+        },
+        {
+          "command": "mango.tools.gitBash",
+          "group": "4_git@0"
+        },
+        {
+          "command": "mango.tools.gitBashCommands",
+          "group": "4_git@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "mango.tools.sql",
+          "when": "mango.sqlActive && editorLangId == sql && resourceScheme == untitled",
+          "group": "navigation@2"
+        }
+      ]
+    },
     "commands": [
+      {
+        "command": "mango.team11",
+        "title": "Mango 11: команда ИИ и модели"
+      },
+      {
+        "command": "mango.artex",
+        "title": "Mango: открыть Artex для работы с кодом"
+      },
       {
         "command": "mango.open",
         "title": "Mango: открыть помощника"
@@ -63,7 +197,7 @@
       },
       {
         "command": "mango.chooseAssistant",
-        "title": "Mango: выбрать помощника (Mango / Codex / Cline)"
+        "title": "Mango: выбрать помощника (Mango / Artex / Codex / Cline)"
       },
       {
         "command": "mango.dev.run",
@@ -202,6 +336,18 @@
       {
         "command": "mango.tools.autocomplete",
         "title": "Mango: включить или выключить локальные подсказки ИИ"
+      },
+      {
+        "command": "mango.screen",
+        "title": "Mango Artex · Помощь в редакторе"
+      },
+      {
+        "command": "mango.screenStop",
+        "title": "Mango Artex · Снять подсветку"
+      },
+      {
+        "command": "mango.screenDesktop",
+        "title": "Mango Artex · Открыть Mango 31 на ПК"
       }
     ],
     "viewsContainers": {
@@ -224,6 +370,16 @@
     },
     "keybindings": [
       {
+        "command": "mango.team11",
+        "key": "ctrl+alt+shift+m",
+        "mac": "cmd+alt+shift+m"
+      },
+      {
+        "command": "mango.artex",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a"
+      },
+      {
         "command": "mango.open",
         "key": "ctrl+alt+m",
         "mac": "cmd+alt+m"
@@ -245,6 +401,16 @@
         "key": "ctrl+alt+g",
         "mac": "cmd+alt+g",
         "when": "isWorkspaceTrusted && !terminalFocus"
+      },
+      {
+        "command": "mango.screen",
+        "key": "ctrl+alt+shift+a",
+        "when": "editorTextFocus && isWorkspaceTrusted"
+      },
+      {
+        "command": "mango.screenStop",
+        "key": "escape escape",
+        "when": "editorTextFocus && mango.artexGuiding"
       }
     ],
     "configuration": {
@@ -431,120 +597,6 @@
         "label": "Mango · Разработка"
       }
     ],
-    "menus": {
-      "explorer/context": [
-        {
-          "command": "mango.tools.hex",
-          "when": "isWorkspaceTrusted && resourceScheme == file && !explorerResourceIsFolder",
-          "group": "navigation@6"
-        },
-        {
-          "command": "mango.tools.gitBash",
-          "when": "isWorkspaceTrusted && resourceScheme == file",
-          "group": "navigation@7"
-        }
-      ],
-      "editor/context": [
-        {
-          "submenu": "mango.developerMenu",
-          "when": "isWorkspaceTrusted && resourceScheme == file",
-          "group": "navigation@99"
-        }
-      ],
-      "mango.developerMenu": [
-        {
-          "command": "mango.tools.studio",
-          "group": "0_ui@1"
-        },
-        {
-          "command": "mango.tools.palette",
-          "group": "0_ui@2"
-        },
-        {
-          "command": "mango.dev.run",
-          "group": "1_run@0"
-        },
-        {
-          "command": "mango.dev.debug",
-          "group": "1_run@1"
-        },
-        {
-          "command": "mango.dev.test",
-          "group": "1_run@2"
-        },
-        {
-          "command": "mango.dev.tests",
-          "group": "1_run@3"
-        },
-        {
-          "command": "mango.dev.coverage",
-          "group": "1_run@4"
-        },
-        {
-          "command": "mango.dev.symbols",
-          "group": "2_code@5"
-        },
-        {
-          "command": "editor.action.revealDefinition",
-          "group": "2_code@6"
-        },
-        {
-          "command": "editor.action.goToReferences",
-          "group": "2_code@7"
-        },
-        {
-          "command": "mango.dev.rename",
-          "group": "2_code@8",
-          "when": "editorHasRenameProvider"
-        },
-        {
-          "command": "mango.dev.refactor",
-          "group": "2_code@9",
-          "when": "editorHasCodeActionsProvider"
-        },
-        {
-          "command": "mango.dev.problems",
-          "group": "3_setup@10"
-        },
-        {
-          "command": "mango.dev.modules",
-          "group": "3_setup@11"
-        },
-        {
-          "command": "mango.dev.python",
-          "group": "3_setup@12"
-        },
-        {
-          "command": "mango.dev.configurations",
-          "group": "3_setup@13"
-        },
-        {
-          "command": "mango.dev.renameDefinition",
-          "when": "editorHasRenameProvider && editorHasDefinitionProvider",
-          "group": "2_code@8.5"
-        },
-        {
-          "command": "mango.dev.quickFix",
-          "when": "editorHasCodeActionsProvider",
-          "group": "2_code@9.5"
-        },
-        {
-          "command": "mango.tools.gitBash",
-          "group": "4_git@0"
-        },
-        {
-          "command": "mango.tools.gitBashCommands",
-          "group": "4_git@1"
-        }
-      ],
-      "editor/title": [
-        {
-          "command": "mango.tools.sql",
-          "when": "mango.sqlActive && editorLangId == sql && resourceScheme == untitled",
-          "group": "navigation@2"
-        }
-      ]
-    },
     "terminal": {
       "profiles": [
         {

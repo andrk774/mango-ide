@@ -17,7 +17,7 @@ class MangoCodeClient {
   async close(){try{if(this.cookie)await this.request('DELETE','/api/session');}finally{this.cookie='';}}
 }
 function taskData(value){
-  if(!value||!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value.repo)||typeof value.branch!=='string'||!value.branch||!['ci','question','review','explain','fix'].includes(value.kind)||!Array.isArray(value.files)||!value.files.length||value.files.length>24||typeof value.budget!=='number'||!Number.isFinite(value.budget)||value.budget<=0||value.budget>100)throw Error('Задача: repo, branch, kind, files и budget обязательны');
+  if(!value||!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(value.repo)||typeof value.branch!=='string'||!value.branch||!['ci','question','review','explain','fix'].includes(value.kind)||!Array.isArray(value.files)||!value.files.length||value.files.length>24||typeof value.budget!=='number'||!Number.isFinite(value.budget)||value.budget<0||value.budget>100)throw Error('Задача: repo, branch, kind, files и budget обязательны');
   if(JSON.stringify(value).length>16000)throw Error('Задача слишком большая');
   const workflow=value.workflow||'general';
   if(!['general','plan','docs','tests'].includes(workflow)||workflow==='plan'&&value.kind!=='question'||['docs','tests'].includes(workflow)&&!['question','fix'].includes(value.kind))throw Error('Несовместимые тип задачи и сценарий');

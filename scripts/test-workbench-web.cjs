@@ -37,7 +37,7 @@ async function main(){
       assert.equal(await page.locator('#report .file').count(),50);
       assert.equal((await page.evaluate(()=>window.sent.at(-1))).path,'src/file50.ts');
       await page.locator('summary').first().click();
-      await page.getByRole('button',{name:'Mango / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
+      await page.getByRole('button',{name:'Mango / Artex / Codex / Cline'}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'assistant');
       await page.getByRole('button',{name:'Правила проекта',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).action,'rules');
       await page.locator('#query').fill('function');await page.getByRole('button',{name:'Найти',exact:true}).click();assert.equal((await page.evaluate(()=>window.sent.at(-1))).query,'function');
       await page.evaluate(()=>window.postMessage({type:'error',message:'<img src=x onerror=alert(1)>'}));await page.waitForFunction(()=>document.getElementById('status').textContent.includes('<img'));assert.equal(await page.locator('#status img').count(),0);assert.match(await page.locator('#status').textContent(),/<img/);

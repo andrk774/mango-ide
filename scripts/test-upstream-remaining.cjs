@@ -51,7 +51,7 @@ async function main(){
   const tunnel=createRequire(req.resolve('@microsoft/dev-tunnels-connections')),uuid=tunnel('uuid');assert(uuid.validate(uuid.v4()));
   const identity=createRequire(copilot.resolve('@azure/identity')),msal=createRequire(identity.resolve('@azure/msal-node'));assert(msal('uuid').validate(msal('uuid').v4()));checks.push('UUID 11 v4 API through the tunnel and MSAL dependency paths');
   const csv=copilot('csv-parse/sync');assert.deepEqual(csv.parse('name,value\nMango,2\n',{columns:true}),[{name:'Mango',value:'2'}]);checks.push('CSV 7 header/object parsing');
-  const {Hono}=(await installed('hono','4.13.16'))('hono'),{serve}=(await installed('@hono/node-server','2.1.6'))('@hono/node-server');
+  const {Hono}=(await installed('hono','4.13.28'))('hono'),{serve}=(await installed('@hono/node-server','2.1.6'))('@hono/node-server');
   const app=new Hono();app.get('/status',c=>c.json({name:'Манго'}));
   let server;await new Promise(resolve=>{server=serve({fetch:app.fetch,hostname:'127.0.0.1',port:0},resolve);});
   try{assert.deepEqual(await(await fetch('http://127.0.0.1:'+server.address().port+'/status')).json(),{name:'Манго'});}finally{await new Promise(resolve=>server.close(resolve));}
