@@ -8,13 +8,72 @@ if(restored?.version===1&&typeof restored.draft==='string'){
  $('prompt').value=restored.draft.slice(0,8000);
  if(Number.isInteger(restored.start)&&Number.isInteger(restored.end))$('prompt').setSelectionRange(restored.start,restored.end);
 }
-const saveDraft=()=>api.setState({version:1,draft:$('prompt').value.slice(0,8000),start:$('prompt').selectionStart,end:$('prompt').selectionEnd});
+const actions={
+ write:'Например, добавь поиск по названию…',
+ explain:'Что разобрать подробнее? Можно оставить пустым.',
+ fix:'Опишите ошибку или оставьте поле пустым…',
+ refactor:'Что важно сохранить? Например, формат ответа…',
+ tests:'Укажите сценарии или оставьте выбор Artex…'
+};
+let binding=null,kind=Object.hasOwn(actions,restored?.kind)?restored.kind:'write',pending=null;
+const saveDraft=()=>api.setState({version:1,kind,draft:$('prompt').value.slice(0,8000),start:$('prompt').selectionStart,end:$('prompt').selectionEnd});
 $('prompt').addEventListener('input',saveDraft);
 $('prompt').addEventListener('select',saveDraft);
 const send=(type,extra={})=>api.postMessage({version:1,taskId,requestId:crypto.randomUUID(),type,...extra});
-for(const type of ['configure','stop','undo','clear','workbench'])$(type).addEventListener('click',()=>send(type));
+for(const type of ['configure','stop','undo','clear','team11','workbench'])$(type).addEventListener('click',()=>send(type));
 $('mode').addEventListener('change',()=>send('mode',{mode:$('mode').value}));
-$('form').addEventListener('submit',event=>{event.preventDefault();const prompt=$('prompt').value.trim();if(prompt){send('send',{prompt});$('prompt').value='';saveDraft();}});
+$('use-mango').addEventListener('click',()=>{if(binding)send('mango');});
+$('use-artex').addEventListener('click',()=>{if(!binding)send('artex');});
+$('artex-refresh').addEventListener('click',()=>send('artex'));
+function chooseKind(value){
+ kind=value;
+ for(const action of Object.keys(actions))$('artex-'+action).setAttribute('aria-pressed',String(action===kind));
+ $('artex-hint').textContent=kind==='explain'?'Только чтение. Artex объяснит код на примере.':'Сначала покажем разницу в коде. Изменения применяете вы.';
+ $('prompt-label').textContent=kind==='write'?'Задача для Artex':'Уточнение для Artex (необязательно)';
+ $('prompt').placeholder=actions[kind];
+ $('prompt').required=kind==='write';
+}
+for(const action of Object.keys(actions))$('artex-'+action).addEventListener('click',()=>{chooseKind(action);saveDraft();$('prompt').focus();});
+function renderArtex(d){
+ const changed=binding?.id!==d.artex?.id;
+ binding=d.artex;
+ $('artex').hidden=!binding;
+ $('undo').hidden=!d.canUndo;
+ $('clear').hidden=!d.hasHistory;
+ $('clear').disabled=d.running;
+ for(const id of ['mango-intro','mango-mode','workbench'])$(id).hidden=!!binding;
+ $('use-mango').setAttribute('aria-pressed',String(!binding));
+ $('use-artex').setAttribute('aria-pressed',String(!!binding));
+ for(const id of ['use-mango','use-artex','artex-refresh'])$(id).disabled=d.running;
+ $('send').textContent=binding?'Спросить Artex ↗':'Отправить ↗';
+ if(pending&&pending.id===d.accepted){
+   if($('prompt').value===pending.value){$('prompt').value='';saveDraft();}
+   pending=null;
+ }
+ if(!binding){
+   $('prompt-label').textContent='Задача по открытому файлу';
+   $('prompt').placeholder='Объясни этот код или предложи исправление…';
+   $('prompt').required=true;
+   return;
+ }
+ $('artex-name').textContent=binding.label;
+ $('artex-scope').textContent=binding.scope+(binding.dirty?' · не сохранён':'');
+ for(const action of Object.keys(actions))$('artex-'+action).disabled=d.running||(!binding.hasFile&&action!=='write');
+ chooseKind(binding.hasFile?kind:'write');
+ $('send').disabled=d.running;
+ $('artex-skills').disabled=d.running;
+ if(changed&&!d.running)$('prompt').focus({preventScroll:true});
+}
+$('form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const prompt=$('prompt').value.trim();
+ if(binding){
+   if($('send').disabled||(kind==='write'&&!prompt))return;
+   pending={id:crypto.randomUUID(),value:$('prompt').value};
+   $('send').disabled=true;
+   send('artexRun',{requestId:pending.id,binding:binding.id,kind,prompt,skill:$('artex-skills').value});
+ }else if(prompt){send('send',{prompt});$('prompt').value='';saveDraft();}
+});
 const money=n=>Number.isFinite(n)?n.toFixed(4):'—';
 function outcome(value){
  const target=$('outcome');target.replaceChildren();if(!value)return;
@@ -38,10 +97,11 @@ function outcome(value){
 window.addEventListener('message',event=>{
  const m=event.data;if(m?.version!==1||m.type!=='state')return;const d=m.data;taskId=d.taskId||'ui';
  $('state').textContent=d.state;$('mode').value=d.mode;$('send').disabled=d.running;$('configure').disabled=d.running;$('mode').disabled=d.running;$('stop').disabled=!d.running;$('undo').disabled=d.running;
+ if(d.artex!==undefined)renderArtex(d);
  $('budget').textContent=d.budget?'Расход: $'+money(d.budget.spent)+' из $'+money(d.budget.limit)+(d.budget.unknown?' · требуется сверка стоимости':''):'';
  $('progress').textContent=d.progress&&d.running?'Осталось запросов: '+d.progress.remainingCalls+' из '+d.progress.maxCalls:'';
  $('context').replaceChildren();for(const c of d.context||[]){const tag=document.createElement('span');tag.className='context';tag.textContent=c.path+(c.dirty?' · несохранённый':'');$('context').append(tag);}
- $('messages').replaceChildren();for(const item of d.messages){const article=document.createElement('article');article.className=item.role;const who=document.createElement('small');who.textContent=item.role==='user'?'Вы':'Mango';const body=document.createElement('p');body.textContent=item.text;article.append(who,body);$('messages').append(article);}
+ $('messages').replaceChildren();for(const item of d.messages){const article=document.createElement('article');article.className=item.role;const who=document.createElement('small');who.textContent=item.role==='user'?'Вы':item.assistant==='artex'?'Artex':'Mango';const body=document.createElement('p');body.textContent=item.text;article.append(who,body);$('messages').append(article);}
  outcome(d.outcome);
  $('proposals').replaceChildren();for(const p of d.proposals){const card=document.createElement('article');card.className='proposal';const title=document.createElement('h2');title.textContent=p.summary;card.append(title);for(const f of p.files){const line=document.createElement('p');line.textContent=f.operation+' · '+f.path+(f.to?' → '+f.to:'');card.append(line);}const diff=document.createElement('button');diff.textContent='Посмотреть diff';diff.addEventListener('click',()=>send('diff',{id:p.id}));const apply=document.createElement('button');apply.textContent=p.applied?'Применено':'Применить';apply.disabled=p.applied||d.running;apply.addEventListener('click',()=>send('apply',{id:p.id}));const select=document.createElement('button');select.textContent='Выбрать фрагменты';select.disabled=p.applied||d.running;select.addEventListener('click',()=>send('selectChanges',{id:p.id}));card.append(diff,select,apply);$('proposals').append(card);}
 });

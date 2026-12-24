@@ -8,18 +8,22 @@ const {Profiles,config:profileConfig}=require('./ai-profiles');
 const {SecretStore}=require('./secret-store');
 const {caseOnly,exact,stagedRename,recoverRename}=require('./rename');
 const {capturePermissions,restorePermissions}=require('./file-metadata');
+const artex=require('./artex');
 const {bootScript}=require('./panel-bootstrap');
 let active;
 function activate(context){
+  require('./screen31').register(vscode,context);
   const controller=new Assistant(context);active=controller;
   require('./codex-review').register(vscode,context,controller);
+  require('./team11').register(vscode,context,controller);
   require('./workbench').register(vscode,context,controller);
   require('./developer').register(vscode,context,controller);
   require('./tools').register(vscode,context,controller);
   void controller.recoverChecks().catch(e=>{controller.state=controller.clean(e.message);controller.publish();});
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('mango.assistant',controller),
     vscode.commands.registerCommand('mango.chooseAssistant',()=>require('./assistant-hub').open(vscode)),
-    vscode.commands.registerCommand('mango.open',()=>vscode.commands.executeCommand('mango.assistant.focus')),
+    vscode.commands.registerCommand('mango.open',()=>controller.focus(false)),
+    vscode.commands.registerCommand('mango.artex',()=>controller.focus(true)),
     vscode.commands.registerCommand('mango.configure',()=>controller.configure()),
     vscode.commands.registerCommand('mango.stop',()=>controller.stop()),
     vscode.commands.registerCommand('mango.undo',()=>controller.undo()),
@@ -29,7 +33,7 @@ function activate(context){
     vscode.commands.registerCommand('mango.clearHistory',()=>controller.clear()));
   const disposable=vscode.workspace.registerTextDocumentContentProvider('mango-preview',{provideTextDocumentContent:uri=>controller.previews.get(uri.toString())||''});
   context.subscriptions.push(disposable,{dispose:()=>controller.stop()});
-  context.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{controller.stop();controller.mode='review';controller.proposals.clear();controller.lastOperation=null;controller.messages=[];controller.lastOutcome=null;controller.workbench?.panel?.dispose();controller.workbench.report=null;controller.workbench.indexCache?.clear();controller.publish();}));
+  context.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{controller.stop();controller.mode='review';controller.artex=null;controller.contextNames=[];controller.proposals.clear();controller.lastOperation=null;controller.messages=[];controller.lastOutcome=null;controller.workbench?.panel?.dispose();controller.workbench.report=null;controller.workbench.indexCache?.clear();controller.publish();}));
 }
 function deactivate(){active?.stop();}
 class Assistant{
@@ -55,11 +59,49 @@ class Assistant{
   async configure(){return require('./model-settings').configure(vscode,this);}
   resolveWebviewView(view){this.viewListener?.dispose();this.view=view;view.webview.options={enableScripts:true,localResourceRoots:[vscode.Uri.joinPath(this.context.extensionUri,'media')]};
     const nonce=crypto.randomBytes(24).toString('hex');const script=view.webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri,'media','panel.js'));const style=view.webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri,'media','panel.css'));
-    view.webview.html=`<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${nonce}';"><link rel="stylesheet" href="${style}"></head><body><header><span class="brand">mango<span>●</span></span><button id="configure" title="Настроить модель">Настройки</button></header><main><section id="panel-error" role="alert" hidden><h2>Не удалось загрузить помощника</h2><p>Панель недоступна. Повторная загрузка не отправляет запрос модели.</p><button id="panel-retry" type="button">Повторить загрузку</button></section><div class="intro"><span class="eyebrow">ВАШ ПРОЕКТ. ВАШ КОНТРОЛЬ.</span><h1>Создавайте<br>с ясностью.</h1><p>Обсудите код, проверьте идею и изучите изменения до применения.</p></div><div class="status"><span id="state" role="status">Загрузка помощника…</span><span id="budget"></span><span id="progress"></span></div><section id="outcome" aria-label="Результат задачи"></section><button id="workbench" type="button">Проект · планы · Docs AI</button><div class="controls"><label>Режим <select id="mode"><option value="review">Review · с подтверждением</option><option value="auto">Auto · разрешённые действия</option></select></label></div><div id="context"></div><section id="messages" aria-label="Диалог" aria-live="polite"></section><section id="proposals" aria-label="Изменения"></section></main><footer><form id="form"><label for="prompt">Задача по открытому файлу</label><textarea id="prompt" maxlength="8000" rows="4" placeholder="Объясни этот код или предложи исправление…"></textarea><div class="actions"><button type="button" id="stop">Стоп</button><button type="button" id="undo">Отменить изменения</button><button class="primary" id="send" type="submit">Отправить ↗</button></div></form><button id="clear" class="subtle">Удалить историю</button><p class="footnote">Контекст: текущий файл и связанные локальные файлы, включая несохранённые изменения. Ключ остаётся в редакторе.</p></footer><script nonce="${nonce}">${bootScript}</script><script nonce="${nonce}" src="${script}"></script></body></html>`;
+    view.webview.html=`<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${nonce}';"><link rel="stylesheet" href="${style}"></head><body><header><span class="brand">mango<span>●</span></span><button id="configure" title="Настроить модель">Настройки</button></header><main><section id="panel-error" role="alert" hidden><h2>Не удалось загрузить помощника</h2><p>Панель недоступна. Повторная загрузка не отправляет запрос модели.</p><button id="panel-retry" type="button">Повторить загрузку</button></section>${artex.markup}<div class="intro" id="mango-intro"><span class="eyebrow">ВАШ ПРОЕКТ. ВАШ КОНТРОЛЬ.</span><h1>Создавайте<br>с ясностью.</h1><p>Обсудите код, проверьте идею и изучите изменения до применения.</p></div><div class="status"><span id="state" role="status">Загрузка помощника…</span><span id="budget"></span><span id="progress"></span></div><section id="outcome" aria-label="Результат задачи"></section><button id="team11" type="button">✦ Команда ИИ · Mango 11</button><button id="workbench" type="button">Проект · планы · Docs AI</button><div class="controls" id="mango-mode"><label>Режим <select id="mode"><option value="review">Review · с подтверждением</option><option value="auto">Auto · разрешённые действия</option></select></label></div><div id="context"></div><section id="messages" aria-label="Диалог" aria-live="polite"></section><section id="proposals" aria-label="Изменения"></section></main><footer><form id="form"><label for="prompt" id="prompt-label">Задача по открытому файлу</label><textarea id="prompt" maxlength="8000" rows="4" placeholder="Объясни этот код или предложи исправление…"></textarea><div class="actions"><button type="button" id="stop">Стоп</button><button type="button" id="undo">Отменить изменения</button><button class="primary" id="send" type="submit">Отправить ↗</button></div></form><button id="clear" class="subtle">Удалить историю обоих помощников</button><p class="footnote" id="context-note">Модель может получить файл целиком, включая несохранённые правки, и связанные файлы проекта. Выделение указывает нужные строки.</p></footer><script nonce="${nonce}">${bootScript}</script><script nonce="${nonce}" src="${script}"></script></body></html>`;
     this.viewListener=view.webview.onDidReceiveMessage(message=>{if(message?.type==='stop'){try{parseMessage(message);if(message.taskId===this.taskId)this.stop();}catch{}return;}this.chain=this.chain.then(async()=>{try{const m=parseMessage(message);if(this.seen.has(m.requestId))return;this.seen.add(m.requestId);if(this.seen.size>1000)this.seen.delete(this.seen.values().next().value);await this.dispatch(m);}catch(e){this.state=this.clean(e.message);this.publish();}});},undefined,this.context.subscriptions);this.publish();
   }
-  publish(){this.view?.webview.postMessage({version:1,type:'state',data:{taskId:this.taskId,state:this.state,mode:this.mode,running:this.running,configured:!!this.key||!!(this.profiles?this.profiles.current?.localModel:vscode.workspace.getConfiguration?.('mango')?.get('localModel',false)),messages:this.messages.slice(-100),budget:this.session?.budget||null,outcome:this.lastOutcome,progress:this.progress,proposals:[...this.proposals.entries()].map(([id,p])=>({id,summary:p.summary,files:p.files.map(f=>({path:f.path,operation:f.operation,to:f.to})),applied:p.applied})),context:this.contextNames||[]}});}
-  async dispatch(m){if(m.type!=='ready'&&m.taskId!==this.taskId)throw new Error('Устаревшее действие');switch(m.type){case'ready':return this.publish();case'reload':this.stop();return this.resolveWebviewView(this.view);case'configure':return this.configure();case'workbench':return this.workbench.open();case'selectChanges':return this.selectChanges(m.id);case'clear':return this.clear();case'undo':return this.undo();case'diff':return this.diff(m.id);case'apply':return this.apply(m.id,true);case'mode':if(this.running)throw new Error('Сначала остановите задачу');if(m.mode==='auto'){this.root();const answer=await vscode.window.showWarningMessage('Разрешить чтение и применение изменений в текущем проекте? Проверки выполняются только в Docker. Настройки исполнения всегда требуют Review.',{modal:true},'Разрешить');if(answer!=='Разрешить')return;}this.mode=m.mode==='auto'?'auto':'review';this.publish();return;case'send':void this.run(m.prompt);return;}}
+  async chooseArtex(enabled){
+    if(this.running||this.aiRunning||this.profiles?.busy)throw Error('Дождитесь текущей задачи или остановите её.');
+    const binding=enabled?await artex.capture(this.root(),vscode.window.activeTextEditor):null;
+    await this.keyLoadPromise;
+    if(this.running||this.aiRunning||this.profiles?.busy)throw Error('Задача уже запущена.');
+    if(binding)artex.check(binding,this.root(),vscode.workspace.textDocuments);
+    this.artex=binding;
+    const local=vscode.workspace.getConfiguration('mango').get('localModel',false);
+    this.state=local?'Локальная модель':this.key?'Модель настроена':'Выберите модель в настройках';
+    this.publish();
+  }
+  async focus(enabled){
+    if(!this.running&&(enabled||this.artex))await this.chooseArtex(enabled);
+    return vscode.commands.executeCommand('mango.assistant.focus');
+  }
+  async startArtex(message){
+    if(this.running||this.aiRunning||this.profiles?.busy)throw Error('Задача уже запущена.');
+    const {prompt,options}=artex.request(this.artex,message);
+    artex.check(options.binding,this.root(),vscode.workspace.textDocuments);
+    if(options.tool){
+      if(!vscode.workspace.isTrusted)throw Error('Откройте доверенный проект для работы с материалами редактора.');
+      const content=artex.localResult(options.binding,options.tool,message.prompt.trim());
+      const result=await vscode.workspace.openTextDocument({content,language:'plaintext'});
+      await vscode.window.showTextDocument(result,{preview:false,preserveFocus:true});
+      this.accepted=message.requestId;
+      this.state='Результат открыт в отдельном документе. Модель не использовалась.';
+      this.publish();
+      return;
+    }
+    options.requestId=message.requestId;
+    return this.run(prompt,options);
+  }
+  publish(){
+    const owner=this.artex?'artex':undefined;
+    const current=this.messages.at(-1)?.assistant===owner;
+    this.view?.webview.postMessage({version:1,type:'state',data:{taskId:this.taskId,artex:this.artex?.view||null,canUndo:!!this.lastOperation,hasHistory:!!this.messages.length,accepted:this.accepted,state:this.state,mode:this.mode,running:this.running,configured:!!this.key||!!(this.profiles?this.profiles.current?.localModel:vscode.workspace.getConfiguration?.('mango')?.get('localModel',false)),messages:this.messages.filter(m=>m.assistant===owner).slice(-100),budget:this.session?.budget||null,outcome:current?this.lastOutcome:null,progress:this.progress,proposals:[...this.proposals.entries()].filter(([,p])=>p.assistant===owner).map(([id,p])=>({id,summary:p.summary,files:p.files.map(f=>({path:f.path,operation:f.operation,to:f.to})),applied:p.applied})),context:current?this.contextNames||[]:[]}});}
+  async dispatch(m){if(m.type!=='ready'&&m.taskId!==this.taskId)throw new Error('Устаревшее действие');switch(m.type){case'ready':return this.publish();case'reload':this.stop();return this.resolveWebviewView(this.view);case'configure':return this.configure();case'team11':return vscode.commands.executeCommand('mango.team11');case'workbench':return this.workbench.open();case'selectChanges':return this.selectChanges(m.id);case'clear':return this.clear();case'undo':return this.undo();case'diff':return this.diff(m.id);case'apply':return this.apply(m.id,true);case'mode':if(this.running||this.aiRunning||this.profiles?.busy)throw new Error('Сначала остановите задачу');if(m.mode==='auto'){this.root();const answer=await vscode.window.showWarningMessage('Разрешить чтение и применение изменений в текущем проекте? Проверки выполняются только в Docker. Настройки исполнения всегда требуют Review.',{modal:true},'Разрешить');if(answer!=='Разрешить')return;}this.mode=m.mode==='auto'?'auto':'review';this.publish();return;case'artex':return this.chooseArtex(true);
+      case'mango':return this.chooseArtex(false);
+      case'artexRun':void this.startArtex(m).catch(e=>{this.state=this.clean(e.message);this.publish();});return;
+      case'send':if(this.artex)throw Error('Выберите действие Artex');void this.run(m.prompt);return;}}
   outcomeState(outcome){return ({verified:'Проверки пройдены',incomplete:'Задача не завершена',proposed:'Ожидается решение',completed:'Ответ получен',stopped:'Остановлено',error:'Задача завершилась с ошибкой'})[outcome?.status]||'Ответ получен';}
   workspaceBuffers(root){
     return Object.fromEntries(vscode.workspace.textDocuments.filter(d=>d.uri.scheme==='file').flatMap(d=>{
@@ -69,8 +111,11 @@ class Assistant{
   }
   async run(prompt,options={}){
     if(this.running||this.aiRunning||this.profiles?.busy)return;
+    if(options.assistant!=='artex')this.artex=null;
+    const tag=options.assistant==='artex'?{assistant:'artex'}:{};
     prompt=this.clean(prompt);
-    this.running=true;this.cancelled=false;this.lastOutcome=null;this.progress=null;let historyRoot;
+    const displayPrompt=this.clean(options.displayPrompt||prompt);
+    this.running=true;this.cancelled=false;this.lastOutcome=null;this.progress=null;let historyRoot,historyStart;
     try{
       await this.restorePromise;await this.keyLoadPromise;
       if(this.cancelled){this.state='Остановлено';throw new Error('Задача остановлена');}
@@ -82,7 +127,11 @@ class Assistant{
       if(!apiKey&&!local)throw new Error('Настройте провайдер в Центре ИИ');
       prompt=this.clean(prompt);
       if(!local&&!(config.get('inputPrice')>0&&config.get('outputPrice')>0))throw new Error('Задайте подтверждённые ценовые потолки в настройке модели');
-      const editor=vscode.window.activeTextEditor,names=[],buffers=this.workspaceBuffers(root);
+      const readBuffers=()=>{
+        if(options.binding)artex.check(options.binding,this.root(),vscode.workspace.textDocuments);
+        return this.workspaceBuffers(root);
+      };
+      const editor=vscode.window.activeTextEditor,names=[],buffers=readBuffers();
       if(options.contextPaths!==undefined){
         if(!Array.isArray(options.contextPaths)||options.contextPaths.length>12)throw Error('Выберите не более 12 файлов');
         for(const name of options.contextPaths){await safePath(root,name);names.push(name);}
@@ -99,18 +148,18 @@ class Assistant{
       const checkLanguage=['typescript','python'].includes(options.checkLanguage)?options.checkLanguage:names.some(n=>/\.py$/i.test(n))?'python':names.some(n=>/\.[cm]?[jt]sx?$/i.test(n))?'typescript':undefined;
       this.requestBuffers=buffers;this.contextNames=names.map(name=>({path:name,dirty:!!buffers[name]?.dirty}));
       this.lastOutcome=null;this.progress={modelCalls:0,maxCalls:4,remainingCalls:4};
-      const conversation=this.messages.filter(m=>m.profileId===profile?.id).slice(-6).map(m=>({role:m.role,text:this.clean(m.text).slice(0,2000)}));
-      this.taskId=crypto.randomUUID();this.running=true;this.state='Выполняется';this.messages.push({role:'user',text:prompt,profileId:profile?.id});await this.save();this.publish();
+      const conversation=this.messages.filter(m=>m.profileId===profile?.id&&m.assistant===tag.assistant).slice(-6).map(m=>({role:m.role,text:this.clean(m.text).slice(0,2000)}));
+      this.taskId=crypto.randomUUID();this.running=true;this.state='Выполняется';this.accepted=options.requestId;historyStart=this.messages.length;this.messages.push({role:'user',text:displayPrompt,profileId:profile?.id,...tag});await this.save();this.publish();
       if(this.cancelled)throw new Error('Задача остановлена');
       const core=this.core();
       const executor=new core.DockerExecutor({stateDirectory:path.join(this.context.globalStorageUri.fsPath,'checks'),docker:config.get('dockerPath','docker'),images:{python:config.get('pythonImage'),typescript:config.get('typescriptImage')}});
       this.session=core.createSession({
-        root,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':apiKey,profileId:profile?.id,excludedKeys:this.keys(),local,providerKind:config.get('providerKind','openai'),model:(modelKey&&config.get(modelKey))||config.get('model'),projectRules,endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),taskBudgetUsd:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,inputUsdPerMillion:local?0:config.get('inputPrice'),outputUsdPerMillion:local?0:config.get('outputPrice'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
-        mode:runMode,trusted:true,isTrusted:()=>vscode.workspace.isTrusted&&this.root()===root,allowApply:runMode==='auto'&&!options.readOnly,allowChecks:runMode==='auto'&&!options.readOnly,checkLanguage,buffers:async()=>this.workspaceBuffers(root),
-        onCheck:async({language},signal)=>executor.run({root,workspace:new core.Workspace(root,{secrets:this.keys(),maxBytes:100*1024*1024,buffers:async()=>this.workspaceBuffers(root)}),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal}),
+        root,...tag,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':apiKey,profileId:profile?.id,excludedKeys:this.keys(),local,providerKind:config.get('providerKind','openai'),model:(modelKey&&config.get(modelKey))||config.get('model'),projectRules,endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),taskBudgetUsd:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,inputUsdPerMillion:local?0:config.get('inputPrice'),outputUsdPerMillion:local?0:config.get('outputPrice'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
+        mode:runMode,trusted:true,isTrusted:()=>vscode.workspace.isTrusted&&this.root()===root,allowApply:runMode==='auto'&&!options.readOnly,allowChecks:runMode==='auto'&&!options.readOnly,checkLanguage,buffers:async()=>readBuffers(),
+        onCheck:async({language},signal)=>executor.run({root,workspace:new core.Workspace(root,{secrets:this.keys(),maxBytes:100*1024*1024,buffers:async()=>readBuffers()}),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal}),
         onProposal:async raw=>this.prepare(raw,profile?.id),onApply:async({proposalId})=>this.apply(proposalId,false)
       });
-      this.messages.push({role:'assistant',text:'',profileId:profile?.id});const index=this.messages.length-1;
+      this.messages.push({role:'assistant',text:'',...tag,profileId:profile?.id});const index=this.messages.length-1;
       const result=await this.session.run(prompt,names,event=>{
         if(this.cancelled&&event.type!=='outcome')return;
         if(event.type==='text')this.messages[index].text+=this.clean(typeof event.data==='string'?event.data:event.data?.text||'');
@@ -128,12 +177,12 @@ class Assistant{
     }catch(e){
       if(e.outcome)this.lastOutcome=e.outcome;
       if(!this.cancelled)this.state='Ошибка: '+this.clean(e.message);
-    }finally{this.running=false;let sameRoot=false;try{sameRoot=this.root()===historyRoot;}catch{}if(historyRoot&&!sameRoot){this.messages=[];this.lastOutcome=null;this.state='Проект изменился. Предыдущая задача остановлена.';}else await this.save();if(sameRoot&&this.workbench){try{await this.workbench.record({root:historyRoot,title:prompt,messages:this.messages.slice(-2),outcome:JSON.parse(this.clean(JSON.stringify(this.lastOutcome)))});}catch(e){this.state+=' · История не сохранена: '+this.clean(e.message);}}this.publish();}
+    }finally{this.running=false;let sameRoot=false;try{sameRoot=this.root()===historyRoot;}catch{}if(historyRoot&&!sameRoot){this.messages=[];this.lastOutcome=null;this.state='Проект изменился. Предыдущая задача остановлена.';}else await this.save();if(sameRoot&&this.workbench&&historyStart!==undefined&&this.messages.length===historyStart+2){try{await this.workbench.record({root:historyRoot,title:displayPrompt,messages:this.messages.slice(-2),outcome:JSON.parse(this.clean(JSON.stringify(this.lastOutcome)))});}catch(e){this.state+=' · История не сохранена: '+this.clean(e.message);}}this.publish();}
     return this.lastOutcome;
   }
   stop(){this.aiRunning?.abort();this.cancelled=true;this.session?.cancel();this.state='Остановлено';this.publish();}
   async clear(){if(this.running)throw new Error('Сначала остановите задачу');const answer=await vscode.window.showWarningMessage('Удалить локальную историю диалога?',{modal:true},'Удалить');if(answer!=='Удалить')return;this.messages=[];this.lastOutcome=null;this.progress=null;await this.save();this.publish();}
-  async prepare(raw,authorProfile){const value={summary:raw.summary,files:(raw.changes||raw.files||[]).map(x=>({...x,operation:x.operation==='write'?'edit':x.operation}))};const proposal=validateProposal(value);if(this.keys().some(k=>JSON.stringify(proposal).includes(k)))throw new Error('Секрет обнаружен в предложении');proposal.root=this.root();proposal.authorProfile=authorProfile;proposal.before=[];for(const file of proposal.files){const absolute=await safePath(proposal.root,file.path,file.operation==='create');const uri=vscode.Uri.file(absolute);let doc;let bytes=null;try{bytes=await fs.readFile(absolute);doc=await vscode.workspace.openTextDocument(uri);}catch(e){if(file.operation!=='create')throw e;}if(doc?.isDirty&&['delete','rename'].includes(file.operation))throw new Error('Сначала сохраните или отмените несохранённые изменения перед удалением/переименованием');if(file.operation!=='create'){const base=raw.bases?.[file.path]||this.requestBuffers?.[file.path];if(!base||base.text!==doc?.getText()||base.version!=null&&base.version!==doc?.version)throw new Error('Конфликт: предложение не соответствует прочитанной версии файла');}if(file.operation==='create'&&bytes!==null)throw new Error('Новый файл уже существует');if(file.to)await assertRenameTarget(proposal.root,file.path,file.to);
+  async prepare(raw,authorProfile){const value={summary:raw.summary,files:(raw.changes||raw.files||[]).map(x=>({...x,operation:x.operation==='write'?'edit':x.operation}))};const proposal=validateProposal(value);if(this.artex)proposal.assistant='artex';if(this.keys().some(k=>JSON.stringify(proposal).includes(k)))throw new Error('Секрет обнаружен в предложении');proposal.root=this.root();proposal.authorProfile=authorProfile;proposal.before=[];for(const file of proposal.files){const absolute=await safePath(proposal.root,file.path,file.operation==='create');const uri=vscode.Uri.file(absolute);let doc;let bytes=null;try{bytes=await fs.readFile(absolute);doc=await vscode.workspace.openTextDocument(uri);}catch(e){if(file.operation!=='create')throw e;}if(doc?.isDirty&&['delete','rename'].includes(file.operation))throw new Error('Сначала сохраните или отмените несохранённые изменения перед удалением/переименованием');if(file.operation!=='create'){const base=raw.bases?.[file.path]||this.requestBuffers?.[file.path];if(!base||base.text!==doc?.getText()||base.version!=null&&base.version!==doc?.version)throw new Error('Конфликт: предложение не соответствует прочитанной версии файла');}if(file.operation==='create'&&bytes!==null)throw new Error('Новый файл уже существует');if(file.to)await assertRenameTarget(proposal.root,file.path,file.to);
       if(this.keys().some(k=>doc?.getText().includes(k)||bytes?.includes(Buffer.from(k))))throw new Error('Секрет обнаружен в исходном файле');proposal.before.push({uri:uri.toString(),text:doc?.getText()??null,version:doc?.version??null,diskHash:bytes?hash(bytes):null,mode:bytes?(await fs.stat(absolute)).mode:null,permissions:bytes&&file.operation==='delete'?await capturePermissions(proposal.root,file.path):null,bytes:bytes?.toString('base64')??null,dirty:doc?.isDirty||false});}
     const id=crypto.randomUUID();this.proposals.set(id,proposal);this.state='Ожидается решение';this.publish();return {proposalId:id};}
   async diff(id){const p=this.proposals.get(id);if(!p)throw new Error('Предложение не найдено');for(let i=0;i<p.files.length;i++){const f=p.files[i],b=p.before[i];const left=vscode.Uri.parse(`mango-preview:/${id}/${i}/before`),right=vscode.Uri.parse(`mango-preview:/${id}/${i}/after`);this.previews.set(left.toString(),b.text||'');this.previews.set(right.toString(),f.operation==='delete'?'':f.operation==='rename'?b.text:f.content);await vscode.commands.executeCommand('vscode.diff',left,right,`${f.path} · ${f.operation}`,{preview:true});}}
@@ -150,7 +199,7 @@ class Assistant{
     this.proposals.delete(id);this.publish();return this.apply(next.proposalId,true);
   }
   async verify(p,after=false){this.root();if(this.root()!==p.root)throw new Error('Проект изменился');for(let i=0;i<p.files.length;i++){const f=p.files[i];await safePath(p.root,f.path,f.operation==='create');if(f.to)await assertRenameTarget(p.root,f.path,f.to); const before=p.before[i];let bytes;try{bytes=await fs.readFile(path.join(p.root,f.path));}catch(e){if(e.code!=='ENOENT')throw e;}if((bytes?hash(bytes):null)!==before.diskHash)throw new Error('Конфликт: файл изменён на диске');if(before.permissions&&(await capturePermissions(p.root,f.path))?.sddl!==before.permissions.sddl)throw new Error('Конфликт: права файла изменены');const doc=vscode.workspace.textDocuments.find(d=>d.uri.toString()===before.uri);if(doc&&(doc.version!==before.version||doc.getText()!==before.text))throw new Error('Конфликт: документ изменён пользователем');}}
-  async apply(id,user){const p=this.proposals.get(id);if(!p||p.applied)throw new Error('Предложение уже применено или отсутствует');if(this.cancelled)throw new Error('Задача остановлена');if(!user&&(this.mode!=='auto'||p.files.some(f=>sensitive(f.path)||f.to&&sensitive(f.to))))throw new Error('Требуется просмотр и подтверждение diff');if(user){await this.diff(id);const answer=await vscode.window.showWarningMessage(`Применить показанное предложение: ${p.files.length} файлов?`,{modal:true},'Применить');if(answer!=='Применить')return {applied:false};}await this.verify(p);const edit=new vscode.WorkspaceEdit();for(let i=0;i<p.files.length;i++){const f=p.files[i],b=p.before[i],uri=vscode.Uri.parse(b.uri);if(f.operation==='delete')edit.deleteFile(uri);else if(f.operation==='rename'){if(!caseOnly(f.path,f.to))edit.renameFile(uri,vscode.Uri.file(path.join(p.root,f.to)),{overwrite:false});}else if(f.operation==='create')edit.createFile(uri,{contents:Buffer.from(f.content),overwrite:false});else{const doc=await vscode.workspace.openTextDocument(uri);edit.replace(uri,new vscode.Range(doc.positionAt(0),doc.positionAt(doc.getText().length)),f.content);}}
+  async apply(id,user){const p=this.proposals.get(id);if(!p||p.applied)throw new Error('Предложение уже применено или отсутствует');if(this.cancelled)throw new Error('Задача остановлена');if(!user&&(p.assistant==='artex'||this.mode!=='auto'||p.files.some(f=>sensitive(f.path)||f.to&&sensitive(f.to))))throw new Error('Требуется просмотр и подтверждение diff');if(user){await this.diff(id);const answer=await vscode.window.showWarningMessage(`Применить показанное предложение: ${p.files.length} файлов?`,{modal:true},'Применить');if(answer!=='Применить')return {applied:false};}await this.verify(p);const edit=new vscode.WorkspaceEdit();for(let i=0;i<p.files.length;i++){const f=p.files[i],b=p.before[i],uri=vscode.Uri.parse(b.uri);if(f.operation==='delete')edit.deleteFile(uri);else if(f.operation==='rename'){if(!caseOnly(f.path,f.to))edit.renameFile(uri,vscode.Uri.file(path.join(p.root,f.to)),{overwrite:false});}else if(f.operation==='create')edit.createFile(uri,{contents:Buffer.from(f.content),overwrite:false});else{const doc=await vscode.workspace.openTextDocument(uri);edit.replace(uri,new vscode.Range(doc.positionAt(0),doc.positionAt(doc.getText().length)),f.content);}}
     await this.writeJournal(id,p,'prepared');if(this.cancelled)throw new Error('Задача остановлена');await this.verify(p);const ok=p.files.every(f=>f.operation==='rename'&&caseOnly(f.path,f.to))||await vscode.workspace.applyEdit(edit);if(!ok){await this.writeJournal(id,p,'recovery_required');throw new Error('Редактор отклонил изменение. Проверьте журнал восстановления; не повторяйте автоматически');}try{for(let i=0;i<p.files.length;i++){const f=p.files[i];if(f.operation==='rename'&&caseOnly(f.path,f.to)){p.renameProgress??={};await stagedRename(vscode,p.root,f.path,f.to,p.before[i].diskHash,null,async record=>{p.renameProgress[i]=record;await this.writeJournal(id,p,'prepared');});}}}catch(e){await this.writeJournal(id,p,'recovery_required');throw e;}p.applied=true;p.after=[];for(const f of p.files){const uri=vscode.Uri.file(path.join(p.root,f.operation==='rename'?f.to:f.path));if(f.operation==='delete'){p.after.push(null);continue;}const doc=await vscode.workspace.openTextDocument(uri);p.after.push({uri:uri.toString(),text:doc.getText(),version:doc.version});}this.lastOperation={id,p};await this.writeJournal(id,p,'applied');this.publish();return {applied:true,proposalId:id};}
   async writeJournal(id,p,state){const dir=path.join(this.context.globalStorageUri.fsPath,'operations');await fs.mkdir(dir,{recursive:true});const target=path.join(dir,id+'.json'),temp=target+'.'+crypto.randomUUID()+'.tmp';await fs.writeFile(temp,JSON.stringify({version:1,state,root:p.root,files:p.files,before:p.before,after:p.after,renameProgress:p.renameProgress}),{mode:0o600,flag:'wx'});await fs.rename(temp,target);}
   async recover(){

@@ -1,8 +1,10 @@
 'use strict';
 const CLINE_ID='saoudrizwan.claude-dev';
 async function open(v){
-  const choice=await v.window.showQuickPick(['Mango · встроенный помощник','Codex · ревью кода','Cline · отдельное расширение'],{title:'Выбор помощника'});if(!choice)return;
-  if(choice.startsWith('Mango'))return v.commands.executeCommand('mango.assistant.focus');
+  const choice=await v.window.showQuickPick(['Команда ИИ · Mango 11','Mango · встроенный помощник','Artex · помощник по коду','Codex · ревью кода','Cline · отдельное расширение'],{title:'Выбор помощника'});if(!choice)return;
+  if(choice.startsWith('Команда'))return v.commands.executeCommand('mango.team11');
+  if(choice.startsWith('Mango'))return v.commands.executeCommand('mango.open');
+  if(choice.startsWith('Artex'))return v.commands.executeCommand('mango.artex');
   if(choice.startsWith('Codex'))return v.commands.executeCommand('mango.codexReview');
   return cline(v);
 }

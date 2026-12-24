@@ -9,15 +9,36 @@ async function connection(v,assistant,callback,server){
  const token=await v.window.showInputBox({title:'Токен Gitea для этой операции',password:true,ignoreFocusOut:true});if(!token)return;
  const client=new MangoCodeClient(address);try{await client.login(token);return await callback(client);}finally{try{await client.close();}catch{await v.window.showWarningMessage('Выход из Mango Code не подтверждён; проверьте сессию на сервере.');}}
 }
+async function workshopPlans(root){
+ const fs=require('node:fs/promises'),path=require('node:path');
+ const folder=path.join(root,'.mango35'),file=path.join(folder,'state.json');
+ try{
+  const meta=await fs.lstat(file);
+  if(!meta.isFile()||meta.nlink!==1||meta.size>8*1024**2||(await fs.lstat(folder)).isSymbolicLink())return [];
+  const data=JSON.parse(await fs.readFile(file,'utf8'));if(data.format!==35)return [];
+  return Object.values(data.tasks).filter(t=>/^[a-f0-9]{24}$/.test(t.id)&&t.files.length&&t.files.length<=24&&t.status!=='verified'&&
+   t.files.every(f=>typeof f==='string'&&f.split('/').every(p=>p&&!p.startsWith('.')&&!/[\\:\0-\x1f]/.test(p))))
+   .map(t=>({label:'Mango 35 · '+t.title.slice(0,100),description:t.id,fromWorkshop:true,plan:{
+     title:'['+t.id+'] '+t.title.slice(0,220),files:t.files,steps:t.plan.split('\n').filter(Boolean).slice(0,20),
+     criteria:t.criteria?[{type:'manual',id:t.id,text:t.criteria}]:[]}}));
+ }catch{return []}
+}
 async function draft(v,w,assistant,{docs=false}={}){
  const root=assistant.root(),identity=await git.identity(root),state=await w.store().read();
- const selectedPlan=docs?null:await v.window.showQuickPick([{label:'Новая задача',plan:null},...state.plans.filter(p=>!p.completed).map(plan=>({label:plan.title,plan}))],{title:'Контекст передаваемой задачи'});if(!docs&&!selectedPlan)return;
+ const selectedPlan=docs?null:await v.window.showQuickPick([{label:'Новая задача',plan:null},...await workshopPlans(root),...state.plans.filter(p=>!p.completed).map(plan=>({label:plan.title,plan}))],{title:'Контекст передаваемой задачи'});if(!docs&&!selectedPlan)return;
  const plan=selectedPlan?.plan,files=plan?.files?.length?plan.files:await w.chooseFiles(docs?'Исходники и документация для отдельного Docs PR':'Файлы задачи',24);if(!files?.length)return;
- const scenario=docs?{kind:'fix',workflow:'docs'}:await v.window.showQuickPick(scenarios,{title:'Что выполнить в облаке'});if(!scenario)return;
+ if(selectedPlan?.fromWorkshop){
+  if(plan.criteria[0]?.text.length>500)throw Error('Сократите критерий Mango Code до 500 символов.');
+  const message=[plan.title,...plan.steps,...files,plan.criteria[0]?.text].filter(Boolean).join('\n');
+  if(await v.window.showWarningMessage(message,{modal:true},'Использовать карточку')!=='Использовать карточку')return;
+ }
+ const scenario=docs?{kind:'fix',workflow:'docs'}:await v.window.showQuickPick(scenarios,{title:'Задание для Mango Code'});if(!scenario)return;
  const prompt=await v.window.showInputBox({title:docs?'Что обновить в документации':'Ожидаемый результат',value:plan?.title||'',ignoreFocusOut:true});if(!prompt?.trim())return;
  const repo=await v.window.showInputBox({title:'Репозиторий Mango Code: владелец/проект',value:identity.repo});if(!repo)return;
- const budget=await v.window.showInputBox({title:'Максимальный API-бюджет задачи, USD',value:String(v.workspace.getConfiguration('mango').get('taskBudget',.25)),validateInput:x=>Number.isFinite(Number(x))&&Number(x)>0&&Number(x)<=100?null:'Положительная сумма до 100 USD'});if(budget===undefined)return;
- const task={kind:scenario.kind,workflow:scenario.workflow,prompt,files:[...files],project_rules:scenario.kind==='ci'?[]:state.projectRules||[],budget:Number(budget),acceptance:plan?.criteria||[]};
+ const run=selectedPlan?.fromWorkshop||scenario.kind==='ci'?'Локально':await v.window.showQuickPick(['Локально','По тарифу провайдера'],{title:'Модель на сервере Mango Code · локальная задача не уйдёт платному провайдеру'});
+ if(!run)return;
+ const budget=run==='Локально'?0:await v.window.showInputBox({title:'Максимальный API-бюджет задачи, USD',value:String(v.workspace.getConfiguration('mango').get('taskBudget',.25)),validateInput:x=>Number.isFinite(Number(x))&&Number(x)>0&&Number(x)<=100?null:'Положительная сумма до 100 USD'});if(budget===undefined)return;
+ const task={kind:scenario.kind,workflow:scenario.workflow,prompt,files:[...files],project_rules:selectedPlan?.fromWorkshop||scenario.kind==='ci'?[]:state.projectRules||[],budget:Number(budget),acceptance:plan?.criteria||[]};
  if(docs){const destination=await v.window.showInputBox({title:'Файл документации для PR',value:'docs/API.md'});if(!destination)return;assistant.core().safeRelative(destination);if(!/\.(md|rst|txt)$/i.test(destination))throw Error('Выберите текстовый файл документации');const existing=await w.workspace().list();if(existing.includes(destination)){if(!task.files.includes(destination))task.files.push(destination);}else task.new_files=[destination];}
  if(task.kind==='ci'||task.kind==='fix'){
   const command=await v.window.showInputBox({title:'Команда Docker-проверки: JSON-массив; пусто — без проверки для fix',value:task.kind==='ci'?'["python","-m","pytest"]':''});if(command===undefined)return;
@@ -26,7 +47,7 @@ async function draft(v,w,assistant,{docs=false}={}){
  taskData({...task,repo,branch:identity.branch});
  const context=await git.committedContext(root,w.workspace(),[...task.files,...task.project_rules],identity.source_sha);
  if((await git.identity(root)).source_sha!==identity.source_sha)throw Error('Commit изменился во время подготовки');
- const conversation=(assistant.messages||[]).slice(-6).map(m=>({role:m.role,text:assistant.core().redact(m.text,[assistant.key])}));
+ const conversation=selectedPlan?.fromWorkshop?[]:(assistant.messages||[]).slice(-6).map(m=>({role:m.role,text:assistant.core().redact(m.text,[assistant.key])}));
  return require('./workflow-suite').tools().handoff({project:{...identity,repo},task,files:context,conversation,plan});
 }
 async function receive(v,w,assistant,client){
@@ -50,7 +71,7 @@ async function open(v,w,assistant,options={}){
  }else value=await draft(v,w,assistant,options);if(!value)return;
  if(mode==='Сохранить пакет передачи'){const file=await v.window.showSaveDialog({filters:{'Mango task':['json']},saveLabel:'Сохранить контекст'});if(file)await v.workspace.fs.writeFile(file,Buffer.from(JSON.stringify(value,null,2)));return;}
  await permit(v,w.store(),'gitea','create_task');
- if(await v.window.showWarningMessage(`${value.task.kind}: ${value.project.repo}\nCommit: ${value.project.source_sha}\nБюджет: $${value.task.budget}. Контекст переписки будет передан серверу. ${value.task.kind==='fix'?'Будет создан отдельный PR.':''}`,{modal:true},'Передать задачу')!=='Передать задачу')return;
+ if(await v.window.showWarningMessage(`${value.task.kind}: ${value.project.repo}\nCommit: ${value.project.source_sha}\n${value.task.budget===0?"Без оплаты API":"Бюджет USD "+value.task.budget}. ${value.conversation?.length?'Включена история переписки.':'Без истории переписки.'} ${value.task.kind==='fix'?'Будет создан отдельный PR.':''}`,{modal:true},'Передать задачу')!=='Передать задачу')return;
  const server=(await w.store().read()).handoffServers?.[value.request_id];
  return connection(v,assistant,client=>send(w,client,value,v),server);
 }
@@ -62,4 +83,4 @@ async function send(w,client,value,v){
  await w.store().update(s=>{s.handoffOutbox=s.handoffOutbox.filter(p=>p.request_id!==value.request_id);delete s.handoffServers[value.request_id];if(!s.history.some(h=>h.handoffId===value.request_id))s.history.push({id:crypto.randomUUID(),title:'Передано: '+value.task.prompt.slice(0,100),time:new Date().toISOString(),status:created.state,remoteTaskId:created.id,handoffId:value.request_id,messages:[{role:'assistant',text:'Mango Code: '+created.id+' · '+value.project.source_sha}],outcome:null});});
  await v.window.showInformationMessage('Передано в Mango Code: '+created.id);return created;
 }
-module.exports={draft,connection,receive,open,send};
+module.exports={workshopPlans,draft,connection,receive,open,send};

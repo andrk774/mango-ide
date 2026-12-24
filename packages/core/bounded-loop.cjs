@@ -47,7 +47,7 @@ async function runBounded(session,prompt,context,onEvent,{tools,system}){
    const progressNote=`Call ${step+1} of ${MAX_CALLS}. Including this call, ${MAX_CALLS-step} calls remain. Mode: ${session.config.mode||'review'}. Automatic post-apply checks: ${canCheck?'enabled' :'unavailable'}.`;
    // Keep tool replies contiguous and finish on the user/tool turn for strict chat templates.
    const requestMessages=[{role:'system',content:messages[0].content+'\n'+progressNote},...messages.slice(1)];
-   if(session.provider.local&&step===0&&!files.length&&!projectRules.length&&!contextResult.omitted?.length&&!session.config.conversation?.length&&!baseline)
+   if(session.provider.local&&session.config.assistant!=='artex'&&step===0&&!files.length&&!projectRules.length&&!contextResult.omitted?.length&&!session.config.conversation?.length&&!baseline)
      requestMessages[1]={role:'user',content:redact(prompt,[session.config.apiKey])};
    if(localQuestion)requestMessages[0]={role:'system',content:'You are Mango IDE. Answer the question directly. No access to tools or project files.'};
    const ceiling=session.provider.ceiling(requestMessages,availableTools);if(session.config.taskBudgetUsd!==undefined&&session.budget.spent-startingSpend+ceiling>session.config.taskBudgetUsd)throw Error('Insufficient task budget');if(session.config.excludedKeys?.some(k=>k&&JSON.stringify(requestMessages).includes(k)))throw Error('Excluded content in model context');
