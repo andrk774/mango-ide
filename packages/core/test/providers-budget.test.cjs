@@ -19,6 +19,26 @@ test('local OpenAI-compatible requests never send cloud credentials and do not r
   const result=await p.complete([{role:'user',content:'test'}],[]);assert.equal(result.costUsd,0);assert(!options.headers.Authorization);assert(!JSON.stringify(options).includes('must-not-leave'));
   assert.throws(()=>new OpenAIProvider({local:true,endpoint:'https://example.org'}));
 });
+test('stream timings start at first nonempty text instead of role or usage frames',async()=>{
+  const encoder=new TextEncoder();let release;
+  const gate=new Promise(resolve=>{release=resolve;});
+  let gotText=false;
+  const provider=new OpenAIProvider({local:true,model:'local',endpoint:'http://127.0.0.1:11434/v1',fetch:async()=>new Response(new ReadableStream({async start(controller){
+    controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"role":"assistant","content":""}}]}\n\n'));
+    await gate;
+    controller.enqueue(encoder.encode('data: {"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n'));
+    controller.close();
+  }}))});
+  const pending=provider.complete([],[],{onText:()=>{gotText=true;}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(gotText,false);release();
+  const result=await pending;
+  assert.equal(result.text,'ok');assert.equal(gotText,true);
+  assert.equal(result.performance.source,'first-streamed-text');
+  assert(Number.isFinite(result.performance.ttftMs));assert(result.performance.ttftMs>=0);
+  const empty=new OpenAIProvider({local:true,model:'local',endpoint:'http://127.0.0.1:11434/v1',fetch:async()=>new Response('data: {"choices":[{"delta":{"role":"assistant"},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n')});
+  assert.equal((await empty.complete([],[])).performance.ttftMs,null);
+});
 test('per-task budget blocks the next paid call without resetting shared project accounting',async t=>{
   const root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-task-budget-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));let calls=0;
   const session=createSession({root,budgetUsd:10,taskBudgetUsd:.15,trusted:true,provider:{ceiling:()=>.1,complete:async()=>{calls++;return {costUsd:.1,text:'',toolCalls:[{id:'read',function:{name:'list_files',arguments:'{}'}}]};}}});

@@ -55,7 +55,10 @@ async function batch(jobs,messages,budget,signal){
     try{
       const r=await client.complete(messages,[],{signal});
       const valid=Number.isFinite(r.costUsd)&&r.costUsd>=0&&r.costUsd<=caps[i]+1e-9;
-      return {...info(p),ms:Date.now()-start,text:r.text,costUsd:valid?r.costUsd:null,
+      const ms=Date.now()-start;
+      const output=r.usage?.completion_tokens ?? r.usage?.output_tokens;
+      return {...info(p),ms,text:r.text,costUsd:valid?r.costUsd:null,
+        performance:{ttftMs:Number.isFinite(r.performance?.ttftMs)&&r.performance.ttftMs>=0?r.performance.ttftMs:null,coldStart:'unknown',outputTokens:Number.isSafeInteger(output)&&output>=0?output:null,endToEndTokensPerSecond:Number.isSafeInteger(output)&&output>=0&&ms>0?output/(ms/1000):null},
         tokens:r.usage?.total_tokens,ok:!!r.text?.trim()&&!r.toolCalls.length};
     }catch(e){
       return {...info(p),ms:Date.now()-start,ok:false,costUsd:p.localModel?0:null,
@@ -97,6 +100,7 @@ async function ask(v,a,profiles,text,title,{limit=480,preview=false}={}){
 }
 function report(rows){
   return rows.map(r=>[r.provider+' · '+r.model,'Время · '+r.ms+' мс   Токены · '+(r.tokens??'нет данных')+
-    '   Расход · '+(r.costUsd===null?'нужна сверка':'$'+r.costUsd.toFixed(6)),r.ok?'Ответ получен':'Ошибка',r.text].join('\n')).join('\n\n────────────\n\n');
+    '   Расход · '+(r.costUsd===null?'нужна сверка':'$'+r.costUsd.toFixed(6)),
+    'Выходных токенов в секунду всего запроса · '+(r.performance?.endToEndTokensPerSecond?.toFixed(2)??'нет данных')+'; TTFT и холодный старт не измерены. Это не скорость декодирования и не оценка качества.',r.ok?'Ответ получен':'Ошибка',r.text].join('\n')).join('\n\n────────────\n\n');
 }
 module.exports={make,ledger,totals,batch,ask,report};
