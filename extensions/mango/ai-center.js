@@ -9,7 +9,7 @@ function render(list,active,d,budget){
   const name=id=>ref(id)?label(ref(id)):'По умолчанию';
   const cards=list.map((p,i)=>'<article><small>'+escape(p.id===active?'Выбран · '+p.id.slice(0,6):p.id.slice(0,6))+'</small><h2>'+escape(label(p))+'</h2><p>'+escape(p.endpoint)+'</p><p>'+
     (p.localModel?'Локальная обработка':p.persist?'Системное хранилище':'Ключ на сеанс')+' · до $'+p.taskBudget+' за задачу</p><div class="controls">'+
-    button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+button('remove','Удалить',i)+'</div></article>').join('');
+    '<p>В этом помощнике: текстовые запросы. Изображения, аудио и предел контекста не подтверждены.</p>'+button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+button('remove','Удалить',i)+'</div></article>').join('');
   const groups=totals(budget);
   const max=field=>Math.max(0,...groups.map(r=>r[field]))||1;
   const limits={requests:max('requests'),tokens:max('tokens'),usd:max('usd')};
