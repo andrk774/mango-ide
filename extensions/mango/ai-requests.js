@@ -58,7 +58,7 @@ async function batch(jobs,messages,budget,signal){
       const ms=Date.now()-start;
       const output=r.usage?.completion_tokens ?? r.usage?.output_tokens;
       return {...info(p),ms,text:r.text,costUsd:valid?r.costUsd:null,
-        performance:{ttftMs:null,coldStart:'unknown',outputTokens:Number.isSafeInteger(output)&&output>=0?output:null,endToEndTokensPerSecond:Number.isSafeInteger(output)&&output>=0&&ms>0?output/(ms/1000):null},
+        performance:{ttftMs:Number.isFinite(r.performance?.ttftMs)&&r.performance.ttftMs>=0?r.performance.ttftMs:null,coldStart:'unknown',outputTokens:Number.isSafeInteger(output)&&output>=0?output:null,endToEndTokensPerSecond:Number.isSafeInteger(output)&&output>=0&&ms>0?output/(ms/1000):null},
         tokens:r.usage?.total_tokens,ok:!!r.text?.trim()&&!r.toolCalls.length};
     }catch(e){
       return {...info(p),ms:Date.now()-start,ok:false,costUsd:p.localModel?0:null,

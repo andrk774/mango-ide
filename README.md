@@ -71,3 +71,4 @@ npm run acceptance
 ## Проверяемые улучшения интерфейса и жизненного цикла
 
 Существующая добровольная проверка модели теперь показывает входящее в полный запрос время и выходные токены в секунду всего запроса. Это не скорость декодирования; TTFT и холодный старт неизвестны. Карточка профиля поясняет, что этот помощник проверяет текстовый интерфейс, а изображения, аудио и предел контекста не подтверждены. Подтверждение отправки, резервирование бюджета и запрет автоматического повтора генерации сохранены. Тесты сравнения используют doubles без внешних запросов.
+Optional model diagnostics record first streamed text latency for OpenAI-compatible SSE providers; buffered providers keep it unknown. The latest 20 endpoint/model measurements are stored locally without prompts, answers or credentials, and appear on matching model cards. Cold-start state and model-only peak memory remain unknown.

@@ -4,12 +4,12 @@ const {label}=require('./ai-profiles');
 const {ledger,totals,ask,report}=require('./ai-requests');
 const roles={plan:'Планирование',fix:'Исправления',explain:'Объяснения и документация'};
 const button=(action,name,id,primary=false)=>'<button '+(primary?'class="primary" ':'')+'data-do="'+action+'"'+(id==null?'':' data-id="'+id+'"')+'>'+escape(name)+'</button>';
-function render(list,active,d,budget){
+function render(list,active,d,budget,diagnostics=[]){
   const current=list.find(p=>p.id===active),ref=id=>list.find(p=>p.id===id);
   const name=id=>ref(id)?label(ref(id)):'По умолчанию';
   const cards=list.map((p,i)=>'<article><small>'+escape(p.id===active?'Выбран · '+p.id.slice(0,6):p.id.slice(0,6))+'</small><h2>'+escape(label(p))+'</h2><p>'+escape(p.endpoint)+'</p><p>'+
     (p.localModel?'Локальная обработка':p.persist?'Системное хранилище':'Ключ на сеанс')+' · до $'+p.taskBudget+' за задачу</p><div class="controls">'+
-    '<p>В этом помощнике: текстовые запросы. Изображения, аудио и предел контекста не подтверждены.</p>'+button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+button('remove','Удалить',i)+'</div></article>').join('');
+    '<p>В этом помощнике: текстовые запросы. Изображения, аудио и предел контекста не подтверждены.</p><p>'+escape(diagnostics.find(row=>row.endpoint===p.endpoint&&row.model===p.model)?.summary||'Измерение ещё не выполнялось')+'</p>'+button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+button('remove','Удалить',i)+'</div></article>').join('');
   const groups=totals(budget);
   const max=field=>Math.max(0,...groups.map(r=>r[field]))||1;
   const limits={requests:max('requests'),tokens:max('tokens'),usd:max('usd')};
@@ -38,7 +38,7 @@ function register(v,ctx,view,a){
     if(d.backup?.root!==root)delete d.backup;
     const book=ledger(v,a,root);await book.initialize();
     if(root!==a.root())return;
-    view.show('ai','Центр ИИ','Модели, задачи и расходы',[],render(list,profiles.active,d,book.snapshot()),async(action,id)=>{
+    view.show('ai','Центр ИИ','Модели, задачи и расходы',[],render(list,profiles.active,d,book.snapshot(),ctx.globalState.get('mango.modelDiagnostics',[])),async(action,id)=>{
       if(root!==a.root())throw Error('Проект изменился');
       const p=Number.isInteger(id)?profiles.find(list[id]?.id):null;
       if(action==='studio'||action==='palette')return v.commands.executeCommand('mango.tools.'+action);
@@ -64,7 +64,11 @@ function register(v,ctx,view,a){
         const text=single?'Return only the result of 12 + 7 as digits.':await v.window.showInputBox({title:compare?'Одинаковая задача для моделей':'Вопрос для '+label(p),prompt:'Только текст. Файлы проекта не передаются.'});
         if(!text?.trim())return;
         const result=await ask(v,a,chosen.map(c=>c.p),text,single?'Проверить генерацию':compare?'Сравнить ответы':'Спросить без файлов',{limit:single?64:512});
-        if(result){await center();return document(v,(single?'Контрольный ответ · '+(result[0].ok&&result[0].text.trim()==='19'?'совпадает':'проверьте результат')+'\n\n':'')+report(result));}
+        if(result){
+          const next=result.map(r=>{const p=chosen.find(c=>c.p.id===r.profile)?.p;return {endpoint:p?.endpoint,model:r.model,summary:new Date().toISOString()+' · '+r.ms+' мс · TTFT '+(r.performance?.ttftMs==null?'не измерено':r.performance.ttftMs+' мс'),performance:r.performance};});
+          const old=ctx.globalState.get('mango.modelDiagnostics',[]).filter(row=>!next.some(n=>n.endpoint===row.endpoint&&n.model===row.model));
+          await ctx.globalState.update('mango.modelDiagnostics',[...next,...old].slice(0,20));
+          await center();return document(v,(single?'Контрольный ответ · '+(result[0].ok&&result[0].text.trim()==='19'?'совпадает':'проверьте результат')+'\n\n':'')+report(result));}
       }else if(action==='route')await profiles.edit(async()=>{
         const choice=await v.window.showQuickPick(Object.entries(roles).map(([role,label])=>({role,label})),{title:'Выбор профиля для задачи'});
         if(!choice)return;

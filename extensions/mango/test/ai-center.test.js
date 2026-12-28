@@ -85,6 +85,16 @@ test('optional model check reports whole-request rate, leaving TTFT and cold sta
   assert.equal(results[0].performance.endToEndTokensPerSecond,10/(results[0].ms/1000));
  }finally{Date.now=old;}
 });
+test('model diagnostics retain streamed timing and render only matching endpoint/model safely',async()=>{
+  const results=await batch([{p:local,client:{ceiling:()=>0,complete:async()=>({text:'ok',toolCalls:[],costUsd:0,performance:{ttftMs:12}})}}],[],new Ledger(1),new AbortController().signal);
+  assert.equal(results[0].performance.ttftMs,12);
+  const html=render([{...local,id:'local-fixture'}],undefined,{routes:{}},new Ledger(1).snapshot(),[
+    {endpoint:local.endpoint,model:local.model,summary:'TTFT 12 ms <script>unsafe</script>'},
+    {endpoint:'http://127.0.0.1:9999/v1',model:local.model,summary:'unrelated measurement'}
+  ]);
+  assert.match(html,/TTFT 12 ms/);assert.match(html,/&lt;script&gt;/);
+  assert.doesNotMatch(html,/<script>|unrelated measurement/);
+});
 test('stdio MCP negotiates protocol and lists tools before one approved call',async()=>{
   const mock="const r=require('node:readline').createInterface({input:process.stdin});r.on('line',l=>{const m=JSON.parse(l);if(!m.id)return;const result=m.method==='initialize'?{protocolVersion:'2025-06-18',capabilities:{tools:{}}}:m.method==='tools/list'?{tools:[{name:'demo'}]}:{content:[{type:'text',text:m.params.arguments.value}]};console.log(JSON.stringify({jsonrpc:'2.0',id:m.id,result}))})";
   const client=await connect(process.execPath,['-e',mock]);
