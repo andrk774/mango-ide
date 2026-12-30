@@ -163,6 +163,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@grpc/grpc-js@1.14.5': 1.14.7
   domutils@>=1 <5: 4.1.2
   http-cache-semantics@>=4 <5: 4.3.0
   parse5@>=7 <9: 8.1.1
@@ -186,9 +187,9 @@ overrides:
   fast-uri@>=3 <4: 3.1.9
   '@hono/node-server@>=1 <3': 2.1.6
   qs@>=6 <7: 6.16.1
-  minimatch@>=9 <12: 11.0.12
+  minimatch@>=9 <12: 11.0.31
   fast-xml-parser@>=5 <6: 5.12.1
-  node-forge@>=1 <2: 1.4.4
+  node-forge@>=1 <2: 1.5.0
   hono@>=4 <5: 4.13.28
   glob@>=9 <15: 14.0.6
   terser@>=5 <6: 5.51.3
@@ -208,7 +209,7 @@ overrides:
   '@anthropic-ai/sdk@>=0.82 <0.92': 0.91.1
   ip-address@>=10 <11: 10.7.4
   dompurify@>=3 <4: 3.5.0
-  tar@>=7 <8: 8.0.2
+  tar@>=7 <8: 8.2.3
   zod@>=4 <5: 4.6.6
   '@vscode/sandbox-runtime>zod': 4.6.6
   undici@>=7 <8: 7.30.1
@@ -417,8 +418,8 @@ importers:
         specifier: ^1.16.0
         version: 1.17.0
       tar:
-        specifier: 8.0.2
-        version: 8.0.2
+        specifier: 8.2.3
+        version: 8.2.3
       tas-client:
         specifier: 0.4.6
         version: 0.4.6
@@ -946,8 +947,8 @@ importers:
         specifier: 14.3.3
         version: 14.3.3
       minimatch:
-        specifier: 11.0.12
-        version: 11.0.12
+        specifier: 11.0.31
+        version: 11.0.31
       undici:
         specifier: 7.30.1
         version: 7.30.1
@@ -1118,8 +1119,8 @@ importers:
         specifier: ^0.5.21
         version: 0.5.21
       tar:
-        specifier: 8.0.2
-        version: 8.0.2
+        specifier: 8.2.3
+        version: 8.2.3
       ts-dedent:
         specifier: ^2.2.0
         version: 2.2.0
@@ -2013,8 +2014,8 @@ importers:
         specifier: ^10.8.2
         version: 10.8.2
       node-forge:
-        specifier: 1.4.4
-        version: 1.4.4
+        specifier: 1.5.0
+        version: 1.5.0
       straightforward:
         specifier: ^4.2.2
         version: 4.2.2
@@ -3812,8 +3813,8 @@ packages:
   '@griffel/style-types@1.3.0':
     resolution: {integrity: sha512-bHwD3sUE84Xwv4dH011gOKe1jul77M1S6ZFN9Tnq8pvZ48UMdY//vtES6fv7GRS5wXYT4iqxQPBluAiYAfkpmw==}
 
-  '@grpc/grpc-js@1.14.5':
-    resolution: {integrity: sha512-7VZM+SVdEcUUqSQeNI3zM8Qs/BhQKZndPo2h5VkYkAM8Iz0wJIa8mKV5ekQGqG8UUsnkQ0NMxIxwkIHYvj0qOw==}
+  '@grpc/grpc-js@1.14.7':
+    resolution: {integrity: sha512-W4W/fcBMGRVtG6dW2c7cw2mnpS3hvbBd+oQXjh2iYFTZDk1JJmcNqkM5KSaPubQpamlUUurrlb7G1s9NJeERmQ==}
     engines: {node: '>=12.10.0'}
 
   '@grpc/proto-loader@0.8.0':
@@ -3891,8 +3892,8 @@ packages:
   '@internationalized/string@3.2.8':
     resolution: {integrity: sha512-NdbMQUSfXLYIQol5VyMtinm9pZDciiMfN7RtmSuSB78io1hqwJ0naYfxyW6vgxWBkzWymQa/3uLDlbfmshtCaA==}
 
-  '@isaacs/nonrecursive-glob-match@1.1.0':
-    resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+  '@isaacs/nonrecursive-glob-match@1.1.14':
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     resolution: {integrity: sha512-VjeHSlIzpv/NyD3N0YuHfXOPDIixcA1q2ZV98wsMqcYlPmv2n3Yb2lYP9XMElnaFVXg5A7YLTeLu6V84uQDjmQ==}
@@ -6860,8 +6861,8 @@ packages:
   brace-expansion@2.1.7:
     resolution: {integrity: sha512-uZbew1NqdmPDTMJ8ah1y+b+9QEJrfkXFk3RcTQw3X0jW/xRUvFKsg1CfQdSYGdTbXZWExtU3J3ccxtnfw1Fi0g==}
 
-  brace-expansion@5.0.12:
-    resolution: {integrity: sha512-YovQ3rzhaLMIrDjNDMkNS01tea93qhEhG5xy8f6+R0l+dw3Ki+5sCoIoI942iuLZTHWogWktgwVDhU09iNEimQ==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -9541,8 +9542,8 @@ packages:
     resolution: {integrity: sha512-e5ISH9xMYU0DzrT+jl8q2ze9D6eWBto+I8CNpe+VI+K2J/F/k3PdkdTdz4wvGVH4NTpo+NRYTVIuMQEMMcsLqg==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  minimatch@11.0.12:
-    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
+  minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -9748,8 +9749,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-forge@1.4.4:
-    resolution: {integrity: sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==}
+  node-forge@1.5.0:
+    resolution: {integrity: sha512-tgu4P1sZf7VLoFb6MYApMTG1R2wEItBN7GFtY180fgwO7ePGH7yIzRK97YsRiRJJZZTwEFOHnz+naCvz8DJgMQ==}
     engines: {node: '>= 6.13.0'}
 
   node-gyp-build@4.8.1:
@@ -11083,8 +11084,8 @@ packages:
   tar-stream@3.2.0:
     resolution: {integrity: sha512-ojzvCvVaNp6aOTFmG7jaRD0meowIAuPc3cMMhSgKiVWws1GyHbGd/xvnyuRKcKlMpt3qvxx6r0hreCNITP9hIg==}
 
-  tar@8.0.2:
-    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+  tar@8.2.3:
+    resolution: {integrity: sha512-we+Kl9CewW7UKfWyucbG0RaTM19pAroyV7nb1+/nW39rv04rj3Re08IAdsSACxGDbQLWbwTDuToWT0nWVJHBeQ==}
     engines: {node: '>=22'}
 
   tas-client@0.2.33:
@@ -14142,7 +14143,7 @@ snapshots:
     dependencies:
       csstype: 3.1.3
 
-  '@grpc/grpc-js@1.14.5':
+  '@grpc/grpc-js@1.14.7':
     dependencies:
       '@grpc/proto-loader': 0.8.0
       '@js-sdsl/ordered-map': 4.4.2
@@ -14230,7 +14231,7 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.21
 
-  '@isaacs/nonrecursive-glob-match@1.1.0': {}
+  '@isaacs/nonrecursive-glob-match@1.1.14': {}
 
   '@istanbuljs/load-nyc-config@1.1.0':
     dependencies:
@@ -14933,7 +14934,7 @@ snapshots:
 
   '@opentelemetry/exporter-logs-otlp-grpc@0.219.0(@opentelemetry/api@1.9.0)':
     dependencies:
-      '@grpc/grpc-js': 1.14.5
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/otlp-exporter-base': 0.219.0(@opentelemetry/api@1.9.0)
@@ -14985,7 +14986,7 @@ snapshots:
 
   '@opentelemetry/exporter-metrics-otlp-grpc@0.219.0(@opentelemetry/api@1.9.0)':
     dependencies:
-      '@grpc/grpc-js': 1.14.5
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/exporter-metrics-otlp-http': 0.219.0(@opentelemetry/api@1.9.0)
@@ -15047,7 +15048,7 @@ snapshots:
 
   '@opentelemetry/exporter-trace-otlp-grpc@0.219.0(@opentelemetry/api@1.9.0)':
     dependencies:
-      '@grpc/grpc-js': 1.14.5
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/otlp-exporter-base': 0.219.0(@opentelemetry/api@1.9.0)
@@ -15219,7 +15220,7 @@ snapshots:
 
   '@opentelemetry/otlp-grpc-exporter-base@0.219.0(@opentelemetry/api@1.9.0)':
     dependencies:
-      '@grpc/grpc-js': 1.14.5
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/otlp-exporter-base': 0.219.0(@opentelemetry/api@1.9.0)
@@ -15227,7 +15228,7 @@ snapshots:
 
   '@opentelemetry/otlp-grpc-exporter-base@0.221.0(@opentelemetry/api@1.10.0)':
     dependencies:
-      '@grpc/grpc-js': 1.14.5
+      '@grpc/grpc-js': 1.14.7
       '@opentelemetry/api': 1.10.0
       '@opentelemetry/core': 2.10.0(@opentelemetry/api@1.10.0)
       '@opentelemetry/otlp-exporter-base': 0.221.0(@opentelemetry/api@1.10.0)
@@ -15831,7 +15832,7 @@ snapshots:
   '@ts-morph/common@0.26.1':
     dependencies:
       fast-glob: 3.3.2
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       path-browserify: 1.0.1
 
   '@types/babel__generator@7.6.8':
@@ -16672,7 +16673,7 @@ snapshots:
   '@vscode/sqlite3@5.1.12-vscode':
     dependencies:
       node-addon-api: 8.9.2
-      tar: 8.0.2
+      tar: 8.2.3
 
   '@vscode/sudo-prompt@9.3.2': {}
 
@@ -16704,7 +16705,7 @@ snapshots:
       chokidar: 3.6.0
       enhanced-resolve: 5.15.0
       glob: 14.0.6
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       mocha: 11.8.0
       supports-color: 9.4.0
       yargs: 17.7.2
@@ -16716,7 +16717,7 @@ snapshots:
       chokidar: 3.5.3
       enhanced-resolve: 5.19.0
       glob: 14.0.6
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       mocha: 10.8.2
       supports-color: 9.4.0
       yargs: 17.7.2
@@ -17402,7 +17403,7 @@ snapshots:
     dependencies:
       balanced-match: 1.0.2
 
-  brace-expansion@5.0.12:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -19001,7 +19002,7 @@ snapshots:
 
   glob@14.0.6:
     dependencies:
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       minipass: 7.1.3
       path-scurry: 3.0.3
 
@@ -20466,10 +20467,10 @@ snapshots:
 
   mimic-response@4.0.0: {}
 
-  minimatch@11.0.12:
+  minimatch@11.0.31:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.0.12
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
 
   minimatch@3.1.5:
     dependencies:
@@ -20588,7 +20589,7 @@ snapshots:
       is-path-inside: 3.0.3
       js-yaml: 4.3.2
       log-symbols: 4.1.0
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       ms: 2.1.3
       picocolors: 1.1.1
       serialize-javascript: 7.1.3
@@ -20694,7 +20695,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-forge@1.4.4: {}
+  node-forge@1.5.0: {}
 
   node-gyp-build@4.8.1: {}
 
@@ -20718,7 +20719,7 @@ snapshots:
       chokidar: 3.6.0
       debug: 4.3.4(supports-color@5.5.0)
       ignore-by-default: 1.0.1
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       pstree.remy: 1.1.8
       semver: 7.8.6
       simple-update-notifier: 2.0.0
@@ -22187,7 +22188,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.0.2: {}
+  tar@8.2.3: {}
 
   tas-client@0.2.33: {}
 
@@ -22229,7 +22230,7 @@ snapshots:
     dependencies:
       '@istanbuljs/schema': 0.1.3
       glob: 14.0.6
-      minimatch: 11.0.12
+      minimatch: 11.0.31
 
   text-decoder@1.1.0:
     dependencies:
@@ -22798,7 +22799,7 @@ snapshots:
 
   vscode-languageclient@10.1.1:
     dependencies:
-      minimatch: 11.0.12
+      minimatch: 11.0.31
       semver: 7.8.6
       vscode-languageserver-protocol: 3.18.3
       vscode-languageserver-textdocument: 1.0.14
