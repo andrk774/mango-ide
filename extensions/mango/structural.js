@@ -70,10 +70,16 @@ function bounded(text) {
 // Validate the captured bytes before computing even a preview, never use a
 // tool-provided pathname and reject ambiguous overlapping rewrites.
 function decode(text,output,rewrite) {
-  const results=JSON.parse(output),bytes=Buffer.from(text),eol=text.includes('\r\n')?'\r\n':'\n';
+  bounded(text);
+  const invalid=()=>Error('Некорректный ответ ast-grep. Изменения не применены.');
+  if(typeof output!=='string'||Buffer.byteLength(output)>4*1024*1024)throw invalid();
+  let results;
+  try{results=JSON.parse(output);}catch{throw invalid();}
+  const bytes=Buffer.from(text),eol=text.includes('\r\n')?'\r\n':'\n';
   if(!Array.isArray(results)||results.length>maxHits)throw Error('Уточните запрос до 500 совпадений.');
   let offset=0,units=0;
   const hits=results.map(row=>{
+    if(!row||typeof row!=='object'||Array.isArray(row))throw invalid();
     const {start,end}=row.range?.byteOffset||{};
     const span=row.replacementOffsets;
     if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>bytes.length||
@@ -181,6 +187,8 @@ function actions(v,assistant,cli={executable,query,compare}) {
       if(replacement===undefined)return;
     }
     verify();
+    await checkedFile(root,uri);
+    verify();
     const {hits,proposed}=await cli.query(bin,doc.languageId,text,pattern,replacement);
     verify();
     if(!hits.length)return v.window.showInformationMessage('Совпадений нет.');
@@ -208,6 +216,13 @@ function actions(v,assistant,cli={executable,query,compare}) {
     if(!await v.workspace.applyEdit(edit))throw Error('Редактор не применил замену. Проверьте файл.');
     return v.window.showTextDocument(doc);
   }
-  return {syntaxSearch:()=>execute('search'),syntaxReplace:()=>execute('replace'),structuralDiff:()=>execute('diff')};
+  // Hold one operation through preview and approval. Never queue stale edits.
+  let active=false;
+  async function guarded(kind) {
+    if(active)throw Error('Уже выполняется структурная операция. Завершите её перед следующей.');
+    active=true;
+    try{return await execute(kind);}finally{active=false;}
+  }
+  return {syntaxSearch:()=>guarded('search'),syntaxReplace:()=>guarded('replace'),structuralDiff:()=>guarded('diff')};
 }
 module.exports={actions,query,compare,decode,executable,checkedFile};

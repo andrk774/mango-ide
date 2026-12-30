@@ -117,3 +117,26 @@ if(process.env.MANGO_AST_GREP&&process.env.MANGO_DIFFT){
     assert.deepEqual(await fs.readdir(root),[path.basename(file)]);
   });
 }
+
+test('tool output limits and parse errors do not expose document contents',()=>{
+  for(const bad of ['private fixture',[null],['row']]){
+    const raw=typeof bad==='string'?bad:JSON.stringify(bad);
+    assert.throws(()=>decode('text',raw,false),e=>e.message.startsWith('Некорректный ответ')&&!e.message.includes('private fixture'));
+  }
+  assert.throws(()=>decode('x',' '.repeat(4*1024*1024)+'[]',false),/Некорректный ответ/);
+  assert.throws(()=>decode('x'.repeat(524289),'[]',false),/512/);
+});
+test('one approval at a time and ownership released after cancel or failure',async t=>{
+  const {commands,v,edits}=await fixture(t);
+  const waiting=Promise.withResolvers();
+  v.window.showInputBox=()=>waiting.promise;
+  const pending=commands.syntaxReplace();
+  await assert.rejects(commands.syntaxSearch(),/Уже выполняется/);
+  waiting.resolve(undefined);
+  await pending;
+  v.workspace.isTrusted=false;
+  await assert.rejects(commands.structuralDiff(),/доверие/);
+  v.workspace.isTrusted=true;
+  await commands.structuralDiff();
+  assert.equal(edits.length,0);
+});
