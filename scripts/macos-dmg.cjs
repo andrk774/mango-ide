@@ -12,6 +12,11 @@ function native(tool, args) {
   return execFileSync('/usr/bin/' + tool, args, { encoding: 'utf8', timeout: 600000 }).trim();
 }
 
+function checkArchitecture(executable, run = native) {
+  // Apple lipo consumes every argument after -verify_arch as an architecture.
+  run('lipo', [executable, '-verify_arch', 'arm64']);
+}
+
 function inspect(root, run = native) {
   const app = path.join(root, bundle);
   const contents = path.join(app, 'Contents');
@@ -31,7 +36,7 @@ function inspect(root, run = native) {
   const executable = path.join(bin, filename);
   if (!fs.lstatSync(bin).isDirectory() || !fs.lstatSync(executable).isFile()) throw Error('Expected a regular executable');
   fs.accessSync(executable, fs.constants.X_OK);
-  run('lipo', ['-verify_arch', 'arm64', executable]);
+  checkArchitecture(executable, run);
   return app;
 }
 
@@ -68,4 +73,4 @@ function create(root, image) {
   verify(image);
   console.log('Verified read-only Mango IDE disk image, arm64 executable and Applications shortcut.');
 }
-module.exports = { create, inspect, verify };
+module.exports = { create, inspect, verify, checkArchitecture };

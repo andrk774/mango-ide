@@ -68,7 +68,7 @@ if(process.platform==='win32'){
 }
 function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
 if(signConfig.enabled)signing.invoke('Validate',undefined,undefined,buildEnv);
-const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status)process.exit(identity.status);
+const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status!==0)process.exit(identity.status||1);
 // Refresh advisory data before installation/build. Registry failures fail closed.
 require('./security-audit.cjs').run(root);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
@@ -78,8 +78,8 @@ require('./check-installer-localization.cjs').check(source);
 // This upstream uses ripgrep-universal for editor search; legacy ripgrep is transitive.
 if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/win32-x64/rg.exe'));
 if(process.platform==='linux')require('./build-ripgrep-linux.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg'));
-const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit',env:buildEnv});if(brand.status)process.exit(brand.status);
-const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status)process.exit(icons.status);
+const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit',env:buildEnv});if(brand.status!==0)process.exit(brand.status||1);
+const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status!==0)process.exit(icons.status||1);
 run(['run','gulp','vscode-'+target]);
 // Reject unwanted integrations in loose files and ASAR before producing any installer.
 const componentReport='package-components-'+JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+'-current.json';
@@ -91,5 +91,5 @@ if(process.platform==='win32'){
   run(['run','gulp','vscode-win32-x64-user-setup']);
 }
 if(process.platform==='linux'){run(['run','gulp','vscode-linux-x64-prepare-deb']);run(['run','gulp','vscode-linux-x64-build-deb']);}
-const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit',env:buildEnv});if(pack.status)process.exit(pack.status);
+const pack=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-package.cjs')],{stdio:'inherit',env:buildEnv});if(pack.status!==0)process.exit(pack.status||1);
 console.log(signConfig.enabled?'Windows packages signed and verified. User installation remains a separate step.':'Native unsigned packages created. Native acceptance, update and signing remain separate requirements.');

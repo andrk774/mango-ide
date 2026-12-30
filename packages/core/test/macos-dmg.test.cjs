@@ -23,7 +23,7 @@ function fixture(t) {
   const run = (tool, args) => {
     if (tool === 'plutil') return fields[args[1]];
     assert.equal(tool, 'lipo');
-    assert.deepEqual(args, ['-verify_arch', 'arm64', executable]);
+    assert.deepEqual(args, [executable, '-verify_arch', 'arm64']);
   };
   return { root, fields, run };
 }
@@ -58,8 +58,10 @@ test('inspection failure detaches a read-only mount and cleans up the empty moun
   assert.deepEqual(steps, ['verify', 'attach', 'detach']);
   assert.equal(fs.existsSync(mount), false);
 });
-test('never start production packaging on another host', () => {
-  if (process.platform !== 'darwin' || process.arch !== 'arm64') {
+test('check the actual runner architecture on Apple Silicon and refuse packaging elsewhere', () => {
+  if (process.platform === 'darwin' && process.arch === 'arm64') {
+    require('../../../scripts/macos-dmg.cjs').checkArchitecture(process.execPath);
+  } else {
     assert.throws(() => create('.', 'unused.dmg'), /Apple Silicon/);
   }
 });
