@@ -45,7 +45,7 @@ Linux requires C/C++ tools, make, Python, pkg-config, packaging tools and X11/XK
 
 It uses verified inputs and a separate Linux volume. Container compilation does not establish Ubuntu 24.04 GNOME/Wayland desktop acceptance. See [Linux evidence and limits](docs/LINUX_READINESS_2026-12-02.md).
 
-macOS requires Apple Silicon, matching Node, Xcode command-line tools and native hdiutil for DMG creation. No Mac or macOS ARM64 runner is available.
+macOS requires Apple Silicon, matching Node, Xcode command-line tools and native hdiutil for DMG creation. To use a standard GitHub-hosted Mac instead of a prepared runner, dispatch `native-build.yml` on main with `target=darwin-arm64`, `hosted_macos=true` and signing disabled. This job verifies the DMG with hdiutil and publishes the development VSIX separately. Packaging alone does not establish macOS acceptance or notarization.
 
 ## Contents and provenance
 
