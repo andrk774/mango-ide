@@ -9,11 +9,29 @@ const normalize = value => value.replaceAll('\\', '/').replace(/^\/+/, '');
 const sha256 = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const json = text => JSON.parse(text.toString('utf8').replace(/^\uFEFF/, ''));
 
+function applicationRoot(application) {
+  const direct = path.join(application, 'resources', 'app');
+  if (fs.existsSync(path.join(direct, 'product.json'))) return direct;
+  if (fs.existsSync(path.join(application, 'product.json'))) return application;
+
+  // gulp places a single .app bundle under VSCode-darwin-arm64.
+  const bundles = fs.readdirSync(application, { withFileTypes: true })
+    .filter(entry => entry.name.endsWith('.app'));
+  if (bundles.length !== 1 || !bundles[0].isDirectory()) {
+    throw Error('Expected resources/app, a resource directory or one macOS application bundle');
+  }
+  let app = path.join(application, bundles[0].name);
+  for (const directory of ['Contents', 'Resources', 'app']) {
+    app = path.join(app, directory);
+    if (!fs.lstatSync(app).isDirectory()) throw Error('Unexpected macOS app directory');
+  }
+  if (!fs.lstatSync(path.join(app, 'product.json')).isFile()) throw Error('Expected product metadata');
+  return app;
+}
+
 function inspect(application, auditFile) {
   application = fs.realpathSync(application);
-  const app = fs.existsSync(path.join(application, 'resources', 'app', 'product.json'))
-    ? path.join(application, 'resources', 'app') : application;
-  if (!fs.existsSync(path.join(app, 'product.json'))) throw Error('Expected application directory or resources/app');
+  const app = applicationRoot(application);
   const paths = [];
   const manifests = [];
   const errors = [];
@@ -180,4 +198,4 @@ if (require.main === module) {
     } catch (error) { console.error(error.message); process.exitCode = 2; }
   }
 }
-module.exports = { inspect };
+module.exports = { inspect, applicationRoot };
