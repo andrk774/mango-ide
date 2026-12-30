@@ -47,6 +47,8 @@ It uses verified inputs and a separate Linux volume. Container compilation does 
 
 macOS requires Apple Silicon, matching Node, Xcode command-line tools and native hdiutil for DMG creation. To use a standard GitHub-hosted Mac instead of a prepared runner, dispatch `native-build.yml` on main with `target=darwin-arm64`, `hosted_macos=true` and signing disabled. The fixed choices for `macos_image` are `macos-26` and `macos-15`. Both require Apple Silicon. If the hosted runner pool is full, the other image can be selected without changing the build inputs. This job verifies the DMG with hdiutil and publishes the development VSIX separately. Packaging alone does not establish macOS acceptance or notarization.
 
+The macOS installer stages only `Mango IDE.app` and the `Applications` shortcut. The packager uses native macOS tools to check the bundle identifier, the arm64 executable and the compressed disk image. It then mounts the volume read-only, checks the application again, verifies the shortcut and detaches the volume. These checks do not launch the editor. To install an accepted build, open the DMG, drag Mango IDE to Applications and eject the volume. This workflow does not provide Developer ID signing or Apple notarization.
+
 ## Contents and provenance
 
 Outputs are in `artifacts/<platform>-<arch>/` with `manifest.json` and `SHA256SUMS`. The manifest records source commit, dirty state, upstream pin, patch/package hashes and signature status. Required formats are Windows user EXE/portable ZIP, Linux DEB/TAR.GZ and macOS APP inside DMG. Windows runs upstream Inno helper/user-setup tasks; Linux runs upstream DEB preparation/build tasks. The ZIP has application files at its root and empty `data/`; a nonempty staging profile fails packaging.

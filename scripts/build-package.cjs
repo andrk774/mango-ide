@@ -35,7 +35,7 @@ if(process.platform==='win32'){
 }else if(process.platform==='linux'){
  for(const deb of files(path.join(source,'.build/linux/deb')).filter(x=>x.endsWith('.deb')))fs.copyFileSync(deb,path.join(out,path.basename(deb)));
  run('tar',['-czf',path.join(out,'Mango-IDE-linux-x64.tar.gz'),'-C',path.dirname(application),path.basename(application)]);
-}else run('hdiutil',['create','-volname','Mango IDE','-srcfolder',application,'-ov','-format','UDZO',path.join(out,'Mango-IDE-darwin-arm64.dmg')]);
+}else require('./macos-dmg.cjs').create(application,path.join(out,'Mango-IDE-darwin-arm64.dmg'));
 const entries=files(out).filter(x=>!x.endsWith('SHA256SUMS')&&!x.endsWith('manifest.json')).map(file=>({file:path.basename(file),sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')}));
 if(!entries.length)throw Error('No packages produced');
 for(const extension of (process.platform==='win32'?['.exe','.zip']:process.platform==='linux'?['.deb','.tar.gz']:['.dmg']))if(!entries.some(e=>e.file.endsWith(extension)))throw Error('Missing required package '+extension);
