@@ -5,16 +5,19 @@ const target={win32:'win32-x64',linux:'linux-x64',darwin:'darwin-arm64'}[process
 if(!target||process.arch!==(process.platform==='darwin'?'arm64':'x64'))throw Error('Native target mismatch');
 const application=path.join(root,'vendor','VSCode-'+target),out=path.join(root,'artifacts',target);
 const sourcePatches=require('./build-patches.cjs').patchManifest();
-const linuxCompileCacheMetadata={};
+const compileCacheMetadata={};
 const signing=require('./windows-signing.cjs'), signConfig=signing.configuration();
 let signatureEvidence=null;
-if(process.platform==='linux'){
+if(process.platform==='linux'||process.platform==='darwin'){
  const product=JSON.parse(fs.readFileSync(path.join(source,'product.json')));
- if(product.quality)throw Error('Linux packaging expects upstream OSS quality configuration');
- const cache=path.join(application,'resources/app/node-compile-cache');
- if(fs.existsSync(cache)&&fs.readdirSync(cache).length)throw Error('Unexpected Linux pre-generated Node compile cache');
- linuxCompileCacheMetadata.compileCacheGenerated=false;
- linuxCompileCacheMetadata.compileCachePolicy='upstream-oss-no-precompile';
+ if(product.quality)throw Error('OSS packaging expects no distribution quality flag');
+ if(process.platform==='linux'){
+   const cache=path.join(application,'resources/app/node-compile-cache');
+   if(fs.existsSync(cache)&&fs.readdirSync(cache).length)throw Error('Unexpected Linux pre-generated Node compile cache');
+ }
+ // macOS verifies the bundle directly and repeats the check on the mounted image.
+ compileCacheMetadata.compileCacheGenerated=false;
+ compileCacheMetadata.compileCachePolicy='upstream-oss-no-precompile';
 }
 if(fs.existsSync(out)&&fs.readdirSync(out).length)throw Error('Package output must be empty; use a clean build directory to avoid including stale or unsigned artifacts');
 fs.mkdirSync(out,{recursive:true});
@@ -40,4 +43,4 @@ const entries=files(out).filter(x=>!x.endsWith('SHA256SUMS')&&!x.endsWith('manif
 if(!entries.length)throw Error('No packages produced');
 for(const extension of (process.platform==='win32'?['.exe','.zip']:process.platform==='linux'?['.deb','.tar.gz']:['.dmg']))if(!entries.some(e=>e.file.endsWith(extension)))throw Error('Missing required package '+extension);
 fs.writeFileSync(path.join(out,'SHA256SUMS'),entries.map(e=>e.sha256+'  '+e.file).join('\n')+'\n');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,...linuxCompileCacheMetadata,platform:process.platform,arch:process.arch,node:process.version,signed:!!signatureEvidence,signatureEvidence,packages:entries},null,2)+'\n');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({mangoVersion:JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,mangoCommit:cp.execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),dirty:!!cp.execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim(),upstream:JSON.parse(fs.readFileSync(path.join(root,'upstream.lock.json'))),sourcePatches,...compileCacheMetadata,platform:process.platform,arch:process.arch,node:process.version,signed:!!signatureEvidence,signatureEvidence,packages:entries},null,2)+'\n');

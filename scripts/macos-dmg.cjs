@@ -26,6 +26,10 @@ function inspect(root, run = native) {
   if (product.applicationName !== 'mango-ide' || product.darwinBundleIdentifier !== 'dev.mango.ide') {
     throw Error('Unexpected Mango product identity');
   }
+  const cache = path.join(resources, 'node-compile-cache');
+  if (product.quality || (fs.existsSync(cache) && (!fs.lstatSync(cache).isDirectory() || fs.readdirSync(cache).length))) {
+    throw Error('Expected an OSS bundle without a pre-generated Node compile cache');
+  }
   const plist = path.join(contents, 'Info.plist');
   if (!fs.lstatSync(plist).isFile()) throw Error('Expected a bundle plist');
   const value = key => run('plutil', ['-extract', key, 'raw', '-o', '-', plist]);

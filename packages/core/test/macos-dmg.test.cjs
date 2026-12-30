@@ -25,7 +25,7 @@ function fixture(t) {
     assert.equal(tool, 'lipo');
     assert.deepEqual(args, [executable, '-verify_arch', 'arm64']);
   };
-  return { root, fields, run };
+  return { root, fields, run, resources };
 }
 test('disk image checks the product, bundle identifier and arm64 executable', t => {
   const { root, fields, run } = fixture(t);
@@ -70,4 +70,15 @@ test('reject a mismatched search archive before extracting or executing it', t =
   const file = path.join(root, 'unknown.tar.gz');
   fs.writeFileSync(file, Buffer.alloc(1851046));
   assert.throws(() => require('../../../scripts/build-ripgrep-macos.cjs').checkArchive(file), /Unexpected macOS ripgrep archive/);
+});
+
+test('macOS OSS distribution rejects release-channel metadata and stale compile caches', t => {
+  const { root, resources, run } = fixture(t);
+  const file = path.join(resources, 'product.json');
+  const product = JSON.parse(fs.readFileSync(file, 'utf8'));
+  fs.writeFileSync(file, JSON.stringify({ ...product, quality: 'dev' }));
+  assert.throws(() => inspect(root, run), /OSS bundle/);
+  fs.writeFileSync(file, JSON.stringify(product));
+  fs.mkdirSync(path.join(resources, 'node-compile-cache', 'main'), { recursive: true });
+  assert.throws(() => inspect(root, run), /compile cache/);
 });

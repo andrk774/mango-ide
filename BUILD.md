@@ -101,3 +101,5 @@ Pinned upstream references:
 - [Linux tasks](https://raw.githubusercontent.com/microsoft/vscode/1.148.0/build/gulpfile.vscode.linux.ts)
 
 The optional development VSIX is for an existing compatible editor. It is not a standalone Mango installer and does not close native package/platform acceptance.
+
+Linux and macOS use the ordinary upstream OSS product configuration with no distribution quality flag. Pre-generated Node compile caches are optional in Code OSS. These builds reject leftover cache entries and record the cache policy in the manifest. Windows retains its existing dev packaging configuration.
