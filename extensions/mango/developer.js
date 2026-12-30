@@ -172,6 +172,7 @@ function register(v,ctx,a) {
     if(editor===v.window.activeTextEditor)await v.commands.executeCommand('editor.action.quickFix');
   }
   const actions={
+    ...require('./structural').actions(v,a),
     inspections,quickFix:()=>v.commands.executeCommand('editor.action.quickFix'),
     newProject:()=>require('./project-templates').wizard(v),
     renameDefinition:async()=>{

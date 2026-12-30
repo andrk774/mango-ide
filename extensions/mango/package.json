@@ -136,6 +136,21 @@
         {
           "command": "mango.tools.gitBashCommands",
           "group": "4_git@1"
+        },
+        {
+          "command": "mango.dev.syntaxSearch",
+          "group": "2_code@9.6",
+          "when": "isWorkspaceTrusted && resourceScheme == file"
+        },
+        {
+          "command": "mango.dev.syntaxReplace",
+          "group": "2_code@9.7",
+          "when": "isWorkspaceTrusted && resourceScheme == file"
+        },
+        {
+          "command": "mango.dev.structuralDiff",
+          "group": "2_code@9.8",
+          "when": "isWorkspaceTrusted && resourceScheme == file"
         }
       ],
       "editor/title": [
@@ -348,6 +363,21 @@
       {
         "command": "mango.screenDesktop",
         "title": "Mango Artex · Открыть Mango 31 на ПК"
+      },
+      {
+        "command": "mango.dev.syntaxSearch",
+        "title": "Mango: поиск по синтаксису в файле (ast-grep)",
+        "enablement": "isWorkspaceTrusted && resourceScheme == file"
+      },
+      {
+        "command": "mango.dev.syntaxReplace",
+        "title": "Mango: замена по синтаксису с просмотром изменений (ast-grep)",
+        "enablement": "isWorkspaceTrusted && resourceScheme == file"
+      },
+      {
+        "command": "mango.dev.structuralDiff",
+        "title": "Mango: структурное сравнение файлов (Difftastic)",
+        "enablement": "isWorkspaceTrusted && resourceScheme == file"
       }
     ],
     "viewsContainers": {
@@ -588,6 +618,18 @@
           "default": "",
           "scope": "machine",
           "description": "Абсолютный путь к Bash. Для Git for Windows выберите Git\\bin\\bash.exe. Оставьте поле пустым для автоматического поиска."
+        },
+        "mango.astGrepPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Абсолютный путь к ast-grep вне проекта. Пустое значение включает поиск в PATH. В Windows выберите файл .exe."
+        },
+        "mango.difftasticPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Абсолютный путь к difft вне проекта. Пустое значение включает поиск в PATH. В Windows выберите файл .exe."
         }
       }
     },
