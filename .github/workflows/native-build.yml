@@ -61,6 +61,8 @@ jobs:
           node-version: '24.22.1'
       - name: Verify native environment
         run: node -e "console.log(JSON.stringify({platform:process.platform,arch:process.arch,node:process.version}));if(process.versions.node!=='24.22.1')process.exit(1)"
+      - name: Check dependency test pins before native compilation
+        run: node --test packages/core/test/upstream-pins.test.cjs
       - name: Source and locked local dependencies
         shell: bash
         run: |
