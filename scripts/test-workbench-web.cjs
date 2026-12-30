@@ -1,6 +1,17 @@
 'use strict';
 const {chromium}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),media=path.join(root,'extensions/mango/media');
+async function auditWorkbench(page, width) {
+  await page.evaluate(source => { const script=document.createElement('script'); script.nonce='testnonce'; script.textContent=source; document.head.append(script); }, await fs.readFile(require.resolve('axe-core/axe.min.js'),'utf8'));
+  const violations = await page.evaluate(async () => {
+    const results = await window.axe.run(document, {
+      runOnly: { type:'tag', values:['wcag2a','wcag2aa','wcag21a','wcag21aa'] },
+      resultTypes: ['violations']
+    });
+    return results.violations.map(({id,nodes})=>[id,nodes.map(n=>[n.target,n.failureSummary])]);
+  });
+  assert.deepEqual(violations, [], 'Accessibility at '+width+'px '+JSON.stringify(violations));
+}
 async function main(){
   const server=http.createServer(async(req,res)=>{
     try{if(req.url==='/'){const html=(await fs.readFile(path.join(media,'workbench.html'),'utf8')).replaceAll('{{nonce}}','testnonce').replaceAll('{{source}}',"'self'").replaceAll('{{style}}','/workbench.css').replaceAll('{{script}}','/workbench.js');res.setHeader('Content-Type','text/html');res.end(html);}else if(['/workbench.js','/workbench.css'].includes(req.url)){res.setHeader('Content-Type',req.url.endsWith('.js')?'text/javascript':'text/css');res.end(await fs.readFile(path.join(media,req.url.slice(1))));}else{res.statusCode=404;res.end();}}catch{res.statusCode=500;res.end();}
@@ -14,6 +25,8 @@ async function main(){
       await page.addInitScript(()=>{window.sent=[];window.acquireVsCodeApi=()=>({postMessage:m=>window.sent.push(m)});});
       await page.goto('http://127.0.0.1:'+server.address().port);
       await page.evaluate(()=>window.postMessage({type:'state',root:'mango-example',plans:[{id:'plan1',title:'Улучшить API',steps:[{text:'Проверить контракты',status:'todo'}]}],history:[{id:'history1',title:'Разбор ошибки',status:'completed',time:'2026-12-12'}],report:{title:'Карта проекта',text:'Локальные результаты',files:[{path:'src/app.js',line:12,detail:'GET /api/items'}]}}));
+      await page.locator('#plans article').first().waitFor();
+      await auditWorkbench(page, width);
       for(const id of ['gitBash','gitBashCommands']){
         const button=page.locator('[data-dev="'+id+'"]');
         await button.click();
