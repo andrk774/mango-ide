@@ -12,6 +12,11 @@ on:
         description: Use a standard GitHub-hosted Apple Silicon runner for darwin-arm64
         type: boolean
         default: false
+      macos_image:
+        description: Hosted macOS image for the unsigned Apple Silicon build
+        type: choice
+        default: macos-26
+        options: [macos-26, macos-15]
       sign_windows:
         description: Sign Windows binaries and installer using a prepared certificate store
         type: boolean
@@ -26,7 +31,7 @@ jobs:
       MANGO_SIGN_CERT_SHA1: ${{ vars.MANGO_SIGN_CERT_SHA1 }}
       MANGO_SIGN_STORE: ${{ vars.MANGO_SIGN_STORE }}
       MANGO_SIGN_TIMESTAMP_URL: ${{ vars.MANGO_SIGN_TIMESTAMP_URL }}
-    runs-on: ${{ fromJSON(inputs.sign_windows && '["self-hosted","Windows","X64","mango-signing"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","mango-build"]' || inputs.target == 'darwin-arm64' && inputs.hosted_macos && '["macos-26"]' || inputs.target == 'darwin-arm64' && '["self-hosted","macOS","ARM64","mango-build"]' || '["self-hosted","Linux","X64","mango-build"]') }}
+    runs-on: ${{ fromJSON(inputs.sign_windows && '["self-hosted","Windows","X64","mango-signing"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","mango-build"]' || inputs.target == 'darwin-arm64' && inputs.hosted_macos && (inputs.macos_image == 'macos-15' && '["macos-15"]' || '["macos-26"]') || inputs.target == 'darwin-arm64' && '["self-hosted","macOS","ARM64","mango-build"]' || '["self-hosted","Linux","X64","mango-build"]') }}
     timeout-minutes: 120
     steps:
       - name: Require an unsigned macOS build on Apple Silicon
