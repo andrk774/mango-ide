@@ -65,3 +65,9 @@ test('check the actual runner architecture on Apple Silicon and refuse packaging
     assert.throws(() => create('.', 'unused.dmg'), /Apple Silicon/);
   }
 });
+test('reject a mismatched search archive before extracting or executing it', t => {
+  const { root } = fixture(t);
+  const file = path.join(root, 'unknown.tar.gz');
+  fs.writeFileSync(file, Buffer.alloc(1851046));
+  assert.throws(() => require('../../../scripts/build-ripgrep-macos.cjs').checkArchive(file), /Unexpected macOS ripgrep archive/);
+});

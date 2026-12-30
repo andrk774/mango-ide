@@ -66,14 +66,21 @@ if(process.platform==='win32'){
     }
   }
 }
-function run(args){const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env:buildEnv});if(result.status!==0)process.exit(result.status||1);}
+function run(args,env=buildEnv){
+  const result=cp.spawnSync(process.execPath,[pnpm,...args],{cwd:source,stdio:'inherit',env});
+  if(result.status!==0)throw result.error||Error('pnpm '+args[0]+' failed: '+(result.signal||result.status));
+}
 if(signConfig.enabled)signing.invoke('Validate',undefined,undefined,buildEnv);
 const identity=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source,'--product-only'],{stdio:'inherit',env:buildEnv});if(identity.status!==0)process.exit(identity.status||1);
 // Refresh advisory data before installation/build. Registry failures fail closed.
 require('./security-audit.cjs').run(root);
 if(process.platform==='win32')require('./build-ripgrep.cjs').prepare(source);
 if(process.platform==='linux')require('./build-ripgrep-linux.cjs').prepare(source);
-run(['install','--frozen-lockfile']);
+if(process.platform==='darwin'){
+  const rg=require('./build-ripgrep-macos.cjs');
+  rg.withCache(temp=>run(['install','--frozen-lockfile'],{...buildEnv,TMPDIR:temp}));
+  rg.validate(source);
+}else run(['install','--frozen-lockfile']);
 require('./check-installer-localization.cjs').check(source);
 // This upstream uses ripgrep-universal for editor search; legacy ripgrep is transitive.
 if(process.platform==='win32')require('./build-ripgrep.cjs').validate(path.join(source,'node_modules/@vscode/ripgrep-universal/bin/win32-x64/rg.exe'));
