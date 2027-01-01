@@ -52,3 +52,51 @@ test('Windows .NET ZIP separators are normalized before portable package extract
  const f=await fixture(t),archive=path.join(f.root,'windows.zip');const bytes=storedWindowsZip([['data\\',''],['resources\\app\\product.json',JSON.stringify({nameShort:'Mango IDE',applicationName:'mango-ide',mangoVersion:'1.1.0'})],['mango-ide','fixture executable']]);await fs.writeFile(archive,bytes);
  const prepared=await update.prepare({installation:f.app,archive,sha256:crypto.createHash('sha256').update(bytes).digest('hex')});await update.apply(prepared.journal,{probe});assert.equal((await probe(f.app)).version,'1.1.0');assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'private settings');await update.rollback(prepared.journal,{probe});assert.equal((await probe(f.app)).version,'1.0.0');
 });
+
+test('rollback tolerates a transient Windows rename lock after CLI startup', async t => {
+ const f=await fixture(t), prepared=await update.prepare({installation:f.app,...f});
+ await update.apply(prepared.journal,{probe});
+ const p=await update.paths(prepared.journal);
+ await fs.writeFile(path.join(f.app,'data/settings.json'),'latest profile');
+ const rename=fs.rename;
+ let attempts=0;
+ t.mock.method(fs,'rename',async (from,to)=>{
+  if(from===f.app && to===p.rejected && ++attempts<=2){
+   throw Object.assign(Error('temporary lock'),{code:attempts===1?'EPERM':'EBUSY'});
+  }
+  return rename(from,to);
+ });
+ const result=await update.rollback(prepared.journal,{probe});
+ assert.equal(result.state,'rolled_back');
+ assert.equal(attempts,3);
+ assert.equal(await fs.readFile(path.join(f.app,'data/settings.json'),'utf8'),'latest profile');
+ assert.equal((await probe(f.app)).version,'1.0.0');
+ await assert.rejects(fs.stat(p.lock),{code:'ENOENT'});
+});
+
+test('rollback refuses a directory created during a retry and closes its recovery lock', async t => {
+ const f=await fixture(t), prepared=await update.prepare({installation:f.app,...f});
+ await update.apply(prepared.journal,{probe});
+ const p=await update.paths(prepared.journal), rename=fs.rename, open=fs.open;
+ let attempts=0,handle;
+ t.mock.method(fs,'open',async (...args)=>{
+  const h=await open(...args);
+  if(args[0]===p.lock)handle=h;
+  return h;
+ });
+ t.mock.method(fs,'rename',async (from,to)=>{
+  if(from===f.app && to===p.rejected && ++attempts===1){
+   await fs.mkdir(to);
+   await fs.writeFile(path.join(to,'keep'),'my file');
+   throw Object.assign(Error('temporary lock'),{code:'EACCES'});
+  }
+  return rename(from,to);
+ });
+ await assert.rejects(update.rollback(prepared.journal,{probe}),{code:'EEXIST'});
+ assert.equal(attempts,1);
+ assert.equal(handle.fd,-1);
+ assert.equal((await fs.stat(p.lock)).isFile(),true);
+ assert.equal(await fs.readFile(path.join(p.rejected,'keep'),'utf8'),'my file');
+ assert.equal((await probe(f.app)).version,'1.1.0');
+ assert.equal((await probe(p.previous)).version,'1.0.0');
+});

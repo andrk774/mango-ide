@@ -118,26 +118,72 @@ function Test-OpenVsx {
     $extensions = Join-Path $work 'gallery-extensions'
     $result = @{}
     $assistants = @('anthropic.claude-code','openai.chatgpt','saoudrizwan.claude-dev')
-    function Invoke-GalleryCli([string]$Options, [string]$LogFile) {
-        # cmd.exe is required to redirect output from the installed .cmd launcher.
-        $argsLine = '/d /s /c ""' + $cli + '" --user-data-dir "' + $profile + '" --extensions-dir "' + $extensions + '" ' + $Options + '"'
-        $child = Start-Process -FilePath $env:ComSpec -ArgumentList $argsLine -PassThru -WindowStyle Hidden -RedirectStandardOutput $LogFile
-        Wait-GalleryProcess $child 90000
-        $child.WaitForExit() # Flush redirected output after process exit.
+    function Invoke-GalleryCli([string]$Options, [int]$TimeoutMs = 90000) {
+        # Drain both pipes in memory. Never persist or print raw gallery diagnostics.
+        $info = New-Object System.Diagnostics.ProcessStartInfo
+        $info.FileName = $env:ComSpec
+        $info.Arguments = '/d /s /c ""' + $cli + '" --user-data-dir "' + $profile + '" --extensions-dir "' + $extensions + '" ' + $Options + '"'
+        $info.UseShellExecute = $false
+        $info.CreateNoWindow = $true
+        $info.RedirectStandardOutput = $true
+        $info.RedirectStandardError = $true
+        $child = [Diagnostics.Process]::Start($info)
+        $stdout = $child.StandardOutput.ReadToEndAsync()
+        $stderr = $child.StandardError.ReadToEndAsync()
+        try {
+            Wait-GalleryProcess $child $TimeoutMs
+            if (-not $stdout.Wait(2000)) { throw 'CLI output timed out' }
+            return $stdout.Result -split '\r?\n'
+        } catch {
+            if ($item -ne 'openai.chatgpt') { throw }
+            $reason = 'cli-error'
+            if ($_.Exception.Message -match 'timed out|did not stop') { $reason = 'timeout' }
+            elseif ($child.HasExited) {
+                $details = ''
+                foreach ($pipe in @($stdout,$stderr)) {
+                    if ($pipe.Wait(1000)) { $details += $pipe.Result }
+                }
+                switch -Regex ($details) {
+                    'ETIMEDOUT|ECONNRESET|ENOTFOUND|EAI_AGAIN|socket hang up' { $reason = 'network'; break }
+                    'ENOSPC|disk full' { $reason = 'disk-full'; break }
+                    'signature|certificate' { $reason = 'verification'; break }
+                    'not compatible|incompatible' { $reason = 'incompatible'; break }
+                    'not found|404' { $reason = 'not-found'; break }
+                    '429|too many requests' { $reason = 'rate-limit'; break }
+                }
+                $diagnostic.exitCode = $child.ExitCode
+            }
+            $diagnostic.reason = $reason
+            throw
+        } finally { $child.Dispose() }
     }
     foreach ($item in (@('esbenp.prettier-vscode') + $assistants)) {
-        $log = Join-Path $work ($item + '.log')
         $result[$item] = 'UNVERIFIED'
+        $timeoutMs = 90000
+        if ($item -eq 'openai.chatgpt') {
+            $timeoutMs = 240000
+            $diagnostic = @{ stage = 'install'; reason = 'launch-error'; timeoutMs = $timeoutMs }
+            $clock = [Diagnostics.Stopwatch]::StartNew()
+        }
         try {
-            Invoke-GalleryCli "--install-extension $item --do-not-include-pack-dependencies" $log
-            Invoke-GalleryCli '--list-extensions --show-versions' "$log.list"
-            $listing = Get-Content -LiteralPath "$log.list"
+            $null = Invoke-GalleryCli "--install-extension $item --do-not-include-pack-dependencies" $timeoutMs
+            if ($item -eq 'openai.chatgpt') {
+                $diagnostic = @{ stage = 'list'; reason = 'missing-id'; timeoutMs = 90000 }
+                $clock.Restart()
+            }
+            $listing = Invoke-GalleryCli '--list-extensions --show-versions'
             $found = @($listing | Where-Object { $_ -like "$item@*" })
             if ($found.Count -ne 1) { throw 'ID missing from isolated profile' }
             $result[$item] = $found[0]
             Write-Output ("PASS: Open VSX install and list " + $found[0])
         } catch {
-            Write-Warning ("UNVERIFIED: Open VSX installation for " + $item + " (" + $_.Exception.Message + ")")
+            if ($item -eq 'openai.chatgpt') {
+                $diagnostic.elapsedMs = $clock.ElapsedMilliseconds
+                $summary['codexCli'] = $diagnostic
+                Write-Warning ('UNVERIFIED: openai.chatgpt ' + ($diagnostic | ConvertTo-Json -Compress))
+            } else {
+                Write-Warning ("UNVERIFIED: Open VSX installation for " + $item + " (" + $_.Exception.Message + ")")
+            }
         }
     }
     $summary['openVsx'] = $result
