@@ -1,5 +1,6 @@
 'use strict';
 const {OpenAIProvider}=require('./provider.cjs');
+const {anthropicAccounting}=require('./provider-pricing.cjs');
 const {redact}=require('./workspace.cjs');
 function anthropicMessages(messages){
   const system=[],result=[];
@@ -27,14 +28,11 @@ class AnthropicProvider extends OpenAIProvider {
     for await(const chunk of response.body){combined.throwIfAborted();size+=chunk.byteLength;if(size>2*1024*1024)throw Error('Anthropic response too large');encoded+=decoder.decode(chunk,{stream:true});}
     const value=JSON.parse(encoded+decoder.decode());combined.throwIfAborted();
     if(!Array.isArray(value.content)||!['end_turn','tool_use'].includes(value.stop_reason))throw Error('Anthropic response incomplete; cost may be unknown');
-    const usage=value.usage;
-    if(usage&&!['input_tokens','output_tokens'].every(k=>Number.isInteger(usage[k])&&usage[k]>=0))throw Error('Invalid Anthropic usage');
+    const accounting=anthropicAccounting(value.usage,this);
     const toolCalls=value.content.filter(c=>c.type==='tool_use').map(c=>{if(typeof c.id!=='string'||typeof c.name!=='string'||!c.input||typeof c.input!=='object')throw Error('Invalid Anthropic tool call');return {id:c.id,type:'function',function:{name:c.name,arguments:JSON.stringify(c.input)}};});
     if(toolCalls.length>16)throw Error('Too many tool calls');
     const text=redact(value.content.filter(c=>c.type==='text').map(c=>c.text).join('\n'),[this.apiKey]);if(!text.trim()&&!toolCalls.length)throw Error('Anthropic returned no usable answer');onText(text);
-    // No prompt caching is requested. Unexpected cache accounting needs explicit reconciliation.
-    const costUsd=usage&&!usage.cache_creation_input_tokens&&!usage.cache_read_input_tokens?(usage.input_tokens*this.inputRate+usage.output_tokens*this.outputRate)/1e6:null;
-    return {requestId:value.id||response.headers.get('request-id'),model:value.model||this.model,text,toolCalls,costUsd,usage:usage?{prompt_tokens:usage.input_tokens,completion_tokens:usage.output_tokens,total_tokens:usage.input_tokens+usage.output_tokens}:null};
+    return {requestId:value.id||response.headers.get('request-id'),model:value.model||this.model,text,toolCalls,...accounting};
   }
 }
 module.exports={AnthropicProvider,anthropicMessages};

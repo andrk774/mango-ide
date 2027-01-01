@@ -21,3 +21,23 @@ test('review desktop session does not grant apply or Docker execution',async()=>
  root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-review-'));await fs.writeFile(path.join(root,'a.ts'),text);
  try{const assistant=new Assistant({globalStorageUri:{fsPath:path.join(root,'.state')}});await assistant.restorePromise;assistant.key='synthetic-key';let captured;assistant.core=()=>({DockerExecutor:class{},createSession:options=>{captured=options;return {async run(){return {status:'proposed',summary:{proposed:['p'],applied:[],checks:[]}};}};}});await assistant.run('Propose a fix');assert.equal(captured.allowApply,false);assert.equal(captured.allowChecks,false);assert.equal(assistant.state,'Ожидается решение');}finally{await fs.rm(root,{recursive:true,force:true});}
 });
+test('reconciliation asks for one combined provider bill for the entire comparison',async t=>{
+ root=await fs.mkdtemp(path.join(os.tmpdir(),'mango-reconcile-group-'));
+ t.after(()=>fs.rm(root,{recursive:true,force:true}));
+ const assistant=new Assistant({globalStorageUri:{fsPath:path.join(root,'.state')}});
+ await assistant.restorePromise;
+ const prompts=[],values=['0.18','receipt 1'],oldInput=vscode.window.showInputBox,oldWarning=vscode.window.showWarningMessage;
+ t.after(()=>{vscode.window.showInputBox=oldInput;vscode.window.showWarningMessage=oldWarning;});
+ vscode.window.showInputBox=async({prompt})=>{prompts.push(prompt);return values.shift();};
+ vscode.window.showWarningMessage=async message=>{prompts.push(message);return 'Подтвердить сверку';};
+ let confirmed;
+ assistant.core=()=>({Ledger:class{
+  async reconciliation(){return {recoverable:true,requestId:'batch',lockNonce:'nonce',partCount:2,knownUsd:.11};}
+  async reconcile(data){confirmed=data;}
+ }});
+ await assistant.reconcileBudget();
+ assert.match(prompts[0],/общую сумму.*всё сравнение/);
+ assert.match(prompts[0],/0\.11/);
+ assert.match(prompts[2],/всё сравнение/);
+ assert.equal(confirmed.amountUsd,.18);
+});

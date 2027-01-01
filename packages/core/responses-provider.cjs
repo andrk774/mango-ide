@@ -1,5 +1,6 @@
 'use strict';
 const {OpenAIProvider}=require('./provider.cjs');
+const {openAIAccounting}=require('./provider-pricing.cjs');
 const {redact}=require('./workspace.cjs');
 function inputItems(messages){
   const input=[];
@@ -42,12 +43,13 @@ class ResponsesProvider extends OpenAIProvider {
     }
     if(toolCalls.length>16||new Set(toolCalls.map(c=>c.id)).size!==toolCalls.length)throw Error('Invalid Responses tool call count');
     const text=redact(texts.join('\n'),[this.apiKey]);if(!text.trim()&&!toolCalls.length)throw Error('Responses returned no usable answer');
-    const usage=value.usage;
-    if(usage&&!['input_tokens','output_tokens','total_tokens'].every(k=>Number.isInteger(usage[k])&&usage[k]>=0))throw Error('Invalid Responses usage');
+    const u=value.usage;
+    const accounting=openAIAccounting(u==null?null:{
+      prompt_tokens:u.input_tokens,completion_tokens:u.output_tokens,total_tokens:u.total_tokens,
+      ...(u.input_tokens_details!=null?{prompt_tokens_details:u.input_tokens_details}:{})
+    },this,'Responses');
     onText(text);
-    return {text,toolCalls,responseItems:value.output,requestId:value.id||response.headers.get('x-request-id'),model:value.model||this.model,
-      usage:usage?{prompt_tokens:usage.input_tokens,completion_tokens:usage.output_tokens,total_tokens:usage.total_tokens}:null,
-      costUsd:usage?(usage.input_tokens*this.inputRate+usage.output_tokens*this.outputRate)/1e6:null};
+    return {text,toolCalls,responseItems:value.output,requestId:value.id||response.headers.get('x-request-id'),model:value.model||this.model,...accounting};
   }
 }
 module.exports={ResponsesProvider,inputItems};

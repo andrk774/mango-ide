@@ -480,6 +480,33 @@
           "scope": "application",
           "description": "Подтверждённая верхняя цена выхода USD/миллион токенов. Ноль блокирует запуск."
         },
+        "mango.cachePrices": {
+          "type": "object",
+          "scope": "application",
+          "default": {},
+          "description": "Тарифы кэша в USD за миллион токенов для каждой модели. Для сохранённых профилей откройте «Тарифы кэша» в Центре ИИ. Настройка не включает кэширование.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "read": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Чтение кэша. Если цена не указана, Chat и Responses используют верхнюю цену входа, а Anthropic требует сверки при чтении."
+              },
+              "write": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Запись кэша Anthropic на 5 минут или без разбивки по срокам."
+              },
+              "write1h": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Запись кэша Anthropic на один час."
+              }
+            }
+          }
+        },
         "mango.pricingSource": {
           "type": "string",
           "default": "",

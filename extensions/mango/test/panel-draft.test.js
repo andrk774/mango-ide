@@ -27,3 +27,19 @@ test('invalid persisted state cannot inject code or exceed prompt limit',()=>{
  assert.equal(open({value:{version:1,draft:{bad:true}}}).prompt.value,'');assert.equal(open({value:{version:1,draft:'x'.repeat(9000)}}).prompt.value.length,8000);
  const text='<script>throw 1</script>';assert.equal(open({value:{version:1,draft:text}}).prompt.value,text);
 });
+test('task spend stays separate from the last call and unknown charges are not displayed as zero',()=>{
+ const panel=open({});
+ const report=outcome=>{
+   panel.renderOutcome(outcome);
+   return panel.outcome.children[0].children.map(n=>n.textContent).join(' ');
+ };
+ const complete=report({steps:3,usage:{total_tokens:120,cache_read_input_tokens:21,cache_creation_input_tokens:4},lastStepUsage:{total_tokens:10},taskCostUsd:.025,budget:{spent:1}});
+ assert.match(complete,/За задачу · 120 токенов · \$0\.025/);
+ assert.match(complete,/из кэша 21 токен · запись в кэш 4 токена/);
+ assert.match(complete,/Последний запрос · 10 токенов/);
+ const partial=report({steps:2,usage:{total_tokens:null,knownTokens:90},lastStepUsage:null,knownCostUsd:.125,taskCostUsd:null});
+ assert.match(partial,/не менее 90 токенов/);
+ assert.match(partial,/стоимость требует сверки/);
+ assert.doesNotMatch(partial,/\$0\.0000|Последний запрос/);
+ assert.doesNotMatch(report({steps:1,usage:{total_tokens:3}}),/За задачу/);
+});

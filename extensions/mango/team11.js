@@ -60,6 +60,7 @@ function decode(kind,d){
  const u=d.usage||{};
  const text=kind==='anthropic'?d.content.map(x=>x.text).filter(Boolean).join('\n'):kind==='yandex'?d.result.alternatives[0].message.text:d.choices[0].message.content;
  if(!text?.trim())throw Error('Нет ответа.');
+ if(kind==='anthropic'&&d.usage)return {text:text.slice(0,22000),tokens:loadCore('provider-pricing').anthropicUsage(d.usage).total_tokens};
  return {text:text.slice(0,22000),tokens:Number(u.total_tokens||d.result?.usage?.totalTokens||((u.input_tokens||0)+(u.output_tokens||0)))||0};
 }
 async function generate(order,key,base,signal){
@@ -206,7 +207,7 @@ function register(v,context,controller){
          const Provider=cfg().get('providerKind')==='anthropic'?loadCore('anthropic-provider').AnthropicProvider:
            cfg().get('providerKind')==='responses'?loadCore('responses-provider').ResponsesProvider:controller.core().OpenAIProvider;
          const model=new Provider({apiKey:token,local,model:cfg().get('model'),endpoint:cfg().get('endpoint'),maxOutputTokens:d.limit,
-           inputUsdPerMillion:cfg().get('inputPrice'),outputUsdPerMillion:cfg().get('outputPrice')});
+           inputUsdPerMillion:cfg().get('inputPrice'),outputUsdPerMillion:cfg().get('outputPrice'),cachePrices:local?undefined:cfg().get('cachePrices')});
          const messages=[{role:'user',content:d.prompt+'\n'+d.context}];
          const ceiling=model.ceiling(messages,[]);
          if(ceiling>cfg().get('taskBudget',.25)||(!local&&!(cfg().get('inputPrice')>0&&cfg().get('outputPrice')>0)))throw Error('Выше лимита IDE.');
@@ -219,7 +220,7 @@ function register(v,context,controller){
            await ledger.reserve(ceiling,ref);
            let answer;
            try{answer=await model.complete(messages,[],{signal});return answer}
-           finally{await ledger.settle(answer?.costUsd??null,ref)}
+           finally{await ledger.settle(answer?.costUsd??null,ref,{total_tokens:answer?.usage?.total_tokens})}
          };
          const promise=local?call():nativeQueue.then(call);
          if(!local)nativeQueue=promise.catch(()=>{});

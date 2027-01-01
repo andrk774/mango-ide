@@ -74,7 +74,8 @@ $('form').addEventListener('submit',event=>{
    send('artexRun',{requestId:pending.id,binding:binding.id,kind,prompt,skill:$('artex-skills').value});
  }else if(prompt){send('send',{prompt});$('prompt').value='';saveDraft();}
 });
-const money=n=>Number.isFinite(n)?n.toFixed(4):'—';
+const money=n=>Number.isFinite(n)?(n>0&&n<.0001?n.toPrecision(3):n.toFixed(4)):'—';
+const tokens=n=>n+' '+(n%10===1&&n%100!==11?'токен':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'токена':'токенов');
 function outcome(value){
  const target=$('outcome');target.replaceChildren();if(!value)return;
  const titles={verified:'Проверки пройдены',incomplete:'Осталась незавершённая работа',proposed:'Изменения готовы к просмотру',completed:'Ответ получен',stopped:'Задача остановлена',error:'Задача завершилась с ошибкой'};
@@ -83,6 +84,21 @@ function outcome(value){
  if(value.historical){const note=document.createElement('p');note.textContent='Это результат прошлого сеанса. Проверки для текущих файлов не запускались; предложения изменений не восстановлены.';card.append(note);}
  const summary=value.summary||{},counts=document.createElement('p');
  counts.textContent='Предложений: '+(summary.proposed?.length||0)+' · Применено: '+(summary.applied?.length||0)+' · Запросов: '+(summary.modelCalls??value.steps??0)+'/4';card.append(counts);
+ // Older saved outcomes only had the final response's usage.
+ if(value.steps>0&&value.usage&&Object.hasOwn(value,'taskCostUsd')){
+  const row=document.createElement('p'),u=value.usage;
+  const count=Number.isSafeInteger(u.total_tokens)?tokens(u.total_tokens):
+    u.knownTokens>0?'не менее '+tokens(u.knownTokens):'нет данных о токенах';
+  const price=Number.isFinite(value.taskCostUsd)?'$'+money(value.taskCostUsd):
+    (value.knownCostUsd>0?'учтено $'+money(value.knownCostUsd)+' · ':'')+'стоимость требует сверки';
+  const last=value.lastStepUsage?.total_tokens;
+  row.textContent='За задачу · '+count+' · '+price+
+    (u.cache_read_input_tokens?' · из кэша '+tokens(u.cache_read_input_tokens):'')+
+    (u.cache_creation_input_tokens?' · запись в кэш '+tokens(u.cache_creation_input_tokens):'')+
+    (u.cache_cost_basis==='input-ceiling'?' · кэш по верхней цене входа':'')+
+    (value.steps>1&&Number.isSafeInteger(last)?' · Последний запрос · '+tokens(last):'');
+  card.append(row);
+ }
  for(const check of summary.checks||[]){
   const row=document.createElement('p'),result=check.result;
   row.textContent=(check.phase==='baseline'?'Исходные тесты':'Проверка изменений')+': '+(result?.passed?'пройдена':result?'не пройдена':'не выполнена')+(Number.isInteger(result?.exitCode)?' · код '+result.exitCode:'');card.append(row);
@@ -98,7 +114,7 @@ window.addEventListener('message',event=>{
  const m=event.data;if(m?.version!==1||m.type!=='state')return;const d=m.data;taskId=d.taskId||'ui';
  $('state').textContent=d.state;$('mode').value=d.mode;$('send').disabled=d.running;$('configure').disabled=d.running;$('mode').disabled=d.running;$('stop').disabled=!d.running;$('undo').disabled=d.running;
  if(d.artex!==undefined)renderArtex(d);
- $('budget').textContent=d.budget?'Расход: $'+money(d.budget.spent)+' из $'+money(d.budget.limit)+(d.budget.unknown?' · требуется сверка стоимости':''):'';
+ $('budget').textContent=d.budget?'Расход проекта · $'+money(d.budget.spent)+' из $'+money(d.budget.limit)+(d.budget.unknown?' · требуется сверка стоимости':''):'';
  $('progress').textContent=d.progress&&d.running?'Осталось запросов: '+d.progress.remainingCalls+' из '+d.progress.maxCalls:'';
  $('context').replaceChildren();for(const c of d.context||[]){const tag=document.createElement('span');tag.className='context';tag.textContent=c.path+(c.dirty?' · несохранённый':'');$('context').append(tag);}
  $('messages').replaceChildren();for(const item of d.messages){const article=document.createElement('article');article.className=item.role;const who=document.createElement('small');who.textContent=item.role==='user'?'Вы':item.assistant==='artex'?'Artex':'Mango';const body=document.createElement('p');body.textContent=item.text;article.append(who,body);$('messages').append(article);}

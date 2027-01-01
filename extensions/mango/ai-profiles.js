@@ -1,8 +1,10 @@
 'use strict';
 const {randomUUID}=require('node:crypto');
 const {endpoint,presets}=require('./model-settings');
+const pricing=require('node:fs').existsSync(require('node:path').join(__dirname,'core/provider-pricing.cjs'))?
+  require('./core/provider-pricing.cjs'):require('../../packages/core/provider-pricing.cjs');
 const stateKey='mango.ai.profiles.v1';
-const fields=['providerKind','localModel','model','explainModel','fixModel','planModel','endpoint','taskBudget','inputPrice','outputPrice','pricingSource'];
+const fields=['providerKind','localModel','model','explainModel','fixModel','planModel','endpoint','taskBudget','inputPrice','outputPrice','cachePrices','pricingSource'];
 const kind=p=>p.localModel?'local':p.providerKind==='openai'?
   (presets.find(item=>p.endpoint===item.endpoint)?.label.split(' ')[0]||p.providerKind):p.providerKind;
 const label=p=>({Kimi:'Kimi',Qwen:'Qwen',anthropic:'Claude',responses:'OpenAI Responses',openai:'Chat Completions',local:'Локальная модель'}[kind(p)]||'Модель')+' · '+p.model;
@@ -22,6 +24,7 @@ function cleanProfile(values){
   }
   if(!p.model||!Number.isFinite(p.taskBudget)||p.taskBudget<=0||p.taskBudget>100)throw Error('Проверьте модель и лимит');
   if(!p.localModel&&![p.inputPrice,p.outputPrice].every(x=>Number.isFinite(x)&&x>0))throw Error('Укажите цены модели');
+  if(p.cachePrices!==undefined)pricing.validateCachePrices(p.cachePrices);
   return p;
 }
 const slot=p=>'mango.ai.'+p.id+'.key';
@@ -99,6 +102,28 @@ class Profiles{
     const key=await this.key(p);
     if(!this.find(p.id))throw Error('Профиль удалён');
     await this.write({...this.data,active:p.id});this.show(p,key);
+  }
+  async setCachePrices(p){
+    if(p.localModel)return;
+    const models=[...new Set([p.model,p.planModel,p.explainModel,p.fixModel].filter(Boolean))];
+    const model=models.length===1?p.model:await this.v.window.showQuickPick(models,{title:'Тарифы кэша · выберите модель'});
+    if(!model)return;
+    const anthropic=p.providerKind==='anthropic';
+    const fields=[['read','Чтение кэша']];
+    if(anthropic)fields.push(['write','Запись кэша на 5 минут или без разбивки'],['write1h','Запись кэша на 1 час']);
+    const prompt='USD за миллион токенов. 0 — бесплатно. '+(anthropic?'Без цены потребуется сверка при таком расходе.':'Без цены применяется верхняя цена входа.');
+    const rates={},number=s=>Number(s.trim().replace(',','.'));
+    for(const [name,title] of fields){
+      const value=await this.v.window.showInputBox({title:title+' · '+model,prompt,ignoreFocusOut:true,
+        value:String(p.cachePrices?.[model]?.[name]??''),
+        validateInput:s=>Number.isFinite(number(s))&&number(s)>=0?null:'Введите неотрицательное число или оставьте поле пустым'});
+      if(value===undefined)return;
+      if(value.trim())rates[name]=number(value);
+    }
+    const cachePrices={...p.cachePrices,[model]:rates};
+    if(!Object.keys(rates).length)delete cachePrices[model];
+    pricing.validateCachePrices(cachePrices);
+    await this.write({...this.data,list:this.list.map(q=>q.id===p.id?{...q,cachePrices}:q)});
   }
   async forget(id,remove=false){
     const p=this.find(id);if(!p)return;
