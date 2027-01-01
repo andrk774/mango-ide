@@ -79,7 +79,7 @@ test('Agentic UI negotiates MCP, handles SSE and restricts details to free searc
 test('four-profile comparison reserves the whole batch and keeps partial usage visible',async()=>{
   const signal=new AbortController().signal,book=new Ledger(1);
   let sent=0;
-  const jobs=[...require('../model-settings').presets,{kind:'anthropic'},{kind:'responses'}].map(({kind,endpoint},i)=>({
+  const jobs=[...require('../model-settings').presets.filter(p=>p.kind==='openai'),{kind:'anthropic'},{kind:'responses'}].map(({kind,endpoint},i)=>({
     p:{providerKind:kind,endpoint,id:String(i),model:'model',taskBudget:.25},
     client:{ceiling:()=>.14,complete:async()=>{sent++;return {text:'answer',toolCalls:[],usage:i?{total_tokens:10}:null,costUsd:.01};}}
   }));
@@ -94,7 +94,7 @@ test('four-profile comparison reserves the whole batch and keeps partial usage v
 });
 
 test('Kimi and Qwen use bounded chat completions without an empty tools array',async()=>{
-  for(const {endpoint,model} of require('../model-settings').presets){
+  for(const {endpoint,model} of require('../model-settings').presets.filter(p=>p.kind==='openai')){
     const client=new OpenAIProvider({endpoint,model,apiKey:'fixture',maxOutputTokens:128,inputUsdPerMillion:1,outputUsdPerMillion:2,
       fetch:async(url,options)=>{
         assert.equal(url,endpoint+'/chat/completions');

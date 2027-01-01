@@ -99,11 +99,26 @@ jobs:
           vendor/VSCode-linux-x64/bin/mango-ide --version
           cd artifacts/linux-x64
           sha256sum --check SHA256SUMS
+      - name: Downloadable Windows installer
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Mango-IDE-Setup-RU-x64
+          path: ${{ env.MANGO_BUILD_DIR }}/artifacts/win32-x64/Mango-IDESetup.exe
+          compression-level: 0
+          if-no-files-found: error
       - name: Windows packaged smoke
         if: runner.os == 'Windows'
         shell: powershell
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: '& ./scripts/test-windows-package.ps1 -Binary "./vendor/VSCode-win32-x64/Mango IDE.exe" -Runs 1'
+      - name: Install Windows setup and exercise the Russian UI
+        if: runner.os == 'Windows'
+        shell: powershell
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        working-directory: ${{ env.MANGO_BUILD_DIR }}
+        run: '& ./scripts/test-ru-setup.ps1'
       - name: Portable updater with native CLI and disposable profile
         working-directory: ${{ env.MANGO_BUILD_DIR }}
         run: node scripts/test-portable-updater.cjs

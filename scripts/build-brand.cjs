@@ -19,7 +19,17 @@ const product={nameShort:'Mango IDE',nameLong:'Mango IDE',applicationName:'mango
  darwinBundleIdentifier:'dev.mango.ide',darwinProfileUUID:'689091C6-D77F-41D6-A83D-C7865DB621F2',
  darwinProfilePayloadUUID:'7750B2B2-1474-41B3-B96F-33F378ACF6AE',
  linuxDesktopName:'dev.mango.ide',linuxIconName:'mango-ide',urlProtocol:'mango-ide',
- extensionEnabledApiProposals:{'jeanp413.open-remote-ssh':['resolvers','contribViewsRemote']},
+ // Standard Extensions view. Mango's curated integrations still use pinned VSIX hashes.
+ extensionsGallery:{
+   serviceUrl:'https://open-vsx.org/vscode/gallery',
+   itemUrl:'https://open-vsx.org/vscode/item',
+   latestUrlTemplate:'https://open-vsx.org/vscode/gallery/{publisher}/{name}/latest',
+   controlUrl:'https://raw.githubusercontent.com/EclipseFdn/publish-extensions/refs/heads/master/extension-control/extensions.json'
+ },
+ extensionEnabledApiProposals:{
+   'jeanp413.open-remote-ssh':['resolvers','contribViewsRemote'],
+   'openai.chatgpt':['chatSessionsProvider','languageModelProxy']
+ },
  nodejsArtifactFeed:'',electronArtifactFeed:'',builtInExtensions:[],builtInExtensionsEnabledWithAutoUpdates:[],
  // Upstream stable installers include Microsoft's Explorer AppX payloads.
  // Our unsigned pilot uses dev packaging until Mango-owned shell packages exist.

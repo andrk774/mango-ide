@@ -103,7 +103,7 @@ const team11=(()=>{
      get('list').innerHTML=entries.map(([id,[title,kind]])=>{
        const available=ready(id),cloud=remote(kind),picks=cfg.found[kind]||[];
        const last=available&&checks.get(id);
-       const label=last?(last.ok?'Есть ответ':'Сбой')+' · '+last.time:available?'Не проверена':cloud?'Нужен ключ':'Не подключена';
+       const label=last?(last.ok?'Есть ответ':'Сбой')+' · '+last.time:available?'Не проверена':cloud?'Нужен ключ':cfg.discovery?.[kind]||'Не подключена';
        const desc=kind==='image'?'Локальный Forge, порт 7860. Выберите соответствующий чекпойнт.':kind==='ollama'?'Ollama, порт 11434':kind==='studio'?'LM Studio, порт 1234':kind==='base'?'Локальная Qwen через Mango Web Agent':kind==='native'?'Настроенная модель Mango IDE':id==='yandex'?'Укажите полный modelUri и API-ключ':id==='gigachat'?'Используйте действующий токен доступа':new URL(cat(id)[3]).hostname;
        return `<details data-provider="${id}" ${opened.includes(id)?'open':''}><summary><b>${safe(title)}</b><span class="${last?.ok?'m11-ok':''}">${safe(label)}</span></summary><p>${safe(desc)}</p>${last?'<p>'+safe(last.info)+'</p>':''}
        ${cloud?'<label>ID модели<input data-model maxlength="160" autocomplete="off" value="'+safe(model(id))+'"></label>'+(ide?'':'<label>Ключ или токен<input data-key type="password" autocomplete="off" maxlength="5000"></label>'):picks.length?'<select aria-label="Модель" data-model>'+picks.map(x=>'<option '+(x===model(id)?'selected':'')+'>'+safe(x)+'</option>').join('')+'</select>':''}

@@ -9,6 +9,15 @@ exports.run=async function(){
  try{
   const extension=vscode.extensions.getExtension('mango.mango-assistant');
   await check('bundled_mango_activation',async()=>{
+   if (process.platform === 'win32') {
+     const product = JSON.parse(await fs.readFile(path.join(vscode.env.appRoot, 'product.json'), 'utf8'));
+     report.gallery = product.extensionsGallery?.serviceUrl;
+     assert.equal(report.gallery, 'https://open-vsx.org/vscode/gallery');
+     report.language = vscode.env.language;
+     assert.equal(report.language, 'ru', 'Unexpected editor locale');
+     const manifest = JSON.parse(await fs.readFile(path.join(vscode.env.appRoot, 'extensions', 'mango-ru', 'package.json'), 'utf8'));
+     assert.equal(manifest.contributes.localizations[0].languageId, 'ru');
+   }
    assert(extension,'Built-in Mango missing');
    const relative=path.relative(path.join(vscode.env.appRoot,'extensions'),extension.extensionPath);
    assert(relative&&!relative.startsWith('..')&&!path.isAbsolute(relative),'Mango was loaded outside packaged extensions');
@@ -23,6 +32,13 @@ exports.run=async function(){
    assert((await vscode.commands.getCommands()).includes('mango.chooseAssistant'),'Assistant selector missing');
    await vscode.commands.executeCommand('mango.workbench');
    await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+   report.assistantCommands = [];
+   for (const id of ['mango.tools.ai', 'mango.team11']) {
+     assert((await vscode.commands.getCommands()).includes(id), id);
+     await vscode.commands.executeCommand(id);
+     report.assistantCommands.push(id);
+     await vscode.commands.executeCommand('workbench.action.closeActiveEditor');
+   }
    const sdk=await import(require('node:url').pathToFileURL(path.join(extension.extensionPath,'node_modules/@openai/codex-sdk/dist/index.js')).href);
    assert.equal(typeof sdk.Codex,'function','Packaged Codex SDK cannot be imported');
    const platformFolder={win32:'x86_64-pc-windows-msvc',linux:'x86_64-unknown-linux-musl'}[process.platform];
@@ -37,6 +53,9 @@ exports.run=async function(){
   const file=path.join(root,'sample.py'),uri=vscode.Uri.file(file);
   await fs.writeFile(file,'answer = 1\n');
   const doc=await vscode.workspace.openTextDocument(uri);await vscode.window.showTextDocument(doc);
+  await vscode.commands.executeCommand('mango.artex');
+  report.assistantCommands.push('mango.artex');
+  await vscode.commands.executeCommand('mango.open');
   const assistant=new Assistant({globalStorageUri:vscode.Uri.file(path.join(root,'.smoke-state'))});assistant.mode='auto';
   await check('review_apply_and_undo',async()=>{
    assistant.requestBuffers={'sample.py':{text:doc.getText(),version:doc.version}};

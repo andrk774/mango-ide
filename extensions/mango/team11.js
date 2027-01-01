@@ -13,24 +13,55 @@ const legal=s=>typeof s==='string'&&/^[\w.:/@+-]{1,160}$/.test(s);
 const localOllama=s=>legal(s)&&!/cloud|\.\./i.test(s);
 const MB=1024*1024;
 
+class InvalidResponse extends Error {}
+class DiscoveryError extends Error {}
+
 async function json(url,body,signal,headers={},max=2*MB){
  const r=await fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...headers},redirect:'error',signal,body:body?JSON.stringify(body):undefined});
  if(r.status!==200)throw Error('HTTP '+r.status);
+ if(!r.body)throw new InvalidResponse('Пустой ответ.');
  const chunks=[];let n=0;
  for await(const buf of r.body){
-   n+=buf.length;if(n>max)throw Error('Ответ превышает лимит.');
+   n+=buf.length;if(n>max)throw new InvalidResponse('Ответ превышает лимит.');
    chunks.push(buf);
  }
  return JSON.parse(Buffer.concat(chunks).toString());
 }
+const localCatalogs={
+ ollama:['http://127.0.0.1:11434/api/tags','name'],
+ image:['http://127.0.0.1:7860/sdapi/v1/sd-models','title'],
+ studio:['http://127.0.0.1:1234/v1/models','id']
+};
 async function discover(kind){
- const get=url=>json(url,null,AbortSignal.timeout(1800));
+ const [url,field]=localCatalogs[kind];
+ let data;
  try{
-   if(kind==='ollama')return (await get('http://127.0.0.1:11434/api/tags')).models.filter(m=>localOllama(m.name)&&m.size>0&&!m.remote_model&&!m.remote_host).map(m=>m.name);
-   if(kind==='image')return (await get('http://127.0.0.1:7860/sdapi/v1/sd-models')).map(m=>m.title);
-   if(kind==='studio')return (await get('http://127.0.0.1:1234/v1/models')).data.map(m=>m.id).filter(legal);
- }catch{}
- return [];
+   data=await json(url,null,AbortSignal.timeout(1800));
+ }catch(err){
+   // Never forward network errors or JSON parser excerpts to the webview.
+   throw new DiscoveryError(err instanceof SyntaxError||err instanceof InvalidResponse?'Некорректный ответ сервиса':'Сервис недоступен');
+ }
+ const rows=kind==='ollama'?data?.models:kind==='studio'?data?.data:data;
+ if(!Array.isArray(rows)||rows.some(row=>typeof row?.[field]!=='string'||!row[field].trim())){
+   throw new DiscoveryError('Некорректный ответ сервиса');
+ }
+ if(kind==='ollama')return rows.filter(m=>localOllama(m.name)&&m.size>0&&!m.remote_model&&!m.remote_host).map(m=>m.name);
+ if(kind==='studio')return rows.map(m=>m.id).filter(legal);
+ return rows.map(m=>m.title);
+}
+async function discoverLocalModels(){
+ const found={},discovery={};
+ await Promise.all(Object.keys(localCatalogs).map(async kind=>{
+   try{
+     found[kind]=await discover(kind);
+     if(!found[kind].length)discovery[kind]='Нет доступных моделей';
+   }catch(err){
+     if(!(err instanceof DiscoveryError))throw err;
+     found[kind]=[];
+     discovery[kind]=err.message;
+   }
+ }));
+ return {found,discovery};
 }
 async function localBase(){
  for(const port of [3092,3097,3000]){
@@ -137,10 +168,10 @@ function register(v,context,controller){
      if(controller.root()!==root||panel!==window)throw Error('Откройте проект заново.');
      if(action==='status'){
        await controller.keyLoadPromise;
-       const [ollama,studio,image,url]=await Promise.all(['ollama','studio','image'].map(discover).concat(localBase()));
+       const [{found,discovery},url]=await Promise.all([discoverLocalModels(),localBase()]);
        base=url;
        const local=cfg().get('localModel',false);
-       return {catalog,selection,found:{ollama,studio,image},native:!!(cfg().get('model')&&(local||controller.key)),nativeRemote:!local,
+       return {catalog,selection,found,discovery,native:!!(cfg().get('model')&&(local||controller.key)),nativeRemote:!local,
          base:!!base,keys:[...keys.keys()],installed:Object.keys(tools).filter(k=>v.extensions.getExtension(tools[k][0])),
          usage:count(0,false),cap:20,ram:process.memoryUsage().rss,free:os.freemem()};
      }
@@ -231,7 +262,7 @@ function register(v,context,controller){
        if(!result.image&&!result.text?.trim())throw Error('Нет ответа.');
        if(token&&result.text)result.text=result.text.split(token).join('[скрыто]');
        return result;
-     }catch(e){throw Error(signal.aborted?'Задача остановлена.':/^HTTP \d+$/.test(e.message)?e.message:'Нет ответа модели. Проверьте подключение, ID и лимит.')}
+     }catch(e){throw Error(signal.aborted?'Задача остановлена.':e instanceof DiscoveryError?e.message:/^HTTP \d+$/.test(e.message)?e.message:'Нет ответа модели. Проверьте подключение, ID и лимит.')}
      finally{tasks.delete(abort)}
    }
    window.webview.onDidReceiveMessage(async msg=>{

@@ -23,9 +23,21 @@ async function main(){
   }
   const panel=report.contexts.find(c=>c.isMango&&c.promptVisible);
   assert(panel,'Visible Mango prompt was not found in actual rendered contexts');
-  assert.match(panel.brand,/mango/);assert(panel.state,'Panel state must not remain empty');assert.equal(panel.mode,'review');
+  assert.match(panel.brand,/mango/i);assert(panel.state,'Panel state must not remain empty');assert.equal(panel.mode,'review');
   if(phase==='asset-error'){assert(panel.errorVisible);assert.match(panel.errorText,/Повторить загрузку/);}else assert(!panel.errorVisible);
   const workbench=sessions.find(s=>s.target.url.includes('workbench'))||sessions.find(s=>s.target.type==='page');assert(workbench);
+  const language=await call('Runtime.evaluate',{returnByValue:true,expression:`({
+    lang:document.documentElement.lang,
+    russianLabels:Array.from(document.querySelectorAll('.monaco-workbench [aria-label], .menubar-menu-title'))
+      .map(el=>el.getAttribute('aria-label')||el.textContent)
+      .filter(label=>/Проводник|Файл|Правка|Вид|Поиск|Терминал|Справка|Управление|Учетные записи|Расширения/i.test(label))
+      .slice(0,12)
+  })`},workbench.sessionId);
+  report.localization=language.result.value;
+  if(process.env.MANGO_VERIFY_RUSSIAN==='1'){
+    assert(report.localization.russianLabels.length,'Russian workbench labels missing');
+    console.log('PASS: rendered Russian workbench', JSON.stringify(report.localization));
+  }
   if(phase==='initial'){
    const keys=[];
    const key=async(name,code,vk,modifiers=0)=>{await call('Input.dispatchKeyEvent',{type:'rawKeyDown',key:name,code,windowsVirtualKeyCode:vk,modifiers},workbench.sessionId);await call('Input.dispatchKeyEvent',{type:'keyUp',key:name,code,windowsVirtualKeyCode:vk,modifiers:0},workbench.sessionId);keys.push({key:name,code,modifiers});};

@@ -10,6 +10,8 @@ $project=Join-Path $work 'project'
 New-Item -ItemType Directory -Path $app,$project,$evidence -Force | Out-Null
 Copy-Item -LiteralPath $PSCommandPath -Destination (Join-Path $evidence 'test-windows-panel.ps1')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'capture-native-panel.cjs') -Destination (Join-Path $evidence 'capture-native-panel.cjs')
+$expected=$null
+if(-not $InstalledBinary){
 if(-not $Archive){$Archive=Join-Path $root 'artifacts\win32-x64\Mango-IDE-win32-x64.zip'}
 $archive=(Resolve-Path -LiteralPath $Archive).Path
 $manifest=Get-Content -LiteralPath (Join-Path (Split-Path $archive -Parent) 'manifest.json') -Raw | ConvertFrom-Json
@@ -17,6 +19,7 @@ $expected=($manifest.packages | Where-Object {$_.file -eq 'Mango-IDE-win32-x64.z
 if((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower() -ne $expected){throw 'ZIP hash mismatch'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [IO.Compression.ZipFile]::ExtractToDirectory($archive,$app)
+}
 if($InstalledBinary){
  if($DevelopmentOverlay -or $FaultInjection){throw 'Installed package is observed without source overlays or asset mutation'}
  $binaryPath=(Resolve-Path -LiteralPath $InstalledBinary).Path

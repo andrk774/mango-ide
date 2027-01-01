@@ -88,6 +88,9 @@ if(process.platform==='linux')require('./build-ripgrep-linux.cjs').validate(path
 const brand=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-brand.cjs'),source],{stdio:'inherit',env:buildEnv});if(brand.status!==0)process.exit(brand.status||1);
 const icons=cp.spawnSync(process.execPath,[path.join(root,'scripts/build-icons.cjs'),source],{stdio:'inherit',env:buildEnv});if(icons.status!==0)process.exit(icons.status||1);
 run(['run','gulp','vscode-'+target]);
+if (process.platform === 'win32') {
+  require('./build-ru-pack.cjs').installRussianPack(path.join(root, 'vendor', 'VSCode-'+target, 'resources', 'app'));
+}
 // Reject unwanted integrations in loose files and ASAR before producing any installer.
 const componentReport='package-components-'+JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+'-current.json';
 const componentCheck=cp.spawnSync(process.execPath,[path.join(root,'scripts/check-package-components.cjs'),'--app',path.join(root,'vendor','VSCode-'+target),'--out',path.join(root,'evidence',componentReport)],{stdio:'inherit',env:buildEnv});
