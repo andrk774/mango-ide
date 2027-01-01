@@ -21,7 +21,7 @@ async function main(){
   assert.deepEqual(glob('*.txt',{...opts,sync:true}),['note.txt']);
   assert.deepEqual(await new Promise((resolve,reject)=>glob('*.txt',opts,(err,files)=>err?reject(err):resolve(files))),['note.txt']);
   assert.deepEqual(await promisify(glob)('missing*.txt',opts),[]);
-  checks.push('Legacy callback/promisify/sync glob API backed by glob 14; exclusions and empty matches');
+  checks.push('Legacy callback/promisify/sync glob API backed by glob 15; exclusions and empty matches');
   const linked=path.join(temp,'linked');await fs.symlink(input,linked,'junction');
   assert(!(await promisify(glob)('**',{cwd:temp,nodir:true})).includes('linked'));
   assert(!glob.sync('**',{cwd:temp,nodir:true}).includes('linked'));
@@ -38,7 +38,7 @@ async function main(){
    const rimraf=(await installed('rimraf',version))('rimraf'),dir=path.join(temp,'delete-'+version);await fs.mkdir(dir);await fs.writeFile(path.join(dir,'a.tmp'),'temporary');
    await new Promise((resolve,reject)=>rimraf(dir.replaceAll('\\','/')+'/*.tmp',err=>err?reject(err):resolve()));assert.deepEqual(await fs.readdir(dir),[]);
   }
-  checks.push('Both legacy rimraf versions remove only matching temporary fixture files through glob 14');
+  checks.push('Both legacy rimraf versions remove only matching temporary fixture files through glob 15');
   const asar=req('asar'),archive=path.join(temp,'fixture.asar');await asar.createPackage(input,archive);assert.equal(asar.extractFile(archive,'note.txt').toString(),'Манго');
   checks.push('ASAR packaging retains Unicode content with the migrated glob engine');
   const copyfiles=copilot('copyfiles'),cwd=process.cwd();

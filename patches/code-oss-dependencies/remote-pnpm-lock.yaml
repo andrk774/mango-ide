@@ -177,7 +177,7 @@ overrides:
   fast-xml-parser@>=5 <6: 5.12.1
   node-forge@>=1 <2: 1.5.0
   hono@>=4 <5: 4.13.16
-  glob@>=9 <15: 14.0.6
+  glob@>=9 <15: 15.0.14
   terser@>=5 <6: 5.51.3
   protobufjs@>=7 <8: 7.6.6
   css-what@>=6 <9: 8.1.0
@@ -185,7 +185,7 @@ overrides:
   zod@>=4 <5: 4.6.6
   '@vscode/sandbox-runtime>zod': 4.6.6
   undici@>=7 <8: 7.30.1
-  ws@>=8 <9: 8.23.0
+  ws@>=8 <9: 8.23.4
   tar@>=7 <8: 8.2.3
   node-gyp-build: 4.8.1
   kerberos@2.1.1>node-addon-api: 7.1.0
@@ -340,8 +340,8 @@ importers:
         specifier: ^9.3.2
         version: 9.3.2
       ws:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.23.4
+        version: 8.23.4
       yauzl:
         specifier: ^3.3.1
         version: 3.3.1
@@ -1025,8 +1025,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1615,7 +1615,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   yauzl@3.3.1:
     dependencies:

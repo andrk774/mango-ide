@@ -191,7 +191,7 @@ overrides:
   fast-xml-parser@>=5 <6: 5.12.1
   node-forge@>=1 <2: 1.5.0
   hono@>=4 <5: 4.13.28
-  glob@>=9 <15: 14.0.6
+  glob@>=9 <15: 15.0.14
   terser@>=5 <6: 5.51.3
   protobufjs@>=7 <8: 7.6.6
   css-what@>=6 <9: 8.1.0
@@ -214,8 +214,8 @@ overrides:
   '@vscode/sandbox-runtime>zod': 4.6.6
   undici@>=7 <8: 7.30.1
   follow-redirects@>=1 <2: 1.16.2
-  ws@>=8 <9: 8.23.0
-  ws@>=7 <8: 7.5.14
+  ws@>=8 <9: 8.23.4
+  ws@>=7 <8: 7.5.16
   markdown-it@>=14 <15: 14.3.3
   node-gyp-build: 4.8.1
   kerberos@2.1.1>node-addon-api: 7.1.0
@@ -436,8 +436,8 @@ importers:
         specifier: ^9.3.2
         version: 9.3.2
       ws:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.23.4
+        version: 8.23.4
       yauzl:
         specifier: ^3.3.1
         version: 3.3.1
@@ -636,7 +636,7 @@ importers:
         version: 6.4.1
       js-yaml:
         specifier: ^4.2.0
-        version: 4.3.2
+        version: 4.3.3
       json-schema-to-typescript:
         specifier: 16.0.0
         version: 16.0.0
@@ -1056,8 +1056,8 @@ importers:
         specifier: 0.28.1
         version: 0.28.1
       glob:
-        specifier: 14.0.6
-        version: 14.0.6
+        specifier: 15.0.14
+        version: 15.0.14
       minimist:
         specifier: ^1.2.8
         version: 1.2.8
@@ -1087,7 +1087,7 @@ importers:
         version: 10.1.2
       openai:
         specifier: ^6.7.0
-        version: 6.7.0(ws@8.23.0)(zod@4.6.6)
+        version: 6.7.0(ws@8.23.4)(zod@4.6.6)
       outdent:
         specifier: ^0.8.0
         version: 0.8.0
@@ -1192,7 +1192,7 @@ importers:
         version: 0.44.0
       openai:
         specifier: ^6.7.0
-        version: 6.7.0(ws@8.23.0)(zod@4.6.6)
+        version: 6.7.0(ws@8.23.4)(zod@4.6.6)
       undici:
         specifier: 7.30.1
         version: 7.30.1
@@ -2084,8 +2084,8 @@ importers:
         specifier: npm:@typescript/typescript6@^6.0.2
         version: '@typescript/typescript6@6.0.2'
       ws:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.23.4
+        version: 8.23.4
 
   src/vs/sessions/test/e2e:
     devDependencies:
@@ -2315,8 +2315,8 @@ importers:
         specifier: ^8.2.1
         version: 8.2.1
       ws:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.23.4
+        version: 8.23.4
     devDependencies:
       '@playwright/test':
         specifier: ^1.61.1
@@ -8293,9 +8293,9 @@ packages:
     resolution: {integrity: sha512-wGM28Ehmcnk2NqRORXFOTOR064L4imSw3EeOqU5bIwUf62eXGwg89WivH6VMahL8zlQHeodzvHpXplrqzrz3Nw==}
     engines: {node: '>= 10.13.0'}
 
-  glob@14.0.6:
-    resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
-    engines: {node: 18 || 20 || >=22}
+  glob@15.0.14:
+    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
+    engines: {node: 20 || >=22}
 
   global-modules@1.0.0:
     resolution: {integrity: sha512-sKzpEkf11GpOFuw0Zzjzmt4B4UZwjOcG757PPvrfhxcLFbq0wpsgpOqxpxtxFiCG4DtG93M6XRVbF2oGdev7bg==}
@@ -8938,12 +8938,12 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.15.2:
-    resolution: {integrity: sha512-6EuL879VkRA+1Cz578mKMiKvjPNEuk6+r1JaFzoSWejZmtf7xWbIyw1e3KkxlkzTIt9Taw6JBhEppG7utc1P+w==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   js-yaml@5.4.2:
@@ -9560,10 +9560,6 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
-
   mkdirp-classic@0.5.3:
     resolution: {integrity: sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==}
 
@@ -9893,7 +9889,7 @@ packages:
     resolution: {integrity: sha512-mgSQXa3O/UXTbA8qFzoa7aydbXBJR5dbLQXCRapAOtoNT+v69sLdKMZzgiakpqhclRnhPggPAXoniVGn2kMY2A==}
     hasBin: true
     peerDependencies:
-      ws: 8.23.0
+      ws: 8.23.4
       zod: 4.6.6
     peerDependenciesMeta:
       ws:
@@ -10052,9 +10048,9 @@ packages:
     resolution: {integrity: sha512-QLcPegTHF11axjfojBIoDygmS2E3Lf+8+jI6wOVmNVenrKSo3mFdSGiIgdSHenczw3wPtlVMQaFVwGmM7BJdtg==}
     engines: {node: '>=0.10.0'}
 
-  path-scurry@3.0.3:
-    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
-    engines: {node: 18 || 20 || >=22}
+  path-scurry@4.1.5:
+    resolution: {integrity: sha512-yVN2n74Tx+DidAeKDI3u4qjpzNdlbCKQOYZD9pXJ1AD2FiT/ND3t6Mgvh+bMob/wmJMvY3W2dxHHA39EYmx0NA==}
+    engines: {node: 20 || >=22}
 
   path-to-regexp@1.9.0:
     resolution: {integrity: sha512-xIp7/apCFJuUHdDLWe8O1HIkb0kQrOMb/0u6FXQjemHn/ii5LrIzU6bdECnsiTF/GjZkMEKg1xdiZwNqDYlZ6g==}
@@ -11866,8 +11862,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@7.5.14:
-    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
+  ws@7.5.16:
+    resolution: {integrity: sha512-8CbXTtQSYrAg8TnuSFQ6ZDRN/hNd5hgzFIaB5M+qintUkMQdDJZ0tfKFUP7J4ZMpv4QKhSohzr+DJvxOJx75PQ==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -11878,8 +11874,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -12073,7 +12069,7 @@ snapshots:
     dependencies:
       '@jsdevtools/ono': 7.1.3
       '@types/json-schema': 7.0.15
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
 
   '@asamuzakjp/css-color@5.0.1':
     dependencies:
@@ -14116,7 +14112,7 @@ snapshots:
   '@google/genai@1.30.0(@modelcontextprotocol/sdk@1.32.0(zod@4.6.6))':
     dependencies:
       google-auth-library: 10.9.1
-      ws: 8.23.0
+      ws: 8.23.4
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.0(zod@4.6.6)
     transitivePeerDependencies:
@@ -14238,7 +14234,7 @@ snapshots:
       camelcase: 5.3.1
       find-up: 4.1.0
       get-package-type: 0.1.0
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
       resolve-from: 5.0.0
 
   '@istanbuljs/schema@0.1.3': {}
@@ -14372,7 +14368,7 @@ snapshots:
 
   '@mango/glob-compat@file:build/npm/mango-glob-compat':
     dependencies:
-      glob-engine: glob@14.0.6
+      glob-engine: glob@15.0.14
 
   '@mermaid-js/layout-tidy-tree@1.0.1(mermaid@12.2.0)':
     dependencies:
@@ -16507,7 +16503,7 @@ snapshots:
   '@vscode/hubrpc@0.0.2-15(zod@4.6.6)':
     dependencies:
       '@hpke/core': 1.9.0
-      ws: 8.23.0
+      ws: 8.23.4
       zod: 4.6.6
     transitivePeerDependencies:
       - bufferutil
@@ -16516,7 +16512,7 @@ snapshots:
   '@vscode/hubrpc@0.0.2-20(zod@4.6.6)':
     dependencies:
       '@hpke/core': 1.9.0
-      ws: 8.23.0
+      ws: 8.23.4
       zod: 4.6.6
     transitivePeerDependencies:
       - bufferutil
@@ -16525,7 +16521,7 @@ snapshots:
   '@vscode/hubrpc@0.0.2-54(zod@4.6.6)':
     dependencies:
       '@hpke/core': 1.9.0
-      ws: 8.23.0
+      ws: 8.23.4
       zod: 4.6.6
     transitivePeerDependencies:
       - bufferutil
@@ -16538,7 +16534,7 @@ snapshots:
       '@azure-rest/ai-translation-text': 1.0.0-beta.1
       debug: 4.4.3
       deepmerge-json: 1.5.0
-      glob: 14.0.6
+      glob: 15.0.14
       markdown-it: 14.3.3
       node-html-markdown: 1.3.0
       pseudo-localization: 2.4.0
@@ -16704,7 +16700,7 @@ snapshots:
       c8: 9.1.0
       chokidar: 3.6.0
       enhanced-resolve: 5.15.0
-      glob: 14.0.6
+      glob: 15.0.14
       minimatch: 11.0.31
       mocha: 11.8.0
       supports-color: 9.4.0
@@ -16716,7 +16712,7 @@ snapshots:
       c8: 9.1.0
       chokidar: 3.5.3
       enhanced-resolve: 5.19.0
-      glob: 14.0.6
+      glob: 15.0.14
       minimatch: 11.0.31
       mocha: 10.8.2
       supports-color: 9.4.0
@@ -17599,7 +17595,7 @@ snapshots:
   chrome-remote-interface@0.33.0:
     dependencies:
       commander: 2.11.0
-      ws: 7.5.14
+      ws: 7.5.16
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -19000,11 +18996,10 @@ snapshots:
       async-done: 2.0.0
       chokidar: 3.6.0
 
-  glob@14.0.6:
+  glob@15.0.14:
     dependencies:
       minimatch: 11.0.31
-      minipass: 7.1.3
-      path-scurry: 3.0.3
+      path-scurry: 4.1.5
 
   global-modules@1.0.0:
     dependencies:
@@ -19695,12 +19690,12 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.15.2:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -20040,7 +20035,7 @@ snapshots:
   load-yaml-file@0.2.0:
     dependencies:
       graceful-fs: 4.2.11
-      js-yaml: 3.15.2
+      js-yaml: 3.15.3
       pify: 4.0.1
       strip-bom: 3.0.0
 
@@ -20486,8 +20481,6 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minipass@7.1.3: {}
-
   mkdirp-classic@0.5.3: {}
 
   mkdirp@0.5.5:
@@ -20564,7 +20557,7 @@ snapshots:
       find-up: 5.0.0
       glob: '@mango/glob-compat@file:build/npm/mango-glob-compat'
       he: 1.2.0
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       log-symbols: 4.1.0
       minimatch: 5.1.9
       ms: 2.1.3
@@ -20584,10 +20577,10 @@ snapshots:
       diff: 8.0.3
       escape-string-regexp: 4.0.0
       find-up: 5.0.0
-      glob: 14.0.6
+      glob: 15.0.14
       he: 1.2.0
       is-path-inside: 3.0.3
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       log-symbols: 4.1.0
       minimatch: 11.0.31
       ms: 2.1.3
@@ -20859,9 +20852,9 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.1
 
-  openai@6.7.0(ws@8.23.0)(zod@4.6.6):
+  openai@6.7.0(ws@8.23.4)(zod@4.6.6):
     optionalDependencies:
-      ws: 8.23.0
+      ws: 8.23.4
       zod: 4.6.6
 
   opentype.js@2.0.0: {}
@@ -21018,10 +21011,7 @@ snapshots:
     dependencies:
       path-root-regex: 0.1.2
 
-  path-scurry@3.0.3:
-    dependencies:
-      lru-cache: 11.5.1
-      minipass: 7.1.3
+  path-scurry@4.1.5: {}
 
   path-to-regexp@1.9.0:
     dependencies:
@@ -21588,7 +21578,7 @@ snapshots:
 
   rimraf@6.0.1:
     dependencies:
-      glob: 14.0.6
+      glob: 15.0.14
       package-json-from-dist: 1.0.0
 
   robust-predicates@3.0.3: {}
@@ -22229,7 +22219,7 @@ snapshots:
   test-exclude@7.0.2:
     dependencies:
       '@istanbuljs/schema': 0.1.3
-      glob: 14.0.6
+      glob: 15.0.14
       minimatch: 11.0.31
 
   text-decoder@1.1.0:
@@ -23094,9 +23084,9 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@7.5.14: {}
+  ws@7.5.16: {}
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   wsl-utils@1.0.1:
     dependencies:

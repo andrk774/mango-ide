@@ -6,7 +6,7 @@ const resolve=(name,base=source)=>require.resolve(name,{paths:[base,path.join(so
 const from=(name,base=source)=>require(resolve(name,base));
 function info(name,base=source){let dir=path.dirname(resolve(name,base));for(;;){const file=path.join(dir,'package.json');if(fs.existsSync(file)){const value=JSON.parse(fs.readFileSync(file,'utf8'));if(value.name===name)return value;}const parent=path.dirname(dir);if(parent===dir)throw Error('Missing package metadata: '+name);dir=parent;}}
 const checks=[];const pass=(name,extra={})=>checks.push({name,status:'PASS',...extra});
-const expected={tar:'8.0.2',zod:'4.6.6',undici:'7.30.1','follow-redirects':'1.16.2',ws:'8.23.0'};
+const expected={tar:'8.0.2',zod:'4.6.6',undici:'7.30.1','follow-redirects':'1.16.2',ws:'8.23.4'};
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''));
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 (async()=>{
@@ -62,7 +62,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const url='http://127.0.0.1:'+server.address().port;
  try{const response=await from('undici').fetch(url+'/ok');assert.equal(await response.text(),'Mango local transport');const redirects=from('follow-redirects').http;const body=await new Promise((resolve,reject)=>redirects.get(url+'/redirect',res=>{let s='';res.on('data',b=>s+=b);res.on('end',()=>resolve(s));}).on('error',reject));assert.equal(body,'Mango local transport');await assert.rejects(new Promise((resolve,reject)=>redirects.get(url+'/loop',{maxRedirects:2},resolve).on('error',reject)),/redirects/i);pass('undici fetch and bounded follow-redirects transport');}finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 
- const ws8=from('ws'),chrome=path.dirname(require.resolve('chrome-remote-interface/package.json',{paths:[source]})),ws7=from('ws',chrome);assert.equal(info('ws',chrome).version,'7.5.14');
+ const ws8=from('ws'),chrome=path.dirname(require.resolve('chrome-remote-interface/package.json',{paths:[source]})),ws7=from('ws',chrome);assert.equal(info('ws',chrome).version,'7.5.16');
  for(const client of [ws8,ws7]){const wss=new ws8.WebSocketServer({host:'127.0.0.1',port:0});await new Promise(resolve=>wss.once('listening',resolve));wss.on('connection',s=>s.on('message',b=>s.send(b)));const socket=new client('ws://127.0.0.1:'+wss.address().port);await new Promise((resolve,reject)=>{socket.on('error',reject);socket.on('open',()=>socket.send('Mango echo'));socket.on('message',b=>{try{assert.equal(b.toString(),'Mango echo');socket.close();resolve();}catch(e){reject(e);}});});await new Promise(resolve=>wss.close(resolve));}
  pass('ws v7/v8 local client-server compatibility');
 
