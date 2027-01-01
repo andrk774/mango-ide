@@ -3,6 +3,15 @@
   "purpose": "Mango keeps Code-OSS and GitHub integration, excludes Microsoft authentication and Copilot runtime/SDK/API from shipped packages, and supplies a no-network compatibility service for upstream DI consumers. Build-only pinned dependencies remain available for compilation; package metadata and payload are filtered before ASAR creation.",
   "files": [
     {
+      "path": "src/vs/platform/extensionManagement/common/abstractExtensionManagementService.ts",
+      "replacements": [
+        {
+          "before": "\t\tif (areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId })) {",
+          "after": "\t\tif (this.productService.defaultChatAgent?.extensionId && areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId })) {"
+        }
+      ]
+    },
+    {
       "replacements": [
         {
           "before": "/*---------------------------------------------------------------------------------------------\n *  Copyright (c) Microsoft Corporation. All rights reserved.\n *  Licensed under the MIT License. See License.txt in the project root for license information.\n *--------------------------------------------------------------------------------------------*/\n\nimport { gulp, rename, replace, filter, jsonEditor } from './lib/gulp/facade.ts';\nimport * as fs from 'fs';\nimport * as path from 'path';\nimport { through, merge } from './lib/streams.ts';\nimport vfs from 'vinyl-fs';\nimport type File from 'vinyl';\n",

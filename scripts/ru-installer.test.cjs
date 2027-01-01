@@ -29,3 +29,19 @@ test('Russian is the fresh setup default, with existing language support and /LA
   assert.equal(languages.length, 13);
   assert.deepEqual(languages.sort(), declarations(before).sort());
 });
+
+test('Uninstall walks normal extension packs when the product has no default chat agent', () => {
+  const target = patch.files.find(f => f.path.endsWith('/abstractExtensionManagementService.ts'));
+  const [edit] = target.replacements;
+  assert.equal(edit.before.trim(), 'if (areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId })) {');
+  assert.equal(edit.after.replace(edit.before, edit.after), edit.after);
+  const { runInNewContext } = require('node:vm');
+  // Run the literal patched branch, including the original pack exclusion.
+  const check = runInNewContext('(function(extension, areSameExtensions) { ' + edit.after + ' return true; } return false; })');
+  const matches = (a,b) => a.id === b.id;
+  const skip = (defaultChatAgent, id) => check.call({productService:{defaultChatAgent}}, {identifier:{id}}, matches);
+  assert.equal(skip(undefined,'test.local-probe'), false);
+  assert.equal(skip({},'test.local-probe'), false);
+  assert.equal(skip({extensionId:'test.other'}, 'test.local-probe'), false);
+  assert.equal(skip({extensionId:'test.agent'}, 'test.agent'), true);
+});
