@@ -21,7 +21,7 @@ async function main(){
   const project=path.join(work,'example'),file=path.join(project,'src','cart.ts');
   await fs.mkdir(path.dirname(file),{recursive:true});await fs.writeFile(file,'export const cart = [];');
   browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
-  for(const width of [320,400]){
+  for(const width of [224,256,320,400]){
    const dark=width===400,page=await browser.newPage({viewport:{width,height:850}}),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
    const doc={uri:{scheme:'file',fsPath:file},isDirty:true,version:1,getText:()=>'// cart\n'.repeat(12)};
@@ -43,12 +43,26 @@ async function main(){
     const u=new URL(route.request().url());
     if(u.origin!=='https://mango.test')return route.abort();
     if(u.pathname==='/')return route.fulfill({contentType:'text/html',body:webview.html});
-    if(!['/panel.js','/panel.css'].includes(u.pathname))return route.fulfill({status:404});
+    if(!['/panel.js','/panel.css','/dropdowns.css'].includes(u.pathname))return route.fulfill({status:404});
     const css=u.pathname.endsWith('css');
-    return route.fulfill({contentType:css?'text/css':'text/javascript',body:(css?theme(dark):'')+await fs.readFile(path.join(extensionUri,'media',u.pathname.slice(1)),'utf8')});
+    return route.fulfill({contentType:css?'text/css':'text/javascript',body:(await fs.readFile(path.join(extensionUri,'media',u.pathname.slice(1)),'utf8'))+(css?theme(dark):'')});
    });
    await page.goto('https://mango.test/');
    await page.evaluate(d=>document.body.className=d?'vscode-dark':'vscode-light',dark);
+   for(const value of ['review','auto']){
+    const layout=await page.locator('#mode').evaluate((el,v)=>{
+     el.value=v;
+     const s=getComputedStyle(el);
+     const ctx=document.createElement('canvas').getContext('2d');
+     ctx.font=s.font;
+     const text=el.selectedOptions[0].text;
+     const available=el.clientWidth-parseFloat(s.paddingInlineStart)-parseFloat(s.paddingInlineEnd);
+     return {text,available,width:Math.ceil(ctx.measureText(text).width)};
+    },value);
+    assert(layout.available>=layout.width,JSON.stringify({viewport:width,...layout}));
+   }
+   await page.locator('#mode').evaluate(el=>{el.value='review'});
+   if(width<320){await page.close();console.log('Compact Mango modes OK, width',width);continue;}
    await page.click('#use-artex');await page.waitForSelector('#artex:not([hidden])');
    assert.equal(await page.textContent('#artex-name'),'src/cart.ts');assert.match(await page.textContent('#artex-scope'),/4–10/);
    assert.equal(await page.isVisible('#mango-mode'),false);

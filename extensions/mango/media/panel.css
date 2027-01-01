@@ -36,3 +36,6 @@ body:has(#use-artex[aria-pressed=true]) #undo:disabled{display:none}
 @media(max-width:340px){main,footer,header{padding:14px 11px}.actions button{padding:7px}.artex-actions button{font-size:11px}}
 
 #artex-skills{display:block;width:100%;max-width:100%;margin:5px 0;padding:5px;color:var(--vscode-dropdown-foreground);background:var(--vscode-dropdown-background);border:1px solid var(--vscode-dropdown-border)}
+
+#mango-mode label {display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+#mango-mode #mode {width:100%;text-overflow:ellipsis;white-space:nowrap}

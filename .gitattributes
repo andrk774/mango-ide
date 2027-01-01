@@ -6,3 +6,4 @@
 fixtures/** -text
 evidence/** -text -whitespace
 patches/code-oss-dependencies/*.yaml text eol=lf
+patches/code-oss-gallery/*.ts text eol=lf

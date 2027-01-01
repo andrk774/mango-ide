@@ -872,6 +872,19 @@
           "after": "});\n\t\tif (!languagePacks.ru && await this.bundledRussian) {\n\t\t\tlanguages.push(this.createQuickPickItem('ru', 'Русский'));\n\t\t}\n\t\tlanguages.push(this.createQuickPickItem('en', 'English'));\n\t\tlanguages.sort"
         }
       ]
+    },
+    {
+      "path": "src/vs/platform/extensionManagement/node/extensionSignatureVerificationService.ts",
+      "replacements": [
+        {
+          "before": "import { ExtensionSignatureVerificationCode } from '../common/extensionManagement.js';\n\nexport const IExtensionSignatureVerificationService",
+          "after": "import { ExtensionSignatureVerificationCode } from '../common/extensionManagement.js';\nimport product from '../../product/common/product.js';\nimport { verifyOpenVsx } from './openVsxSignature.js';\n\nexport const IExtensionSignatureVerificationService"
+        },
+        {
+          "before": "module = await this.vsceSign();",
+          "after": "module = product.extensionsGallery?.serviceUrl === 'https://open-vsx.org/vscode/gallery'\n\t\t\t\t? { verify: async (pkg: string, signature: string) => ({\n\t\t\t\t\tcode: (await verifyOpenVsx(extensionId, version, pkg, signature)) ? ExtensionSignatureVerificationCode.Success : ExtensionSignatureVerificationCode.SignatureIsInvalid,\n\t\t\t\t\tdidExecute: true,\n\t\t\t\t}) }\n\t\t\t\t: await this.vsceSign();"
+        }
+      ]
     }
   ],
   "overlays": [
@@ -932,6 +945,12 @@
       "originalSha256": "47f292c8f56e75ddec55a7a7460ff6d39f04bfdd86458b5d2a65625ca46eb9b6",
       "sha256": "3fcb3be931c13500b26fcd1d7484507b31a2bf2fa8095164b20aa4161548e998",
       "source": "Inno Setup 6.4.1 / jrsoftware/issrc@5ca28c62ce06dd39c95ef4e4dacdca5c5934e669; five Mango extraction translations and removal of obsolete ConfirmDeleteSharedFile2 argument"
+    },
+    {
+      "path": "src/vs/platform/extensionManagement/node/openVsxSignature.ts",
+      "overlay": "code-oss-gallery/openVsxSignature.ts",
+      "originalSha256": null,
+      "sha256": "aa018e0c9cea04551e86a9d49cd019c2f43c82f25ee86d3da306a33124dfd800"
     }
   ]
 }

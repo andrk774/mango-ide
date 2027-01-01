@@ -97,6 +97,19 @@ function Test-LocalVsix {
     Write-Output 'PASS: local snippet VSIX installation, listing, uninstall and removal verification.'
 }
 
+function Wait-GalleryProcess([Diagnostics.Process]$Process, [int]$TimeoutMs) {
+    $null = $Process.Handle
+    if (-not $Process.WaitForExit($TimeoutMs)) {
+        # Only the child process launched for this disposable profile and its descendants.
+        if (-not $Process.HasExited) {
+            & "$env:SystemRoot\System32\taskkill.exe" /T /F /PID $Process.Id | Out-Null
+        }
+        if (-not $Process.WaitForExit(15000)) { throw 'Isolated probe did not stop' }
+        throw 'Isolated probe timed out'
+    }
+    if ($Process.ExitCode -ne 0) { throw "Isolated probe exit $($Process.ExitCode)" }
+}
+
 function Test-OpenVsx {
     # Separate from the mandatory offline VSIX round trip. This external service
     # can be unavailable. No sign-in or user data.
@@ -104,24 +117,32 @@ function Test-OpenVsx {
     $profile = Join-Path $work 'gallery-profile'
     $extensions = Join-Path $work 'gallery-extensions'
     $result = @{}
-    foreach ($item in @('esbenp.prettier-vscode','anthropic.claude-code','openai.chatgpt','saoudrizwan.claude-dev')) {
+    $assistants = @('anthropic.claude-code','openai.chatgpt','saoudrizwan.claude-dev')
+    function Invoke-GalleryCli([string]$Options, [string]$LogFile) {
+        # cmd.exe is required to redirect output from the installed .cmd launcher.
+        $argsLine = '/d /s /c ""' + $cli + '" --user-data-dir "' + $profile + '" --extensions-dir "' + $extensions + '" ' + $Options + '"'
+        $child = Start-Process -FilePath $env:ComSpec -ArgumentList $argsLine -PassThru -WindowStyle Hidden -RedirectStandardOutput $LogFile
+        Wait-GalleryProcess $child 90000
+        $child.WaitForExit() # Flush redirected output after process exit.
+    }
+    foreach ($item in (@('esbenp.prettier-vscode') + $assistants)) {
         $log = Join-Path $work ($item + '.log')
-        $result[$item] = 'unverified'
+        $result[$item] = 'UNVERIFIED'
         try {
-            & $cli --user-data-dir $profile --extensions-dir $extensions --install-extension $item --do-not-include-pack-dependencies 1> $log
-            if ($LASTEXITCODE -ne 0) { throw "Installer exit $LASTEXITCODE" }
-            $listing = @(& $cli --user-data-dir $profile --extensions-dir $extensions --list-extensions --show-versions)
+            Invoke-GalleryCli "--install-extension $item --do-not-include-pack-dependencies" $log
+            Invoke-GalleryCli '--list-extensions --show-versions' "$log.list"
+            $listing = Get-Content -LiteralPath "$log.list"
             $found = @($listing | Where-Object { $_ -like "$item@*" })
-            if ($LASTEXITCODE -ne 0 -or $found.Count -ne 1) { throw 'ID missing from isolated profile' }
+            if ($found.Count -ne 1) { throw 'ID missing from isolated profile' }
             $result[$item] = $found[0]
             Write-Output ("PASS: Open VSX install and list " + $found[0])
         } catch {
-            Write-Warning ("Open VSX installation unverified for " + $item + " (" + $_.Exception.Message + ")")
+            Write-Warning ("UNVERIFIED: Open VSX installation for " + $item + " (" + $_.Exception.Message + ")")
         }
     }
     $summary['openVsx'] = $result
     # Observe activation separately, without any user accounts, project files or prompts.
-    if (@($result.Values | Where-Object { $_ -ne 'unverified' }).Count -gt 0) {
+    if (@($assistants | Where-Object { $result[$_] -ne 'UNVERIFIED' }).Count -gt 0) {
         $blank = Join-Path $work 'empty'
         $probe = Join-Path $work 'probe'
         New-Item -ItemType Directory -Path $blank,$probe | Out-Null
@@ -140,12 +161,23 @@ function Test-OpenVsx {
             if ($value) { $launch.EnvironmentVariables[$name] = $value }
         }
         $p = [Diagnostics.Process]::Start($launch)
-        if (-not $p.WaitForExit(180000)) { throw 'Isolated assistants probe timed out' }
         $file = Join-Path $blank 'assistant-results.json'
-        if (Test-Path -LiteralPath $file) {
-            $summary['assistants'] = Get-Content -Raw -LiteralPath $file | ConvertFrom-Json
-            Write-Output ('Assistants probe ' + ($summary['assistants'] | ConvertTo-Json -Compress -Depth 4))
-        } else { Write-Warning 'Assistants probe did not return a report.' }
+        try {
+            Wait-GalleryProcess $p 210000
+        } finally {
+            if (Test-Path -LiteralPath $file) {
+                $summary['assistants'] = Get-Content -Raw -Encoding UTF8 -LiteralPath $file | ConvertFrom-Json
+                Write-Output ('Assistants probe ' + ($summary['assistants'] | ConvertTo-Json -Compress -Depth 4))
+            }
+        }
+        foreach ($id in $assistants) {
+            $record = $summary['assistants'].$id
+            if ($record.status -ne 'command completed' -or -not $record.active -or
+                $result[$id] -ne "$id@$($record.version)") { throw "Missing or incomplete assistant result for $id" }
+        }
+        $summary['assistantCommands'] = 'PASS'
+    } else {
+        Write-Warning 'UNVERIFIED: no assistants installed.'
     }
 }
 
@@ -189,7 +221,8 @@ try {
         $summary['panel'] = 'PASS'
         Test-LocalVsix
         $summary['localVsix'] = 'PASS'
-        Test-OpenVsx
+        $summary['assistantCommands'] = 'UNVERIFIED'
+        try { Test-OpenVsx } catch { Write-Warning ('UNVERIFIED: ' + $_.Exception.Message) }
         # External gallery failures are recorded separately from the offline checks.
         $global:LASTEXITCODE = 0
     } finally {
