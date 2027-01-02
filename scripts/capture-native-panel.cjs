@@ -64,6 +64,53 @@ async function main(){
   }
   const shot=await call('Page.captureScreenshot',{format:'png'},workbench.sessionId);
   const filename=phase+'-window.png';fs.writeFileSync(path.join(out,filename),Buffer.from(shot.data,'base64'));report.screenshots.push(filename);
+  if(phase==='initial' && process.env.MANGO_VERIFY_RUSSIAN==='1'){
+   // The observer is an installed extension. Explicit @popular uses the same
+   // empty-text pager as the Popular view shown on a clean profile.
+   const ui=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true},workbench.sessionId)).result.value;
+   const press=async (key,code,vk,modifiers)=>{
+    await call('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code,windowsVirtualKeyCode:vk,modifiers},workbench.sessionId);
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:vk,modifiers:0},workbench.sessionId);
+   };
+   const gallery=report.gallery=[];
+   try{
+    await press('x','KeyX',88,10);
+    const focused="!!document.activeElement?.closest('.extensions-search-container') || !!document.querySelector('.extensions-search-container .monaco-editor.focused')";
+    for(let n=0;n<50&&!await ui(focused);n++)await wait(200);
+    assert(await ui(focused),'Extensions search did not receive focus');
+    for(const [query,file] of [['@popular','popular.png'],['prettier','text-search.png']]){
+     const item={query,status:'WAITING'};
+     gallery.push(item);
+     assert(await ui(focused),'Lost Extensions search focus');
+     await press('a','KeyA',65,2);
+     await call('Input.insertText',{text:query},workbench.sessionId);
+     await wait(1200);
+     for(let n=0;n<90;n++){
+      const state=await ui(`(()=>{
+       const visible=selector=>Array.from(document.querySelectorAll('.part.sidebar '+selector)).filter(el=>el.getClientRects().length);
+       const rows=visible('.extensions-list [data-extension-id]').filter(el=>el.querySelector('.extension-list-item .name')?.textContent);
+       return {ids:rows.map(el=>el.dataset.extensionId.toLowerCase()).filter(id=>id!=='mango-test.panel-observer'),
+        crashed:visible('.message-container').some(el=>/extensionId|Cannot read properties/i.test(el.innerText))};
+      })()`);
+      assert(!state.crashed,'Extensions gallery failed while reading extensionId');
+      item.ids=state.ids.slice(0,12);
+      if(query==='@popular'?state.ids.length>=2:state.ids.some(id=>id.includes('prettier')) && state.ids[0]!==gallery[0].ids[0]){
+       item.status='PASS';
+       break;
+      }
+      await wait(500);
+     }
+     const image=await call('Page.captureScreenshot',{format:'png'},workbench.sessionId);
+     fs.writeFileSync(path.join(out,file),Buffer.from(image.data,'base64'));
+     report.screenshots.push(file);
+     assert.equal(item.status,'PASS','No matching gallery results for '+query);
+     console.log('PASS gallery UI',JSON.stringify(item));
+    }
+   }finally{
+    await press('m','KeyM',77,3);
+    await wait(500);
+   }
+  }
   if(phase==='asset-error'){
    const asset=path.join(work,'app/resources/app/extensions/mango/media/panel.js');
    assert(!fs.existsSync(asset),'Fault was not active');fs.renameSync(asset+'.probe-disabled',asset);

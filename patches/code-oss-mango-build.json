@@ -885,6 +885,28 @@
           "after": "module = product.extensionsGallery?.serviceUrl === 'https://open-vsx.org/vscode/gallery'\n\t\t\t\t? { verify: async (pkg: string, signature: string) => ({\n\t\t\t\t\tcode: (await verifyOpenVsx(extensionId, version, pkg, signature)) ? ExtensionSignatureVerificationCode.Success : ExtensionSignatureVerificationCode.SignatureIsInvalid,\n\t\t\t\t\tdidExecute: true,\n\t\t\t\t}) }\n\t\t\t\t: await this.vsceSign();"
         }
       ]
+    },
+    {
+      "path": "src/vs/platform/extensionManagement/common/extensionGalleryService.ts",
+      "replacements": [
+        {
+          "before": "\t\t\t\tif (areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId, })) {",
+          "after": "\t\t\t\tif (this.productService.defaultChatAgent?.extensionId && areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId, })) {"
+        },
+        {
+          "before": "\t\tdeprecated[this.productService.defaultChatAgent.extensionId.toLowerCase()] = {\n\t\t\tdisallowInstall: true,\n\t\t\textension: {\n\t\t\t\tid: this.productService.defaultChatAgent.chatExtensionId,\n\t\t\t\tdisplayName: 'GitHub Copilot Chat',\n\t\t\t\tautoMigrate: { storage: false, donotDisable: true },\n\t\t\t\tpreRelease: this.productService.quality !== 'stable'\n\t\t\t}\n\t\t};",
+          "after": "\t\tconst chatAgent = this.productService.defaultChatAgent;\n\t\tif (chatAgent?.extensionId && chatAgent.chatExtensionId) {\n\t\t\tdeprecated[chatAgent.extensionId.toLowerCase()] = {\n\t\t\t\tdisallowInstall: true,\n\t\t\t\textension: {\n\t\t\t\t\tid: chatAgent.chatExtensionId,\n\t\t\t\t\tdisplayName: 'GitHub Copilot Chat',\n\t\t\t\t\tautoMigrate: { storage: false, donotDisable: true },\n\t\t\t\t\tpreRelease: this.productService.quality !== 'stable'\n\t\t\t\t}\n\t\t\t};\n\t\t}"
+        }
+      ]
+    },
+    {
+      "path": "src/vs/workbench/contrib/extensions/browser/extensionsWorkbenchService.ts",
+      "replacements": [
+        {
+          "before": "\t\tif (!areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId })) {",
+          "after": "\t\tif (!this.productService.defaultChatAgent?.extensionId || !areSameExtensions(extension.identifier, { id: this.productService.defaultChatAgent.extensionId })) {"
+        }
+      ]
     }
   ],
   "overlays": [

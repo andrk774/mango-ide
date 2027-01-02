@@ -2,7 +2,8 @@
 const presets=[
   {label:'Kimi · Moonshot AI',kind:'openai',local:false,endpoint:'https://api.moonshot.ai/v1',model:'kimi-k2.5'},
   {label:'Qwen · Alibaba Cloud International',kind:'openai',local:false,endpoint:'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',model:'qwen-plus'},
-  {label:'KeyOneDay · Claude',kind:'anthropic',local:false,endpoint:'https://api.keyoneday.ru/v1',model:'claude-sonnet-5'}
+  {label:'KeyOneDay · Claude',kind:'anthropic',local:false,endpoint:'https://api.keyoneday.ru/v1',model:'claude-sonnet-5'},
+  {label:'KeyOneDay · Opus 5',description:'Сверьте ID модели и тариф с провайдером',kind:'anthropic',local:false,endpoint:'https://api.keyoneday.ru/v1',model:'claude-opus-5'}
 ];
 function endpoint(value,local=false) {
   if(typeof value!=='string'||!URL.canParse(value))throw Error('Введите полный адрес API');

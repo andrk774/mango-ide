@@ -6,7 +6,7 @@ const {Profiles,kind,label}=require('../ai-profiles');
 const {AnthropicProvider}=require('../../../packages/core/anthropic-provider.cjs');
 const {randomUUID}=require('node:crypto');
 
-function fixture(overrides={}){
+function fixture(overrides={},preset='KeyOneDay · Claude'){
   let stored;
   const secret=randomUUID();
   const answers={
@@ -17,7 +17,7 @@ function fixture(overrides={}){
   const v={
     workspace:{getConfiguration:()=>({get:(key,d)=>key==='model'?'previous-model':d})},
     window:{
-      showQuickPick:async items=>items.find(x=>x.label==='KeyOneDay · Claude'),
+      showQuickPick:async items=>items.find(x=>x.label===preset),
       showInputBox:async input=>{
         if(input.password){
           assert.equal(input.value,undefined);
@@ -59,6 +59,20 @@ test('KeyOneDay preset routes to Claude Messages with session-only credentials',
     }
   });
   assert.equal((await client.complete([{role:'user',content:'test'}],[])).text,'OK');
+});
+
+test('KeyOneDay Opus uses its own model and the selected secret only for Anthropic Messages',async()=>{
+  const {run,assistant,secret,read}=fixture({},'KeyOneDay · Opus 5');
+  const p=await run();
+  assert.equal(p.model,'claude-opus-5');
+  assert.equal(p.providerKind,'anthropic');
+  assert.equal(p.endpoint,'https://api.keyoneday.ru/v1');
+  assert.equal(assistant.profiles.current.id,p.id);
+  assert.equal(await assistant.profiles.key(p,false),secret);
+  assert(!JSON.stringify(read()).includes(secret));
+  assert.equal(label(p),'KeyOneDay · claude-opus-5');
+  const changed=await fixture({'Основная модель':'provider-variant'},'KeyOneDay · Opus 5').run();
+  assert.equal(changed.model,'provider-variant');
 });
 
 test('editing the preset keeps custom fields and never restores defaults on a blank entry',async()=>{
