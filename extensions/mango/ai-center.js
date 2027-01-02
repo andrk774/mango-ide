@@ -1,4 +1,5 @@
 'use strict';
+const {isPack,connect,change}=require('./keyoneday');
 const {escape}=require('./tool-view');
 const {label}=require('./ai-profiles');
 const {ledger,totals,ask,report}=require('./ai-requests');
@@ -8,23 +9,24 @@ function render(list,active,d,budget,diagnostics=[]){
   const current=list.find(p=>p.id===active),ref=id=>list.find(p=>p.id===id);
   const name=id=>ref(id)?label(ref(id)):'По умолчанию';
   const cards=list.map((p,i)=>'<article><small>'+escape(p.id===active?'Выбран · '+p.id.slice(0,6):p.id.slice(0,6))+'</small><h2>'+escape(label(p))+'</h2><p>'+escape(p.endpoint)+'</p><p>'+
-    (p.localModel?'Локальная обработка':p.persist?'Системное хранилище':'Ключ на сеанс')+' · до $'+p.taskBudget+' за задачу</p><div class="controls">'+
-    '<p>В этом помощнике: текстовые запросы. Изображения, аудио и предел контекста не подтверждены.</p><p>'+escape(diagnostics.find(row=>row.endpoint===p.endpoint&&row.model===p.model)?.summary||'Измерение ещё не выполнялось')+'</p>'+button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+(p.localModel?'':button('cachePrices','Тарифы кэша',i))+button('remove','Удалить',i)+'</div></article>').join('');
+    (p.localModel?'Локальная обработка':p.persist?'Системное хранилище':'Ключ на сеанс')+(isPack(p)?' · Пакет токенов':' · до $'+p.taskBudget+' за задачу')+'</p><div class="controls">'+
+    '<p>В этом помощнике: текстовые запросы. Изображения, аудио и предел контекста не подтверждены.</p><p>'+escape(diagnostics.find(row=>row.endpoint===p.endpoint&&row.model===p.model)?.summary||'Измерение ещё не выполнялось')+'</p>'+button('select',p.id===active?'Подключить':'Выбрать',i,true)+button('question','Спросить без файлов',i)+button('test','Проверить ответ',i)+button('change','Другая модель',i)+(p.localModel||isPack(p)?'':button('cachePrices','Тарифы кэша',i))+button('remove','Удалить',i)+'</div></article>').join('');
   const groups=totals(budget);
   const max=field=>Math.max(0,...groups.map(r=>r[field]))||1;
   const limits={requests:max('requests'),tokens:max('tokens'),usd:max('usd')};
   const bar=(r,field,title)=>'<progress aria-label="'+title+'" value="'+r[field]+'" max="'+limits[field]+'"></progress>';
   const rows=groups.map(r=>'<tr><td>'+escape(r.provider+' · '+r.model+(r.profile?' · '+r.profile.slice(0,6):''))+'</td>'+
     (r.requests?'<td>'+r.requests+bar(r,'requests','Запросы')+'</td><td>'+r.tokens+(r.missing?' + ?':'')+bar(r,'tokens','Токены')+'</td>':'<td>—</td><td>—</td>')+
-    '<td>$'+r.usd.toFixed(6)+(r.unknown?' · нужна сверка':'')+(r.unallocated?' · часть суммы без разбивки':'')+bar(r,'usd','Известные расходы')+'</td></tr>').join('');
-  return '<div class="controls">'+button('new','Добавить профиль',null,true)+button('compare','Сравнить ответы')+button('studio','Mango UI')+button('palette','Быстрые команды')+button('import','Перенести прежние настройки')+button('reload','Обновить')+'</div><h2>Мои модели</h2>'+
+    (r.billingMode==='keyoneday-pack'?'<td>Пакет токенов</td></tr>':'<td>$'+r.usd.toFixed(6)+(r.unknown?' · нужна сверка':'')+(r.unallocated?' · часть суммы без разбивки':'')+bar(r,'usd','Известные расходы')+'</td></tr>')).join('');
+  return '<div class="controls">'+button('keyoneday','Подключить KeyOneDay',null,true)+button('new','Добавить профиль')+button('compare','Сравнить ответы')+button('studio','Mango UI')+button('palette','Быстрые команды')+button('import','Перенести прежние настройки')+button('reload','Обновить')+'</div><h2>Мои модели</h2>'+
     (cards?'<div class="cards">'+cards+'</div>':'<p>Добавьте OpenAI, Claude, Kimi, Qwen или локальную модель. Для каждого подключения можно задать собственный лимит и тарифы.</p>')+
     '<h2>Выбор модели по задаче</h2><div class="cards"><article><strong>Основной профиль</strong><p>'+escape(current?label(current):'Не выбран')+'</p>'+
     Object.entries(roles).map(([role,title])=>'<p>'+title+' · '+escape(name(d.routes[role]))+'</p>').join('')+
     button('route','Настроить выбор')+'</article><article><strong>Резерв для проекта</strong><p>'+escape(d.backup?name(d.backup.from)+' → '+name(d.backup.to):'Выключен')+'</p><p>Доступность проверяется до отправки задачи. Платные запросы не повторяются.</p>'+
     button('backup','Настроить резерв')+'</article><article><strong>Codex</strong><p>'+escape(d.codex?.model||'Выберите профиль OpenAI')+'</p><p>Ревью в режиме чтения. Расходы учитываются отдельно от бюджета Mango.</p><div class="controls">'+button('codex','Настроить')+button('review','Ревью Codex')+'</div></article></div>'+
     '<h2>Инструменты проекта</h2><div class="controls">'+button('generate','Проект по описанию')+button('fix','Исправить сборку')+button('second','Второе ревью')+button('voice','Диктовка')+button('cline','Cline')+button('mcp','Сервер MCP')+'</div>'+
-    '<h2>Расходы Mango в проекте</h2><div class="metrics">$'+budget.spent.toFixed(6)+' из $'+budget.limit.toFixed(2)+' · резерв $'+budget.reserved.toFixed(6)+'</div>'+
+    '<h2>Расходы Mango в проекте</h2>'+(isPack(current)?'<p>KeyOneDay · расход по данным модели. Остаток пакета смотрите в личном кабинете.</p>':'')+
+    (isPack(current)&&!budget.spent&&!budget.reserved?'':'<div class="metrics">$'+budget.spent.toFixed(6)+' из $'+budget.limit.toFixed(2)+' · резерв $'+budget.reserved.toFixed(6)+'</div>')+
     (budget.unknown?button('reconcile','Сверить списание'):'')+
     (rows?'<div class="scroll"><table class="usage-bars"><caption>Шкала каждого столбца соответствует наибольшему известному значению.</caption><thead><tr><th>Профиль</th><th>Запросы</th><th>Токены</th><th>Расход</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p>Запросов пока нет.</p>')+
     '<p>Расчёт по заданным тарифам. Без тарифа чтения кэша Chat и Responses используют верхнюю цену входа. Знак вопроса означает неполные данные. Cline, Codex и локальное автодополнение ведут собственный учёт.</p>';
@@ -44,11 +46,13 @@ function register(v,ctx,view,a){
       if(root!==a.root())throw Error('Проект изменился');
       const p=Number.isInteger(id)?profiles.find(list[id]?.id):null;
       if(action==='studio'||action==='palette')return v.commands.executeCommand('mango.tools.'+action);
+      if(action==='keyoneday')return connect(v,a);
       if(action==='new')await a.configure();
       else if(action==='import')await profiles.edit(()=>profiles.importLegacy());
       else if(action==='select'&&p)await profiles.edit(()=>profiles.select(p));
       else if(action==='cachePrices'&&p)await profiles.edit(()=>profiles.setCachePrices(p));
       else if(action==='change'&&p)await profiles.edit(async()=>{
+        if(isPack(p))return change(v,a,p);
         const model=await v.window.showInputBox({title:'Основная модель · '+p.endpoint,prompt:'Используйте модель с подходящими тарифами. Модели отдельных задач сохранятся.',value:p.model});
         if(model?.trim()){
           const changed=require('./ai-profiles').cleanProfile({...p,model});

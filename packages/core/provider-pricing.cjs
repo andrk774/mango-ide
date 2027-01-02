@@ -1,5 +1,14 @@
 'use strict';
 
+const PACK='keyoneday-pack';
+function isKeyOneDayPack(config){
+  if(config.billingMode!==PACK)return false;
+  if(config.providerKind!=='anthropic'||config.local!==false||config.endpoint!=='https://api.keyoneday.ru/v1'){
+    throw Error('KeyOneDay token packages require the remote Anthropic endpoint https://api.keyoneday.ru/v1');
+  }
+  return true;
+}
+
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
 const tokens=value=>Number.isSafeInteger(value)&&value>=0;
 
@@ -51,6 +60,7 @@ function anthropicUsage(raw){
 
 function anthropicAccounting(raw,provider){
   const usage=anthropicUsage(raw);
+  if(isKeyOneDayPack(provider))return {usage,costUsd:null,billingMode:PACK};
   if(!usage)return {usage:null,costUsd:null};
   const {inputRate,outputRate,cacheRates}=provider;
   const {cache_read_input_tokens:read=0,cache_creation_input_tokens:writes=0}=usage;
@@ -64,4 +74,4 @@ function anthropicAccounting(raw,provider){
   return {usage,costUsd};
 }
 
-module.exports={validateCachePrices,openAIAccounting,anthropicUsage,anthropicAccounting};
+module.exports={PACK,isKeyOneDayPack,validateCachePrices,openAIAccounting,anthropicUsage,anthropicAccounting};

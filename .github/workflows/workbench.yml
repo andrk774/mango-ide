@@ -18,6 +18,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:workbench
       - run: npm run test:artex
+      - run: node scripts/test-mango-panel.cjs
       - run: node scripts/test-team11-web.cjs
   extension:
     strategy:

@@ -3,6 +3,10 @@ const {randomUUID}=require('node:crypto');
 const {endpoint,presets}=require('./model-settings');
 const pricing=require('node:fs').existsSync(require('node:path').join(__dirname,'core/provider-pricing.cjs'))?
   require('./core/provider-pricing.cjs'):require('../../packages/core/provider-pricing.cjs');
+const {isPack,validModel}=require('./keyoneday');
+function guard(p){
+  if(p?.billingMode!==undefined&&(!isPack(p)||!validModel(p.model)))throw Error('Проверьте профиль KeyOneDay');
+}
 const stateKey='mango.ai.profiles.v1';
 const fields=['providerKind','localModel','model','explainModel','fixModel','planModel','endpoint','taskBudget','inputPrice','outputPrice','cachePrices','pricingSource'];
 const kind=p=>p.localModel?'local':
@@ -21,6 +25,13 @@ function cleanProfile(values){
     const m=p[name]||'';
     if(typeof m!=='string'||m.length>180||/[\r\n\0]/.test(m))throw Error('Проверьте имя модели');
     p[name]=m.trim();
+  }
+  if(values.billingMode!==undefined){
+    guard(values);
+    p.billingMode=values.billingMode;
+    for(const k of ['taskBudget','inputPrice','outputPrice','cachePrices','pricingSource'])delete p[k];
+    p.planModel=p.explainModel=p.fixModel='';
+    return p;
   }
   if(!p.model||!Number.isFinite(p.taskBudget)||p.taskBudget<=0||p.taskBudget>100)throw Error('Проверьте модель и лимит');
   if(!p.localModel&&![p.inputPrice,p.outputPrice].every(x=>Number.isFinite(x)&&x>0))throw Error('Укажите цены модели');
@@ -46,6 +57,7 @@ class Profiles{
   }
   async restore(){
     const p=this.current;
+    guard(p);
     if(!p)return '';
     if(p.localModel)return '';
     const key=p.persist?await this.a.vault.load(slot(p)):'';
@@ -53,6 +65,7 @@ class Profiles{
     return key||'';
   }
   async key(p,ask=true){
+    guard(p);
     if(!p||p.localModel)return '';
     let key=this.memory.get(p.id);
     if(!key&&p.persist)key=await this.a.vault.load(slot(p));
@@ -104,7 +117,7 @@ class Profiles{
     await this.write({...this.data,active:p.id});this.show(p,key);
   }
   async setCachePrices(p){
-    if(p.localModel)return;
+    if(p.localModel||isPack(p))return;
     const models=[...new Set([p.model,p.planModel,p.explainModel,p.fixModel].filter(Boolean))];
     const model=models.length===1?p.model:await this.v.window.showQuickPick(models,{title:'Тарифы кэша · выберите модель'});
     if(!model)return;

@@ -1,6 +1,7 @@
 'use strict';
 const crypto=require('node:crypto');
 const {redact}=require('./workspace.cjs');
+const {PACK}=require('./provider-pricing.cjs');
 const {prepareContext}=require('./context.cjs');
 const {checkSnapshot}=require('./check-snapshot.cjs');
 const MAX_CALLS=4;
@@ -8,7 +9,7 @@ function checkContext(result){if(!result)return result;return {...result,log:typ
 async function verified(session){const check=session.progress.checks.at(-1);if(!check||check.revision!==session.revision||check.phase==='baseline'||check.result?.passed!==true||check.result.exitCode!==0||check.result.reason!=='exit'||check.result.truncated||!check.fingerprint)return false;try{return check.fingerprint===await checkSnapshot(session.config);}catch{return false;}}
 // Keep only counters from these calls. The persistent ledger can include earlier tasks
 // and charges from other windows, and the provider may send arbitrary extra fields.
-function stepUsage(usage){
+function stepUsage(usage,pack){
  if(!usage)return null;
  const counts={};
  for(const k of ['prompt_tokens','completion_tokens','total_tokens']){
@@ -19,10 +20,16 @@ function stepUsage(usage){
  if(Number.isSafeInteger(read)&&read>=0&&read<=counts.prompt_tokens)counts.cache_read_input_tokens=read;
  const writes=usage.cache_creation_input_tokens;
  if(Number.isSafeInteger(writes)&&writes>=0&&writes<=counts.prompt_tokens-(counts.cache_read_input_tokens??0))counts.cache_creation_input_tokens=writes;
+ if(pack&&usage.cache_creation){
+  const {ephemeral_5m_input_tokens:short,ephemeral_1h_input_tokens:long}=usage.cache_creation;
+  if([short,long].every(n=>Number.isSafeInteger(n)&&n>=0)&&short+long===counts.cache_creation_input_tokens){
+   counts.cache_creation={ephemeral_5m_input_tokens:short,ephemeral_1h_input_tokens:long};
+  }
+ }
  if(usage.cache_cost_basis==='input-ceiling')counts.cache_cost_basis='input-ceiling';
  return counts;
 }
-function taskTotals(calls){
+function taskTotals(calls,billingMode){
  const usage={knownTokens:0};
  for(const k of ['prompt_tokens','completion_tokens','total_tokens']){
   const known=calls.reduce((n,c)=>n+(c.usage?.[k]??0),0);
@@ -36,6 +43,16 @@ function taskTotals(calls){
   }
  }
  if(calls.some(c=>c.usage?.cache_cost_basis==='input-ceiling'))usage.cache_cost_basis='input-ceiling';
+ if(billingMode===PACK){
+  if(usage.cache_creation_input_tokens!==undefined&&calls.some(c=>c.usage?.cache_creation)
+     &&calls.every(c=>c.usage?.cache_creation||!c.usage?.cache_creation_input_tokens)){
+   usage.cache_creation={};
+   for(const key of ['ephemeral_5m_input_tokens','ephemeral_1h_input_tokens']){
+    usage.cache_creation[key]=calls.reduce((n,c)=>n+(c.usage.cache_creation?.[key]??0),0);
+   }
+  }
+  return {billingMode,usage,lastStepUsage:calls.at(-1)?.usage??null,knownCostUsd:null,taskCostUsd:null};
+ }
  const knownCostUsd=calls.reduce((n,c)=>n+(c.costUsd??0),0);
  return {usage,lastStepUsage:calls.at(-1)?.usage??null,knownCostUsd,
   taskCostUsd:calls.every(c=>c.costUsd!=null)?knownCostUsd:null};
@@ -44,7 +61,7 @@ async function outcome(session,calls,reason,text='',answer={}){
  const checksCurrent=await verified(session);session.check();
  const summary=structuredClone(session.progress);
  const status=checksCurrent?'verified':summary.applied.length?'incomplete':summary.proposed.length?'proposed':reason==='model_completed'&&!summary.toolErrors.length?'completed':'incomplete';
- const result={status,reason,text,summary,...taskTotals(calls),providerRequestId:answer.requestId,budget:session.budget,model:answer.model||session.provider.model,steps:summary.modelCalls,engine:'mango-bounded-core'};
+ const result={status,reason,text,summary,...taskTotals(calls,session.provider.billingMode),providerRequestId:answer.requestId,budget:session.budget,model:answer.model||session.provider.model,steps:summary.modelCalls,engine:'mango-bounded-core'};
  session.outcome=result;session.emit('outcome',result);session.emit('state',{state:status});return result;
 }
 async function runBounded(session,prompt,context,onEvent,{tools,system}){
@@ -86,11 +103,18 @@ async function runBounded(session,prompt,context,onEvent,{tools,system}){
      requestMessages[1]={role:'user',content:redact(prompt,[session.config.apiKey])};
    if(localQuestion)requestMessages[0]={role:'system',content:'You are Mango IDE. Answer the question directly. No access to tools or project files.'};
    const ceiling=session.provider.ceiling(requestMessages,availableTools);if(session.config.taskBudgetUsd!==undefined&&session.budget.spent-startingSpend+ceiling>session.config.taskBudgetUsd)throw Error('Insufficient task budget');if(session.config.excludedKeys?.some(k=>k&&JSON.stringify(requestMessages).includes(k)))throw Error('Excluded content in model context');
-   await session.ledger.reserve(ceiling,requestId,{profile:session.config.profileId,provider:session.provider.local?'local':session.config.providerKind,model:session.provider.model});session.emit('budget',session.budget);
+   const pack=session.provider.billingMode===PACK;
+   await session.ledger.reserve(ceiling,requestId,{profile:session.config.profileId,model:session.provider.model,
+    ...(pack?{provider:'KeyOneDay',billingMode:PACK}:{provider:session.provider.local?'local':session.config.providerKind})});session.emit('budget',session.budget);
    let answer;session.progress.modelCalls++;
    const call={usage:null,costUsd:null};calls.push(call);
-   try{answer=await session.provider.complete(requestMessages,availableTools,{signal:session.controller.signal,onText:text=>{session.check();session.emit('text',{text},requestId);}});}catch(e){call.costUsd=session.provider.local?0:null;await session.ledger.settle(call.costUsd,requestId);throw e;}
-   call.usage=stepUsage(answer.usage);
+   try{answer=await session.provider.complete(requestMessages,availableTools,{signal:session.controller.signal,onText:text=>{session.check();session.emit('text',{text},requestId);}});}catch(e){
+    if(pack&&e?.billingMode===PACK)call.usage=stepUsage(e.usage,true);
+    call.costUsd=session.provider.local?0:null;
+    await session.ledger.settle(call.costUsd,requestId,{total_tokens:call.usage?.total_tokens});
+    throw e;
+   }
+   call.usage=stepUsage(answer.usage,pack);
    await session.ledger.settle(answer.costUsd,requestId,{total_tokens:call.usage?.total_tokens});
    const budget=session.budget;
    if(!budget.unknown)call.costUsd=answer.costUsd;
@@ -108,7 +132,7 @@ async function runBounded(session,prompt,context,onEvent,{tools,system}){
   return await outcome(session,calls,'call_limit',lastAnswer.text||'',lastAnswer);
  }catch(e){
   const stopped=session.controller.signal.aborted,message=stopped?'Stopped; external request cost may remain unknown':redact(e.message,[session.config.apiKey]);
-  const result={status:stopped?'stopped':'error',reason:stopped?'cancelled':'runtime_error',text:'',summary:structuredClone(session.progress),...taskTotals(calls),budget:session.budget,steps:session.progress.modelCalls,model:session.provider.model,error:message,engine:'mango-bounded-core'};
+  const result={status:stopped?'stopped':'error',reason:stopped?'cancelled':'runtime_error',text:'',summary:structuredClone(session.progress),...taskTotals(calls,session.provider.billingMode),budget:session.budget,steps:session.progress.modelCalls,model:session.provider.model,error:message,engine:'mango-bounded-core'};
   session.outcome=result;session.emit('outcome',result);session.emit('error',{message});session.emit('state',{state:result.status});const error=new Error(message);error.outcome=result;throw error;
  }finally{clearTimeout(deadline);session.running=false;}
 }

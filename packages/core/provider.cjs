@@ -1,21 +1,26 @@
 'use strict';
 const {redact}=require('./workspace.cjs');
-const {validateCachePrices,openAIAccounting}=require('./provider-pricing.cjs');
+const {PACK,validateCachePrices,openAIAccounting}=require('./provider-pricing.cjs');
 class OpenAIProvider{
- constructor({apiKey,model,endpoint='https://api.openai.com/v1',maxOutputTokens=4096,timeoutMs=90000,inputUsdPerMillion,outputUsdPerMillion,cachePrices={},fetch:transport=globalThis.fetch,local=false}={}){
+ constructor({billingMode,apiKey,model,endpoint='https://api.openai.com/v1',maxOutputTokens=4096,timeoutMs=90000,inputUsdPerMillion,outputUsdPerMillion,cachePrices={},fetch:transport=globalThis.fetch,local=false}={}){
+  if(billingMode===PACK)throw Error('KeyOneDay token packages require the Anthropic adapter');
   const url=new URL(endpoint);if((!local&&url.protocol!=='https:')||(local&&(!['http:','https:'].includes(url.protocol)||!['localhost','127.0.0.1','[::1]'].includes(url.hostname)))||url.username||url.password||url.search||url.hash)throw Error('Provider requires a trusted HTTPS endpoint');
   if(!Number.isInteger(maxOutputTokens)||maxOutputTokens<1||maxOutputTokens>16384)throw Error('Invalid token cap');
   validateCachePrices(cachePrices);
   this.cacheRates=!local&&Object.hasOwn(cachePrices,model)?{...cachePrices[model]}:{};
   this.local=local;this.apiKey=local?'':apiKey;this.model=model;this.endpoint=endpoint.replace(/\/$/,'');this.maxOutputTokens=maxOutputTokens;this.timeoutMs=timeoutMs;this.inputRate=local?0:inputUsdPerMillion;this.outputRate=local?0:outputUsdPerMillion;this.fetch=transport;
  }
- ceiling(messages,tools){
+ validateContext(messages,tools,{requirePrices=true}={}){
   if((!this.local&&!this.apiKey)||!this.model)throw Error('Provider is not configured');
-  if(![this.inputRate,this.outputRate].every(x=>Number.isFinite(x)&&x>=0))throw Error('Configure price ceilings first');
+  if(requirePrices&&![this.inputRate,this.outputRate].every(x=>Number.isFinite(x)&&x>=0))throw Error('Configure price ceilings first');
   const encoded=JSON.stringify({messages,tools});
   if(this.apiKey&&encoded.includes(this.apiKey))throw Error('Known credential excluded from model context');
   const bytes=Buffer.byteLength(encoded);
   if(bytes>300000)throw Error('Model context exceeds limit');
+  return bytes;
+ }
+ ceiling(messages,tools){
+  const bytes=this.validateContext(messages,tools);
   const inputCeiling=Math.max(this.inputRate,...Object.values(this.cacheRates));
   const usd=((bytes+4096)*inputCeiling+this.maxOutputTokens*this.outputRate)/1e6;
   if(!Number.isFinite(usd))throw Error('Invalid price ceiling');

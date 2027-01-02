@@ -22,6 +22,7 @@ function activate(context){
   void controller.recoverChecks().catch(e=>{controller.state=controller.clean(e.message);controller.publish();});
   context.subscriptions.push(vscode.window.registerWebviewViewProvider('mango.assistant',controller),
     vscode.commands.registerCommand('mango.chooseAssistant',()=>require('./assistant-hub').open(vscode)),
+    vscode.commands.registerCommand('mango.connectKeyOneDay',()=>require('./keyoneday').connect(vscode,controller)),
     vscode.commands.registerCommand('mango.open',()=>controller.focus(false)),
     vscode.commands.registerCommand('mango.artex',()=>controller.focus(true)),
     vscode.commands.registerCommand('mango.configure',()=>controller.configure()),
@@ -89,7 +90,71 @@ class Assistant{
   async configure(){return require('./model-settings').configure(vscode,this);}
   resolveWebviewView(view){this.viewListener?.dispose();this.view=view;view.webview.options={enableScripts:true,localResourceRoots:[vscode.Uri.joinPath(this.context.extensionUri,'media')]};
     const nonce=crypto.randomBytes(24).toString('hex');const script=view.webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri,'media','panel.js'));const style=view.webview.asWebviewUri(vscode.Uri.joinPath(this.context.extensionUri,'media','panel.css'));
-    view.webview.html=`<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${nonce}';"><link rel="stylesheet" href="${style}"></head><body><header><span class="brand">mango<span>●</span></span><button id="configure" title="Настроить модель">Настройки</button></header><main><section id="panel-error" role="alert" hidden><h2>Не удалось загрузить помощника</h2><p>Панель недоступна. Повторная загрузка не отправляет запрос модели.</p><button id="panel-retry" type="button">Повторить загрузку</button></section>${artex.markup}<div class="intro" id="mango-intro"><span class="eyebrow">ВАШ ПРОЕКТ. ВАШ КОНТРОЛЬ.</span><h1>Создавайте<br>с ясностью.</h1><p>Обсудите код, проверьте идею и изучите изменения до применения.</p></div><div class="status"><span id="state" role="status">Загрузка помощника…</span><span id="budget"></span><span id="progress"></span></div><section id="outcome" aria-label="Результат задачи"></section><button id="team11" type="button">✦ Команда ИИ · Mango 11</button><button id="workbench" type="button">Проект · планы · Docs AI</button><div class="controls" id="mango-mode"><label>Режим <select id="mode"><option value="review" title="Проверять предложенные изменения перед применением">С подтверждением</option><option value="auto" title="Выполнять автоматически только разрешённые действия">Авто по правилам</option></select></label></div><div id="context"></div><section id="messages" aria-label="Диалог" aria-live="polite"></section><section id="proposals" aria-label="Изменения"></section></main><footer><form id="form"><label for="prompt" id="prompt-label">Задача по открытому файлу</label><textarea id="prompt" maxlength="8000" rows="4" placeholder="Объясни этот код или предложи исправление…"></textarea><div class="actions"><button type="button" id="stop">Стоп</button><button type="button" id="undo">Отменить изменения</button><button class="primary" id="send" type="submit">Отправить ↗</button></div></form><button id="clear" class="subtle">Удалить историю обоих помощников</button><p class="footnote" id="context-note">Модель может получить файл целиком, включая несохранённые правки, и связанные файлы проекта. Выделение указывает нужные строки.</p></footer><script nonce="${nonce}">${bootScript}</script><script nonce="${nonce}" src="${script}"></script></body></html>`;
+    view.webview.html=`<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${view.webview.cspSource}; script-src 'nonce-${nonce}';"><link rel="stylesheet" href="${style}"></head><body>
+<header>
+ <div class="brand"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 32 32"><path fill="#ffa548" d="M19 6C7 4 8 14 4 18c-7 10 9 17 20 9C33 20 30 8 19 6Z"/><path d="M18 7Q20 0 31 2Q28 8 18 7" fill="#68b489"/><path d="m8 21 4-7 3 7 5-7 2 7" fill="none" stroke="#442511" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Mango</div>
+ <details id="tools">
+  <summary title="Инструменты и настройки" aria-label="Инструменты и настройки"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></summary>
+  <nav aria-label="Инструменты">
+   <button id="profiles" type="button">Модели и расход</button>
+   <button id="configure" type="button">Добавить провайдера</button>
+   <button id="team11" type="button">Команда Mango 11</button>
+   <button id="workbench" type="button">План и документация</button>
+   <button id="clear" type="button" hidden>Удалить историю обоих помощников</button>
+  </nav>
+ </details>
+</header>
+<main id="thread">
+ <section id="panel-error" role="alert" hidden><h2>Не удалось загрузить помощника</h2><p>Повторная загрузка не отправит запрос модели.</p><button id="panel-retry" type="button">Повторить загрузку</button></section>
+ ${artex.markup}
+ <section id="mango-intro">
+  <div id="empty">
+   <svg class="fruit" aria-hidden="true" width="74" height="66" viewBox="0 0 92 80">
+    <path d="M57 21Q57 5 82 6Q76 24 57 21" fill="#76b88c"/>
+    <path d="M52 19C32 8 23 29 11 42C-6 62 26 84 55 69C83 54 76 24 52 19" fill="#ffa443"/>
+    <path d="M9 58q33 24 60-25C81 72 21 89 9 58" fill="#f27e32"/>
+    <path d="m31 37 8 7-8 7m14 0h9" stroke="#4a291c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+   </svg>
+   <h1 id="welcome">Подключите модель</h1>
+   <p id="hint">Вставьте API-ключ и выберите модель, чтобы начать работу с кодом.</p>
+  </div>
+  <div id="connect">
+   <button id="keyoneday" type="button" class="primary">Подключить KeyOneDay</button>
+   <button id="other" type="button">Другой провайдер</button>
+   <p id="keyoneday-help">Для ключа откроется скрытое поле.</p>
+  </div>
+  <div id="ideas" hidden>
+   <button id="idea-explain" type="button"><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Объяснить код</button>
+   <button id="idea-fix" type="button"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6m-11-14v4m0 2v.1"/></svg>Найти ошибку</button>
+   <button id="idea-test" type="button"><svg viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Написать тесты</button>
+  </div>
+ </section>
+ <section id="messages" aria-label="Диалог" aria-live="polite"></section>
+ <section id="proposals" aria-label="Изменения"></section>
+ <section id="outcome" aria-label="Результат задачи"></section>
+ <div id="context"></div>
+</main>
+<footer>
+ <div class="status"><span id="state" role="status">Загрузка помощника…</span><span id="budget"></span><span id="progress"></span></div>
+ <div id="session" hidden>
+  <button type="button" id="model" title="Выбрать модель"></button>
+  <button id="undo" type="button" hidden>Отменить изменения</button>
+ </div>
+ <form id="form">
+  <label for="prompt" id="prompt-label">Задача по открытому файлу</label>
+  <textarea id="prompt" maxlength="8000" rows="3" placeholder="Опишите задачу…"></textarea>
+  <div class="actions">
+   <div id="mango-mode"><select id="mode" aria-label="Режим правок">
+    <option value="review" title="Сначала просмотреть изменения">Проверка</option>
+    <option value="auto" title="Автоматически применять разрешённые изменения">Авто</option>
+   </select></div>
+   <button id="stop" type="button" disabled>Стоп</button>
+   <button class="primary" id="send" title="Отправить · Enter" type="submit">Отправить</button>
+  </div>
+ </form>
+ <p class="footnote" id="context-note">Модель может получить открытый файл с несохранёнными правками и связанные файлы проекта.</p>
+</footer>
+<script nonce="${nonce}">${bootScript}</script><script nonce="${nonce}" src="${script}"></script></body></html>`;
     this.viewListener=view.webview.onDidReceiveMessage(message=>{
       if(message?.type==='stop'){try{parseMessage(message);if(message.taskId===this.taskId)this.stop();}catch{}return;}
       const version=this.workspaceVersion;
@@ -146,11 +211,19 @@ class Assistant{
   publish(){
     const owner=this.artex?'artex':undefined;
     const current=this.messages.at(-1)?.assistant===owner;
-    this.view?.webview.postMessage({version:1,type:'state',data:{taskId:this.taskId,artex:this.artex?.view||null,canUndo:!!this.lastOperation,hasHistory:!!this.messages.length,accepted:this.accepted,state:this.state,mode:this.mode,running:this.running,configured:!!this.key||!!(this.profiles?this.profiles.current?.localModel:vscode.workspace.getConfiguration?.('mango')?.get('localModel',false)),messages:this.messages.filter(m=>m.assistant===owner).slice(-100),budget:this.session?.budget||null,outcome:current?this.lastOutcome:null,progress:this.progress,proposals:[...this.proposals.entries()].filter(([,p])=>p.assistant===owner).map(([id,p])=>({id,summary:p.summary,files:p.files.map(f=>({path:f.path,operation:f.operation,to:f.to})),applied:p.applied})),context:current?this.contextNames||[]:[]}});}
-  async dispatch(m){const version=this.workspaceVersion;if(m.type!=='ready'&&m.taskId!==this.taskId)throw new Error('Устаревшее действие');switch(m.type){case'ready':return this.publish();case'reload':this.stop();return this.resolveWebviewView(this.view);case'configure':return this.configure();case'team11':return vscode.commands.executeCommand('mango.team11');case'workbench':return this.workbench.open();case'selectChanges':return this.selectChanges(m.id);case'clear':return this.clear();case'undo':return this.undo();case'diff':return this.diff(m.id);case'apply':return this.apply(m.id,true);case'mode':if(this.running||this.aiRunning||this.profiles?.busy)throw new Error('Сначала остановите задачу');if(m.mode==='auto'){this.root();const answer=await vscode.window.showWarningMessage('Разрешить чтение и применение изменений в текущем проекте? Проверки выполняются только в Docker. Настройки исполнения всегда требуют Review.',{modal:true},'Разрешить');if(answer!=='Разрешить'||version!==this.workspaceVersion)return;}this.mode=m.mode==='auto'?'auto':'review';this.publish();return;case'artex':return this.chooseArtex(true);
+    this.view?.webview.postMessage({version:1,type:'state',data:{taskId:this.taskId,artex:this.artex?.view||null,canUndo:!!this.lastOperation,hasHistory:!!this.messages.length,accepted:this.accepted,
+      modelName:this.profiles?.current?.model?this.clean(this.profiles.current.model):'',
+      keyOneDayPack:require('./keyoneday').isPack(this.profiles?.current),
+      state:this.state,mode:this.mode,running:this.running,configured:!!this.key||!!(this.profiles?this.profiles.current?.localModel:vscode.workspace.getConfiguration?.('mango')?.get('localModel',false)),messages:this.messages.filter(m=>m.assistant===owner).slice(-100),budget:this.sessionUsesPack||this.profiles?.current?.billingMode==='keyoneday-pack'?null:this.session?.budget||null,outcome:current?this.lastOutcome:null,progress:this.progress,proposals:[...this.proposals.entries()].filter(([,p])=>p.assistant===owner).map(([id,p])=>({id,summary:p.summary,files:p.files.map(f=>({path:f.path,operation:f.operation,to:f.to})),applied:p.applied})),context:current?this.contextNames||[]:[]}});}
+  async dispatch(m){const version=this.workspaceVersion;if(m.type!=='ready'&&m.taskId!==this.taskId)throw new Error('Устаревшее действие');switch(m.type){case'ready':return this.publish();case'reload':this.stop();return this.resolveWebviewView(this.view);case'configure':return this.configure();
+      case'profiles':return vscode.commands.executeCommand('mango.tools.ai');
+      case'keyoneday':
+        if(this.running||this.aiRunning||this.profiles?.busy)throw Error('Сначала завершите текущую задачу');
+        return require('./keyoneday').connect(vscode,this,true);
+      case'team11':return vscode.commands.executeCommand('mango.team11');case'workbench':return this.workbench.open();case'selectChanges':return this.selectChanges(m.id);case'clear':return this.clear();case'undo':return this.undo();case'diff':return this.diff(m.id);case'apply':return this.apply(m.id,true);case'mode':if(this.running||this.aiRunning||this.profiles?.busy)throw new Error('Сначала остановите задачу');if(m.mode==='auto'){this.root();const answer=await vscode.window.showWarningMessage('Разрешить чтение и применение изменений в текущем проекте? Проверки выполняются только в Docker. Настройки исполнения всегда требуют Review.',{modal:true},'Разрешить');if(answer!=='Разрешить'||version!==this.workspaceVersion)return;}this.mode=m.mode==='auto'?'auto':'review';this.publish();return;case'artex':return this.chooseArtex(true);
       case'mango':return this.chooseArtex(false);
       case'artexRun':void this.startArtex(m).catch(e=>{if(version!==this.workspaceVersion)return;this.state=this.clean(e.message);this.publish();});return;
-      case'send':if(this.artex)throw Error('Выберите действие Artex');void this.run(m.prompt);return;}}
+      case'send':if(this.artex)throw Error('Выберите действие Artex');void this.run(m.prompt,{requestId:m.requestId});return;}}
   outcomeState(outcome){return ({verified:'Проверки пройдены',incomplete:'Задача не завершена',proposed:'Ожидается решение',completed:'Ответ получен',stopped:'Остановлено',error:'Задача завершилась с ошибкой'})[outcome?.status]||'Ответ получен';}
   workspaceBuffers(root){
     return Object.fromEntries(vscode.workspace.textDocuments.filter(d=>d.uri.scheme==='file').flatMap(d=>{
@@ -165,7 +238,9 @@ class Assistant{
     const tag=options.assistant==='artex'?{assistant:'artex'}:{};
     prompt=this.clean(prompt);
     const displayPrompt=this.clean(options.displayPrompt||prompt);
-    this.running=true;this.cancelled=false;this.lastOutcome=null;this.progress=null;let historyRoot,historyStart;
+    this.running=true;this.cancelled=false;this.lastOutcome=null;this.progress=null;let historyRoot,historyStart,pack=false;
+    // Save the billing mode with this turn. Changing profiles must not relabel older results.
+    const resultForHistory=value=>pack&&value?{...value,billingMode:'keyoneday-pack'}:value;
     try{
       await this.restorePromise;await this.keyLoadPromise;
       this.checkWorkspace(version);
@@ -178,7 +253,11 @@ class Assistant{
       const local=config.get('localModel',false);
       if(!apiKey&&!local)throw new Error('Настройте провайдер в Центре ИИ');
       prompt=this.clean(prompt);
-      if(!local&&!(config.get('inputPrice')>0&&config.get('outputPrice')>0))throw new Error('Задайте подтверждённые ценовые потолки в настройке модели');
+      if(profile?.billingMode==='keyoneday-pack'){
+        if(!require('./keyoneday').isPack(profile))throw Error('Проверьте настройки пакета KeyOneDay');
+        pack=true;
+      }
+      if(!local&&!pack&&!(config.get('inputPrice')>0&&config.get('outputPrice')>0))throw new Error('Задайте подтверждённые ценовые потолки в настройке модели');
       const readBuffers=()=>{
         this.checkWorkspace(version);
         if(options.binding)artex.check(options.binding,this.root(),vscode.workspace.textDocuments);
@@ -208,8 +287,10 @@ class Assistant{
       if(this.cancelled)throw new Error('Задача остановлена');
       const core=this.core();
       const executor=new core.DockerExecutor({stateDirectory:path.join(this.context.globalStorageUri.fsPath,'checks'),docker:config.get('dockerPath','docker'),images:{python:config.get('pythonImage'),typescript:config.get('typescriptImage')}});
+      this.sessionUsesPack=pack;
       this.session=core.createSession({
-        root,...tag,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':apiKey,profileId:profile?.id,excludedKeys:this.keys(),local,providerKind:config.get('providerKind','openai'),model:(modelKey&&config.get(modelKey))||config.get('model'),projectRules,endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),taskBudgetUsd:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,inputUsdPerMillion:local?0:config.get('inputPrice'),outputUsdPerMillion:local?0:config.get('outputPrice'),cachePrices:local?undefined:config.get('cachePrices'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
+        root,...tag,sessionId:'workspace-'+hash(root).slice(0,48),apiKey:local?'':apiKey,profileId:profile?.id,excludedKeys:this.keys(),local,providerKind:config.get('providerKind','openai'),model:(modelKey&&config.get(modelKey))||config.get('model'),projectRules,endpoint:config.get('endpoint'),budgetUsd:config.get('budget'),billingMode:profile?.billingMode,taskBudgetUsd:pack?undefined:config.get('taskBudget',0.25),readOnly:!!options.readOnly,conversation,
+        inputUsdPerMillion:pack?undefined:local?0:config.get('inputPrice'),outputUsdPerMillion:pack?undefined:local?0:config.get('outputPrice'),cachePrices:local||pack?undefined:config.get('cachePrices'),historyDirectory:path.join(this.context.globalStorageUri.fsPath,'sessions'),
         mode:runMode,trusted:true,isTrusted:()=>version===this.workspaceVersion&&vscode.workspace.isTrusted&&this.root()===root,allowApply:runMode==='auto'&&!options.readOnly,allowChecks:runMode==='auto'&&!options.readOnly,checkLanguage,buffers:async()=>readBuffers(),
         onCheck:async({language},signal)=>{this.checkWorkspace(version);return executor.run({root,workspace:new core.Workspace(root,{secrets:this.keys(),maxBytes:100*1024*1024,buffers:async()=>readBuffers()}),language,command:config.get(language==='python'?'pythonCheck':'typescriptCheck'),signal});},
         onProposal:async raw=>{this.checkWorkspace(version);return this.prepare(raw,profile?.id);},
@@ -221,7 +302,7 @@ class Assistant{
         if(event.type==='text')this.messages[index].text+=this.clean(typeof event.data==='string'?event.data:event.data?.text||'');
         if(event.type==='tool')this.state='Инструмент: '+this.clean(event.data?.name||'выполняется');
         if(event.type==='progress')this.progress=event.data;
-        if(event.type==='outcome')this.lastOutcome=event.data;
+        if(event.type==='outcome')this.lastOutcome=resultForHistory(event.data);
         if(event.type==='context'){
           const files=Array.isArray(event.data)?event.data:[event.data];
           for(const f of files){if(!f?.path)continue;const old=this.contextNames.find(c=>c.path===f.path);if(old)Object.assign(old,{dirty:f.dirty});else this.contextNames.push({path:f.path,dirty:f.dirty});}
@@ -229,11 +310,11 @@ class Assistant{
         this.publish();
       });
       if(version!==this.workspaceVersion)return;
-      if(result){this.lastOutcome=result;if(!this.messages[index].text&&result.text)this.messages[index].text=this.clean(result.text);}
+      if(result){this.lastOutcome=resultForHistory(result);if(!this.messages[index].text&&result.text)this.messages[index].text=this.clean(result.text);}
       if(!this.cancelled)this.state=result?this.outcomeState(result):[...this.proposals.values()].some(p=>!p.applied)?'Ожидается решение':'Ответ получен';
     }catch(e){
       if(version!==this.workspaceVersion)return;
-      if(e.outcome)this.lastOutcome=e.outcome;
+      if(e.outcome)this.lastOutcome=resultForHistory(e.outcome);
       if(!this.cancelled)this.state='Ошибка: '+this.clean(e.message);
     }finally{
       if(version===this.workspaceVersion){

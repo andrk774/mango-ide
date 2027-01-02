@@ -12,13 +12,20 @@ function endpoint(value,local=false) {
   return url.href.replace(/\/$/,'');
 }
 async function configure(v,assistant){
-  if(assistant.profiles)return assistant.profiles.edit(()=>form(v,assistant));
+  if(assistant.profiles){
+    const p=await assistant.profiles.edit(()=>form(v,assistant));
+    if(require('./keyoneday').isPack(p))await v.commands.executeCommand('mango.open');
+    return p;
+  }
   return form(v,assistant);
 }
 async function form(v,assistant){
   if(assistant.running)throw Error('Сначала остановите текущую задачу');
   const config=v.workspace.getConfiguration('mango');
-  const type=await v.window.showQuickPick([{label:'OpenAI / совместимый HTTPS API',local:false,kind:'openai'},{label:'OpenAI Responses API',local:false,kind:'responses'},{label:'Anthropic / Claude Messages API',local:false,kind:'anthropic'},{label:'Локальная модель (Ollama / LM Studio)',local:true,kind:'openai'},...presets],{title:'Провайдер модели'});if(!type)return;
+  const quick={label:'KeyOneDay · Пакет токенов',description:'Только ключ и модель',quick:true};
+  const options=assistant.profiles?[quick]:[];
+  const type=await v.window.showQuickPick([...options,{label:'OpenAI / совместимый HTTPS API',local:false,kind:'openai'},{label:'OpenAI Responses API',local:false,kind:'responses'},{label:'Anthropic / Claude Messages API',local:false,kind:'anthropic'},{label:'Локальная модель (Ollama / LM Studio)',local:true,kind:'openai'},...presets.map(p=>p.label.startsWith('KeyOneDay')?{...p,description:'Расширенная настройка с тарифами в USD'}:p)],{title:'Провайдер модели'});if(!type)return;
+  if(type.quick)return require('./keyoneday').setup(v,assistant);
   const address=await v.window.showInputBox({title:'Базовый адрес API',prompt:'Укажите адрес с /v1. Путь запроса добавляется автоматически.',value:type.endpoint??(type.local?'http://127.0.0.1:11434/v1':type.kind==='anthropic'?'https://api.anthropic.com/v1':'https://api.openai.com/v1'),validateInput:value=>{try{endpoint(value,type.local);return null;}catch(e){return e.message;}}});if(address===undefined)return;
   const values={endpoint:endpoint(address,type.local),localModel:type.local,providerKind:type.kind};
   let previousEndpoint;

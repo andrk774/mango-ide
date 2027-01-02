@@ -12,6 +12,7 @@
   "activationEvents": [
     "onView:mango.assistant",
     "onCommand:mango.open",
+    "onCommand:mango.connectKeyOneDay",
     "onCommand:mango.screen",
     "onCommand:mango.screenDesktop"
   ],
@@ -169,6 +170,10 @@
       {
         "command": "mango.artex",
         "title": "Mango: открыть Artex для работы с кодом"
+      },
+      {
+        "command": "mango.connectKeyOneDay",
+        "title": "Mango: Подключить KeyOneDay"
       },
       {
         "command": "mango.open",
